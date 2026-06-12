@@ -1,0 +1,258 @@
+# Taiwan Jackpot Genius Master WBS Backlog
+
+版本：v0.1
+狀態：Active
+最後更新：2026-06-13
+
+## 1. 目的
+
+本文件將 Notion「Taiwan Jackpot Genius WBS」整理為 repo 內的 master backlog。它用來保存完整產品與工程範圍，並作為後續拆 Epic、Issue、milestone、依賴與驗收標準的來源。
+
+`docs/10-wbs.md` 是目前 repo 的 execution log，記錄已實際完成的 WBS 與 implementation slices。由於 repo 早期已將 `WBS-02` 用於 Backend API Vertical Slice，而 Notion master WBS 的 `WBS-02` 是資料庫設計，兩者編號不同。為避免破壞已完成紀錄：
+
+- `docs/wbs-master-backlog.md` 保存 Notion master WBS。
+- `docs/10-wbs.md` 保持 execution log。
+- 後續新工作應在任務描述中同時標註 master WBS ID 與 execution WBS / implementation slice ID。
+
+## 2. Status Legend
+
+| Status | Meaning |
+| --- | --- |
+| Done | 已在 repo 中完成主要文件或 vertical slice。 |
+| Partial | 已完成部分文件、API、測試或基礎設施，但尚未滿足 master WBS 全範圍。 |
+| Planned | 尚未開始或只存在高層規劃。 |
+
+## 3. Current Master WBS Summary
+
+| Master WBS | Title | Current Status | Repo Mapping |
+| --- | --- | --- | --- |
+| WBS-00 | 專案初始化與工程工作區建置 | Done + extended | `docs/10-wbs.md` WBS-00.01 到 WBS-00.15 |
+| WBS-01 | 產品需求、規格文件與資訊架構 | Partial | PRD、roles、core flows done；feature specs / sitemap planned |
+| WBS-02 | 資料庫設計與建置任務 | Partial | `docs/03-data-model.md` exists；migration / DB-backed implementation planned |
+| WBS-03 | 彩券歷史資料蒐集、匯入與處理任務 | Partial | fixture-backed importer and tests exist；official import pipeline planned |
+| WBS-04 | 後端系統開發任務 | Partial | FastAPI skeleton, games, draws, stats, recommendations done |
+| WBS-05 | API 設計與串接任務 | Partial | API contract and first endpoints done；auth/admin/backtest APIs planned |
+| WBS-06 | 前端系統開發任務 | Planned | `apps/web` not scaffolded |
+| WBS-07 | 會員系統開發任務 | Planned | roles and flows documented；auth implementation not started |
+| WBS-08 | 安全、權限與隱私保護任務 | Partial | security checklist, scans, governance docs done；auth/RBAC controls planned |
+| WBS-09 | AI／機器學習模型開發任務 | Partial | deterministic rule-based recommendation exists；ML runtime/backtesting planned |
+| WBS-10 | 數據分析與圖表功能任務 | Partial | hot/cold/frequency/missing-period stats API done；advanced charts planned |
+| WBS-11 | 推薦紀錄、對獎與通知任務 | Planned | recommendation generation exists；save/check/notify planned |
+| WBS-12 | 管理後台任務 | Planned | admin roles documented；implementation not started |
+| WBS-13 | 理性投注、合規文案與內容頁任務 | Partial | compliance docs and disclaimers exist；pages/components planned |
+| WBS-14 | 測試與品質保證任務 | Partial | API unit tests and codex checks exist；E2E/frontend/ML tests planned |
+| WBS-15 | 部署、維運與 DevOps 任務 | Partial | local Docker Compose and CI exist；staging/production planned |
+| WBS-16 | 文件、開發管理與交付任務 | Partial | many docs exist；templates/runbooks/acceptance docs planned |
+
+## 4. WBS-00：專案初始化與工程工作區建置
+
+| ID | Scope | Current Status |
+| --- | --- | --- |
+| WBS-00.01 | 建立本地專案工作區、Git repository、`.gitignore`、基本目錄結構。 | Done |
+| WBS-00.02 | 建立 `AGENTS.md`、`docs/codex-workflow.md`、任務模板、本機指令、required checks。 | Done |
+| WBS-00.03 | 設定 Node.js / Python、`.env.example`、Docker Compose、PostgreSQL、Redis、啟動腳本、README。 | Done |
+| WBS-00.04 | 決定 monorepo、多服務架構、共用 TypeScript types、API schema、遊戲設定檔。 | Done |
+| WBS-00.05 | 建立 GitHub Actions、frontend/backend lint、Python tests、TS type check、migration dry-run、dependency scan。 | Done |
+
+Repo extension:
+
+- WBS-00.06 到 WBS-00.15 已補充 Agent Foundation、Core Skills、Frontend Design、Content Creation、Global / Project Skills、four-layer routing、repo-local skills、AGENTS mandatory workflow、AI Agent development workflow、productivity stack、skill registry、安全 checklist。
+
+## 5. WBS-01：產品需求、規格文件與資訊架構
+
+| ID | Scope | Current Status |
+| --- | --- | --- |
+| WBS-01.01 | 建立 PRD，定義產品目標、MVP、v1.0、不做事項、支援遊戲。 | Done |
+| WBS-01.02 | 建立使用者角色：訪客、會員、管理員、維運、內容／資料審核。 | Done |
+| WBS-01.03 | 建立核心使用者流程。 | Done |
+| WBS-01.04 | 建立功能規格文件：首頁、遊戲詳情、歷史查詢、趨勢、AI 推薦、紀錄、回測、會員、後台、合規頁。 | Planned |
+| WBS-01.05 | 建立 UX sitemap：`/`, `/games/*`, `/history`, `/analytics`, `/recommend`, `/backtesting`, `/dashboard`, `/account`, `/responsible-gaming`, `/privacy`, `/terms`, `/admin`。 | Planned |
+
+## 6. WBS-02：資料庫設計與建置任務
+
+| ID | Scope | Current Status |
+| --- | --- | --- |
+| WBS-02.01 | 建立資料模型：users, profiles, lottery games/draws/numbers, recommendations/results, model versions, strategies, backtests, audit logs, import jobs, notifications, consents, responsible gaming settings。 | Partial |
+| WBS-02.02 | 建立遊戲設定資料與 seed data。 | Partial |
+| WBS-02.03 | 建立 migration 系統、初始 schema、seed migration、rollback、migration tests、DB versioning。 | Planned |
+| WBS-02.04 | 建立索引與查詢效能設計。 | Planned |
+| WBS-02.05 | 建立資料完整性約束：期別唯一、號碼唯一/range/count、模型版本、正式開獎綁定。 | Partial |
+| WBS-02.06 | 建立資料備份與還原策略。 | Planned |
+
+## 7. WBS-03：彩券歷史資料蒐集、匯入與處理任務
+
+| ID | Scope | Current Status |
+| --- | --- | --- |
+| WBS-03.01 | 盤點台灣彩券官方資料、歷史查詢、政府開放資料、手動備援匯入。 | Planned |
+| WBS-03.02 | 建立資料匯入格式規格、標準化欄位、民國年轉西元年、不同遊戲欄位 mapping、缺漏值規則。 | Planned |
+| WBS-03.03 | 建立資料下載／匯入工具、source config、批次匯入、single-file import、dry-run、報告、錯誤列、idempotent import。 | Partial |
+| WBS-03.04 | 建立資料清理流程：空白、千分位、日期、遊戲名稱、號碼格式、主號/特別號/第二區拆分、原始資料保留。 | Partial |
+| WBS-03.05 | 建立資料驗證規則：數量、範圍、不可重複、不可未來日期、期別唯一、連續性與年度缺漏。 | Partial |
+| WBS-03.06 | 建立資料品質報告。 | Planned |
+| WBS-03.07 | 建立定期資料更新排程、匯入後統計重建、對獎、管理員通知、失敗告警。 | Planned |
+
+## 8. WBS-04：後端系統開發任務
+
+| ID | Scope | Current Status |
+| --- | --- | --- |
+| WBS-04.01 | 建立後端骨架、模組分層、health endpoint、OpenAPI、錯誤處理、request/response validation。 | Partial |
+| WBS-04.02 | 建立核心 domain services：games, draws, stats, recommendations, backtesting, result checking, users, auth, notification, admin。 | Partial |
+| WBS-04.03 | 建立歷史開獎服務。 | Partial |
+| WBS-04.04 | 建立推薦服務。 | Partial |
+| WBS-04.05 | 建立對獎服務。 | Planned |
+| WBS-04.06 | 建立回測服務。 | Planned |
+| WBS-04.07 | 建立快取與效能優化。 | Planned |
+
+## 9. WBS-05：API 設計與串接任務
+
+| ID | Scope | Current Status |
+| --- | --- | --- |
+| WBS-05.01 | 建立 API 設計規範：REST naming、response envelope、error codes、pagination、dates、game codes、auth/rate-limit headers、OpenAPI、collection。 | Partial |
+| WBS-05.02 | 遊戲與開獎 API：games、draws、latest、draw detail、calendar、rules。 | Partial |
+| WBS-05.03 | 統計分析 API：frequency、gaps、odd-even、low-high、sum、pairs、triples、recent trends。 | Partial |
+| WBS-05.04 | 推薦 API：create/list/detail/delete/check/batch-check/strategies/model versions。 | Partial |
+| WBS-05.05 | 回測 API。 | Planned |
+| WBS-05.06 | 會員 API。 | Planned |
+| WBS-05.07 | 管理後台 API。 | Planned |
+| WBS-05.08 | API 文件與契約測試、examples、snapshots、shared types、breaking-change checks。 | Partial |
+
+## 10. WBS-06：前端系統開發任務
+
+| ID | Scope | Current Status |
+| --- | --- | --- |
+| WBS-06.01 | 建立 Next.js / React frontend skeleton、TypeScript、Tailwind、lint/format、routing、API client、env、error/loading/responsive layout。 | Planned |
+| WBS-06.02 | 建立 design system：tokens、inputs、modal、tabs、table、chart container、number ball、ticket、alert/disclaimer。 | Planned |
+| WBS-06.03 | 首頁開發。 | Planned |
+| WBS-06.04 | 遊戲詳情頁開發。 | Planned |
+| WBS-06.05 | 歷史查詢頁開發。 | Planned |
+| WBS-06.06 | AI 推薦頁開發。 | Planned |
+| WBS-06.07 | 趨勢分析頁開發。 | Planned |
+| WBS-06.08 | 會員儀表板開發。 | Planned |
+| WBS-06.09 | 回測中心頁開發。 | Planned |
+| WBS-06.10 | 會員帳號頁開發。 | Planned |
+| WBS-06.11 | 管理後台前端開發。 | Planned |
+
+## 11. WBS-07：會員系統開發任務
+
+| ID | Scope | Current Status |
+| --- | --- | --- |
+| WBS-07.01 | 會員註冊、Email 驗證、條款/隱私/年齡同意。 | Planned |
+| WBS-07.02 | 會員登入、OAuth、rate limit、session、refresh token、logout。 | Planned |
+| WBS-07.03 | 密碼管理。 | Planned |
+| WBS-07.04 | 會員推薦紀錄。 | Planned |
+| WBS-07.05 | 會員通知設定。 | Planned |
+| WBS-07.06 | 會員資料權利：查看、修改、下載、刪除、同意紀錄、隱私偏好。 | Planned |
+
+## 12. WBS-08：安全、權限與隱私保護任務
+
+| ID | Scope | Current Status |
+| --- | --- | --- |
+| WBS-08.01 | 建立安全基準：OWASP Top 10、ASVS、secure coding、review checklists、dependency review。 | Partial |
+| WBS-08.02 | 身分驗證安全。 | Planned |
+| WBS-08.03 | 權限控管與 RBAC。 | Planned |
+| WBS-08.04 | 輸入驗證與輸出防護。 | Partial |
+| WBS-08.05 | 隱私保護、資料分類、最小化、遮罩、保留、刪除、匯出。 | Planned |
+| WBS-08.06 | 稽核與監控。 | Planned |
+| WBS-08.07 | 安全測試。 | Partial |
+
+## 13. WBS-09：AI／機器學習模型開發任務
+
+| ID | Scope | Current Status |
+| --- | --- | --- |
+| WBS-09.01 | 建立 ML project structure。 | Planned |
+| WBS-09.02 | 建立 dataset generation、splits、walk-forward、dataset version。 | Planned |
+| WBS-09.03 | 建立 feature engineering。 | Planned |
+| WBS-09.04 | 建立推薦策略。 | Partial |
+| WBS-09.05 | 建立基準模型。 | Planned |
+| WBS-09.06 | 建立模型訓練流程。 | Planned |
+| WBS-09.07 | 建立模型評估。 | Planned |
+| WBS-09.08 | 建立模型服務化。 | Planned |
+| WBS-09.09 | 建立模型解釋功能。 | Partial |
+| WBS-09.10 | 建立 AI 安全與產品限制。 | Partial |
+
+## 14. WBS-10：數據分析與圖表功能任務
+
+| ID | Scope | Current Status |
+| --- | --- | --- |
+| WBS-10.01 | 統計資料計算服務。 | Partial |
+| WBS-10.02 | 圖表資料 API。 | Planned |
+| WBS-10.03 | 前端圖表元件。 | Planned |
+| WBS-10.04 | 圖表互動功能。 | Planned |
+| WBS-10.05 | 統計說明與教育內容。 | Planned |
+
+## 15. WBS-11：推薦紀錄、對獎與通知任務
+
+| ID | Scope | Current Status |
+| --- | --- | --- |
+| WBS-11.01 | 推薦紀錄保存。 | Planned |
+| WBS-11.02 | 推薦紀錄管理。 | Planned |
+| WBS-11.03 | 自動對獎。 | Planned |
+| WBS-11.04 | 通知系統。 | Planned |
+
+## 16. WBS-12：管理後台任務
+
+| ID | Scope | Current Status |
+| --- | --- | --- |
+| WBS-12.01 | 管理員登入與權限。 | Planned |
+| WBS-12.02 | 資料匯入管理。 | Planned |
+| WBS-12.03 | 模型版本管理。 | Planned |
+| WBS-12.04 | 使用者管理。 | Planned |
+| WBS-12.05 | 系統監控管理。 | Planned |
+
+## 17. WBS-13：理性投注、合規文案與內容頁任務
+
+| ID | Scope | Current Status |
+| --- | --- | --- |
+| WBS-13.01 | 免責聲明元件。 | Partial |
+| WBS-13.02 | 理性投注頁。 | Planned |
+| WBS-13.03 | 服務條款。 | Planned |
+| WBS-13.04 | 隱私權政策。 | Planned |
+| WBS-13.05 | AI 推薦文案控管。 | Partial |
+
+## 18. WBS-14：測試與品質保證任務
+
+| ID | Scope | Current Status |
+| --- | --- | --- |
+| WBS-14.01 | 單元測試。 | Partial |
+| WBS-14.02 | 整合測試。 | Planned |
+| WBS-14.03 | 前端測試。 | Planned |
+| WBS-14.04 | E2E 測試。 | Planned |
+| WBS-14.05 | ML 測試。 | Planned |
+| WBS-14.06 | 資料品質測試。 | Partial |
+| WBS-14.07 | 非功能測試。 | Planned |
+
+## 19. WBS-15：部署、維運與 DevOps 任務
+
+| ID | Scope | Current Status |
+| --- | --- | --- |
+| WBS-15.01 | 建立部署架構。 | Planned |
+| WBS-15.02 | Docker 化。 | Partial |
+| WBS-15.03 | CI/CD。 | Partial |
+| WBS-15.04 | 背景任務與排程。 | Planned |
+| WBS-15.05 | 監控與告警。 | Planned |
+| WBS-15.06 | 日誌管理。 | Planned |
+| WBS-15.07 | 備份與災難復原。 | Planned |
+
+## 20. WBS-16：文件、開發管理與交付任務
+
+| ID | Scope | Current Status |
+| --- | --- | --- |
+| WBS-16.01 | 技術文件：README、architecture、database schema、api spec、data import、ML pipeline、security、deployment、testing、runbook。 | Partial |
+| WBS-16.02 | 開發流程文件：branch strategy、commit convention、PR/issue templates、review checklists、release checklist、incident response。 | Partial |
+| WBS-16.03 | 專案管理任務拆票：Epic、Issue、priority、dependency、milestone、owner、estimate、acceptance criteria。 | Planned |
+| WBS-16.04 | 驗收標準文件：MVP、v1.0、data correctness、security、UX、API、ML、deployment。 | Planned |
+
+## 21. Suggested Next Master WBS Work
+
+Given the current repo state, the next narrow implementation slices should be selected from:
+
+1. WBS-11.03 / WBS-04.05：推薦對獎服務 vertical slice。
+2. WBS-11.01：推薦紀錄保存 boundary, after auth decision.
+3. WBS-06.01 + WBS-06.04：first frontend game/history/stats/recommendation page.
+4. WBS-03.02 + WBS-03.03：official import format and DB-ready importer.
+5. WBS-02.03：migration system once DB-backed persistence starts.
+
+## 22. Source
+
+- Notion source：Taiwan Jackpot Genius WBS，`https://app.notion.com/p/37dbaa9ca5ec8043bb8ed002d63feedd`
+- Fetched through Notion connector on 2026-06-13 Asia/Taipei.

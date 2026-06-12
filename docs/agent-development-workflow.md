@@ -54,7 +54,7 @@ Use:
 Required outputs:
 
 - PRD or PRD delta.
-- WBS item or implementation slice.
+- Master WBS item from `docs/wbs-master-backlog.md` plus execution WBS or implementation slice from `docs/10-wbs.md`.
 - Epic / issue breakdown when needed.
 - Acceptance criteria.
 - Non-goals.

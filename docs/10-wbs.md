@@ -602,6 +602,55 @@ https://app.notion.com/p/37dbaa9ca5ec807c8c4fe4192ffc51d9
 AI Agent 開發工作流已建立為 0-7 階段交付流程；後續需求需先判斷所處階段、選擇相應 repo-local skills、產出對應 artifacts，並在完成前執行必要檢查。
 ```
 
+### WBS-00.16 建立 Notion Master WBS Backlog 對照文件
+
+Status: Done
+
+已完成項目：
+
+- 從 Notion「Taiwan Jackpot Genius WBS」建立 repo 版 master backlog：
+  - `docs/wbs-master-backlog.md`
+- 保留現有 `docs/10-wbs.md` 作為 execution log。
+- 明確標註 master WBS 與 execution WBS 的關係：
+  - Notion master WBS 保存完整產品與工程範圍。
+  - `docs/10-wbs.md` 保存 repo 已實際完成與正在執行的 implementation slices。
+  - 後續任務需同時標註 master WBS ID 與 execution WBS / implementation slice ID。
+- 將 Notion master WBS 整理為 WBS-00 到 WBS-16：
+  - 專案初始化。
+  - 產品需求與資訊架構。
+  - 資料庫設計。
+  - 彩券歷史資料匯入。
+  - 後端系統。
+  - API 設計。
+  - 前端系統。
+  - 會員系統。
+  - 安全、權限與隱私。
+  - AI / ML。
+  - 數據分析與圖表。
+  - 推薦紀錄、對獎與通知。
+  - 管理後台。
+  - 理性投注與合規內容。
+  - 測試與品質保證。
+  - 部署、維運與 DevOps。
+  - 文件、開發管理與交付。
+- 為每個 master WBS 標註目前狀態：
+  - Done
+  - Partial
+  - Planned
+- 更新 `README.md`、`docs/agent-productivity-stack.md`、`docs/agent-development-workflow.md` 與 `docs/99-project-state.md`。
+
+來源：
+
+```text
+https://app.notion.com/p/37dbaa9ca5ec8043bb8ed002d63feedd
+```
+
+驗證方式：
+
+```text
+Notion Master WBS 已落地為 repo 內 backlog 對照文件；後續規劃以 docs/wbs-master-backlog.md 作為完整範圍來源，docs/10-wbs.md 作為執行紀錄。
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD

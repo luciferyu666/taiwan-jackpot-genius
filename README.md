@@ -58,6 +58,12 @@ Core user flows:
 docs/core-user-flows.md
 ```
 
+Master WBS backlog:
+
+```text
+docs/wbs-master-backlog.md
+```
+
 Codex AI Agent foundation layer:
 
 ```text

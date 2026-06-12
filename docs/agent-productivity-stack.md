@@ -23,6 +23,7 @@
 | Security review | `docs/security-review-checklist.md` | Auth、RBAC、PII、OWASP、Agent supply chain 與 deployment review checklist。 |
 | Verification | `scripts/codex-check.ps1` | lint、type check、unit test、migration check、security/dependency scan。 |
 | Product source | `docs/prd.md`, `docs/user-roles.md`, `docs/core-user-flows.md` | Product scope, roles, and user flows。 |
+| WBS source | `docs/wbs-master-backlog.md`, `docs/10-wbs.md` | Master backlog and execution log。 |
 | Architecture source | `docs/02-architecture.md`, `docs/03-data-model.md`, `docs/04-api-contract.md` | Architecture, data model, and API contract。 |
 
 ## 3. Default Agent Sequence
@@ -31,7 +32,7 @@
 2. Check `git status --short --branch`.
 3. Identify the workflow phase in `docs/agent-development-workflow.md`.
 4. Select relevant repo-local skills from `.agents/skills`.
-5. Read the smallest relevant product, architecture, or domain docs.
+5. Read the smallest relevant WBS, product, architecture, or domain docs.
 6. Implement the narrowest useful slice.
 7. Run required checks.
 8. Update docs, WBS, and project state when behavior or workflow changes.
