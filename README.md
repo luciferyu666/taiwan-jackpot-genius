@@ -70,6 +70,12 @@ Master WBS backlog:
 docs/wbs-master-backlog.md
 ```
 
+WBS-00 completion report:
+
+```text
+docs/wbs-00-completion-report.md
+```
+
 WBS Epic backlog:
 
 ```text

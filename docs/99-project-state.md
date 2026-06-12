@@ -11,6 +11,7 @@ Last updated: 2026-06-13
 - Planning documents created from the v1.0 PDF.
 - Codex workflow documented in `AGENTS.md` and `docs/codex-workflow.md`.
 - AGENTS.md mandatory workflow rules strengthened from the Notion AGENTS.md core-rules source.
+- WBS-00 completion report documented in `docs/wbs-00-completion-report.md`.
 - Master WBS backlog documented in `docs/wbs-master-backlog.md`.
 - WBS Epic backlog documented in `docs/wbs-epics.md`.
 - Agent first batch implementation tasks documented in `docs/agent-first-batch-tasks.md`.
@@ -34,6 +35,7 @@ Last updated: 2026-06-13
 - Shared lottery game configuration lives at `packages/shared/config/lottery-games.json`.
 - Basic GitHub Actions CI created at `.github/workflows/ci.yml`.
 - Python baseline is `3.12.10`.
+- WBS-00 project initialization and engineering workspace setup are complete for current stage.
 - Product requirements document created at `docs/prd.md`.
 - Development plan v1.0 source snapshot created at `docs/development-plan-v1.0.md`.
 - User roles and permission boundaries documented at `docs/user-roles.md`.
@@ -69,6 +71,7 @@ Last updated: 2026-06-13
 - Agent first batch baseline: AGENT-001 through AGENT-009, SECURITY-001, DOCS-001, and TEST-001 are tracked as done in `docs/agent-first-batch-tasks.md`.
 - Development plan baseline: Notion v1.0 plan is captured as a source snapshot; canonical implementation details remain in PRD, WBS, roadmap, architecture, data model, API contract, and compliance docs.
 - Agent operating system baseline: skills are treated as project workflow gates, not a quantity goal; TJG gates enforce lottery randomness, data correctness, TDD/API contract sync, frontend design quality, ML backtesting discipline, security/privacy review, and release verification.
+- WBS-00 closure baseline: project initialization, local environment, monorepo structure, CI, Codex workflow, Agent governance, repo-local skills, and release checks are complete; frontend scaffold, DB migrations, official import, auth, backtesting, deployment, and secrets-scan hardening remain under later WBS items.
 
 ## Completed Implementation Step
 
@@ -82,7 +85,7 @@ FastAPI game-rule vertical slice:
 
 Latest completed planning step:
 
-- WBS-00.20 Taiwan Jackpot Genius Agent Operating System is documented in `docs/tjg-agent-operating-system.md`.
+- WBS-00.21 WBS-00 completion report is documented in `docs/wbs-00-completion-report.md`.
 
 Latest completed implementation step:
 

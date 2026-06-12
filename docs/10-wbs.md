@@ -853,6 +853,54 @@ https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df
 AI Agent 頂級生產力簡報已轉成 Taiwan Jackpot Genius 的開發作業系統；後續任務需使用最小必要 Project Skills 作為 gate，而不是累積泛用技能。
 ```
 
+### WBS-00.21 完成 WBS-00 工程驗收與收斂報告
+
+Status: Done
+
+已完成項目：
+
+- 建立 WBS-00 completion report：
+  - `docs/wbs-00-completion-report.md`
+- 收斂 `WBS-00：專案初始化與工程工作區建置` 的工程驗收狀態。
+- 建立 task packet：
+  - goal
+  - non-goals
+  - affected modules
+  - required skill gates
+  - acceptance criteria
+  - verification
+- 建立 WBS-00.01 到 WBS-00.20 的 acceptance matrix。
+- 記錄 engineering baseline：
+  - workspace path
+  - Git
+  - monorepo
+  - backend / frontend placeholder / shared package
+  - Docker Compose local infrastructure
+  - runtime version sources
+  - local ports
+- 記錄 verification snapshot：
+  - Docker Compose config passed。
+  - `tjg-postgres` healthy。
+  - `tjg-redis` healthy。
+  - `.\scripts\codex-check.ps1 -SkipInstall` 通過。
+  - pytest 43 passed。
+- 明確標註 deferred work 不屬於 WBS-00 closure：
+  - frontend scaffold。
+  - DB migrations。
+  - official import pipeline。
+  - recommendation persistence / result checking / notifications。
+  - auth / RBAC。
+  - backtesting runtime。
+  - deployment / monitoring。
+  - EPIC-021 security hardening。
+- 更新 `README.md`、`docs/agent-productivity-stack.md`、`docs/wbs-master-backlog.md` 與 `docs/99-project-state.md`。
+
+驗證方式：
+
+```text
+WBS-00 已完成目前階段的工程初始化驗收；後續工程工作應從 WBS-02+、WBS-03、WBS-06、WBS-07、WBS-08、WBS-09、WBS-11 或 WBS-15 的 vertical slice 接續。
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD
