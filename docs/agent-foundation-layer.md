@@ -16,8 +16,12 @@
 | --- | --- | --- | --- |
 | Global Skills Profile | Global Foundation Layer | 定義所有專案預設繼承的精簡治理技能。 | Active global profile |
 | Project Skills Profile | Project Layer | 定義 Taiwan Jackpot Genius 專案級設計、合規、技術棧、API contract 與 domain workflow 技能。 | Active project profile |
+| Agent Development Workflow | Delivery Workflow | 定義 0-7 階段 AI Agent 開發流程。 | Active workflow |
+| Agent Productivity Stack | Operating Index | 索引 Agent guidance、skills、source docs、checks 與交付 gates。 | Active stack |
 | Four-Layer Skills Architecture | Capability Routing | 定義原能力擴展、工程化開發、前端設計、內容創作四層能力路由。 | Active routing map |
 | Repo-local Project Skills Library | Project Skill Implementations | 保存 `.agents/skills` 中的 Taiwan Jackpot Genius active project skills。 | Active repo skills |
+| Skill Registry | Skill Knowledge Base | 保存 active、candidate、deprecated、blocked skills 的集中索引。 | Active registry |
+| Security Review Checklist | Security / Privacy Gate | 定義 auth、RBAC、PII、OWASP、Agent supply-chain 與 deployment 審查項。 | Active checklist |
 | Skill Creator | Skill Creation / Evaluation | 將成熟 workflow 轉成可重複使用的 Skill，並建立測試與評估迴圈。 | Adopted as planning standard |
 | Find Skills | Skill Discovery / Management | 搜尋、評估、安裝與登錄外部 Skills，避免重複開發既有能力。 | Adopted as governed workflow |
 | Core Skills Foundation | Engineering Foundation Layer | 定義 TDD、QA、多專家協作、需求分析、優先級與架構治理 protocol。 | Adopted as project protocol |
@@ -93,7 +97,11 @@ Find Skills 是本專案搜尋與採用外部技能的治理流程。它不是�
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `global-skills-profile` | Global Skills Profile | global | `docs/global-skills-profile.md` | active | v0.1 global | Cross-project governance, TDD, review, QA, ship, security, testing, registry | Adopted as concise always-on profile |
 | `project-skills-profile` | Project Skills Profile | project | `docs/project-skills-profile.md` | active | v0.1 project | Frontend Design, UIUX Pro Max, brand/design system, compliance copy, tech stack, API sync, lottery domain workflows | Adopted as Taiwan Jackpot Genius project skill profile |
+| `agent-development-workflow` | Agent Development Workflow | project | `docs/agent-development-workflow.md` | active | v0.1 workflow | 0-7 phase workflow from startup to content/release | Adopted from Taiwan Jackpot Genius Notion source |
+| `agent-productivity-stack` | Agent Productivity Stack | project | `docs/agent-productivity-stack.md` | active | v0.1 stack | Operating index for guidance, skills, checks, and source documents | Adopted from Taiwan Jackpot Genius Notion source |
 | `agent-four-layer-skills` | Four-Layer Skills Architecture | project | `docs/agent-four-layer-skills.md` | active | v0.1 routing | Capability routing across skill creation/discovery, engineering delivery, frontend design, and content creation | Adopted from Taiwan Jackpot Genius Notion source |
+| `skill-registry` | Skill Registry | project | `docs/skill-registry.md` | active | v0.1 registry | Active/candidate/deprecated/blocked skill inventory | Canonical project skill registry |
+| `security-review-checklist` | Security Review Checklist | project | `docs/security-review-checklist.md` | active | v0.1 checklist | Auth, RBAC, PII, OWASP, Agent supply chain, deployment review | Adopted as security-sensitive task checklist |
 | `tjg-project-planner` | TJG Project Planner | project | `.agents/skills/tjg-project-planner/SKILL.md` | active | v0.1 repo | PRD, WBS, epic, issue, milestone, risk, and acceptance planning | Initial repo-local skill; no scripts |
 | `tjg-lottery-domain` | TJG Lottery Domain | project | `.agents/skills/tjg-lottery-domain/SKILL.md` | active | v0.1 repo | Lottery rules, number validation, result checking, recommendation copy, compliance wording | Initial repo-local skill; no scripts |
 | `tjg-data-import-pipeline` | TJG Data Import Pipeline | project | `.agents/skills/tjg-data-import-pipeline/SKILL.md` | active | v0.1 repo | Draw-history import, CSV/Excel normalization, ROC/Gregorian dates, data quality tests | Initial repo-local skill; no scripts |
@@ -161,18 +169,19 @@ Skill Scope 決定技能規則放在哪裡；Capability Layer 決定任務執行
 2. Adopt project profile：完成 `docs/project-skills-profile.md`，將 Frontend Design、UIUX Pro Max、品牌、Design System、合規文案、技術棧、API sync 與彩券 domain workflow 登錄為 Project Skills。
 3. Adopt four-layer capability routing：完成 `docs/agent-four-layer-skills.md`，將原能力擴展、工程化開發、前端設計與內容創作四層能力路由寫入 repo。
 4. Adopt repo-local project skills：完成 `.agents/skills` 的 9 個 active Project Skills。
-5. Adopt foundation governance：完成本文件、AGENTS、Codex workflow、WBS 與 project state 的連結。
-6. Adopt engineering protocol：完成 `docs/core-skills-foundation.md`，將 Superpowers、Jstack 與 Frontend Expert M 納入工程技能底座。
-7. Adopt frontend intelligence protocol：完成 `docs/frontend-design-foundation.md`，將 Frontend Design 與 UIUX Pro Max 納入前端設計底座。
-8. Adopt content intelligence protocol：完成 `docs/content-creation-foundation.md`，將內容創作、視覺化、翻譯與發布包納入內容智慧層。
-9. Identify next project-specific skill candidates：
+5. Adopt development workflow and productivity stack：完成 `docs/agent-development-workflow.md`、`docs/agent-productivity-stack.md`、`docs/skill-registry.md`、`docs/security-review-checklist.md`。
+6. Adopt foundation governance：完成本文件、AGENTS、Codex workflow、WBS 與 project state 的連結。
+7. Adopt engineering protocol：完成 `docs/core-skills-foundation.md`，將 Superpowers、Jstack 與 Frontend Expert M 納入工程技能底座。
+8. Adopt frontend intelligence protocol：完成 `docs/frontend-design-foundation.md`，將 Frontend Design 與 UIUX Pro Max 納入前端設計底座。
+9. Adopt content intelligence protocol：完成 `docs/content-creation-foundation.md`，將內容創作、視覺化、翻譯與發布包納入內容智慧層。
+10. Identify next project-specific skill candidates：
    - FastAPI vertical slice builder。
    - Lottery game rule validation workflow。
    - API contract + shared TypeScript schema synchronization workflow。
    - Frontend design direction workflow。
    - Content-to-publishing package workflow。
-10. For each candidate, wait until workflow has repeated enough times before creating or expanding a Skill.
-11. Add evaluation records when skills start influencing real implementation tasks.
+11. For each candidate, wait until workflow has repeated enough times before creating or expanding a Skill.
+12. Add evaluation records when skills start influencing real implementation tasks.
 
 ## 11. Sources
 
@@ -182,3 +191,4 @@ Skill Scope 決定技能規則放在哪裡；Capability Layer 決定任務執行
 - OpenAI Codex Agent Skills reference: https://developers.openai.com/codex/skills
 - Taiwan Jackpot Genius Notion four-layer skills source: https://app.notion.com/p/59612346acb646929e3b860ed2a6cea0
 - Taiwan Jackpot Genius Notion project skills source: https://app.notion.com/p/359baa9ca5ec80b49188e2d9ee9488ca
+- Taiwan Jackpot Genius Notion AI Agent development workflow source: https://app.notion.com/p/37dbaa9ca5ec807c8c4fe4192ffc51d9

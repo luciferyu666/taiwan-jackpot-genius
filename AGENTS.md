@@ -29,7 +29,11 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 ## Agent Foundation Layer
 
 - Treat `docs/agent-foundation-layer.md` as the governance document for reusable Agent capabilities.
+- Treat `docs/agent-development-workflow.md` as the 0-7 phase AI Agent development workflow from request to release.
+- Treat `docs/agent-productivity-stack.md` as the operating index for Agent guidance, skills, checks, and source documents.
 - Treat `docs/agent-four-layer-skills.md` as the capability routing map for selecting original capability expansion, engineering delivery, frontend design, or content creation skills.
+- Treat `docs/skill-registry.md` as the canonical active/candidate/deprecated Skill Registry.
+- Treat `docs/security-review-checklist.md` as the security, privacy, permission, and Agent supply-chain review checklist.
 - Treat `docs/global-skills-profile.md` as the concise always-on Global Skills profile inherited by new projects.
 - Treat `docs/project-skills-profile.md` as the Taiwan Jackpot Genius Project Skills profile for project-scoped design, compliance, tech-stack, API contract, and lottery domain workflows.
 - Treat `.agents/skills/*/SKILL.md` as active repo-local Project Skills for repeatable Taiwan Jackpot Genius workflows.
@@ -40,6 +44,7 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - Keep Global Skills lightweight: detailed frontend, content, publishing, brand, and domain protocols must remain project/task-scoped.
 - Project Skills may add Taiwan Jackpot Genius context, but must not override Global Skills security, testing, versioning, review, or registry rules.
 - Do not add executable scripts to repo-local Skills unless the source, purpose, safety review, and validation plan are documented first.
+- Keep `.agents/skills` and `docs/skill-registry.md` synchronized.
 
 ## Mandatory Workflow
 

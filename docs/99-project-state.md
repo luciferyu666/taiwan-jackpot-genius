@@ -10,6 +10,10 @@ Last updated: 2026-06-13
 - Planning documents created from the v1.0 PDF.
 - Codex workflow documented in `AGENTS.md` and `docs/codex-workflow.md`.
 - AGENTS.md mandatory workflow rules strengthened from the Notion AGENTS.md core-rules source.
+- Codex AI Agent Development Workflow documented in `docs/agent-development-workflow.md`.
+- Codex AI Agent Productivity Stack documented in `docs/agent-productivity-stack.md`.
+- Codex AI Agent Skill Registry documented in `docs/skill-registry.md`.
+- Security Review Checklist documented in `docs/security-review-checklist.md`.
 - Codex AI Agent Global Skills Profile documented in `docs/global-skills-profile.md`.
 - Codex AI Agent Project Skills Profile documented in `docs/project-skills-profile.md`.
 - Codex AI Agent Four-Layer Skills Architecture documented in `docs/agent-four-layer-skills.md`.
@@ -49,6 +53,7 @@ Last updated: 2026-06-13
 - Four-layer skills baseline: original capability expansion, engineering delivery, frontend design, and content creation are configured as Agent capability routing layers.
 - Repo-local skills baseline: 9 active project skills are checked into `.agents/skills` without executable scripts.
 - AGENTS.md mandatory workflow baseline: requirement clarification, affected-module identification, relevant skill checks, TDD preference, API contract sync, lottery/recommendation safeguards, security review triggers, and verification evidence are required.
+- Agent development workflow baseline: 0-7 phases from project startup through requirements, architecture, development, frontend, AI/ML, QA, and content/release are documented.
 - Agent foundation baseline: Skill Creator and Find Skills are adopted as governed foundation capabilities for skill creation, discovery, management, evaluation, and knowledge-base growth.
 - Core skills baseline: Superpowers, Jstack, and Frontend Expert M are adopted as project engineering protocols for TDD, QA, multi-expert review, requirement discovery, prioritization, architecture governance, and continuous improvement.
 - Frontend design baseline: Anthropic Frontend Design reference and UIUX Pro Max are adopted as project protocols for visual direction, design system growth, usability, accessibility, anti-pattern detection, and design QA.
@@ -66,7 +71,7 @@ FastAPI game-rule vertical slice:
 
 Latest completed planning step:
 
-- WBS-00.14 AGENTS.md core mandatory workflow rules are integrated.
+- WBS-00.15 AI Agent development workflow, productivity stack, skill registry, and security review checklist are documented.
 
 Latest completed implementation step:
 

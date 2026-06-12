@@ -1,0 +1,89 @@
+# Security Review Checklist
+
+版本：v0.1
+狀態：Active
+最後更新：2026-06-13
+
+## 1. 目的
+
+本文件定義 Taiwan Jackpot Genius 的安全、隱私、權限與 Agent supply-chain 審查清單。當任務涉及 auth、member data、admin、exports、notifications、external skills、external APIs、deployment scripts 或 production readiness 時，必須搭配 `tjg-security-privacy-review` 使用。
+
+## 2. Trigger
+
+使用本 checklist 的情境：
+
+- 新增或修改登入、session、SSO、OAuth。
+- 新增或修改會員資料、推薦紀錄、個資保存或刪除帳號。
+- 新增或修改管理後台、資料審核、系統維運功能。
+- 新增外部 API、connector、plugin、skill、script 或資料來源。
+- 新增資料匯出、通知、排程、部署或 production 設定。
+- 修改 `.env.example`、secrets、logging、rate limit、CORS 或 CSRF 設定。
+
+## 3. Auth / Authorization
+
+- Authentication flow 是否清楚定義。
+- Session/token 生命週期是否定義。
+- Authorization 是否在 API/service layer 執行。
+- RBAC 是否覆蓋 member、admin、ops、data reviewer。
+- Admin endpoints 是否預設拒絕未授權角色。
+- Permission tests 是否覆蓋允許與拒絕情境。
+
+## 4. PII / Privacy
+
+- 是否收集必要最小個資。
+- 是否避免 logging passwords、tokens、full email addresses、private keys、敏感個資。
+- Recommendation history 是否有 user boundary。
+- Account deletion / data deletion 需求是否被記錄。
+- Export 是否做權限檢查、審計與最小欄位輸出。
+- Fixtures 是否不包含真實個資。
+
+## 5. Web App Security
+
+- CSRF risk 是否處理。
+- XSS risk 是否處理。
+- SQL injection 是否透過 parameterized query / ORM 避免。
+- Rate limit / abuse controls 是否定義。
+- CORS 設定是否最小化。
+- Error responses 是否不洩漏 stack trace、secret、database details。
+
+## 6. Lottery / Recommendation Safety
+
+- Copy 是否避免 `必中`、`破解`、`保證`、`穩賺`、`投資報酬`。
+- Recommendation-facing flow 是否保留 disclaimer。
+- Backtesting 是否包含 random baseline。
+- Model training/evaluation 是否避免 future draw leakage。
+- Model version 是否保存於 API/persistence records。
+
+## 7. Agent / Skill Supply Chain
+
+- External skill 來源是否記錄。
+- License、version 或 commit hash 是否記錄。
+- 是否包含 executable scripts。
+- Scripts 是否讀取 secrets、刪除資料、改寫 git history、連線未知服務。
+- 是否限制執行範圍。
+- 是否有代表性 task evaluation。
+- 是否已登錄 `docs/skill-registry.md`。
+
+## 8. Deployment / Release
+
+- `.env.example` 是否與實際設定同步。
+- Migration 是否可 dry-run 或有 current-stage note。
+- Rollback plan 是否存在。
+- Dependency scan 是否通過或例外已文件化。
+- Bandit/security scan 是否通過或 residual risk 已記錄。
+- Release notes 是否提及安全或資料邊界變更。
+
+## 9. Review Output
+
+Security-sensitive tasks must include:
+
+- Scope reviewed.
+- Findings ordered by severity.
+- Fixes applied or recommendations.
+- Tests/scans run.
+- Residual risk.
+
+## 10. Source
+
+- Notion source：建議的 AI Agent 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec807c8c4fe4192ffc51d9`
+- Repo skill：`.agents/skills/tjg-security-privacy-review/SKILL.md`

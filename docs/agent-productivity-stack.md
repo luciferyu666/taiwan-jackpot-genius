@@ -1,0 +1,61 @@
+# AI Agent Productivity Stack
+
+版本：v0.1
+狀態：Active
+最後更新：2026-06-13
+
+## 1. 目的
+
+本文件定義 Taiwan Jackpot Genius 的 AI Agent productivity stack。它不是新流程，而是把 Agent 長期協作所需的指令、skills、文件、檢查、registry 與交付門檻整理成一個操作索引。
+
+## 2. Stack Layers
+
+| Layer | Artifact | Purpose |
+| --- | --- | --- |
+| Operating rules | `AGENTS.md` | Agent 每次工作前的最高層 repo guidance。 |
+| Development workflow | `docs/agent-development-workflow.md` | 0 到 7 階段開發流程。 |
+| Codex workflow | `docs/codex-workflow.md` | 任務模板、本機指令、檢查流程與 commit 規則。 |
+| Skill governance | `docs/agent-foundation-layer.md` | Skill Creator、Find Skills、registry、evaluation 與 governance。 |
+| Skill routing | `docs/agent-four-layer-skills.md` | 原能力擴展、工程化開發、前端設計、內容創作四層 capability routing。 |
+| Skill scope | `docs/global-skills-profile.md`, `docs/project-skills-profile.md` | 決定哪些 skills 是 global、project、task scope。 |
+| Repo-local skills | `.agents/skills` | Taiwan Jackpot Genius active Project Skills。 |
+| Skill registry | `docs/skill-registry.md` | Active/candidate/deprecated skill index。 |
+| Security review | `docs/security-review-checklist.md` | Auth、RBAC、PII、OWASP、Agent supply chain 與 deployment review checklist。 |
+| Verification | `scripts/codex-check.ps1` | lint、type check、unit test、migration check、security/dependency scan。 |
+| Product source | `docs/prd.md`, `docs/user-roles.md`, `docs/core-user-flows.md` | Product scope, roles, and user flows。 |
+| Architecture source | `docs/02-architecture.md`, `docs/03-data-model.md`, `docs/04-api-contract.md` | Architecture, data model, and API contract。 |
+
+## 3. Default Agent Sequence
+
+1. Read `AGENTS.md`.
+2. Check `git status --short --branch`.
+3. Identify the workflow phase in `docs/agent-development-workflow.md`.
+4. Select relevant repo-local skills from `.agents/skills`.
+5. Read the smallest relevant product, architecture, or domain docs.
+6. Implement the narrowest useful slice.
+7. Run required checks.
+8. Update docs, WBS, and project state when behavior or workflow changes.
+9. Commit coherent changes.
+
+## 4. Escalation Rules
+
+- Ambiguous product scope：use `tjg-project-planner`.
+- Lottery rules or recommendation copy：use `tjg-lottery-domain`.
+- API behavior：use `tjg-api-tdd`.
+- Data import：use `tjg-data-import-pipeline`.
+- ML/backtesting：use `tjg-ml-backtesting`.
+- Frontend UI：use `tjg-frontend-design-system`.
+- Auth/privacy/admin/external APIs/deployment：use `tjg-security-privacy-review`.
+- Release/merge/deploy：use `tjg-release-check`.
+- Product copy/content/release notes：use `tjg-content-writer`.
+
+## 5. Maintenance
+
+- Add new skills to `.agents/skills` only after defining trigger conditions, prohibited behavior, and validation gates.
+- Add executable skill scripts only after safety review.
+- Keep `docs/skill-registry.md` synchronized with `.agents/skills`.
+- Review this stack when Codex runtime, plugins, CI, deployment, or security policy changes.
+
+## 6. Source
+
+- Notion source：建議的 AI Agent 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec807c8c4fe4192ffc51d9`

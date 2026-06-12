@@ -1,0 +1,82 @@
+# Skill Registry
+
+版本：v0.1
+狀態：Active
+最後更新：2026-06-13
+
+## 1. 目的
+
+本文件是 Taiwan Jackpot Genius 的 Skill Registry。它集中記錄 Global Skills、Project Skills、repo-local Skills 與候選能力，避免技能散落在多份文件中而無法治理。
+
+詳細治理規則仍以 `docs/agent-foundation-layer.md` 為準。
+
+## 2. Registry Fields
+
+| Field | Meaning |
+| --- | --- |
+| `id` | Skill or capability identifier. |
+| `scope` | `global`, `project`, or `task`. |
+| `status` | `active`, `candidate`, `deprecated`, or `blocked`. |
+| `source` | Repo file, local skill path, plugin, external URL, or Notion source. |
+| `capability` | Primary use case. |
+| `script_risk` | Whether the skill currently includes executable scripts. |
+| `review_note` | Current adoption or review note. |
+
+## 3. Global Skills
+
+| id | scope | status | source | capability | script_risk | review_note |
+| --- | --- | --- | --- | --- | --- | --- |
+| `skill-creator` | global | active | Local Codex system skill + `docs/global-skills-profile.md` | Skill creation and evaluation | none in repo | Always-on concise governance. |
+| `find-skills` | global | active | `docs/global-skills-profile.md` | Skill discovery and management | none in repo | External skills require review before adoption. |
+| `superpowers-tdd` | global | active | `docs/global-skills-profile.md`, `docs/core-skills-foundation.md` | TDD and quality workflow | none in repo | Use Red -> Green -> Refactor when practical. |
+| `jstack-framework` | global | active | `docs/global-skills-profile.md`, `docs/core-skills-foundation.md` | Multi-role review | none in repo | Use selectively based on risk. |
+| `review-qa-ship` | global | active | `docs/global-skills-profile.md`, `docs/codex-workflow.md` | Delivery readiness | none in repo | Requires real verification evidence. |
+| `security-testing-versioning-registry` | global | active | `docs/global-skills-profile.md` | Security, tests, versioning, registry | none in repo | Baseline governance. |
+
+## 4. Project Skills Documents
+
+| id | scope | status | source | capability | script_risk | review_note |
+| --- | --- | --- | --- | --- | --- | --- |
+| `project-skills-profile` | project | active | `docs/project-skills-profile.md` | Taiwan Jackpot Genius project context | none | Defines project-level skills and boundaries. |
+| `agent-four-layer-skills` | project | active | `docs/agent-four-layer-skills.md` | Capability routing | none | Maps work to four capability layers. |
+| `agent-development-workflow` | project | active | `docs/agent-development-workflow.md` | 0-7 phase development workflow | none | Maps request-to-release workflow. |
+| `agent-productivity-stack` | project | active | `docs/agent-productivity-stack.md` | Agent operating stack | none | Indexes operating docs, skills, checks, and gates. |
+| `core-skills-foundation` | project | active | `docs/core-skills-foundation.md` | TDD, review, QA, prioritization, architecture governance | none | Engineering protocol. |
+| `frontend-design-foundation` | project | active | `docs/frontend-design-foundation.md` | Visual design, UI/UX, design system | none | Frontend design protocol. |
+| `content-creation-foundation` | project | active | `docs/content-creation-foundation.md` | Content, translation, publishing packages | none | Draft-only unless explicitly authorized. |
+| `security-review-checklist` | project | active | `docs/security-review-checklist.md` | Security and privacy review | none | Checklist for security-sensitive changes. |
+
+## 5. Repo-local Active Skills
+
+| id | scope | status | source | capability | script_risk | review_note |
+| --- | --- | --- | --- | --- | --- | --- |
+| `tjg-project-planner` | project | active | `.agents/skills/tjg-project-planner/SKILL.md` | PRD, WBS, epic, risk, acceptance planning | none | Text protocol only. |
+| `tjg-lottery-domain` | project | active | `.agents/skills/tjg-lottery-domain/SKILL.md` | Lottery rules, validation, result checking, recommendation copy | none | Text protocol only. |
+| `tjg-data-import-pipeline` | project | active | `.agents/skills/tjg-data-import-pipeline/SKILL.md` | Draw import, CSV/Excel normalization, data quality | none | Text protocol only. |
+| `tjg-api-tdd` | project | active | `.agents/skills/tjg-api-tdd/SKILL.md` | FastAPI endpoint TDD and API contract sync | none | Text protocol only. |
+| `tjg-ml-backtesting` | project | active | `.agents/skills/tjg-ml-backtesting/SKILL.md` | Recommendations, random baseline, backtesting, metrics | none | Text protocol only. |
+| `tjg-frontend-design-system` | project | active | `.agents/skills/tjg-frontend-design-system/SKILL.md` | Tailwind tokens, UI components, responsive design | none | Text protocol only. |
+| `tjg-security-privacy-review` | project | active | `.agents/skills/tjg-security-privacy-review/SKILL.md` | Auth, RBAC, PII, OWASP, Agent supply chain | none | Text protocol only. |
+| `tjg-release-check` | project | active | `.agents/skills/tjg-release-check/SKILL.md` | Release, merge, deploy, rollback, readiness | none | Text protocol only. |
+| `tjg-content-writer` | project | active | `.agents/skills/tjg-content-writer/SKILL.md` | Product copy, education, responsible gaming, drafts | none | Text protocol only. |
+
+## 6. Candidate Skills
+
+| id | scope | status | source | capability | script_risk | review_note |
+| --- | --- | --- | --- | --- | --- | --- |
+| `fastapi-vertical-slice` | project | candidate | `docs/core-skills-foundation.md` | Repeatable backend vertical slice creation | none | Promote only after repeated workflow. |
+| `api-contract-sync` | project | candidate | `docs/project-skills-profile.md` | API docs and TypeScript schema synchronization | none | Currently handled by `tjg-api-tdd`. |
+| `lottery-result-checking` | project | candidate | `docs/project-skills-profile.md`, `docs/core-user-flows.md` | Recommendation result checking and prize tier logic | none | Promote after implementation slice. |
+| `content-to-publishing-package` | task | candidate | `docs/content-creation-foundation.md` | Draft-only publication packages | possible future scripts | External publishing remains blocked without authorization. |
+
+## 7. Adoption Rules
+
+- Active repo-local skills may not contain executable scripts unless safety review is documented.
+- External skills require source, license, version or commit, script review, and evaluation before active status.
+- Deprecated skills must retain migration notes.
+- Update this registry when `.agents/skills`, skill docs, or external skill adoption changes.
+
+## 8. Source
+
+- Notion source：建議的 AI Agent 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec807c8c4fe4192ffc51d9`
+- Related registry source：`docs/agent-foundation-layer.md`

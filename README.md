@@ -64,6 +64,18 @@ Codex AI Agent foundation layer:
 docs/agent-foundation-layer.md
 ```
 
+Codex AI Agent development workflow:
+
+```text
+docs/agent-development-workflow.md
+```
+
+Codex AI Agent productivity stack:
+
+```text
+docs/agent-productivity-stack.md
+```
+
 Codex AI Agent four-layer skills architecture:
 
 ```text
@@ -98,6 +110,18 @@ Codex AI Agent content creation foundation:
 
 ```text
 docs/content-creation-foundation.md
+```
+
+Codex AI Agent skill registry:
+
+```text
+docs/skill-registry.md
+```
+
+Security review checklist:
+
+```text
+docs/security-review-checklist.md
 ```
 
 Repo-local Codex project skills:

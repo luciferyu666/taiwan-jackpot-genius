@@ -559,6 +559,49 @@ https://app.notion.com/p/37dbaa9ca5ec804595e9ec4b7229a8f3
 AGENTS.md 已補強為核心操作規則入口；後續任務需先釐清需求、檢查相關 skills、同步 API contract、保留推薦與安全邊界，且完成前提供實際驗證證據。
 ```
 
+### WBS-00.15 建立 AI Agent 開發工作流與 Productivity Stack
+
+Status: Done
+
+已完成項目：
+
+- 從 Notion「建議的 AI Agent 開發工作流」建立 repo 版工作流文件：
+  - `docs/agent-development-workflow.md`
+- 建立 AI Agent productivity stack 文件：
+  - `docs/agent-productivity-stack.md`
+- 建立集中式 Skill Registry：
+  - `docs/skill-registry.md`
+- 建立安全審查清單：
+  - `docs/security-review-checklist.md`
+- 定義 0-7 階段 workflow：
+  - Phase 0：專案啟動。
+  - Phase 1：需求階段。
+  - Phase 2：架構階段。
+  - Phase 3：開發階段。
+  - Phase 4：前端階段。
+  - Phase 5：AI / ML 階段。
+  - Phase 6：QA 階段。
+  - Phase 7：內容與發布階段。
+- 將 Notion 建議的 architecture outputs 映射到既有 repo 文件：
+  - `docs/02-architecture.md`
+  - `docs/03-data-model.md`
+  - `docs/04-api-contract.md`
+  - future `docs/ml-pipeline.md`
+  - `docs/security-review-checklist.md`
+- 更新 `AGENTS.md`、`docs/codex-workflow.md`、`README.md`、`docs/agent-foundation-layer.md` 與 `docs/99-project-state.md`。
+
+來源：
+
+```text
+https://app.notion.com/p/37dbaa9ca5ec807c8c4fe4192ffc51d9
+```
+
+驗證方式：
+
+```text
+AI Agent 開發工作流已建立為 0-7 階段交付流程；後續需求需先判斷所處階段、選擇相應 repo-local skills、產出對應 artifacts，並在完成前執行必要檢查。
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD

@@ -1,0 +1,211 @@
+# AI Agent Development Workflow
+
+版本：v0.1
+狀態：Active
+最後更新：2026-06-13
+
+## 1. 目的
+
+本文件定義 Taiwan Jackpot Genius 的 AI Agent 開發工作流。它把 Notion「建議的 AI Agent 開發工作流」落地為 repo 內可執行的 8 階段流程，串接 `AGENTS.md`、`.agents/skills`、WBS、產品文件、架構文件、測試與交付檢查。
+
+本文件回答：「一個需求從提出到交付，Agent 應該走哪幾個階段、使用哪些 skills、產出哪些 artifact。」
+
+## 2. Phase Map
+
+| Phase | 名稱 | 主要 Skills / Protocol | 主要產出 |
+| --- | --- | --- | --- |
+| 0 | 專案啟動 | Global Skills, Project Skills, Skill Creator, Find Skills | `AGENTS.md`, `.agents/skills`, workflow docs, registry, security checklist |
+| 1 | 需求階段 | `tjg-project-planner`, Office Hours, CEO Review | PRD, WBS, Epic, acceptance criteria, non-goals, risk list |
+| 2 | 架構階段 | `tjg-project-planner`, `tjg-security-privacy-review`, engineering review | architecture, data model, API contract, ML pipeline, security notes |
+| 3 | 開發階段 | Superpowers-style TDD, `tjg-api-tdd`, `tjg-data-import-pipeline`, `tjg-lottery-domain` | tests, minimum implementation, refactor, API docs, migrations, fixtures |
+| 4 | 前端階段 | `tjg-frontend-design-system`, Frontend Design, UIUX Pro Max | design system, page components, chart components, responsive UI, accessibility, screenshot QA |
+| 5 | AI / ML 階段 | `tjg-ml-backtesting`, `tjg-lottery-domain` | baseline strategy, rule-based strategy, ML ranker, backtest report, model version, explanation |
+| 6 | QA 階段 | QA role, `tjg-release-check`, `tjg-security-privacy-review` | E2E tests, API tests, permission tests, security checks, mobile checks, release readiness |
+| 7 | 內容與發布階段 | `tjg-content-writer`, content/infographic/cover image skills | homepage copy, game explanations, AI recommendation copy, responsible gaming page, release notes, technical drafts |
+
+## 3. Phase 0：專案啟動
+
+目的：建立 Agent 可長期協作的基礎能力與治理文件。
+
+Required artifacts:
+
+- `AGENTS.md`
+- `.agents/skills`
+- `docs/agent-productivity-stack.md`
+- `docs/codex-workflow.md`
+- `docs/skill-registry.md`
+- `docs/security-review-checklist.md`
+
+Done criteria:
+
+- Repo-local Project Skills 已建立或登錄。
+- Global / Project / Task Skill scope 已清楚區分。
+- Skill Registry 已記錄 active skills、來源、狀態與安全邊界。
+- Required checks 有單一入口。
+
+## 4. Phase 1：需求階段
+
+Use:
+
+- `tjg-project-planner`
+- GStack / Jstack Office Hours
+- CEO Review
+
+Required outputs:
+
+- PRD or PRD delta.
+- WBS item or implementation slice.
+- Epic / issue breakdown when needed.
+- Acceptance criteria.
+- Non-goals.
+- Risk list.
+
+Gate:
+
+- 不清楚的 auth、RBAC、資料保存、個資、管理後台、外部 API、發布流程，不能直接進入 coding。
+- 不得建立暗示保證中獎、投資報酬或官方授權的需求。
+
+## 5. Phase 2：架構階段
+
+Use:
+
+- `tjg-project-planner`
+- `tjg-security-privacy-review`
+- Engineering Review
+
+Required outputs:
+
+| Notion artifact | Repo artifact |
+| --- | --- |
+| `docs/architecture.md` | `docs/02-architecture.md` |
+| `docs/database-schema.md` | `docs/03-data-model.md` |
+| `docs/api-spec.md` | `docs/04-api-contract.md` |
+| `docs/ml-pipeline.md` | Future `docs/ml-pipeline.md` when ML runtime starts |
+| `docs/security.md` | `docs/security-review-checklist.md` plus security notes in task docs |
+
+Gate:
+
+- Public API shape must be documented before completion.
+- Schema and migration decisions must include rollback or current-stage migration status.
+- Security-sensitive designs must include review notes or residual risk.
+
+## 6. Phase 3：開發階段
+
+Use:
+
+- Superpowers-style TDD.
+- `tjg-api-tdd`
+- `tjg-data-import-pipeline`
+- `tjg-lottery-domain`
+
+Required outputs:
+
+- Failing test first when practical.
+- Minimum implementation.
+- Refactor under passing tests.
+- API docs updates.
+- Migration or migration dry-run note.
+- Data fixtures for import/rules behavior.
+
+Gate:
+
+- Backend behavior changes require Python tests.
+- API response changes require Pydantic schema, shared TypeScript schema, API contract docs, and tests.
+- Data import changes require fixture tests and invalid-data coverage.
+
+## 7. Phase 4：前端階段
+
+Use:
+
+- `tjg-frontend-design-system`
+- Frontend Design Foundation.
+- UIUX Pro Max review.
+
+Required outputs:
+
+- Design system decisions.
+- Page components.
+- Chart components.
+- Responsive UI.
+- Accessibility improvements.
+- Screenshot or browser QA when local frontend exists.
+
+Gate:
+
+- UI must avoid generic AI template aesthetics.
+- Recommendation and trend views must preserve disclaimer placement.
+- Mobile layout must not overflow or hide critical actions.
+
+## 8. Phase 5：AI / ML 階段
+
+Use:
+
+- `tjg-ml-backtesting`
+- `tjg-lottery-domain`
+
+Required outputs:
+
+- Random baseline strategy.
+- Rule-based strategy.
+- ML ranker only after baseline and data boundaries are defined.
+- Backtest report.
+- Model version.
+- Recommendation explanation.
+
+Gate:
+
+- Never use future draw data in training, scoring, or evaluation.
+- Every strategy must compare against random baseline.
+- Backtest output must state that historical performance does not guarantee future results.
+
+## 9. Phase 6：QA 階段
+
+Use:
+
+- GStack / Jstack QA.
+- `tjg-release-check`
+- `tjg-security-privacy-review`
+
+Required outputs:
+
+- E2E tests where available.
+- API tests.
+- Permission tests.
+- Security checks.
+- Mobile checks.
+- Release readiness report or final verification summary.
+
+Gate:
+
+- `.\scripts\codex-check.ps1 -SkipInstall` must pass before completion.
+- Production-impacting changes need rollback notes.
+- Security-sensitive changes need review notes or residual-risk notes.
+
+## 10. Phase 7：內容與發布階段
+
+Use:
+
+- `tjg-content-writer`
+- Content Creation Foundation.
+- Infographic / cover image skills when the task requires visuals.
+
+Required outputs:
+
+- Homepage copy.
+- Game explanations.
+- AI recommendation explanations.
+- Backtesting center copy.
+- Responsible gaming content.
+- Release notes.
+- Technical article drafts.
+
+Gate:
+
+- Default to draft-only mode for external publishing.
+- Do not publish externally without explicit user authorization, connector/API setup, compliance review, and human approval.
+- Recommendation copy must not imply guaranteed winning or investment return.
+
+## 11. Source
+
+- Notion source：建議的 AI Agent 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec807c8c4fe4192ffc51d9`
+- Fetched through Notion connector on 2026-06-13 Asia/Taipei.

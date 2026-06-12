@@ -10,11 +10,15 @@ This document defines how Codex should work inside the Taiwan Jackpot Genius rep
 - Prefer existing project structure and naming.
 - Update docs when behavior, workflow, architecture, commands, or WBS status changes.
 - Clarify requirements and identify affected modules before implementation.
+- Use `docs/agent-development-workflow.md` to identify the current 0-7 development phase.
+- Use `docs/agent-productivity-stack.md` as the operating index when selecting guidance, skills, source docs, and checks.
 - Use `docs/agent-four-layer-skills.md` to select the relevant capability layer before loading detailed skill context.
 - Apply `docs/global-skills-profile.md` as the concise always-on Global Skills profile.
 - Apply `docs/project-skills-profile.md` for Taiwan Jackpot Genius project-specific design, compliance, tech-stack, API contract, and domain workflows.
 - Load the matching `.agents/skills/*/SKILL.md` when a repo-local Project Skill directly matches the task.
 - Check `docs/agent-foundation-layer.md` before creating, installing, or relying on reusable Agent Skills.
+- Keep `docs/skill-registry.md` synchronized when skills are created, changed, adopted, deprecated, or blocked.
+- Use `docs/security-review-checklist.md` for security-sensitive work.
 - Apply `docs/core-skills-foundation.md` for TDD, audits, multi-expert review, prioritization, and architecture governance.
 - Apply `docs/frontend-design-foundation.md` before meaningful frontend UI, visual design, design system, or UX workflow work.
 - Apply `docs/content-creation-foundation.md` before content creation, visual packaging, translation, localization, or publishing package work.
@@ -31,6 +35,7 @@ The project treats Skill Creator and Find Skills as the Foundation Layer for Cod
 - `docs/global-skills-profile.md` defines the Global Skills inherited by all new projects.
 - `docs/project-skills-profile.md` defines the Project Skills configured specifically for Taiwan Jackpot Genius.
 - `.agents/skills` contains active repo-local Project Skill implementations checked into this repository.
+- `docs/skill-registry.md` is the canonical registry for active, candidate, deprecated, and blocked skills.
 - Skill Creator converts repeated, verified workflows into reusable skills with versioning and evaluation.
 - Find Skills searches trusted local, plugin, repository, or marketplace sources before custom capability work begins.
 - External skills must be reviewed before adoption; do not execute unreviewed scripts or install unclear third-party capabilities.
