@@ -16,6 +16,7 @@ Last updated: 2026-06-12
 - Shared lottery game configuration lives at `packages/shared/config/lottery-games.json`.
 - Basic GitHub Actions CI created at `.github/workflows/ci.yml`.
 - Python baseline is `3.12.10`.
+- Product requirements document created at `docs/prd.md`.
 - `apps/api` FastAPI vertical slice has been scaffolded and tested.
 - No `apps/web`, database, Docker, or ML runtime has been scaffolded yet.
 - No dependencies have been installed yet.

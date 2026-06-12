@@ -205,9 +205,61 @@ migration dry-run: passed for current stage
 dependency vulnerability scan: no known vulnerabilities found, 1 documented upstream exception ignored
 ```
 
-## WBS-01: Backend API Vertical Slice
+## WBS-01: 產品需求、規格文件與資訊架構
 
-### WBS-01.01 建立 FastAPI 遊戲規則 Vertical Slice
+### WBS-01.01 建立產品需求文件 PRD
+
+Status: Done
+
+已完成項目：
+
+- 建立產品需求文件：
+  - `docs/prd.md`
+- 定義產品目標：
+  - 使用者目標
+  - 產品目標
+  - 工程目標
+- 定義 MVP 範圍：
+  - 首頁
+  - 遊戲頁
+  - 歷史查詢
+  - 趨勢分析
+  - AI 推薦
+  - 推薦紀錄
+  - 對獎狀態
+  - 會員系統
+  - 免責聲明
+  - RWD
+- 定義 v1.0 範圍：
+  - 模型回測
+  - 策略比較
+  - 圖表儀表板
+  - 進階推薦
+  - 通知系統
+  - 匯出功能
+  - 管理後台
+  - Responsible Gaming
+- 定義不做事項：
+  - 不販售彩券
+  - 不代購彩券
+  - 不保證中獎
+  - 不提供投資報酬承諾
+  - 不宣稱精準預測
+  - 不暗示官方授權
+- 定義支援遊戲：
+  - 大樂透
+  - 威力彩
+  - 今彩 539
+
+驗證方式：
+
+```text
+PRD 已建立並與 docs/00-project-brief.md、docs/01-roadmap.md、docs/05-compliance-and-responsible-gaming.md 保持一致。
+```
+
+## WBS-02: Backend API Vertical Slice
+
+### WBS-02.01 建立 FastAPI 遊戲規則 Vertical Slice
 
 Status: Done
 

@@ -40,6 +40,12 @@ The shared package currently provides:
 
 The FastAPI backend also loads game rules from this shared JSON file so API behavior and future frontend rendering use the same game metadata.
 
+Primary product requirement document:
+
+```text
+docs/prd.md
+```
+
 ## Initial Scope
 
 MVP supports three Taiwan computer lottery games:
