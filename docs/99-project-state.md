@@ -20,6 +20,7 @@ Last updated: 2026-06-12
 - User roles and permission boundaries documented at `docs/user-roles.md`.
 - Core user flows documented at `docs/core-user-flows.md`.
 - `apps/api` FastAPI vertical slice has been scaffolded and tested.
+- Fixture-backed draw history API has been scaffolded at `GET /api/games/{code}/draws`.
 - Docker Compose local PostgreSQL and Redis services are configured and currently used for development checks.
 - `apps/web` and ML runtime have not been scaffolded yet.
 - Git history contains the workspace initialization, API vertical slice, collaboration workflow, local environment, monorepo, CI, PRD, user roles, and core user-flow documentation commits.
@@ -41,17 +42,21 @@ FastAPI game-rule vertical slice:
 - `GET /api/games`
 - `GET /api/games/{code}`
 - `POST /api/games/{code}/validate-selection`
-- Domain validation tests and API tests pass with `16 passed`.
+- Domain validation, draw-history importer, and API tests pass with `25 passed`.
 
 Latest completed planning step:
 
 - WBS-01.03 core user flows for guest, member, and admin journeys are documented in `docs/core-user-flows.md`.
 
+Latest completed implementation step:
+
+- WBS-02.02 draw-history fixture, importer validation, shared API schema, and `GET /api/games/{code}/draws`.
+
 ## Suggested Next Implementation Step
 
 Start with a narrow vertical slice:
 
-1. Add a tiny draw-history fixture and importer test.
-2. Add draw-result validation using the existing game-rule domain logic.
-3. Add `GET /api/games/{code}/draws` with fixture-backed data.
-4. Scaffold the Next.js frontend only after the first draw API contract is executable.
+1. Add basic draw statistics on top of the fixture-backed draw repository.
+2. Expose `GET /api/games/{code}/stats`.
+3. Add frontend scaffolding only after the draw and stats API contracts are both executable.
+4. Replace fixture-backed draw history with database-backed import once official source terms and import strategy are confirmed.

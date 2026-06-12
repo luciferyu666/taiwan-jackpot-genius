@@ -1,0 +1,50 @@
+[
+  {
+    "gameCode": "daily-cash",
+    "drawNo": "112000001",
+    "drawDate": "2024-01-01",
+    "mainNumbers": [1, 5, 12, 20, 39],
+    "specialNumbers": null,
+    "source": "development-fixture"
+  },
+  {
+    "gameCode": "daily-cash",
+    "drawNo": "112000002",
+    "drawDate": "2024-01-02",
+    "mainNumbers": [2, 8, 14, 25, 37],
+    "specialNumbers": null,
+    "source": "development-fixture"
+  },
+  {
+    "gameCode": "lotto649",
+    "drawNo": "113000001",
+    "drawDate": "2024-01-02",
+    "mainNumbers": [3, 12, 19, 27, 35, 44],
+    "specialNumbers": [8],
+    "source": "development-fixture"
+  },
+  {
+    "gameCode": "lotto649",
+    "drawNo": "113000002",
+    "drawDate": "2024-01-05",
+    "mainNumbers": [1, 6, 18, 29, 33, 47],
+    "specialNumbers": [12],
+    "source": "development-fixture"
+  },
+  {
+    "gameCode": "super-lotto638",
+    "drawNo": "113000001",
+    "drawDate": "2024-01-01",
+    "mainNumbers": [2, 7, 14, 21, 30, 38],
+    "specialNumbers": [6],
+    "source": "development-fixture"
+  },
+  {
+    "gameCode": "super-lotto638",
+    "drawNo": "113000002",
+    "drawDate": "2024-01-04",
+    "mainNumbers": [1, 8, 13, 22, 31, 37],
+    "specialNumbers": [8],
+    "source": "development-fixture"
+  }
+]

@@ -1,6 +1,14 @@
 
-from fastapi import FastAPI, HTTPException, status
+from datetime import date
+from typing import Annotated
 
+from fastapi import FastAPI, HTTPException, Query, status
+
+from tjg_api.domain.draw_history import (
+    DrawHistoryValidationError,
+    LotteryDraw,
+    list_draws,
+)
 from tjg_api.domain.game_rules import (
     GameRule,
     GameRuleValidationError,
@@ -11,6 +19,7 @@ from tjg_api.domain.game_rules import (
 )
 from tjg_api.schemas import (
     GameRuleSchema,
+    LotteryDrawSchema,
     NumberPoolSchema,
     SelectionValidationRequest,
     SelectionValidationResponse,
@@ -38,6 +47,33 @@ def create_app() -> FastAPI:
             return _game_rule_to_schema(get_game_rule(code))
         except GameRuleValidationError as exc:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+
+    @app.get("/api/games/{code}/draws", response_model=list[LotteryDrawSchema])
+    def get_game_draws(
+        code: str,
+        draw_no: Annotated[str | None, Query(alias="drawNo", min_length=1)] = None,
+        date_from: Annotated[date | None, Query(alias="dateFrom")] = None,
+        date_to: Annotated[date | None, Query(alias="dateTo")] = None,
+        limit: Annotated[int, Query(ge=1, le=100)] = 20,
+    ) -> list[LotteryDrawSchema]:
+        try:
+            return [
+                _lottery_draw_to_schema(draw)
+                for draw in list_draws(
+                    code,
+                    draw_no=draw_no,
+                    date_from=date_from,
+                    date_to=date_to,
+                    limit=limit,
+                )
+            ]
+        except GameRuleValidationError as exc:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+        except DrawHistoryValidationError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                detail=str(exc),
+            ) from exc
 
     @app.post(
         "/api/games/{code}/validate-selection",
@@ -85,6 +121,17 @@ def _game_rule_to_schema(game: GameRule) -> GameRuleSchema:
         jackpotCombinations=game.jackpot_combinations,
         ticketPrice=game.ticket_price,
         playerSelectedNumberTypes=list(game.player_selected_number_types),
+    )
+
+
+def _lottery_draw_to_schema(draw: LotteryDraw) -> LotteryDrawSchema:
+    return LotteryDrawSchema(
+        gameCode=draw.game_code,
+        drawNo=draw.draw_no,
+        drawDate=draw.draw_date.isoformat(),
+        mainNumbers=list(draw.main_numbers),
+        specialNumbers=(list(draw.special_numbers) if draw.special_numbers is not None else None),
+        source=draw.source,
     )
 
 

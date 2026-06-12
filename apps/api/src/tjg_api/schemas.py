@@ -25,6 +25,17 @@ class GameRuleSchema(BaseModel):
     player_selected_number_types: list[str] = Field(alias="playerSelectedNumberTypes")
 
 
+class LotteryDrawSchema(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    game_code: str = Field(alias="gameCode")
+    draw_no: str = Field(alias="drawNo")
+    draw_date: str = Field(alias="drawDate")
+    main_numbers: list[int] = Field(alias="mainNumbers")
+    special_numbers: list[int] | None = Field(default=None, alias="specialNumbers")
+    source: str
+
+
 class SelectionValidationRequest(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
@@ -43,4 +54,3 @@ class SelectionValidationResponse(BaseModel):
 
 class ErrorResponse(BaseModel):
     detail: str
-

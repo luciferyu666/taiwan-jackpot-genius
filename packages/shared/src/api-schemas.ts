@@ -32,6 +32,22 @@ export interface GameRuleResponse {
   readonly playerSelectedNumberTypes: readonly LotteryNumberType[];
 }
 
+export interface DrawHistoryQuery {
+  readonly drawNo?: string;
+  readonly dateFrom?: string;
+  readonly dateTo?: string;
+  readonly limit?: number;
+}
+
+export interface LotteryDrawResponse {
+  readonly gameCode: LotteryGameCode;
+  readonly drawNo: string;
+  readonly drawDate: string;
+  readonly mainNumbers: readonly number[];
+  readonly specialNumbers: readonly number[] | null;
+  readonly source: string;
+}
+
 export interface SelectionValidationRequest {
   readonly mainNumbers: readonly number[];
   readonly specialNumbers?: readonly number[] | null;

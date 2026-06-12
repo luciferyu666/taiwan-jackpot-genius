@@ -354,3 +354,50 @@ Status: Done
 ```text
 16 passed
 ```
+
+### WBS-02.02 建立開獎歷史查詢 Vertical Slice
+
+Status: Done
+
+已完成項目：
+
+- 建立開獎歷史 development fixture：
+  - `apps/api/src/tjg_api/fixtures/draw-history.json`
+- 建立 draw history domain importer：
+  - `apps/api/src/tjg_api/domain/draw_history.py`
+- 匯入時套用既有遊戲規則驗證：
+  - 主號數量。
+  - 主號範圍。
+  - 主號不可重複。
+  - 特別號 / 第二區數量、範圍與重疊規則。
+- 建立 fixture-backed 查詢 endpoint：
+  - `GET /api/games/{code}/draws`
+- 支援 query parameters：
+  - `drawNo`
+  - `dateFrom`
+  - `dateTo`
+  - `limit`
+- 建立 importer 與 API 測試：
+  - `apps/api/tests/test_draw_history.py`
+  - `apps/api/tests/test_api.py`
+- 更新 shared TypeScript API schema：
+  - `packages/shared/src/api-schemas.ts`
+- 更新 API contract 與 API README。
+
+驗證指令：
+
+```powershell
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+目前結果：
+
+```text
+backend lint: passed
+Python type check: passed
+TypeScript type check: passed
+Python tests: 25 passed
+migration dry-run: passed for current stage
+security scan: passed
+dependency vulnerability scan: passed with documented Starlette exception ignored
+```

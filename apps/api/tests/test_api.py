@@ -43,6 +43,54 @@ def test_get_unknown_game_returns_404():
     assert "Unsupported game code" in response.json()["detail"]
 
 
+def test_get_game_draws_returns_fixture_backed_history():
+    response = client.get("/api/games/lotto649/draws")
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert [draw["drawNo"] for draw in payload] == ["113000002", "113000001"]
+    assert payload[0] == {
+        "gameCode": "lotto649",
+        "drawNo": "113000002",
+        "drawDate": "2024-01-05",
+        "mainNumbers": [1, 6, 18, 29, 33, 47],
+        "specialNumbers": [12],
+        "source": "development-fixture",
+    }
+
+
+def test_get_game_draws_filters_by_draw_no_date_range_and_limit():
+    response = client.get(
+        "/api/games/lotto649/draws",
+        params={
+            "drawNo": "113000001",
+            "dateFrom": "2024-01-01",
+            "dateTo": "2024-01-03",
+            "limit": 1,
+        },
+    )
+
+    assert response.status_code == 200
+    assert [draw["drawNo"] for draw in response.json()] == ["113000001"]
+
+
+def test_get_game_draws_returns_404_for_unknown_game():
+    response = client.get("/api/games/unknown/draws")
+
+    assert response.status_code == 404
+    assert "Unsupported game code" in response.json()["detail"]
+
+
+def test_get_game_draws_rejects_invalid_date_range():
+    response = client.get(
+        "/api/games/lotto649/draws",
+        params={"dateFrom": "2024-01-06", "dateTo": "2024-01-01"},
+    )
+
+    assert response.status_code == 422
+    assert "dateFrom" in response.json()["detail"]
+
+
 def test_validate_selection_accepts_daily_cash_numbers():
     response = client.post(
         "/api/games/daily-cash/validate-selection",
@@ -76,4 +124,3 @@ def test_validate_selection_requires_super_lotto_second_area():
 
     assert response.status_code == 422
     assert "requires 第二區" in response.json()["detail"]
-

@@ -23,7 +23,11 @@ The initial endpoints are:
 - `GET /health`
 - `GET /api/games`
 - `GET /api/games/{code}`
+- `GET /api/games/{code}/draws`
 - `POST /api/games/{code}/validate-selection`
+
+`GET /api/games/{code}/draws` is currently backed by the checked-in development
+fixture at `apps/api/src/tjg_api/fixtures/draw-history.json`.
 
 ## Run Tests
 

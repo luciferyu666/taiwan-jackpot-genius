@@ -17,6 +17,41 @@ Initial API paths are planned under `/api`.
 | `GET` | `/api/me` | Get current user profile. |
 | `DELETE` | `/api/me` | Delete account and personal data. |
 
+## Draw History Query
+
+`GET /api/games/{code}/draws`
+
+Query parameters:
+
+| Parameter | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `drawNo` | string | No | Exact draw number match. |
+| `dateFrom` | ISO date | No | Inclusive lower bound. |
+| `dateTo` | ISO date | No | Inclusive upper bound. |
+| `limit` | number | No | Defaults to 20. Allowed range is 1-100. |
+
+Response:
+
+```json
+[
+  {
+    "gameCode": "lotto649",
+    "drawNo": "113000002",
+    "drawDate": "2024-01-05",
+    "mainNumbers": [1, 6, 18, 29, 33, 47],
+    "specialNumbers": [12],
+    "source": "development-fixture"
+  }
+]
+```
+
+Current implementation note:
+
+```text
+The first vertical slice is fixture-backed and uses apps/api/src/tjg_api/fixtures/draw-history.json.
+Production official data import, source licensing review, database persistence, and scheduled sync remain future work.
+```
+
 ## Recommendation Request
 
 ```json
@@ -58,4 +93,3 @@ Initial API paths are planned under `/api`.
 - Recommendation endpoints must reject requests without accepted disclaimer.
 - Authenticated recommendation saves must include user id, game id, strategy, model version, numbers, explanation, feature snapshot, and created time.
 - Result checking must be deterministic and covered by tests for all supported games.
-
