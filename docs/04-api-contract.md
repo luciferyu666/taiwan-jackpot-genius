@@ -1,0 +1,61 @@
+# API Contract
+
+Initial API paths are planned under `/api`.
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/games` | Get supported games and rule metadata. |
+| `GET` | `/api/games/{code}/draws` | Query historical draws. |
+| `GET` | `/api/games/{code}/stats` | Get statistical summaries. |
+| `POST` | `/api/recommendations` | Generate recommendation numbers. |
+| `GET` | `/api/recommendations/me` | Get my recommendation records. |
+| `POST` | `/api/recommendations/{id}/check` | Check a recommendation against a draw. |
+| `GET` | `/api/backtests/{strategy}` | Get strategy backtest results. |
+| `POST` | `/api/auth/register` | Register account. |
+| `POST` | `/api/auth/login` | Log in. |
+| `POST` | `/api/auth/logout` | Log out. |
+| `GET` | `/api/me` | Get current user profile. |
+| `DELETE` | `/api/me` | Delete account and personal data. |
+
+## Recommendation Request
+
+```json
+{
+  "gameCode": "lotto649",
+  "strategy": "balanced",
+  "count": 5,
+  "targetDrawNo": "optional",
+  "disclaimerAccepted": true
+}
+```
+
+## Recommendation Response
+
+```json
+{
+  "gameCode": "lotto649",
+  "strategy": "balanced",
+  "modelVersion": "rules-v0.1.0",
+  "recommendations": [
+    {
+      "numbers": [3, 12, 19, 27, 35, 44],
+      "specialNumber": null,
+      "score": 0.73,
+      "explanation": [
+        "Odd/even ratio is 3:3.",
+        "High/low ratio is balanced.",
+        "Sum is within a common historical range."
+      ]
+    }
+  ],
+  "disclaimer": "Recommendations are for entertainment and data analysis reference only. They do not guarantee winning."
+}
+```
+
+## API Rules
+
+- API responses must include game rule metadata when it helps clients render number ranges safely.
+- Recommendation endpoints must reject requests without accepted disclaimer.
+- Authenticated recommendation saves must include user id, game id, strategy, model version, numbers, explanation, feature snapshot, and created time.
+- Result checking must be deterministic and covered by tests for all supported games.
+

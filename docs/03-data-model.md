@@ -1,0 +1,111 @@
+# Data Model
+
+This schema is the initial planning target. Exact column types and constraints should be finalized in migrations.
+
+## `users`
+
+```sql
+CREATE TABLE users (
+  id UUID PRIMARY KEY,
+  email TEXT UNIQUE NOT NULL,
+  password_hash TEXT,
+  display_name TEXT,
+  role TEXT NOT NULL DEFAULT 'user',
+  is_email_verified BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+```
+
+## `lottery_games`
+
+```sql
+CREATE TABLE lottery_games (
+  id UUID PRIMARY KEY,
+  code TEXT UNIQUE NOT NULL,
+  name TEXT NOT NULL,
+  main_min INT NOT NULL,
+  main_max INT NOT NULL,
+  main_pick_count INT NOT NULL,
+  special_min INT,
+  special_max INT,
+  special_pick_count INT,
+  ticket_price INT,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE
+);
+```
+
+## `lottery_draws`
+
+```sql
+CREATE TABLE lottery_draws (
+  id UUID PRIMARY KEY,
+  game_id UUID NOT NULL REFERENCES lottery_games(id),
+  draw_no TEXT NOT NULL,
+  draw_date DATE NOT NULL,
+  sales_amount BIGINT,
+  sales_count BIGINT,
+  total_prize BIGINT,
+  source TEXT NOT NULL,
+  imported_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (game_id, draw_no)
+);
+```
+
+## `draw_numbers`
+
+```sql
+CREATE TABLE draw_numbers (
+  id UUID PRIMARY KEY,
+  draw_id UUID NOT NULL REFERENCES lottery_draws(id),
+  number_type TEXT NOT NULL,
+  number_value INT NOT NULL,
+  display_order INT,
+  UNIQUE (draw_id, number_type, number_value)
+);
+```
+
+`number_type` values should start with `main`, `special`, and `second_area`.
+
+## `recommendations`
+
+```sql
+CREATE TABLE recommendations (
+  id UUID PRIMARY KEY,
+  user_id UUID NOT NULL REFERENCES users(id),
+  game_id UUID NOT NULL REFERENCES lottery_games(id),
+  target_draw_no TEXT,
+  strategy TEXT NOT NULL,
+  model_version TEXT NOT NULL,
+  numbers JSONB NOT NULL,
+  explanation JSONB,
+  score NUMERIC,
+  feature_snapshot JSONB,
+  disclaimer_accepted BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+```
+
+## `recommendation_results`
+
+```sql
+CREATE TABLE recommendation_results (
+  id UUID PRIMARY KEY,
+  recommendation_id UUID NOT NULL REFERENCES recommendations(id),
+  draw_id UUID NOT NULL REFERENCES lottery_draws(id),
+  main_hit_count INT NOT NULL DEFAULT 0,
+  special_hit_count INT NOT NULL DEFAULT 0,
+  prize_tier TEXT,
+  checked_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (recommendation_id, draw_id)
+);
+```
+
+## Seed Data Requirements
+
+Initial seed data must include:
+
+- `lotto649`: main range 1-49, main pick count 6, special number supported.
+- `super-lotto638`: main range 1-38, main pick count 6, second-area range 1-8, second-area pick count 1.
+- `daily-cash`: main range 1-39, main pick count 5.
+
