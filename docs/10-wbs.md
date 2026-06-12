@@ -205,6 +205,42 @@ migration dry-run: passed for current stage
 dependency vulnerability scan: no known vulnerabilities found, 1 documented upstream exception ignored
 ```
 
+### WBS-00.06 建立 Codex AI Agent Foundation Layer
+
+Status: Done
+
+已完成項目：
+
+- 建立 Agent Foundation Layer 架構文件：
+  - `docs/agent-foundation-layer.md`
+- 將 Skill Creator 設為底層能力模組：
+  - Skill creation
+  - Skill optimization
+  - Skill testing
+  - Skill evaluation
+  - Skill library evolution
+- 將 Find Skills 設為底層能力模組：
+  - Skill discovery
+  - External skill review
+  - Skill installation governance
+  - Skill management
+  - Skill registry
+- 定義 Skill Library registry 欄位。
+- 定義外部 Skill 採用前審查規則：
+  - source
+  - license
+  - version
+  - safety review
+  - evaluation
+  - review date
+- 更新 `AGENTS.md` 與 `docs/codex-workflow.md`，將 Foundation Layer 納入 Codex 開發規則。
+
+驗證方式：
+
+```text
+Foundation Layer 已建立為專案治理文件；後續新增、搜尋、安裝、評估 Skills 時需遵守此流程。
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD

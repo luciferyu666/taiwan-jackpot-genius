@@ -26,6 +26,14 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - Operational scripts live under `scripts`.
 - Local raw and processed data files are not committed; keep only reproducible import scripts and small fixtures.
 
+## Agent Foundation Layer
+
+- Treat `docs/agent-foundation-layer.md` as the governance document for reusable Agent capabilities.
+- Use Skill Creator practices when a repeated, verified workflow should become a reusable Skill.
+- Use Find Skills practices before building a new capability that may already exist in a trusted skill repository, plugin, or local skill set.
+- Do not install or execute external Skills blindly; record source, license, purpose, safety review, evaluation result, and status before adopting them.
+- Skills must not override this file, `docs/codex-workflow.md`, product compliance boundaries, or required checks.
+
 ## Engineering Rules
 
 - Store supported game rules in backend configuration, database seed data, or shared typed config. Do not hard-code lottery rules in UI components.

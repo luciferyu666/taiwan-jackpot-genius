@@ -9,8 +9,18 @@ This document defines how Codex should work inside the Taiwan Jackpot Genius rep
 - Keep changes scoped to the requested WBS item or bug.
 - Prefer existing project structure and naming.
 - Update docs when behavior, workflow, architecture, commands, or WBS status changes.
+- Check `docs/agent-foundation-layer.md` before creating, installing, or relying on reusable Agent Skills.
 - Run the required check flow before completion.
 - Commit only coherent changes with a concise English commit message.
+
+## Agent Skill Foundation
+
+The project treats Skill Creator and Find Skills as the Foundation Layer for Codex AI Agent capability growth:
+
+- Skill Creator converts repeated, verified workflows into reusable skills with versioning and evaluation.
+- Find Skills searches trusted local, plugin, repository, or marketplace sources before custom capability work begins.
+- External skills must be reviewed before adoption; do not execute unreviewed scripts or install unclear third-party capabilities.
+- Adopted skills must be recorded in the project Skill Library registry described in `docs/agent-foundation-layer.md`.
 
 ## Required Check Flow
 

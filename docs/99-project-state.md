@@ -9,6 +9,7 @@ Last updated: 2026-06-12
 - Source plan copied to `docs/source/plan-v1.0.pdf`.
 - Planning documents created from the v1.0 PDF.
 - Codex workflow documented in `AGENTS.md` and `docs/codex-workflow.md`.
+- Codex AI Agent Foundation Layer documented in `docs/agent-foundation-layer.md`.
 - Project check script created at `scripts/codex-check.ps1`.
 - Development environment configured with Node/Python version files, `.env.example`, Docker Compose, PostgreSQL, Redis, and local startup scripts.
 - MVP architecture decision: monorepo.
@@ -35,6 +36,7 @@ Last updated: 2026-06-12
 - Preferred architecture: Next.js frontend, FastAPI backend, PostgreSQL, Redis, Python ML/data layer.
 - Recommendation positioning: explainable statistical recommendation, not guaranteed prediction.
 - Compliance baseline: age 18+ notice, non-guarantee disclaimer, responsible gaming prompts, privacy controls, account deletion.
+- Agent foundation baseline: Skill Creator and Find Skills are adopted as governed foundation capabilities for skill creation, discovery, management, evaluation, and knowledge-base growth.
 
 ## Completed Implementation Step
 
@@ -48,7 +50,7 @@ FastAPI game-rule vertical slice:
 
 Latest completed planning step:
 
-- WBS-01.03 core user flows for guest, member, and admin journeys are documented in `docs/core-user-flows.md`.
+- WBS-00.06 Codex AI Agent Foundation Layer is documented in `docs/agent-foundation-layer.md`.
 
 Latest completed implementation step:
 

@@ -58,6 +58,12 @@ Core user flows:
 docs/core-user-flows.md
 ```
 
+Codex AI Agent foundation layer:
+
+```text
+docs/agent-foundation-layer.md
+```
+
 ## Initial Scope
 
 MVP supports three Taiwan computer lottery games:

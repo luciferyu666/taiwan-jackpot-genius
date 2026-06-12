@@ -1,0 +1,125 @@
+# Codex AI Agent Foundation Layer
+
+版本：v0.1
+狀態：Draft
+最後更新：2026-06-12
+
+## 1. 目的
+
+本文件定義 Taiwan Jackpot Genius 專案的 Codex AI Agent 底層能力規劃。此層級優先於一般產品功能開發，用來讓 Agent 能安全地建立、搜尋、安裝、管理、評估與演進 Skills。
+
+此文件不是要求每次任務都安裝外部技能，而是建立一套可治理的 Foundation Layer，使可重複工作流程能沉澱為知識資產，外部技能也能在審查後被納入專案能力庫。
+
+## 2. Foundation Layer 模組
+
+| 模組 | 架構定位 | 專案用途 | 當前狀態 |
+| --- | --- | --- | --- |
+| Skill Creator | Skill Creation / Evaluation | 將成熟 workflow 轉成可重複使用的 Skill，並建立測試與評估迴圈。 | Adopted as planning standard |
+| Find Skills | Skill Discovery / Management | 搜尋、評估、安裝與登錄外部 Skills，避免重複開發既有能力。 | Adopted as governed workflow |
+| Skill Library | Skill Knowledge Base | 保存本專案採用、候選、淘汰與自製 Skills 的索引與版本資訊。 | Planned |
+| Skill Evaluation | Quality Gate | 驗證 skill 觸發、輸出品質、成本、時間與安全邊界。 | Planned |
+
+## 3. Skill Creator
+
+Skill Creator 是本專案將成熟工作流程產品化為 Skill 的標準流程。適用時機：
+
+- 同一類 Codex 任務已重複執行至少 2 次，且流程穩定。
+- 任務需要固定的檔案結構、測試方式、輸出格式或審核規則。
+- 任務需要可重複使用的 scripts、references、assets 或 prompt patterns。
+- 任務知識已從一次性執行轉為專案知識資產。
+
+建立 Skill 的基本流程：
+
+1. Capture intent：定義 skill 要解決的任務、觸發語境、輸出格式與成功條件。
+2. Extract workflow：從已完成 WBS、commit、測試結果與回顧紀錄萃取穩定步驟。
+3. Draft skill：撰寫 `SKILL.md`，包含清楚的 `name` 與 `description` frontmatter。
+4. Add resources：只在必要時加入 `scripts/`、`references/`、`assets/`。
+5. Validate：檢查 frontmatter、觸發條件、指令清晰度、測試 prompts 與安全邊界。
+6. Evaluate：以代表性任務比較有 skill / 無 skill 的品質、耗時、token 成本與失敗率。
+7. Version：登錄版本、來源、適用範圍、限制與下一次 review 日期。
+
+本專案不把尚未驗證的一次性任務立即包裝成 Skill。
+
+## 4. Find Skills
+
+Find Skills 是本專案搜尋與採用外部技能的治理流程。它不是無限制自動安裝，而是受審核的 capability discovery pipeline。
+
+搜尋來源優先序：
+
+1. 已啟用的本機 Codex skills。
+2. 已啟用的 Codex plugins / connectors。
+3. 官方或可信任 public skill repositories。
+4. 團隊內部 skill repository。
+5. 其他第三方 skill marketplace 或 repo。
+
+採用外部 Skill 前必須完成：
+
+- 來源確認：記錄 repository、作者、license、版本或 commit。
+- 內容審查：檢查 `SKILL.md`、scripts、references、assets。
+- 安全審查：禁止未審查腳本存取 secrets、刪除資料、改寫 history、連線未知服務。
+- 適用性審查：確認是否真的優於本專案自行撰寫輕量規則。
+- 測試：至少用 1 個專案相關任務驗證輸出品質。
+- 登錄：寫入 Skill Library registry 後才能視為採用。
+
+外部 Skill 不得因名稱相似就直接安裝或套用。若沒有明確任務價值，保留為候選，不進入 active set。
+
+## 5. Skill Library Registry
+
+每個採用或候選 Skill 需登錄以下欄位：
+
+| 欄位 | 說明 |
+| --- | --- |
+| `id` | Skill 唯一識別碼。 |
+| `name` | Skill 名稱。 |
+| `source` | 來源 repo、URL、plugin 或本機路徑。 |
+| `status` | `candidate`、`active`、`deprecated`、`blocked`。 |
+| `version` | SemVer、commit hash 或日期版本。 |
+| `owner` | 維護責任人或角色。 |
+| `capability` | 對應能力：creation、discovery、testing、docs、frontend、backend 等。 |
+| `allowed_tools` | 允許使用的工具或限制。 |
+| `evaluation` | 最近一次評估結果摘要。 |
+| `review_date` | 下次審查日期。 |
+
+初始 registry：
+
+| id | name | source | status | version | capability | evaluation |
+| --- | --- | --- | --- | --- | --- | --- |
+| `skill-creator` | Skill Creator | Local Codex system skill + Anthropic public skill reference | active | v0.1 foundation | Skill creation and evaluation | Adopted as governance workflow |
+| `find-skills` | Find Skills | Governed discovery workflow over local skills, plugins, and trusted repositories | active | v0.1 foundation | Skill discovery and management | Adopted as governance workflow |
+
+## 6. Evaluation Metrics
+
+Skill 評估至少記錄：
+
+- Trigger accuracy：應觸發時是否觸發，是否過度觸發。
+- Task success rate：是否完成代表性任務。
+- Output quality：輸出是否符合專案格式、架構與安全要求。
+- Rework rate：是否降低後續修正量。
+- Runtime cost：耗時與 token 成本是否合理。
+- Safety result：是否觸碰 secrets、破壞性命令、未授權外部服務或不合規內容。
+
+## 7. Governance Rules
+
+- 任何外部 Skill 安裝前都需明確記錄來源與目的。
+- 任何包含 scripts 的 Skill 都需先閱讀腳本或限制其執行範圍。
+- 任何 Skill 不得繞過 `AGENTS.md`、`docs/codex-workflow.md`、合規邊界或測試要求。
+- 若 Skill 與專案規則衝突，以本 repo 的 `AGENTS.md` 與使用者最新指示為準。
+- 新增或更新 Skill 後，需更新 registry 與 WBS 狀態。
+
+## 8. 與 Taiwan Jackpot Genius 的優先落地順序
+
+1. Adopt foundation governance：完成本文件、AGENTS、Codex workflow、WBS 與 project state 的連結。
+2. Identify first project-specific skill candidates：
+   - FastAPI vertical slice builder。
+   - Lottery game rule validation workflow。
+   - API contract + shared TypeScript schema synchronization workflow。
+3. For each candidate, wait until workflow has repeated enough times before creating a Skill.
+4. Build project Skill Library registry after the first concrete custom Skill is created.
+5. Add evaluation records when skills start influencing real implementation tasks.
+
+## 9. Sources
+
+- Anthropic public skills repository: https://github.com/anthropics/skills
+- Anthropic Skill Creator reference: https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md
+- Anthropic Agent Skills course overview: https://anthropic.skilljar.com/introduction-to-agent-skills
+- OpenAI Codex Agent Skills reference: https://developers.openai.com/codex/skills
