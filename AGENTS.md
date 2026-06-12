@@ -65,7 +65,12 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - `.\scripts\stop-infra.ps1`
 - `.\scripts\dev-api.ps1`
 - `.\scripts\dev-web.ps1`
+- `.\scripts\migration-dry-run.ps1`
+- `.\scripts\dependency-scan.ps1`
+- `.\scripts\dependency-scan.ps1 -SkipInstall`
 - `npm install`
+- `npm ci`
+- `npm run lint:frontend`
 - `npm run typecheck`
 - `npm run typecheck:shared`
 - `.\.venv\Scripts\python -m pytest apps/api`

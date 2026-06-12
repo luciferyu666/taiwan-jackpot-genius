@@ -14,6 +14,8 @@ Last updated: 2026-06-12
 - MVP architecture decision: monorepo.
 - Shared TypeScript package created at `packages/shared`.
 - Shared lottery game configuration lives at `packages/shared/config/lottery-games.json`.
+- Basic GitHub Actions CI created at `.github/workflows/ci.yml`.
+- Python baseline is `3.12.10`.
 - `apps/api` FastAPI vertical slice has been scaffolded and tested.
 - No `apps/web`, database, Docker, or ML runtime has been scaffolded yet.
 - No dependencies have been installed yet.

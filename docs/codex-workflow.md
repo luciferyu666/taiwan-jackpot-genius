@@ -28,6 +28,7 @@ The script currently performs:
 4. Unit test: pytest.
 5. Migration check: verifies that no migration directory exists until migration tooling is configured.
 6. Security scan: Bandit against API source.
+7. Dependency vulnerability scan: npm audit and pip-audit.
 
 Fast repeat run:
 
@@ -51,7 +52,12 @@ git log --oneline --decorate --max-count=5
 .\scripts\stop-infra.ps1
 .\scripts\dev-api.ps1
 .\scripts\dev-web.ps1
+.\scripts\migration-dry-run.ps1
+.\scripts\dependency-scan.ps1
+.\scripts\dependency-scan.ps1 -SkipInstall
 npm install
+npm ci
+npm run lint:frontend
 npm run typecheck
 npm run typecheck:shared
 .\.venv\Scripts\python -m pytest apps/api

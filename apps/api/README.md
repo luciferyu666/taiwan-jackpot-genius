@@ -7,7 +7,7 @@ FastAPI service for lottery game rules, historical draw APIs, recommendation API
 From the repository root:
 
 ```powershell
-python -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\python -m pip install --upgrade pip
 .\.venv\Scripts\python -m pip install -e "apps/api[dev]"
 ```
@@ -30,4 +30,3 @@ The initial endpoints are:
 ```powershell
 .\.venv\Scripts\python -m pytest apps/api
 ```
-

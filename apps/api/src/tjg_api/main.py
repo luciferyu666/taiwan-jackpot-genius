@@ -1,4 +1,3 @@
-from typing import Dict, List
 
 from fastapi import FastAPI, HTTPException, status
 
@@ -26,11 +25,11 @@ def create_app() -> FastAPI:
     )
 
     @app.get("/health")
-    def health() -> Dict[str, str]:
+    def health() -> dict[str, str]:
         return {"status": "ok"}
 
-    @app.get("/api/games", response_model=List[GameRuleSchema])
-    def get_games() -> List[GameRuleSchema]:
+    @app.get("/api/games", response_model=list[GameRuleSchema])
+    def get_games() -> list[GameRuleSchema]:
         return [_game_rule_to_schema(game) for game in list_game_rules()]
 
     @app.get("/api/games/{code}", response_model=GameRuleSchema)
@@ -57,7 +56,7 @@ def create_app() -> FastAPI:
             return _validated_numbers_to_schema(validated)
         except GameRuleValidationError as exc:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail=str(exc),
             ) from exc
 

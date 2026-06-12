@@ -8,6 +8,7 @@
     "packages/*"
   ],
   "scripts": {
+    "lint:frontend": "node scripts/frontend-lint.mjs",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "typecheck:shared": "npm run typecheck -w @taiwan-jackpot-genius/shared"
   },

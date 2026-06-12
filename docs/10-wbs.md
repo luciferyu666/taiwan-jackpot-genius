@@ -92,6 +92,12 @@ Status: Done
   - Redis：`16379`
 - 更新 `README.md` 專案啟動說明。
 
+版本：
+
+- Node.js：`22.22.3`
+- npm：`10.9.8`
+- Python：`3.12.10`
+
 驗證指令：
 
 ```powershell
@@ -149,6 +155,54 @@ npm run typecheck
 npm run typecheck: passed
 Codex check: lint, Python type check, TypeScript type check, unit test, migration check, security scan passed
 API smoke test: /health returned ok, /api/games returned 3 shared-config-backed games
+```
+
+### WBS-00.05 建立基礎 CI 流程
+
+Status: Done
+
+已完成項目：
+
+- 建立 GitHub Actions workflow：
+  - `.github/workflows/ci.yml`
+- 加入 frontend lint：
+  - `npm run lint:frontend`
+  - `apps/web` 尚未 scaffold 時明確 skip。
+- 加入 backend lint：
+  - `python -m ruff check`
+- 加入 Python tests：
+  - `python -m pytest apps/api`
+- 加入 TypeScript type check：
+  - `npm run typecheck`
+- 加入 migration dry-run：
+  - `scripts/migration-dry-run.ps1`
+- 加入 dependency vulnerability scan：
+  - `npm audit --audit-level=high`
+  - `pip-audit apps/api`
+- 加入 backend static security scan：
+  - `python -m bandit -q -r apps/api/src`
+- 將 Python baseline 提升到 `3.12.10`，讓安全修補版依賴可解析。
+- 建立 dependency scan 例外文件：
+  - `docs/security/dependency-scan-exceptions.md`
+
+驗證指令：
+
+```powershell
+npm ci
+.\scripts\migration-dry-run.ps1
+.\scripts\dependency-scan.ps1 -SkipInstall
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+目前結果：
+
+```text
+frontend lint: skipped because apps/web is not scaffolded yet
+backend lint: passed
+Python tests: 16 passed
+TypeScript type check: passed
+migration dry-run: passed for current stage
+dependency vulnerability scan: no known vulnerabilities found, 1 documented upstream exception ignored
 ```
 
 ## WBS-01: Backend API Vertical Slice

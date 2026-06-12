@@ -75,7 +75,7 @@ Required local tool versions:
 | --- | --- |
 | Node.js | `22.22.3` |
 | npm | `10.9.8` |
-| Python | `3.8.10` |
+| Python | `3.12.10` |
 | Docker Compose | `v2` |
 
 Version files are provided:
@@ -91,7 +91,7 @@ From the repository root:
 ```powershell
 Copy-Item .env.example .env
 npm install
-python -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\python -m pip install --upgrade pip
 .\.venv\Scripts\python -m pip install -e "apps/api[dev]"
 ```
@@ -176,6 +176,27 @@ Run TypeScript workspace checks only:
 ```powershell
 npm run typecheck
 ```
+
+## Continuous Integration
+
+GitHub Actions workflow:
+
+```text
+.github/workflows/ci.yml
+```
+
+CI runs:
+
+- Frontend lint. Skips only while `apps/web` has not been scaffolded.
+- Backend lint with Ruff.
+- Backend type check with mypy.
+- Python tests with pytest.
+- TypeScript workspace type check.
+- Migration dry-run.
+- Backend static security scan with Bandit.
+- Dependency vulnerability scan with `npm audit` and `pip-audit`.
+
+One Python dependency scan exception is documented in `docs/security/dependency-scan-exceptions.md` for a Starlette finding that currently cannot be upgraded because of FastAPI's published dependency range.
 
 ## Current Status
 

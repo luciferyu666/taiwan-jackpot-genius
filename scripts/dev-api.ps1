@@ -13,7 +13,13 @@ Import-DevEnv -Path ".env"
 
 $venvPython = Join-Path $repoRoot ".venv\Scripts\python.exe"
 if (-not (Test-Path -LiteralPath $venvPython)) {
-  python -m venv .venv
+  $pythonVersion = (Get-Content -LiteralPath ".python-version").Trim()
+  $pythonMajorMinor = ($pythonVersion -split "\.")[0..1] -join "."
+  if (Get-Command py -ErrorAction SilentlyContinue) {
+    py "-$pythonMajorMinor" -m venv .venv
+  } else {
+    python -m venv .venv
+  }
 }
 
 $python = $venvPython
