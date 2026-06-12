@@ -8,7 +8,8 @@ Last updated: 2026-06-12
 - Git repository initialized.
 - Source plan copied to `docs/source/plan-v1.0.pdf`.
 - Planning documents created from the v1.0 PDF.
-- No `apps/web`, `apps/api`, database, Docker, or ML runtime has been scaffolded yet.
+- `apps/api` FastAPI vertical slice has been scaffolded and tested.
+- No `apps/web`, database, Docker, or ML runtime has been scaffolded yet.
 - No dependencies have been installed yet.
 - No initial commit has been created yet.
 
@@ -21,12 +22,21 @@ Last updated: 2026-06-12
 - Recommendation positioning: explainable statistical recommendation, not guaranteed prediction.
 - Compliance baseline: age 18+ notice, non-guarantee disclaimer, responsible gaming prompts, privacy controls, account deletion.
 
+## Completed Implementation Step
+
+FastAPI game-rule vertical slice:
+
+- `GET /health`
+- `GET /api/games`
+- `GET /api/games/{code}`
+- `POST /api/games/{code}/validate-selection`
+- Domain validation tests and API tests pass with `16 passed`.
+
 ## Suggested Next Implementation Step
 
 Start with a narrow vertical slice:
 
-1. Create shared game configuration for the three MVP games.
-2. Scaffold the FastAPI service with validation tests for lottery rules.
-3. Add a tiny draw-history fixture and importer test.
-4. Add `GET /api/games` and `GET /api/games/{code}/draws`.
-5. Scaffold the Next.js frontend only after the first API contract is executable.
+1. Add a tiny draw-history fixture and importer test.
+2. Add draw-result validation using the existing game-rule domain logic.
+3. Add `GET /api/games/{code}/draws` with fixture-backed data.
+4. Scaffold the Next.js frontend only after the first draw API contract is executable.

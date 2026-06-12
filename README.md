@@ -51,4 +51,10 @@ Game rules must live in backend configuration and database seed data, not hard-c
 
 ## Current Status
 
-This repository currently contains the project workspace foundation and planning documents extracted from the local `Taiwan Jackpot Genius 開發計畫 v1.0.pdf` plan.
+This repository currently contains the project workspace foundation, planning documents extracted from the local `Taiwan Jackpot Genius 開發計畫 v1.0.pdf` plan, and the first FastAPI vertical slice for game rules and selection validation.
+
+Run the API tests:
+
+```powershell
+.\.venv\Scripts\python -m pytest apps/api
+```

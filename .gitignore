@@ -28,6 +28,7 @@ venv/
 .mypy_cache/
 .ruff_cache/
 .ipynb_checkpoints/
+*.egg-info/
 
 # Logs
 *.log
@@ -48,4 +49,3 @@ data/processed/*
 .cache/
 tmp/
 temp/
-
