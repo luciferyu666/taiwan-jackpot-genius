@@ -317,6 +317,60 @@ Status: Done
 Frontend Design Foundation 已建立為專案前端設計操作協議；後續 UI、design system、UX flow 與前端交付需依此執行設計方向、UIUX review、anti-pattern check、responsive/accessibility verification。
 ```
 
+### WBS-00.09 建立 Codex AI Agent Content Creation Foundation
+
+Status: Done
+
+已完成項目：
+
+- 建立內容創作與多平台發布核心能力文件：
+  - `docs/content-creation-foundation.md`
+- 配置 Content Intelligence Layer：
+  - Cover Image Skill
+  - Information Graphic Skill
+  - Xiao Image Skill
+  - Markdown2HTML
+  - 出版級翻譯系統
+  - 一鍵發布系統
+- 建立 Cover Image 五維控制系統：
+  - composition
+  - color tone
+  - rendering
+  - typography
+  - emotion
+- 建立資訊可視化 diagram selection protocol：
+  - fishbone
+  - funnel
+  - pyramid
+  - flow
+  - comparison matrix
+  - timeline
+  - decision tree
+- 建立 content-to-publishing pipeline：
+  - brief
+  - draft
+  - review
+  - visualize
+  - adapt
+  - localize
+  - package
+  - approve
+  - publish
+  - retrospective
+- 定義發布前 gate：
+  - content review
+  - brand review
+  - legal / compliance review
+  - platform fit
+  - human approval
+- 更新 `docs/agent-foundation-layer.md`、`AGENTS.md`、`docs/codex-workflow.md`、`README.md` 與 `docs/99-project-state.md`。
+
+驗證方式：
+
+```text
+Content Creation Foundation 已建立為專案內容生產與發布操作協議；後續內容、視覺包裝、資訊圖、翻譯、本地化與多平台發布包工作需依此執行 brief、review、copyright/source、platform fit 與 human approval gates。
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD

@@ -50,6 +50,14 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - For Taiwan Jackpot Genius, favor trustworthy data-product clarity over gambling hype; never use design cues that imply guaranteed winning, investment return, or official endorsement.
 - Frontend delivery must include responsive and accessibility checks, and browser or screenshot verification when a local UI exists.
 
+## Content Creation Foundation
+
+- Treat `docs/content-creation-foundation.md` as the operating protocol for content creation, cover images, infographics, social carousels, Markdown-to-HTML packaging, publication-grade translation, localization, and publishing packages.
+- Do not publish externally, connect social accounts, or automate platform posting without explicit user authorization and the required connector/API setup.
+- Content packages must preserve sources, copyright constraints, platform rules, brand review, compliance review, and human approval gates.
+- Generated visuals must have a brief, platform size, source/prompt trace, and brand/compliance constraints before delivery.
+- Translation work must use analysis, translation, review, and polishing stages when publication quality is requested.
+
 ## Engineering Rules
 
 - Store supported game rules in backend configuration, database seed data, or shared typed config. Do not hard-code lottery rules in UI components.

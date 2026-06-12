@@ -76,6 +76,12 @@ Codex AI Agent frontend design foundation:
 docs/frontend-design-foundation.md
 ```
 
+Codex AI Agent content creation foundation:
+
+```text
+docs/content-creation-foundation.md
+```
+
 ## Initial Scope
 
 MVP supports three Taiwan computer lottery games:

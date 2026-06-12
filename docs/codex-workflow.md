@@ -12,6 +12,7 @@ This document defines how Codex should work inside the Taiwan Jackpot Genius rep
 - Check `docs/agent-foundation-layer.md` before creating, installing, or relying on reusable Agent Skills.
 - Apply `docs/core-skills-foundation.md` for TDD, audits, multi-expert review, prioritization, and architecture governance.
 - Apply `docs/frontend-design-foundation.md` before meaningful frontend UI, visual design, design system, or UX workflow work.
+- Apply `docs/content-creation-foundation.md` before content creation, visual packaging, translation, localization, or publishing package work.
 - Run the required check flow before completion.
 - Commit only coherent changes with a concise English commit message.
 
@@ -52,6 +53,18 @@ Use the Frontend Design Foundation for product UI work:
 4. Check anti-patterns: generic card grids, decorative gradients, unclear hierarchy, inconsistent components, poor mobile behavior, and unhelpful animation.
 5. Verify the implemented UI with browser or screenshot checks when the frontend exists.
 6. Record design system or UX implications in docs when the implementation changes reusable patterns.
+
+## Content Creation Workflow
+
+Use the Content Creation Foundation for content-to-publishing work:
+
+1. Define the brief: audience, platform, goal, tone, format, sources, and compliance constraints.
+2. Draft or transform content while preserving citations, context, and product boundaries.
+3. Select the packaging path: cover image, infographic, social carousel, HTML article, translation, or publish package.
+4. Run review gates: factual review, brand review, copyright/source review, platform fit, and compliance review.
+5. For publication-grade translation, use analysis, translation, review, and polishing stages.
+6. For external publishing, stop at a publish package unless the user explicitly authorizes platform posting and required tooling is available.
+7. Record reusable workflow candidates for future Skill Creator extraction after repeated successful use.
 
 ## Required Check Flow
 
@@ -230,6 +243,33 @@ Test generation completion criteria:
 - Tests assert behavior, not implementation details.
 - Edge cases and failure paths are included when relevant.
 - Required checks pass.
+
+### Content Creation Task
+
+Use this template for content creation, content adaptation, translation, visual packaging, or publishing package work.
+
+```text
+Task type: content creation
+WBS id:
+Goal:
+Audience:
+Platform:
+Input sources:
+Output format:
+Visual or translation requirements:
+Copyright/source constraints:
+Human approval required:
+Content foundation gates:
+Required checks:
+```
+
+Content creation completion criteria:
+
+- Sources, references, and platform constraints are preserved.
+- Visual output has a clear brief and size/platform target.
+- Translation output includes analysis/review/polishing when publication quality is requested.
+- External publishing is not performed without explicit authorization and available tooling.
+- Required checks pass when repository files are changed.
 
 ## Commit Guidance
 

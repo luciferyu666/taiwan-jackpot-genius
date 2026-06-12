@@ -12,6 +12,7 @@ Last updated: 2026-06-12
 - Codex AI Agent Foundation Layer documented in `docs/agent-foundation-layer.md`.
 - Codex AI Agent Core Skills Foundation documented in `docs/core-skills-foundation.md`.
 - Codex AI Agent Frontend Design Foundation documented in `docs/frontend-design-foundation.md`.
+- Codex AI Agent Content Creation Foundation documented in `docs/content-creation-foundation.md`.
 - Project check script created at `scripts/codex-check.ps1`.
 - Development environment configured with Node/Python version files, `.env.example`, Docker Compose, PostgreSQL, Redis, and local startup scripts.
 - MVP architecture decision: monorepo.
@@ -41,6 +42,7 @@ Last updated: 2026-06-12
 - Agent foundation baseline: Skill Creator and Find Skills are adopted as governed foundation capabilities for skill creation, discovery, management, evaluation, and knowledge-base growth.
 - Core skills baseline: Superpowers, Jstack, and Frontend Expert M are adopted as project engineering protocols for TDD, QA, multi-expert review, requirement discovery, prioritization, architecture governance, and continuous improvement.
 - Frontend design baseline: Anthropic Frontend Design reference and UIUX Pro Max are adopted as project protocols for visual direction, design system growth, usability, accessibility, anti-pattern detection, and design QA.
+- Content creation baseline: Cover Image, Information Graphic, Xiao Image, Markdown2HTML, publication-grade translation, and publishing package workflows are adopted as project protocols for content-to-publishing work.
 
 ## Completed Implementation Step
 
@@ -54,7 +56,7 @@ FastAPI game-rule vertical slice:
 
 Latest completed planning step:
 
-- WBS-00.08 Codex AI Agent Frontend Design Foundation is documented in `docs/frontend-design-foundation.md`.
+- WBS-00.09 Codex AI Agent Content Creation Foundation is documented in `docs/content-creation-foundation.md`.
 
 Latest completed implementation step:
 
