@@ -18,10 +18,11 @@ Last updated: 2026-06-12
 - Python baseline is `3.12.10`.
 - Product requirements document created at `docs/prd.md`.
 - User roles and permission boundaries documented at `docs/user-roles.md`.
+- Core user flows documented at `docs/core-user-flows.md`.
 - `apps/api` FastAPI vertical slice has been scaffolded and tested.
-- No `apps/web`, database, Docker, or ML runtime has been scaffolded yet.
-- No dependencies have been installed yet.
-- No initial commit has been created yet.
+- Docker Compose local PostgreSQL and Redis services are configured and currently used for development checks.
+- `apps/web` and ML runtime have not been scaffolded yet.
+- Git history contains the workspace initialization, API vertical slice, collaboration workflow, local environment, monorepo, CI, PRD, user roles, and core user-flow documentation commits.
 
 ## Decisions Already Captured
 
@@ -41,6 +42,10 @@ FastAPI game-rule vertical slice:
 - `GET /api/games/{code}`
 - `POST /api/games/{code}/validate-selection`
 - Domain validation tests and API tests pass with `16 passed`.
+
+Latest completed planning step:
+
+- WBS-01.03 core user flows for guest, member, and admin journeys are documented in `docs/core-user-flows.md`.
 
 ## Suggested Next Implementation Step
 

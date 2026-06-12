@@ -52,6 +52,12 @@ User roles and permission boundaries:
 docs/user-roles.md
 ```
 
+Core user flows:
+
+```text
+docs/core-user-flows.md
+```
+
 ## Initial Scope
 
 MVP supports three Taiwan computer lottery games:
