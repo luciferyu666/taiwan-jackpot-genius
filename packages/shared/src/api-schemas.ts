@@ -83,6 +83,32 @@ export interface GameStatsResponse {
   readonly disclaimer: string;
 }
 
+export type RecommendationStrategy = "balanced";
+
+export interface RecommendationRequest {
+  readonly gameCode: LotteryGameCode;
+  readonly strategy?: RecommendationStrategy;
+  readonly count: number;
+  readonly targetDrawNo?: string | null;
+  readonly disclaimerAccepted: boolean;
+}
+
+export interface RecommendationItemResponse {
+  readonly mainNumbers: readonly number[];
+  readonly specialNumbers: readonly number[] | null;
+  readonly score: number;
+  readonly explanation: readonly string[];
+}
+
+export interface RecommendationResponse {
+  readonly gameCode: LotteryGameCode;
+  readonly strategy: RecommendationStrategy;
+  readonly modelVersion: string;
+  readonly targetDrawNo: string | null;
+  readonly recommendations: readonly RecommendationItemResponse[];
+  readonly disclaimer: string;
+}
+
 export interface SelectionValidationRequest {
   readonly mainNumbers: readonly number[];
   readonly specialNumbers?: readonly number[] | null;

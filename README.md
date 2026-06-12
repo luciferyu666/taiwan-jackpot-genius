@@ -218,7 +218,7 @@ One Python dependency scan exception is documented in `docs/security/dependency-
 
 ## Current Status
 
-This repository currently contains the project workspace foundation, planning documents extracted from the local `Taiwan Jackpot Genius 開發計畫 v1.0.pdf` plan, the first FastAPI vertical slice for game rules and selection validation, and fixture-backed draw history and statistics endpoints.
+This repository currently contains the project workspace foundation, planning documents extracted from the local `Taiwan Jackpot Genius 開發計畫 v1.0.pdf` plan, the first FastAPI vertical slice for game rules and selection validation, fixture-backed draw history and statistics endpoints, and a deterministic rule-based recommendation endpoint.
 
 Run the API tests:
 

@@ -22,6 +22,7 @@ Last updated: 2026-06-12
 - `apps/api` FastAPI vertical slice has been scaffolded and tested.
 - Fixture-backed draw history API has been scaffolded at `GET /api/games/{code}/draws`.
 - Fixture-backed draw statistics API has been scaffolded at `GET /api/games/{code}/stats`.
+- Rule-based recommendation API has been scaffolded at `POST /api/recommendations`.
 - Docker Compose local PostgreSQL and Redis services are configured and currently used for development checks.
 - `apps/web` and ML runtime have not been scaffolded yet.
 - Git history contains the workspace initialization, API vertical slice, collaboration workflow, local environment, monorepo, CI, PRD, user roles, and core user-flow documentation commits.
@@ -43,7 +44,7 @@ FastAPI game-rule vertical slice:
 - `GET /api/games`
 - `GET /api/games/{code}`
 - `POST /api/games/{code}/validate-selection`
-- Domain validation, draw-history importer, draw-statistics, and API tests pass with `34 passed`.
+- Domain validation, draw-history importer, draw-statistics, recommendation, and API tests pass with `43 passed`.
 
 Latest completed planning step:
 
@@ -51,13 +52,13 @@ Latest completed planning step:
 
 Latest completed implementation step:
 
-- WBS-02.03 draw statistics for hot numbers, cold numbers, frequency, missing periods, shared API schema, and `GET /api/games/{code}/stats`.
+- WBS-02.04 deterministic rule-based recommendations, disclaimer enforcement, shared API schema, and `POST /api/recommendations`.
 
 ## Suggested Next Implementation Step
 
 Start with a narrow vertical slice:
 
-1. Add a minimal recommendation strategy using the existing game rules and stats.
-2. Expose `POST /api/recommendations` with disclaimer acceptance and deterministic test coverage.
-3. Keep recommendation output versioned with a model version such as `rules-v0.1.0`.
+1. Add in-memory or database-ready recommendation save boundaries after authentication decisions are defined.
+2. Add recommendation result checking against draw results.
+3. Scaffold the first frontend game/history/stats/recommendation page once API contracts are stable.
 4. Replace fixture-backed draw history with database-backed import once official source terms and import strategy are confirmed.

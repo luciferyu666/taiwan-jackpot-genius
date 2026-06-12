@@ -115,12 +115,21 @@ Statistics currently use the same checked-in development fixture as the draw-his
 
 ## Recommendation Request
 
+`POST /api/recommendations`
+
+Rules:
+
+- `disclaimerAccepted` must be `true`.
+- `count` must be between 1 and 10.
+- Current supported strategy is `balanced`.
+- Current model version is `rules-v0.1.0`.
+
 ```json
 {
   "gameCode": "lotto649",
   "strategy": "balanced",
-  "count": 5,
-  "targetDrawNo": "optional",
+  "count": 2,
+  "targetDrawNo": "113000003",
   "disclaimerAccepted": true
 }
 ```
@@ -132,20 +141,27 @@ Statistics currently use the same checked-in development fixture as the draw-his
   "gameCode": "lotto649",
   "strategy": "balanced",
   "modelVersion": "rules-v0.1.0",
+  "targetDrawNo": "113000003",
   "recommendations": [
     {
-      "numbers": [3, 12, 19, 27, 35, 44],
-      "specialNumber": null,
-      "score": 0.73,
+      "mainNumbers": [1, 2, 4, 5, 6, 18],
+      "specialNumbers": null,
+      "score": 0.25,
       "explanation": [
-        "Odd/even ratio is 3:3.",
-        "High/low ratio is balanced.",
-        "Sum is within a common historical range."
+        "balanced 策略混合近期高頻與低頻號碼，資料基礎為 2 期開獎。",
+        "最新參考期別為 113000002，日期 2024-01-05。",
+        "號碼已依 大樂透 遊戲規則驗證。"
       ]
     }
   ],
-  "disclaimer": "Recommendations are for entertainment and data analysis reference only. They do not guarantee winning."
+  "disclaimer": "推薦號碼僅供娛樂與資料分析參考，不保證中獎。彩券開獎具有隨機性，請量力而為。"
 }
+```
+
+Current implementation note:
+
+```text
+Recommendations are rule-based and deterministic. The balanced strategy mixes high-frequency and low-frequency numbers from the fixture-backed statistics endpoint, validates the final result through game-rule validation, and does not save guest results.
 ```
 
 ## API Rules

@@ -24,6 +24,12 @@ from tjg_api.domain.game_rules import (
     get_game_rule,
     list_game_rules,
 )
+from tjg_api.domain.recommendations import (
+    Recommendation,
+    RecommendationBatch,
+    RecommendationValidationError,
+    generate_recommendations,
+)
 from tjg_api.schemas import (
     GameRuleSchema,
     GameStatsSchema,
@@ -31,6 +37,9 @@ from tjg_api.schemas import (
     NumberFrequencySchema,
     NumberPoolSchema,
     NumberPoolStatsSchema,
+    RecommendationItemSchema,
+    RecommendationRequest,
+    RecommendationResponse,
     SelectionValidationRequest,
     SelectionValidationResponse,
 )
@@ -106,6 +115,28 @@ def create_app() -> FastAPI:
         except GameRuleValidationError as exc:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
         except (DrawHistoryValidationError, DrawStatsValidationError) as exc:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                detail=str(exc),
+            ) from exc
+
+    @app.post("/api/recommendations", response_model=RecommendationResponse)
+    def create_recommendations(
+        payload: RecommendationRequest,
+    ) -> RecommendationResponse:
+        try:
+            return _recommendation_batch_to_schema(
+                generate_recommendations(
+                    game_code=payload.game_code,
+                    strategy=payload.strategy,
+                    count=payload.count,
+                    target_draw_no=payload.target_draw_no,
+                    disclaimer_accepted=payload.disclaimer_accepted,
+                )
+            )
+        except GameRuleValidationError as exc:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+        except RecommendationValidationError as exc:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail=str(exc),
@@ -202,6 +233,33 @@ def _number_frequency_to_schema(frequency: NumberFrequency) -> NumberFrequencySc
         hitCount=frequency.hit_count,
         hitRate=frequency.hit_rate,
         missingPeriods=frequency.missing_periods,
+    )
+
+
+def _recommendation_batch_to_schema(batch: RecommendationBatch) -> RecommendationResponse:
+    return RecommendationResponse(
+        gameCode=batch.game_code,
+        strategy=batch.strategy,
+        modelVersion=batch.model_version,
+        targetDrawNo=batch.target_draw_no,
+        recommendations=[
+            _recommendation_to_schema(recommendation)
+            for recommendation in batch.recommendations
+        ],
+        disclaimer=batch.disclaimer,
+    )
+
+
+def _recommendation_to_schema(recommendation: Recommendation) -> RecommendationItemSchema:
+    return RecommendationItemSchema(
+        mainNumbers=list(recommendation.main_numbers),
+        specialNumbers=(
+            list(recommendation.special_numbers)
+            if recommendation.special_numbers is not None
+            else None
+        ),
+        score=recommendation.score,
+        explanation=list(recommendation.explanation),
     )
 
 

@@ -70,6 +70,36 @@ class GameStatsSchema(BaseModel):
     disclaimer: str
 
 
+class RecommendationRequest(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    game_code: str = Field(alias="gameCode")
+    strategy: str = "balanced"
+    count: int = Field(ge=1, le=10)
+    target_draw_no: str | None = Field(default=None, alias="targetDrawNo")
+    disclaimer_accepted: bool = Field(alias="disclaimerAccepted")
+
+
+class RecommendationItemSchema(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    main_numbers: list[int] = Field(alias="mainNumbers")
+    special_numbers: list[int] | None = Field(default=None, alias="specialNumbers")
+    score: float
+    explanation: list[str]
+
+
+class RecommendationResponse(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    game_code: str = Field(alias="gameCode")
+    strategy: str
+    model_version: str = Field(alias="modelVersion")
+    target_draw_no: str | None = Field(default=None, alias="targetDrawNo")
+    recommendations: list[RecommendationItemSchema]
+    disclaimer: str
+
+
 class SelectionValidationRequest(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 

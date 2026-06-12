@@ -136,6 +136,83 @@ def test_get_game_stats_rejects_invalid_date_range():
     assert "dateFrom" in response.json()["detail"]
 
 
+def test_create_recommendations_returns_rule_based_recommendations():
+    response = client.post(
+        "/api/recommendations",
+        json={
+            "gameCode": "lotto649",
+            "strategy": "balanced",
+            "count": 2,
+            "targetDrawNo": "113000003",
+            "disclaimerAccepted": True,
+        },
+    )
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["gameCode"] == "lotto649"
+    assert payload["strategy"] == "balanced"
+    assert payload["modelVersion"] == "rules-v0.1.0"
+    assert payload["targetDrawNo"] == "113000003"
+    assert "不保證中獎" in payload["disclaimer"]
+    assert len(payload["recommendations"]) == 2
+    assert payload["recommendations"][0] == {
+        "mainNumbers": [1, 2, 4, 5, 6, 18],
+        "specialNumbers": None,
+        "score": 0.25,
+        "explanation": [
+            "balanced 策略混合近期高頻與低頻號碼，資料基礎為 2 期開獎。",
+            "最新參考期別為 113000002，日期 2024-01-05。",
+            "號碼已依 大樂透 遊戲規則驗證。",
+        ],
+    }
+
+
+def test_create_recommendations_requires_disclaimer_acceptance():
+    response = client.post(
+        "/api/recommendations",
+        json={
+            "gameCode": "lotto649",
+            "strategy": "balanced",
+            "count": 1,
+            "disclaimerAccepted": False,
+        },
+    )
+
+    assert response.status_code == 422
+    assert "disclaimerAccepted" in response.json()["detail"]
+
+
+def test_create_recommendations_returns_404_for_unknown_game():
+    response = client.post(
+        "/api/recommendations",
+        json={
+            "gameCode": "unknown",
+            "strategy": "balanced",
+            "count": 1,
+            "disclaimerAccepted": True,
+        },
+    )
+
+    assert response.status_code == 404
+    assert "Unsupported game code" in response.json()["detail"]
+
+
+def test_create_recommendations_rejects_unsupported_strategy():
+    response = client.post(
+        "/api/recommendations",
+        json={
+            "gameCode": "lotto649",
+            "strategy": "hot-only",
+            "count": 1,
+            "disclaimerAccepted": True,
+        },
+    )
+
+    assert response.status_code == 422
+    assert "Unsupported recommendation strategy" in response.json()["detail"]
+
+
 def test_validate_selection_accepts_daily_cash_numbers():
     response = client.post(
         "/api/games/daily-cash/validate-selection",

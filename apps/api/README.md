@@ -25,11 +25,16 @@ The initial endpoints are:
 - `GET /api/games/{code}`
 - `GET /api/games/{code}/draws`
 - `GET /api/games/{code}/stats`
+- `POST /api/recommendations`
 - `POST /api/games/{code}/validate-selection`
 
 `GET /api/games/{code}/draws` and `GET /api/games/{code}/stats` are currently
 backed by the checked-in development fixture at
 `apps/api/src/tjg_api/fixtures/draw-history.json`.
+
+`POST /api/recommendations` currently supports the deterministic `balanced`
+strategy with model version `rules-v0.1.0` and requires
+`disclaimerAccepted: true`.
 
 ## Run Tests
 

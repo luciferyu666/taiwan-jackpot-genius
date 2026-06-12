@@ -452,3 +452,53 @@ migration dry-run: passed for current stage
 security scan: passed
 dependency vulnerability scan: passed with documented Starlette exception ignored
 ```
+
+### WBS-02.04 建立最小推薦產生 Vertical Slice
+
+Status: Done
+
+已完成項目：
+
+- 建立 rule-based recommendation domain：
+  - `apps/api/src/tjg_api/domain/recommendations.py`
+- 建立 deterministic `balanced` strategy：
+  - 使用 fixture-backed draw statistics。
+  - 混合高頻與低頻號碼。
+  - 不使用隨機輸出，便於測試與審計。
+- 強制推薦請求必須接受風險聲明：
+  - `disclaimerAccepted: true`
+- 建立模型版本：
+  - `rules-v0.1.0`
+- 建立 recommendation endpoint：
+  - `POST /api/recommendations`
+- 回應包含：
+  - `mainNumbers`
+  - `specialNumbers`
+  - `score`
+  - `explanation`
+  - `modelVersion`
+  - `disclaimer`
+- 建立 domain 與 API 測試：
+  - `apps/api/tests/test_recommendations.py`
+  - `apps/api/tests/test_api.py`
+- 更新 shared TypeScript API schema：
+  - `packages/shared/src/api-schemas.ts`
+- 更新 API contract、API README、README 與 project state。
+
+驗證指令：
+
+```powershell
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+目前結果：
+
+```text
+backend lint: passed
+Python type check: passed
+TypeScript type check: passed
+Python tests: 43 passed
+migration dry-run: passed for current stage
+security scan: passed
+dependency vulnerability scan: passed with documented Starlette exception ignored
+```
