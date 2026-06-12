@@ -9,6 +9,7 @@ Last updated: 2026-06-12
 - Source plan copied to `docs/source/plan-v1.0.pdf`.
 - Planning documents created from the v1.0 PDF.
 - Codex workflow documented in `AGENTS.md` and `docs/codex-workflow.md`.
+- Codex AI Agent Global Skills Profile documented in `docs/global-skills-profile.md`.
 - Codex AI Agent Foundation Layer documented in `docs/agent-foundation-layer.md`.
 - Codex AI Agent Core Skills Foundation documented in `docs/core-skills-foundation.md`.
 - Codex AI Agent Frontend Design Foundation documented in `docs/frontend-design-foundation.md`.
@@ -39,6 +40,7 @@ Last updated: 2026-06-12
 - Preferred architecture: Next.js frontend, FastAPI backend, PostgreSQL, Redis, Python ML/data layer.
 - Recommendation positioning: explainable statistical recommendation, not guaranteed prediction.
 - Compliance baseline: age 18+ notice, non-guarantee disclaimer, responsible gaming prompts, privacy controls, account deletion.
+- Global skills baseline: Skill Creator, Find Skills, Superpowers / TDD, Jstack, Review / QA / Ship, security review, testing, versioning, and Skill Registry are configured as concise always-on global protocols.
 - Agent foundation baseline: Skill Creator and Find Skills are adopted as governed foundation capabilities for skill creation, discovery, management, evaluation, and knowledge-base growth.
 - Core skills baseline: Superpowers, Jstack, and Frontend Expert M are adopted as project engineering protocols for TDD, QA, multi-expert review, requirement discovery, prioritization, architecture governance, and continuous improvement.
 - Frontend design baseline: Anthropic Frontend Design reference and UIUX Pro Max are adopted as project protocols for visual direction, design system growth, usability, accessibility, anti-pattern detection, and design QA.
@@ -56,7 +58,7 @@ FastAPI game-rule vertical slice:
 
 Latest completed planning step:
 
-- WBS-00.09 Codex AI Agent Content Creation Foundation is documented in `docs/content-creation-foundation.md`.
+- WBS-00.10 Codex AI Agent Global Skills Profile is documented in `docs/global-skills-profile.md`.
 
 Latest completed implementation step:
 

@@ -64,6 +64,12 @@ Codex AI Agent foundation layer:
 docs/agent-foundation-layer.md
 ```
 
+Codex AI Agent global skills profile:
+
+```text
+docs/global-skills-profile.md
+```
+
 Codex AI Agent core engineering skills:
 
 ```text

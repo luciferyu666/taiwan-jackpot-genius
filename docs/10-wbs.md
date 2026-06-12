@@ -371,6 +371,36 @@ Status: Done
 Content Creation Foundation 已建立為專案內容生產與發布操作協議；後續內容、視覺包裝、資訊圖、翻譯、本地化與多平台發布包工作需依此執行 brief、review、copyright/source、platform fit 與 human approval gates。
 ```
 
+### WBS-00.10 建立 Codex AI Agent Global Skills Profile
+
+Status: Done
+
+已完成項目：
+
+- 建立全域常駐技能配置文件：
+  - `docs/global-skills-profile.md`
+- 將以下能力列為 Global Skills：
+  - `Skill Creator`
+  - `Find Skills`
+  - `Superpowers / TDD`
+  - `Jstack` 角色框架
+  - `Review / QA / Ship` 工程交付流程
+  - 基礎安全審查、測試要求、版本管理、Skill Registry 規則
+- 定義 Global Skills 原則：
+  - 精簡常駐
+  - 跨專案繼承
+  - 治理導向
+  - 不攜帶專案/品牌/domain/task 重內容
+- 定義 Global / Project / Task Skills 分層。
+- 更新 `docs/agent-foundation-layer.md` 的 Skill Library registry，加入 `scope` 欄位並標記 global skills。
+- 更新 `AGENTS.md`、`docs/codex-workflow.md`、`README.md` 與 `docs/99-project-state.md`。
+
+驗證方式：
+
+```text
+Global Skills Profile 已建立為全域常駐精簡協議；所有新專案可繼承治理能力，專案與任務型重內容仍保留為 Project / Task Skills。
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD

@@ -29,10 +29,12 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 ## Agent Foundation Layer
 
 - Treat `docs/agent-foundation-layer.md` as the governance document for reusable Agent capabilities.
+- Treat `docs/global-skills-profile.md` as the concise always-on Global Skills profile inherited by new projects.
 - Use Skill Creator practices when a repeated, verified workflow should become a reusable Skill.
 - Use Find Skills practices before building a new capability that may already exist in a trusted skill repository, plugin, or local skill set.
 - Do not install or execute external Skills blindly; record source, license, purpose, safety review, evaluation result, and status before adopting them.
 - Skills must not override this file, `docs/codex-workflow.md`, product compliance boundaries, or required checks.
+- Keep Global Skills lightweight: detailed frontend, content, publishing, brand, and domain protocols must remain project/task-scoped.
 
 ## Core Engineering Skills
 
