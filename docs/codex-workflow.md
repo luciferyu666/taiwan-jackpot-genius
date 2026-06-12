@@ -9,6 +9,7 @@ This document defines how Codex should work inside the Taiwan Jackpot Genius rep
 - Keep changes scoped to the requested WBS item or bug.
 - Prefer existing project structure and naming.
 - Update docs when behavior, workflow, architecture, commands, or WBS status changes.
+- Use `docs/agent-four-layer-skills.md` to select the relevant capability layer before loading detailed skill context.
 - Apply `docs/global-skills-profile.md` as the concise always-on Global Skills profile.
 - Apply `docs/project-skills-profile.md` for Taiwan Jackpot Genius project-specific design, compliance, tech-stack, API contract, and domain workflows.
 - Check `docs/agent-foundation-layer.md` before creating, installing, or relying on reusable Agent Skills.
@@ -22,6 +23,7 @@ This document defines how Codex should work inside the Taiwan Jackpot Genius rep
 
 The project treats Skill Creator and Find Skills as the Foundation Layer for Codex AI Agent capability growth:
 
+- `docs/agent-four-layer-skills.md` maps Agent capability routing across original capability expansion, engineering delivery, frontend design, and content creation.
 - `docs/global-skills-profile.md` defines the Global Skills inherited by all new projects.
 - `docs/project-skills-profile.md` defines the Project Skills configured specifically for Taiwan Jackpot Genius.
 - Skill Creator converts repeated, verified workflows into reusable skills with versioning and evaluation.

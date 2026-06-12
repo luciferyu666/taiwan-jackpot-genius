@@ -141,10 +141,27 @@ Taiwan Jackpot Genius 所有推薦號碼皆根據歷史資料、統計特徵與�
 - Candidate → Active：需有文件、測試或至少一次完成的 vertical slice。
 - Active → Deprecated：若被新架構取代，需保留遷移說明。
 
-## 13. Sources
+## 13. Project-owned Skill Candidates
+
+以下候選來自 `docs/agent-four-layer-skills.md`。它們不是 active Skills；需經 Skill Creator、測試與 evaluation 後才能建立實體 `SKILL.md`。
+
+| Candidate Skill | Layer | Status | Purpose |
+| --- | --- | --- | --- |
+| `tjg-data-importer` | Layer 1 / 2 | candidate | 官方開獎資料匯入與 fixture 到 DB-backed import 遷移。 |
+| `tjg-lottery-domain-rules` | Layer 1 / 2 | candidate | 彩券規則驗證、獎項判斷與對獎規則。 |
+| `tjg-recommendation-backtesting` | Layer 1 / 2 | candidate | 推薦策略、baseline 比較與模型回測。 |
+| `tjg-security-review` | Layer 1 / 2 | candidate | 權限、個資、外部技能、發布與資料匯入風險審查。 |
+| `tjg-requirement-clarifier` | Layer 2 | candidate | 登入、會員、權限、資料保存、刪除帳號等需求釐清。 |
+| `tjg-task-prioritizer` | Layer 2 | candidate | WBS、缺陷與技術債排序。 |
+| `tjg-architecture-improver` | Layer 2 | candidate | monorepo、API、資料、ML 與前端架構健康度檢查。 |
+| `tjg-uiux-product-design-system` | Layer 3 | candidate | 前端 design system、dashboard layout、chart interaction 與 UX placement。 |
+| `tjg-technical-infographic` | Layer 4 | candidate | 機率、回測、資料流與推薦說明圖解。 |
+
+## 14. Sources
 
 - Global Skills Profile：`docs/global-skills-profile.md`
 - Agent Foundation Layer：`docs/agent-foundation-layer.md`
+- Four-Layer Skills Architecture：`docs/agent-four-layer-skills.md`
 - Frontend Design Foundation：`docs/frontend-design-foundation.md`
 - API Contract：`docs/04-api-contract.md`
 - PRD：`docs/prd.md`

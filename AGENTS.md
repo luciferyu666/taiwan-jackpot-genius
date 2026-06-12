@@ -29,6 +29,7 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 ## Agent Foundation Layer
 
 - Treat `docs/agent-foundation-layer.md` as the governance document for reusable Agent capabilities.
+- Treat `docs/agent-four-layer-skills.md` as the capability routing map for selecting original capability expansion, engineering delivery, frontend design, or content creation skills.
 - Treat `docs/global-skills-profile.md` as the concise always-on Global Skills profile inherited by new projects.
 - Treat `docs/project-skills-profile.md` as the Taiwan Jackpot Genius Project Skills profile for project-scoped design, compliance, tech-stack, API contract, and lottery domain workflows.
 - Use Skill Creator practices when a repeated, verified workflow should become a reusable Skill.

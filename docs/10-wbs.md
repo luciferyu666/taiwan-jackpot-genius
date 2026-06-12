@@ -435,6 +435,49 @@ Status: Done
 Project Skills Profile 已建立為 Taiwan Jackpot Genius 專案級協議；新專案需建立自己的 Project Skills，而不是直接繼承本專案的品牌、合規、技術棧或彩券 domain workflow。
 ```
 
+### WBS-00.12 建立 Codex AI Agent 四層技能配置
+
+Status: Done
+
+已完成項目：
+
+- 從 Notion 規格建立 repo 版四層技能架構文件：
+  - `docs/agent-four-layer-skills.md`
+- 定義四層 capability routing：
+  - Layer 1：原能力擴展層。
+  - Layer 2：工程化開發層。
+  - Layer 3：前端設計層。
+  - Layer 4：內容創作層。
+- 釐清四層架構與 Global / Project / Task Skills 的關係：
+  - 四層架構負責判斷任務要啟用哪類能力。
+  - Scope 分層負責判斷規則應放在全域、專案或任務上下文。
+- 建立 project-owned Skill candidates：
+  - `tjg-data-importer`
+  - `tjg-lottery-domain-rules`
+  - `tjg-recommendation-backtesting`
+  - `tjg-security-review`
+  - `tjg-requirement-clarifier`
+  - `tjg-task-prioritizer`
+  - `tjg-architecture-improver`
+  - `tjg-uiux-product-design-system`
+  - `tjg-technical-infographic`
+- 定義 MVP 內容發布策略：
+  - 一鍵發布維持 `draft-only mode`。
+  - 未經明確授權、connector/API、合規 review 與人工 approval，不直接對外發布。
+- 更新 `docs/agent-foundation-layer.md`、`docs/project-skills-profile.md`、`AGENTS.md`、`docs/codex-workflow.md`、`README.md` 與 `docs/99-project-state.md`。
+
+來源：
+
+```text
+https://app.notion.com/p/59612346acb646929e3b860ed2a6cea0
+```
+
+驗證方式：
+
+```text
+AI Agent 四層技能配置已建立為 capability routing 文件；後續任務先用四層判斷能力類型，再用 Global / Project / Task scope 決定載入範圍與治理規則。
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD

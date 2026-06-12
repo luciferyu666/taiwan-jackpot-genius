@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Draft
-最後更新：2026-06-12
+最後更新：2026-06-13
 
 ## 1. 目的
 
@@ -16,6 +16,7 @@
 | --- | --- | --- | --- |
 | Global Skills Profile | Global Foundation Layer | 定義所有專案預設繼承的精簡治理技能。 | Active global profile |
 | Project Skills Profile | Project Layer | 定義 Taiwan Jackpot Genius 專案級設計、合規、技術棧、API contract 與 domain workflow 技能。 | Active project profile |
+| Four-Layer Skills Architecture | Capability Routing | 定義原能力擴展、工程化開發、前端設計、內容創作四層能力路由。 | Active routing map |
 | Skill Creator | Skill Creation / Evaluation | 將成熟 workflow 轉成可重複使用的 Skill，並建立測試與評估迴圈。 | Adopted as planning standard |
 | Find Skills | Skill Discovery / Management | 搜尋、評估、安裝與登錄外部 Skills，避免重複開發既有能力。 | Adopted as governed workflow |
 | Core Skills Foundation | Engineering Foundation Layer | 定義 TDD、QA、多專家協作、需求分析、優先級與架構治理 protocol。 | Adopted as project protocol |
@@ -91,6 +92,7 @@ Find Skills 是本專案搜尋與採用外部技能的治理流程。它不是�
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `global-skills-profile` | Global Skills Profile | global | `docs/global-skills-profile.md` | active | v0.1 global | Cross-project governance, TDD, review, QA, ship, security, testing, registry | Adopted as concise always-on profile |
 | `project-skills-profile` | Project Skills Profile | project | `docs/project-skills-profile.md` | active | v0.1 project | Frontend Design, UIUX Pro Max, brand/design system, compliance copy, tech stack, API sync, lottery domain workflows | Adopted as Taiwan Jackpot Genius project skill profile |
+| `agent-four-layer-skills` | Four-Layer Skills Architecture | project | `docs/agent-four-layer-skills.md` | active | v0.1 routing | Capability routing across skill creation/discovery, engineering delivery, frontend design, and content creation | Adopted from Taiwan Jackpot Genius Notion source |
 | `skill-creator` | Skill Creator | global | Local Codex system skill + Anthropic public skill reference | active | v0.1 foundation | Skill creation and evaluation | Adopted as governance workflow |
 | `find-skills` | Find Skills | global | Governed discovery workflow over local skills, plugins, and trusted repositories | active | v0.1 foundation | Skill discovery and management | Adopted as governance workflow |
 | `superpowers-tdd` | Superpowers / TDD | global | `docs/global-skills-profile.md` + `docs/core-skills-foundation.md` | active | v0.1 protocol | Red → Green → Refactor, requirement audit, code quality audit | Adopted as concise always-on engineering protocol |
@@ -122,7 +124,20 @@ Skill 評估至少記錄：
 
 Global Skills 不保存長內容與專案脈絡，只保存跨專案必備的短規則。Project 與 Task Skills 可引用 Global Skills，但不得覆寫安全、測試、版本與 registry 治理規則。
 
-## 8. Governance Rules
+## 8. Capability Layers
+
+Capability Layers 定義於 `docs/agent-four-layer-skills.md`：
+
+| Layer | Purpose |
+| --- | --- |
+| Layer 1：原能力擴展層 | Skill Creator、Find Skills、外部技能治理與 project-owned skill extraction。 |
+| Layer 2：工程化開發層 | TDD、multi-role review、QA、release、需求釐清、優先級與架構改善。 |
+| Layer 3：前端設計層 | Frontend Design、UIUX Pro Max、design system、dashboard 與產品級 UI/UX。 |
+| Layer 4：內容創作層 | Cover image、infographic、Markdown2HTML、翻譯、本地化與 draft-only publishing package。 |
+
+Skill Scope 決定技能規則放在哪裡；Capability Layer 決定任務執行時應啟用哪一類能力。
+
+## 9. Governance Rules
 
 - 任何外部 Skill 安裝前都需明確記錄來源與目的。
 - 任何包含 scripts 的 Skill 都需先閱讀腳本或限制其執行範圍。
@@ -130,27 +145,29 @@ Global Skills 不保存長內容與專案脈絡，只保存跨專案必備的短
 - 若 Skill 與專案規則衝突，以本 repo 的 `AGENTS.md` 與使用者最新指示為準。
 - 新增或更新 Skill 後，需更新 registry 與 WBS 狀態。
 
-## 9. 與 Taiwan Jackpot Genius 的優先落地順序
+## 10. 與 Taiwan Jackpot Genius 的優先落地順序
 
 1. Adopt global profile：完成 `docs/global-skills-profile.md`，將全域常駐治理能力壓縮為短規則。
 2. Adopt project profile：完成 `docs/project-skills-profile.md`，將 Frontend Design、UIUX Pro Max、品牌、Design System、合規文案、技術棧、API sync 與彩券 domain workflow 登錄為 Project Skills。
-3. Adopt foundation governance：完成本文件、AGENTS、Codex workflow、WBS 與 project state 的連結。
-4. Adopt engineering protocol：完成 `docs/core-skills-foundation.md`，將 Superpowers、Jstack 與 Frontend Expert M 納入工程技能底座。
-5. Adopt frontend intelligence protocol：完成 `docs/frontend-design-foundation.md`，將 Frontend Design 與 UIUX Pro Max 納入前端設計底座。
-6. Adopt content intelligence protocol：完成 `docs/content-creation-foundation.md`，將內容創作、視覺化、翻譯與發布包納入內容智慧層。
-7. Identify first project-specific skill candidates：
+3. Adopt four-layer capability routing：完成 `docs/agent-four-layer-skills.md`，將原能力擴展、工程化開發、前端設計與內容創作四層能力路由寫入 repo。
+4. Adopt foundation governance：完成本文件、AGENTS、Codex workflow、WBS 與 project state 的連結。
+5. Adopt engineering protocol：完成 `docs/core-skills-foundation.md`，將 Superpowers、Jstack 與 Frontend Expert M 納入工程技能底座。
+6. Adopt frontend intelligence protocol：完成 `docs/frontend-design-foundation.md`，將 Frontend Design 與 UIUX Pro Max 納入前端設計底座。
+7. Adopt content intelligence protocol：完成 `docs/content-creation-foundation.md`，將內容創作、視覺化、翻譯與發布包納入內容智慧層。
+8. Identify first project-specific skill candidates：
    - FastAPI vertical slice builder。
    - Lottery game rule validation workflow。
    - API contract + shared TypeScript schema synchronization workflow。
    - Frontend design direction workflow。
    - Content-to-publishing package workflow。
-8. For each candidate, wait until workflow has repeated enough times before creating a Skill.
-9. Build project Skill Library registry after the first concrete custom Skill is created.
-10. Add evaluation records when skills start influencing real implementation tasks.
+9. For each candidate, wait until workflow has repeated enough times before creating a Skill.
+10. Build project Skill Library registry after the first concrete custom Skill is created.
+11. Add evaluation records when skills start influencing real implementation tasks.
 
-## 10. Sources
+## 11. Sources
 
 - Anthropic public skills repository: https://github.com/anthropics/skills
 - Anthropic Skill Creator reference: https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md
 - Anthropic Agent Skills course overview: https://anthropic.skilljar.com/introduction-to-agent-skills
 - OpenAI Codex Agent Skills reference: https://developers.openai.com/codex/skills
+- Taiwan Jackpot Genius Notion four-layer skills source: https://app.notion.com/p/59612346acb646929e3b860ed2a6cea0

@@ -1,0 +1,261 @@
+# Taiwan Jackpot Genius AI Agent Four-Layer Skills Architecture
+
+版本：v0.1
+狀態：Active
+最後更新：2026-06-13
+
+## 1. 目的
+
+本文件將 Notion 規格「Taiwan Jackpot Genius：AI Agent 四層技能配置」落地為 repo 內的 Codex AI Agent capability routing 文件。
+
+四層技能配置回答的是：「當前任務應啟用哪一類能力」。它不取代 `docs/global-skills-profile.md` 與 `docs/project-skills-profile.md` 的 scope 分層；Global / Project / Task Skills 仍負責決定技能規則應放在哪個常駐範圍。
+
+## 2. 與既有 Skill Scope 的關係
+
+| Capability Layer | 主要問題 | 對應 Scope |
+| --- | --- | --- |
+| Layer 1：原能力擴展層 | Codex 如何建立、尋找、審查與登錄 Skills？ | Global + Project registry |
+| Layer 2：工程化開發層 | Codex 如何依需求釐清、TDD、review、QA、release 工作？ | Global concise protocol + Project engineering protocol |
+| Layer 3：前端設計層 | Codex 如何產出符合產品定位的 UI/UX？ | Project Skills |
+| Layer 4：內容創作層 | Codex 如何產出文件、圖解、翻譯與發布草稿？ | Project Skills + Task Skills |
+
+使用順序：
+
+1. 先用本文件判斷任務屬於哪個 capability layer。
+2. 再用 Global / Project / Task scope 判斷應載入多少上下文。
+3. 最後依 `AGENTS.md` 與 `docs/codex-workflow.md` 執行測試、審查與交付。
+
+## 3. Layer 1：原能力擴展層
+
+目標：讓 Codex 具備建立技能、選擇技能、遵守專案規範與治理外部能力的能力。
+
+### Skill Creator
+
+用途：
+
+- 將成熟工作流轉成 project-owned Skill，例如 `.agents/skills/<skill-name>/SKILL.md`。
+- 建立 Taiwan Jackpot Genius 專屬技能。
+- 測試技能是否能正確觸發、產出穩定結果，並符合禁止事項。
+
+適用任務：
+
+- 建立資料匯入技能。
+- 建立彩券領域規則技能。
+- 建立推薦模型回測技能。
+- 建立資安審查技能。
+
+專案策略：
+
+- Skill Creator 可作為 Global Skill 常駐精簡 protocol。
+- 產出的 Taiwan Jackpot Genius 專屬技能應放進專案 repo，並由 Skill Registry 管理。
+- 每個技能都要有觸發條件、禁止事項、驗收標準、版本與 review date。
+
+### Find Skills / 外部技能檢索
+
+用途：
+
+- 搜尋前端設計、測試、文件、部署、資料分析、內容製作等外部技能。
+- 避免重複開發已存在且可信的 capability。
+
+專案策略：
+
+- 外部技能只能先列為候選來源。
+- 不允許未審核技能直接執行 scripts。
+- 第三方技能必須記錄來源、commit hash 或版本、license、是否包含可執行腳本，以及是否會讀取或修改敏感檔案。
+- 可執行技能需視為 supply-chain 與 permission risk，納入 prompt injection、insecure output handling、insecure plugin design、excessive agency 等風險檢查。
+
+## 4. Layer 2：工程化開發層
+
+目標：讓 Codex 不只會寫 code，而是按照需求釐清、設計、TDD、review、QA、release 的工程流程工作。
+
+### Superpowers-style TDD Workflow
+
+用途：
+
+- 對可測功能預設 Red → Green → Refactor。
+- 先寫失敗測試，再寫最小實作，最後在測試保護下重構。
+
+適用 Taiwan Jackpot Genius 任務：
+
+- 彩券號碼合法性驗證。
+- 獎項判斷規則。
+- 歷史資料匯入 parser。
+- 推薦策略。
+- API endpoint。
+- 對獎服務。
+
+### GStack / Jstack-style Multi-role Review
+
+用途：
+
+- 在高風險任務前用多角色視角審查假設、設計與交付風險。
+- 將單一 Agent 的思考轉成虛擬工程團隊的檢查清單。
+
+建議角色：
+
+- Product CEO：檢查產品假設與優先順序。
+- Engineering Manager：檢查架構、資料流與邊界條件。
+- QA Engineer：檢查實際操作流程與測試覆蓋。
+- Release Manager：檢查 CI、部署、rollback 與交付狀態。
+- Security Reviewer：檢查權限、個資、濫用與供應鏈風險。
+
+適用任務：
+
+- MVP scope review。
+- 推薦模型設計 review。
+- 資料庫 schema review。
+- API 設計 review。
+- 上線前 release review。
+
+### Frontend Expert M Project-owned Skills
+
+以下先列為候選 project-owned Skills，不直接依賴外部命令：
+
+| Candidate Skill | Purpose |
+| --- | --- |
+| `tjg-requirement-clarifier` | 遇到登入、會員、權限、資料保存、刪除帳號等需求時，先釐清 OAuth、session、RBAC、個資與合規邊界。 |
+| `tjg-task-prioritizer` | 將任務按 Critical / High / Medium / Low 與阻塞程度排序。 |
+| `tjg-architecture-improver` | 對 monorepo、資料庫、API、ML pipeline 與模組邊界做架構健康度檢查。 |
+
+## 5. Layer 3：前端設計層
+
+目標：避免 Taiwan Jackpot Genius 變成常見 AI 網站感，例如滿版漸層、圓角卡片堆疊、過度霓虹色、缺乏產品信任感。
+
+### Frontend Design Skill
+
+用途：
+
+- 建立有辨識度的產品視覺。
+- 避免模板化 UI。
+- 對字體、色彩、留白、排版、資訊密度與互動狀態做有意識的設計選擇。
+
+Taiwan Jackpot Genius 適用方向：
+
+- 不走賭場風。
+- 不走誇大財富風。
+- 採理性、數據、可信任、科技感的視覺。
+- 可使用石墨、中性冷白、克制藍色、低飽和金色點綴，但不得形成單一深藍或金色財富感主題。
+- 數字球可作為視覺記憶點，但不得過度娛樂化或暗示中獎保證。
+
+### UIUX Pro Max Project Skill
+
+建議專案技能候選：
+
+```text
+tjg-uiux-product-design-system
+```
+
+用途：
+
+- 建立 design system。
+- 建立 dashboard layout。
+- 建立 chart interaction rules。
+- 建立手機版推薦流程。
+- 建立安全、責任投注與免責聲明的 UX placement。
+
+必須覆蓋：
+
+- 首頁。
+- 遊戲詳情頁。
+- 歷史查詢頁。
+- 趨勢分析頁。
+- AI 推薦頁。
+- 會員推薦紀錄頁。
+- 回測中心。
+- 管理後台。
+
+## 6. Layer 4：內容創作層
+
+目標：把 Taiwan Jackpot Genius 的文件、教學、圖文、行銷內容與產品頁面文案標準化。
+
+### Cover Image / Infographic Skills
+
+用途：
+
+- 產出開發筆記封面。
+- 產出技術文章圖解。
+- 產出機率、回測、資料流程圖。
+- 產出「如何理解推薦結果」的教學圖。
+
+建議專案技能候選：
+
+```text
+tjg-technical-infographic
+```
+
+### Markdown2HTML Skill
+
+用途：
+
+- 將技術文件轉成部落格格式。
+- 將 release note 轉成公告頁。
+- 將 responsible gaming 內容轉成可讀性高的文章。
+
+建議輸出格式：
+
+- Markdown。
+- HTML。
+- OpenGraph 摘要。
+- 社群貼文短文案。
+
+### 出版級翻譯 Skill
+
+用途：
+
+- 將技術文件中英互譯。
+- 將 API 文件、README、產品介紹翻成英文。
+- 將隱私權政策或服務條款草稿整理成正式語氣。
+
+讀者設定：
+
+- 一般使用者。
+- 軟體工程師。
+- 產品經理。
+- 資安審查者。
+
+### 一鍵發布 Skill
+
+MVP 階段不直接啟用外部發布。
+
+原因：
+
+- 發布到外部平台涉及帳號權限。
+- 容易誤發未審核內容。
+- 內容涉及彩券與 AI 推薦，必須先經人工審核。
+
+MVP 策略：
+
+```text
+draft-only mode
+```
+
+Agent 只產出草稿、素材、摘要與發布包，不直接對外發布。外部發布必須有使用者明確授權、可用 connector/API、合規 review 與人工 approval。
+
+## 7. Project-owned Skill Candidate Registry
+
+| id | Layer | Scope | Status | Trigger |
+| --- | --- | --- | --- | --- |
+| `tjg-data-importer` | Layer 1 / 2 | project | candidate | 官方開獎資料匯入、fixture 到 DB-backed import 遷移。 |
+| `tjg-lottery-domain-rules` | Layer 1 / 2 | project | candidate | 彩券規則驗證、獎項判斷、對獎規則重複出現。 |
+| `tjg-recommendation-backtesting` | Layer 1 / 2 | project | candidate | 推薦策略與 baseline 回測重複出現。 |
+| `tjg-security-review` | Layer 1 / 2 | project | candidate | 權限、個資、外部技能、發布與資料匯入風險審查。 |
+| `tjg-requirement-clarifier` | Layer 2 | project | candidate | 會員、登入、權限、資料保存、刪除帳號等需求不明確。 |
+| `tjg-task-prioritizer` | Layer 2 | project | candidate | 多條 WBS 或多個缺陷需要排序。 |
+| `tjg-architecture-improver` | Layer 2 | project | candidate | monorepo、API、資料、ML 或前端架構出現重複摩擦。 |
+| `tjg-uiux-product-design-system` | Layer 3 | project | candidate | 前端 scaffold 後建立 reusable UI / design system。 |
+| `tjg-technical-infographic` | Layer 4 | project/task | candidate | 需要將機率、回測、資料流或推薦說明轉成圖解。 |
+
+候選技能升級為 active 之前，需先符合 `docs/agent-foundation-layer.md` 的 Skill Creator、evaluation 與 registry 規則。
+
+## 8. Governance Rules
+
+- Four-layer architecture 是 routing map，不是常駐長上下文。
+- Layer 1 與 Layer 2 的精簡治理能力可保留在 Global Skills。
+- Layer 3 與大多數 Layer 4 能力保留在 Project / Task Skills。
+- 任何外部技能、腳本或發布 connector 都需先做安全與來源審查。
+- 任何技能不得覆寫 `AGENTS.md`、`docs/codex-workflow.md`、合規邊界或 required checks。
+
+## 9. Source
+
+- Notion source：Taiwan Jackpot Genius：AI Agent 四層技能配置，`https://app.notion.com/p/59612346acb646929e3b860ed2a6cea0`
+- Fetched through Notion connector on 2026-06-13 Asia/Taipei.
