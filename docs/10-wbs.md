@@ -743,6 +743,57 @@ User-provided first batch task list in Codex conversation on 2026-06-13 Asia/Tai
 第一批 Agent 實作任務已落地為 repo 內 checklist；後續若新增 hardening tasks，需更新 docs/agent-first-batch-tasks.md、docs/wbs-epics.md 與 project state。
 ```
 
+### WBS-00.19 建立 Notion v1.0 開發計畫 Snapshot
+
+Status: Done
+
+已完成項目：
+
+- 從 Notion「Taiwan Jackpot Genius 開發計畫 v1.0」建立 repo 版 source snapshot：
+  - `docs/development-plan-v1.0.md`
+- 將上游計畫整理為可維護的 repo 對照文件，而不是覆蓋既有 canonical docs。
+- Snapshot 覆蓋：
+  - product position
+  - supported games
+  - MVP scope
+  - v1.0 scope
+  - AI recommendation design
+  - recommendation record fields
+  - target architecture
+  - data model
+  - API surface
+  - frontend routes
+  - data flow
+  - security / privacy / responsible gaming
+  - model evaluation
+  - roadmap alignment
+  - MVP acceptance criteria
+  - risks
+  - gap summary
+- 明確標註 canonical docs 仍為：
+  - `docs/prd.md`
+  - `docs/wbs-master-backlog.md`
+  - `docs/10-wbs.md`
+  - `docs/00-project-brief.md`
+  - `docs/01-roadmap.md`
+  - `docs/02-architecture.md`
+  - `docs/03-data-model.md`
+  - `docs/04-api-contract.md`
+  - `docs/05-compliance-and-responsible-gaming.md`
+- 更新 `README.md`、`docs/agent-productivity-stack.md`、`docs/wbs-master-backlog.md` 與 `docs/99-project-state.md`。
+
+來源：
+
+```text
+https://app.notion.com/p/37dbaa9ca5ec80999164d12599604724
+```
+
+驗證方式：
+
+```text
+Notion v1.0 開發計畫已落地為 repo 內 source snapshot；後續若上游計畫更新，先更新 docs/development-plan-v1.0.md，再同步必要 canonical docs。
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD

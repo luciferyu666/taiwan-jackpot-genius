@@ -23,7 +23,7 @@
 | Security review | `docs/security-review-checklist.md` | Auth、RBAC、PII、OWASP、Agent supply chain 與 deployment review checklist。 |
 | First batch tasks | `docs/agent-first-batch-tasks.md` | Initial Agent infrastructure implementation checklist。 |
 | Verification | `scripts/codex-check.ps1` | lint、type check、unit test、migration check、security/dependency scan。 |
-| Product source | `docs/prd.md`, `docs/user-roles.md`, `docs/core-user-flows.md` | Product scope, roles, and user flows。 |
+| Product source | `docs/development-plan-v1.0.md`, `docs/prd.md`, `docs/user-roles.md`, `docs/core-user-flows.md` | Development plan, product scope, roles, and user flows。 |
 | WBS source | `docs/wbs-master-backlog.md`, `docs/wbs-epics.md`, `docs/10-wbs.md` | Master backlog, epic backlog, and execution log。 |
 | Architecture source | `docs/02-architecture.md`, `docs/03-data-model.md`, `docs/04-api-contract.md` | Architecture, data model, and API contract。 |
 

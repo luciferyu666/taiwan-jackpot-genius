@@ -28,7 +28,7 @@ Epic overlay 另存於 `docs/wbs-epics.md`。WBS 保存完整工作分解；Epic
 
 | Master WBS | Title | Current Status | Repo Mapping |
 | --- | --- | --- | --- |
-| WBS-00 | 專案初始化與工程工作區建置 | Done + extended | `docs/10-wbs.md` WBS-00.01 到 WBS-00.18 |
+| WBS-00 | 專案初始化與工程工作區建置 | Done + extended | `docs/10-wbs.md` WBS-00.01 到 WBS-00.19 |
 | WBS-01 | 產品需求、規格文件與資訊架構 | Partial | PRD、roles、core flows done；feature specs / sitemap planned |
 | WBS-02 | 資料庫設計與建置任務 | Partial | `docs/03-data-model.md` exists；migration / DB-backed implementation planned |
 | WBS-03 | 彩券歷史資料蒐集、匯入與處理任務 | Partial | fixture-backed importer and tests exist；official import pipeline planned |
@@ -58,7 +58,7 @@ Epic overlay 另存於 `docs/wbs-epics.md`。WBS 保存完整工作分解；Epic
 
 Repo extension:
 
-- WBS-00.06 到 WBS-00.18 已補充 Agent Foundation、Core Skills、Frontend Design、Content Creation、Global / Project Skills、four-layer routing、repo-local skills、AGENTS mandatory workflow、AI Agent development workflow、productivity stack、skill registry、安全 checklist、Master WBS backlog、WBS Epic overlay 與第一批 Agent implementation checklist。
+- WBS-00.06 到 WBS-00.19 已補充 Agent Foundation、Core Skills、Frontend Design、Content Creation、Global / Project Skills、four-layer routing、repo-local skills、AGENTS mandatory workflow、AI Agent development workflow、productivity stack、skill registry、安全 checklist、Master WBS backlog、WBS Epic overlay、第一批 Agent implementation checklist 與 Notion v1.0 development plan snapshot。
 
 ## 5. WBS-01：產品需求、規格文件與資訊架構
 
@@ -268,4 +268,5 @@ Given the current repo state, the next narrow implementation slices should be se
 
 - Notion source：Taiwan Jackpot Genius WBS，`https://app.notion.com/p/37dbaa9ca5ec8043bb8ed002d63feedd`
 - Notion source：建議新增到 WBS 的 Epics，`https://app.notion.com/p/37dbaa9ca5ec80128160fb311d1b7974`
+- Notion source：Taiwan Jackpot Genius 開發計畫 v1.0，`https://app.notion.com/p/37dbaa9ca5ec80999164d12599604724`
 - Fetched through Notion connector on 2026-06-13 Asia/Taipei.

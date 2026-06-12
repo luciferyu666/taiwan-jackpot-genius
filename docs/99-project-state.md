@@ -7,6 +7,7 @@ Last updated: 2026-06-13
 - Workspace path: `F:\Codex Projects\taiwan-jackpot-genius`
 - Git repository initialized.
 - Source plan copied to `docs/source/plan-v1.0.pdf`.
+- Notion v1.0 development plan snapshot documented in `docs/development-plan-v1.0.md`.
 - Planning documents created from the v1.0 PDF.
 - Codex workflow documented in `AGENTS.md` and `docs/codex-workflow.md`.
 - AGENTS.md mandatory workflow rules strengthened from the Notion AGENTS.md core-rules source.
@@ -33,6 +34,7 @@ Last updated: 2026-06-13
 - Basic GitHub Actions CI created at `.github/workflows/ci.yml`.
 - Python baseline is `3.12.10`.
 - Product requirements document created at `docs/prd.md`.
+- Development plan v1.0 source snapshot created at `docs/development-plan-v1.0.md`.
 - User roles and permission boundaries documented at `docs/user-roles.md`.
 - Core user flows documented at `docs/core-user-flows.md`.
 - `apps/api` FastAPI vertical slice has been scaffolded and tested.
@@ -64,6 +66,7 @@ Last updated: 2026-06-13
 - Content creation baseline: Cover Image, Information Graphic, Xiao Image, Markdown2HTML, publication-grade translation, and publishing package workflows are adopted as project protocols for content-to-publishing work.
 - Agent governance epics baseline: EPIC-019 and EPIC-020 are done; EPIC-021 is partial pending explicit allowlist/denylist, version lock enforcement, dedicated secrets scan, and structured operation log.
 - Agent first batch baseline: AGENT-001 through AGENT-009, SECURITY-001, DOCS-001, and TEST-001 are tracked as done in `docs/agent-first-batch-tasks.md`.
+- Development plan baseline: Notion v1.0 plan is captured as a source snapshot; canonical implementation details remain in PRD, WBS, roadmap, architecture, data model, API contract, and compliance docs.
 
 ## Completed Implementation Step
 
@@ -77,7 +80,7 @@ FastAPI game-rule vertical slice:
 
 Latest completed planning step:
 
-- WBS-00.18 Agent first batch implementation tasks are documented in `docs/agent-first-batch-tasks.md`.
+- WBS-00.19 Notion v1.0 development plan snapshot is documented in `docs/development-plan-v1.0.md`.
 
 Latest completed implementation step:
 

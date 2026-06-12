@@ -46,6 +46,12 @@ Primary product requirement document:
 docs/prd.md
 ```
 
+Development plan v1.0 source snapshot:
+
+```text
+docs/development-plan-v1.0.md
+```
+
 User roles and permission boundaries:
 
 ```text
@@ -320,7 +326,7 @@ One Python dependency scan exception is documented in `docs/security/dependency-
 
 ## Current Status
 
-This repository currently contains the project workspace foundation, planning documents extracted from the local `Taiwan Jackpot Genius 開發計畫 v1.0.pdf` plan, the first FastAPI vertical slice for game rules and selection validation, fixture-backed draw history and statistics endpoints, and a deterministic rule-based recommendation endpoint.
+This repository currently contains the project workspace foundation, planning documents extracted from the local `Taiwan Jackpot Genius 開發計畫 v1.0.pdf` plan, the Notion v1.0 development plan snapshot, the first FastAPI vertical slice for game rules and selection validation, fixture-backed draw history and statistics endpoints, and a deterministic rule-based recommendation endpoint.
 
 Run the API tests:
 
