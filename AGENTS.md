@@ -41,6 +41,40 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - Project Skills may add Taiwan Jackpot Genius context, but must not override Global Skills security, testing, versioning, review, or registry rules.
 - Do not add executable scripts to repo-local Skills unless the source, purpose, safety review, and validation plan are documented first.
 
+## Mandatory Workflow
+
+Before implementation:
+
+- Clarify the requirement and identify affected modules.
+- Check relevant `.agents/skills` and project documents before editing.
+- For backend, data, rules, recommendation, and result-checking behavior, write or update tests first when practical.
+- Never change public API response shape without updating API docs, shared TypeScript contracts, and tests.
+
+For coding tasks:
+
+- Prefer TDD and keep the first implementation as small as possible.
+- Run lint, type check, tests, migration check, and security/dependency scans through the project check script.
+- Do not claim completion without concrete verification evidence.
+
+For lottery-related logic:
+
+- Use `tjg-lottery-domain`.
+- Validate number ranges and game-specific rules.
+- Compare recommendation strategies against a uniform random baseline during backtesting.
+- Avoid wording that implies guaranteed winning, prediction certainty, or investment return.
+
+For AI recommendation:
+
+- Always include the required disclaimer concept in recommendation-facing flows.
+- Always preserve `model_version` / `modelVersion` in persisted and API recommendation records.
+- Never use future draw data in model training, scoring, or evaluation.
+
+For security-sensitive work:
+
+- Use `tjg-security-privacy-review` when touching auth, member data, admin flows, exports, notifications, external skills, external APIs, or deployment scripts.
+- Never log passwords, tokens, full email addresses, private keys, or sensitive personal identifiers.
+- Do not install or run third-party skill scripts without explicit source, license, purpose, safety, and execution-scope review.
+
 ## Core Engineering Skills
 
 - Treat `docs/core-skills-foundation.md` as the operating protocol for TDD, quality audit, multi-expert review, requirement discovery, prioritization, and architecture governance.
@@ -135,6 +169,13 @@ The required flow is:
 5. Security scan.
 
 If a check cannot run because the relevant subsystem does not exist yet, the command or final report must state the reason explicitly.
+
+Additional completion requirements:
+
+- Backend tests must pass when backend behavior changes.
+- Frontend type check must pass when frontend or shared TypeScript behavior changes.
+- Data import changes must include fixture tests.
+- Security-sensitive changes must include review notes or residual-risk notes.
 
 ## First Implementation Bias
 

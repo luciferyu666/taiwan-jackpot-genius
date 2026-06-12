@@ -518,6 +518,47 @@ https://app.notion.com/p/359baa9ca5ec80b49188e2d9ee9488ca
 Repo-local Project Skills 已建立在 .agents/skills；技能目前只有文字 protocol，後續若要加入 scripts、references 或 assets，需先通過來源、安全、測試與 evaluation review。
 ```
 
+### WBS-00.14 強化 AGENTS.md 核心規則
+
+Status: Done
+
+已完成項目：
+
+- 從 Notion「建議加入 AGENTS.md 的核心規則」補強 `AGENTS.md`。
+- 新增 Mandatory Workflow：
+  - 實作前需釐清需求。
+  - 實作前需識別受影響模組。
+  - 實作前需檢查相關 `.agents/skills`。
+  - backend、data、rules、recommendation、result-checking 行為優先寫或更新測試。
+  - 不得變更 public API response shape 而未同步 API docs、shared TypeScript contracts 與 tests。
+- 補強 coding task 規則：
+  - 優先 TDD。
+  - 完成前需跑 lint、type check、tests、migration check、security/dependency scans。
+  - 不得在沒有驗證證據時宣稱完成。
+- 補強 lottery / AI recommendation 規則：
+  - lottery logic 使用 `tjg-lottery-domain`。
+  - recommendation-facing flows 需保留 disclaimer。
+  - recommendation records 需保留 `model_version` / `modelVersion`。
+  - backtesting 需包含 random baseline。
+  - 不得使用未來開獎資料訓練或評估模型。
+- 補強 security-sensitive task 規則：
+  - auth、member data、admin、exports、notifications、external skills、external APIs、deployment scripts 使用 `tjg-security-privacy-review`。
+  - 不得記錄 passwords、tokens、full email addresses、private keys 或敏感個資。
+  - 不得安裝或執行未經審查的第三方 skill scripts。
+- 同步更新 `docs/codex-workflow.md` 與 `docs/99-project-state.md`。
+
+來源：
+
+```text
+https://app.notion.com/p/37dbaa9ca5ec804595e9ec4b7229a8f3
+```
+
+驗證方式：
+
+```text
+AGENTS.md 已補強為核心操作規則入口；後續任務需先釐清需求、檢查相關 skills、同步 API contract、保留推薦與安全邊界，且完成前提供實際驗證證據。
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD

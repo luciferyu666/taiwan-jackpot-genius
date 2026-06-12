@@ -9,6 +9,7 @@ Last updated: 2026-06-13
 - Source plan copied to `docs/source/plan-v1.0.pdf`.
 - Planning documents created from the v1.0 PDF.
 - Codex workflow documented in `AGENTS.md` and `docs/codex-workflow.md`.
+- AGENTS.md mandatory workflow rules strengthened from the Notion AGENTS.md core-rules source.
 - Codex AI Agent Global Skills Profile documented in `docs/global-skills-profile.md`.
 - Codex AI Agent Project Skills Profile documented in `docs/project-skills-profile.md`.
 - Codex AI Agent Four-Layer Skills Architecture documented in `docs/agent-four-layer-skills.md`.
@@ -47,6 +48,7 @@ Last updated: 2026-06-13
 - Project skills baseline: Frontend Design, UIUX Pro Max, brand design rules, Design System, compliance copy, tech-stack conventions, API contract sync, and lottery domain workflows are configured as Taiwan Jackpot Genius project protocols.
 - Four-layer skills baseline: original capability expansion, engineering delivery, frontend design, and content creation are configured as Agent capability routing layers.
 - Repo-local skills baseline: 9 active project skills are checked into `.agents/skills` without executable scripts.
+- AGENTS.md mandatory workflow baseline: requirement clarification, affected-module identification, relevant skill checks, TDD preference, API contract sync, lottery/recommendation safeguards, security review triggers, and verification evidence are required.
 - Agent foundation baseline: Skill Creator and Find Skills are adopted as governed foundation capabilities for skill creation, discovery, management, evaluation, and knowledge-base growth.
 - Core skills baseline: Superpowers, Jstack, and Frontend Expert M are adopted as project engineering protocols for TDD, QA, multi-expert review, requirement discovery, prioritization, architecture governance, and continuous improvement.
 - Frontend design baseline: Anthropic Frontend Design reference and UIUX Pro Max are adopted as project protocols for visual direction, design system growth, usability, accessibility, anti-pattern detection, and design QA.
@@ -64,7 +66,7 @@ FastAPI game-rule vertical slice:
 
 Latest completed planning step:
 
-- WBS-00.13 Codex AI Agent repo-local Project Skills are created under `.agents/skills`.
+- WBS-00.14 AGENTS.md core mandatory workflow rules are integrated.
 
 Latest completed implementation step:
 

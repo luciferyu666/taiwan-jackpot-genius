@@ -9,6 +9,7 @@ This document defines how Codex should work inside the Taiwan Jackpot Genius rep
 - Keep changes scoped to the requested WBS item or bug.
 - Prefer existing project structure and naming.
 - Update docs when behavior, workflow, architecture, commands, or WBS status changes.
+- Clarify requirements and identify affected modules before implementation.
 - Use `docs/agent-four-layer-skills.md` to select the relevant capability layer before loading detailed skill context.
 - Apply `docs/global-skills-profile.md` as the concise always-on Global Skills profile.
 - Apply `docs/project-skills-profile.md` for Taiwan Jackpot Genius project-specific design, compliance, tech-stack, API contract, and domain workflows.
@@ -17,6 +18,8 @@ This document defines how Codex should work inside the Taiwan Jackpot Genius rep
 - Apply `docs/core-skills-foundation.md` for TDD, audits, multi-expert review, prioritization, and architecture governance.
 - Apply `docs/frontend-design-foundation.md` before meaningful frontend UI, visual design, design system, or UX workflow work.
 - Apply `docs/content-creation-foundation.md` before content creation, visual packaging, translation, localization, or publishing package work.
+- Never change public API response shape without updating API docs, shared TypeScript contracts, and tests.
+- Do not claim completion without concrete verification evidence.
 - Run the required check flow before completion.
 - Commit only coherent changes with a concise English commit message.
 
@@ -93,6 +96,13 @@ The script currently performs:
 5. Migration check: verifies that no migration directory exists until migration tooling is configured.
 6. Security scan: Bandit against API source.
 7. Dependency vulnerability scan: npm audit and pip-audit.
+
+Completion rules:
+
+- Backend behavior changes require passing backend tests.
+- Frontend or shared TypeScript changes require TypeScript type check.
+- Data import changes require fixture tests.
+- Security-sensitive changes require review notes or residual-risk notes.
 
 Fast repeat run:
 
