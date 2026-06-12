@@ -46,6 +46,12 @@ Primary product requirement document:
 docs/prd.md
 ```
 
+User roles and permission boundaries:
+
+```text
+docs/user-roles.md
+```
+
 ## Initial Scope
 
 MVP supports three Taiwan computer lottery games:

@@ -257,6 +257,34 @@ Status: Done
 PRD 已建立並與 docs/00-project-brief.md、docs/01-roadmap.md、docs/05-compliance-and-responsible-gaming.md 保持一致。
 ```
 
+### WBS-01.02 建立使用者角色
+
+Status: Done
+
+已完成項目：
+
+- 建立使用者角色文件：
+  - `docs/user-roles.md`
+- 定義角色：
+  - 訪客
+  - 一般會員
+  - 管理員
+  - 系統維運人員
+  - 內容／資料審核人員
+- 定義各角色：
+  - 可執行事項
+  - 不可執行事項
+  - 資料存取邊界
+  - MVP / v1.0 實作切分
+- 建立權限矩陣。
+- 更新 `docs/prd.md` 的使用者角色摘要。
+
+驗證方式：
+
+```text
+角色文件已建立，並與 PRD、合規邊界、管理後台與資料審核需求保持一致。
+```
+
 ## WBS-02: Backend API Vertical Slice
 
 ### WBS-02.01 建立 FastAPI 遊戲規則 Vertical Slice
