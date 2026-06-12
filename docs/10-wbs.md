@@ -29,7 +29,38 @@ Status: Done
 - Initial commit 已建立：`ca6f2cd chore: initialize project workspace`。
 - 尚未安裝前端或 ML 依賴；後端依賴已在 `apps/api/pyproject.toml` 定義。
 
-### WBS-00.02 建立 FastAPI 遊戲規則 Vertical Slice
+### WBS-00.02 建立 AI Codex 開發協作規範
+
+Status: Done
+
+已完成項目：
+
+- 建立並補強 `AGENTS.md`。
+- 建立 `docs/codex-workflow.md`。
+- 定義 Codex 任務模板：
+  - feature task
+  - bugfix task
+  - refactor task
+  - security review task
+  - test generation task
+- 設定 Codex 可使用的本機指令清單。
+- 建立每次 Codex 變更後必須執行的檢查流程：
+  - lint
+  - type check
+  - unit test
+  - migration check
+  - security scan
+- 建立 `scripts/codex-check.ps1` 作為本機檢查入口。
+
+驗證指令：
+
+```powershell
+.\scripts\codex-check.ps1
+```
+
+## WBS-01: Backend API Vertical Slice
+
+### WBS-01.01 建立 FastAPI 遊戲規則 Vertical Slice
 
 Status: Done
 

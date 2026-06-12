@@ -5,6 +5,7 @@ from fastapi import FastAPI, HTTPException, status
 from tjg_api.domain.game_rules import (
     GameRule,
     GameRuleValidationError,
+    NumberPool,
     ValidatedNumbers,
     get_game_rule,
     list_game_rules,
@@ -37,7 +38,7 @@ def create_app() -> FastAPI:
         try:
             return _game_rule_to_schema(get_game_rule(code))
         except GameRuleValidationError as exc:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc))
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
 
     @app.post(
         "/api/games/{code}/validate-selection",
@@ -55,19 +56,22 @@ def create_app() -> FastAPI:
             )
             return _validated_numbers_to_schema(validated)
         except GameRuleValidationError as exc:
-            raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc))
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail=str(exc),
+            ) from exc
 
     return app
 
 
-def _number_pool_to_schema(pool) -> NumberPoolSchema:
+def _number_pool_to_schema(pool: NumberPool) -> NumberPoolSchema:
     return NumberPoolSchema(
-        number_type=pool.number_type,
+        numberType=pool.number_type,
         name=pool.name,
-        min_value=pool.min_value,
-        max_value=pool.max_value,
-        pick_count=pool.pick_count,
-        is_player_selected=pool.is_player_selected,
+        minValue=pool.min_value,
+        maxValue=pool.max_value,
+        pickCount=pool.pick_count,
+        isPlayerSelected=pool.is_player_selected,
     )
 
 
@@ -75,13 +79,13 @@ def _game_rule_to_schema(game: GameRule) -> GameRuleSchema:
     return GameRuleSchema(
         code=game.code,
         name=game.name,
-        main_pool=_number_pool_to_schema(game.main_pool),
-        special_pool=(
+        mainPool=_number_pool_to_schema(game.main_pool),
+        specialPool=(
             _number_pool_to_schema(game.special_pool) if game.special_pool else None
         ),
-        jackpot_combinations=game.jackpot_combinations,
-        ticket_price=game.ticket_price,
-        player_selected_number_types=list(game.player_selected_number_types),
+        jackpotCombinations=game.jackpot_combinations,
+        ticketPrice=game.ticket_price,
+        playerSelectedNumberTypes=list(game.player_selected_number_types),
     )
 
 
@@ -90,9 +94,9 @@ def _validated_numbers_to_schema(
 ) -> SelectionValidationResponse:
     return SelectionValidationResponse(
         valid=True,
-        game_code=validated.game_code,
-        main_numbers=list(validated.main_numbers),
-        special_numbers=(
+        gameCode=validated.game_code,
+        mainNumbers=list(validated.main_numbers),
+        specialNumbers=(
             list(validated.special_numbers)
             if validated.special_numbers is not None
             else None
@@ -101,4 +105,3 @@ def _validated_numbers_to_schema(
 
 
 app = create_app()
-

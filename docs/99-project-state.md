@@ -8,6 +8,8 @@ Last updated: 2026-06-12
 - Git repository initialized.
 - Source plan copied to `docs/source/plan-v1.0.pdf`.
 - Planning documents created from the v1.0 PDF.
+- Codex workflow documented in `AGENTS.md` and `docs/codex-workflow.md`.
+- Project check script created at `scripts/codex-check.ps1`.
 - `apps/api` FastAPI vertical slice has been scaffolded and tested.
 - No `apps/web`, database, Docker, or ML runtime has been scaffolded yet.
 - No dependencies have been installed yet.

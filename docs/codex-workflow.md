@@ -1,0 +1,184 @@
+# Codex Workflow
+
+This document defines how Codex should work inside the Taiwan Jackpot Genius repository.
+
+## Default Operating Rules
+
+- Start every task by checking `git status --short --branch`.
+- Read the smallest relevant set of files before editing.
+- Keep changes scoped to the requested WBS item or bug.
+- Prefer existing project structure and naming.
+- Update docs when behavior, workflow, architecture, commands, or WBS status changes.
+- Run the required check flow before completion.
+- Commit only coherent changes with a concise English commit message.
+
+## Required Check Flow
+
+Run from the repository root:
+
+```powershell
+.\scripts\codex-check.ps1
+```
+
+The script currently performs:
+
+1. Install API dev dependencies unless `-SkipInstall` is provided.
+2. Lint: Ruff.
+3. Type check: mypy.
+4. Unit test: pytest.
+5. Migration check: verifies that no migration directory exists until migration tooling is configured.
+6. Security scan: Bandit against API source.
+
+Fast repeat run:
+
+```powershell
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+## Local Command Allowlist
+
+Codex may use these commands for ordinary development:
+
+```powershell
+git status --short --branch
+git diff --stat
+git diff
+git log --oneline --decorate --max-count=5
+.\scripts\codex-check.ps1
+.\scripts\codex-check.ps1 -SkipInstall
+.\.venv\Scripts\python -m pytest apps/api
+.\.venv\Scripts\python -m ruff check apps/api/src apps/api/tests
+.\.venv\Scripts\python -m mypy apps/api/src
+.\.venv\Scripts\python -m bandit -q -r apps/api/src
+.\.venv\Scripts\python -m uvicorn tjg_api.main:app --reload --app-dir apps/api/src
+```
+
+Commands that delete, reset, rewrite history, drop databases, or remove generated state must be treated as destructive and require explicit user instruction.
+
+## Task Templates
+
+### Feature Task
+
+Use this template for new user-visible or API behavior.
+
+```text
+Task type: feature
+WBS id:
+Goal:
+User-visible behavior:
+Files likely affected:
+Data model or migration impact:
+API contract impact:
+Tests required:
+Required checks:
+Rollback notes:
+```
+
+Feature completion criteria:
+
+- Behavior is implemented end to end for the agreed slice.
+- API or UI contract is documented when changed.
+- Unit tests cover success and failure paths.
+- Required checks pass.
+
+### Bugfix Task
+
+Use this template for incorrect behavior.
+
+```text
+Task type: bugfix
+WBS id:
+Observed behavior:
+Expected behavior:
+Reproduction steps:
+Root cause:
+Fix approach:
+Regression tests:
+Required checks:
+```
+
+Bugfix completion criteria:
+
+- Root cause is identified before changing code.
+- Regression test fails before the fix when practical.
+- Fix is scoped to the defect.
+- Required checks pass.
+
+### Refactor Task
+
+Use this template for structure changes that should preserve behavior.
+
+```text
+Task type: refactor
+WBS id:
+Current problem:
+Preserved behavior:
+Refactor boundary:
+Files likely affected:
+Tests proving behavior is unchanged:
+Required checks:
+```
+
+Refactor completion criteria:
+
+- No product or API behavior changes unless explicitly stated.
+- Existing tests pass.
+- New tests are added when the refactor exposes previously untested behavior.
+- Required checks pass.
+
+### Security Review Task
+
+Use this template for security-focused review or hardening.
+
+```text
+Task type: security review
+WBS id:
+Scope:
+Assets or data involved:
+Threats considered:
+Findings:
+Fixes or recommendations:
+Tests or scans:
+Residual risk:
+```
+
+Security review completion criteria:
+
+- Findings are ordered by severity.
+- Sensitive data handling is checked.
+- Bandit or a relevant static scan is run when code is involved.
+- Remaining risk is documented.
+
+### Test Generation Task
+
+Use this template when adding tests for existing behavior.
+
+```text
+Task type: test generation
+WBS id:
+Behavior under test:
+Existing coverage:
+New test cases:
+Fixtures or mocks:
+Known exclusions:
+Required checks:
+```
+
+Test generation completion criteria:
+
+- Tests assert behavior, not implementation details.
+- Edge cases and failure paths are included when relevant.
+- Required checks pass.
+
+## Commit Guidance
+
+Use short English commit messages:
+
+- `feat(api): add draw fixture endpoint`
+- `fix(api): reject duplicate draw numbers`
+- `test(api): cover super lotto validation`
+- `docs: add codex workflow`
+- `chore: update project checks`
+
+Avoid mixing unrelated docs, tooling, frontend, backend, and ML changes in one commit unless the WBS item requires it.
+

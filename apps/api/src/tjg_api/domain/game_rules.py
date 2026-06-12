@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from math import comb
-from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Iterable, Sequence
 
 
 class GameRuleValidationError(ValueError):
@@ -19,7 +19,7 @@ class NumberPool:
     is_player_selected: bool
     allow_overlap_with_main: bool = True
 
-    def validate_numbers(self, numbers: Sequence[int]) -> Tuple[int, ...]:
+    def validate_numbers(self, numbers: Sequence[int]) -> tuple[int, ...]:
         values = tuple(numbers)
 
         if len(values) != self.pick_count:
@@ -45,8 +45,8 @@ class NumberPool:
 @dataclass(frozen=True)
 class ValidatedNumbers:
     game_code: str
-    main_numbers: Tuple[int, ...]
-    special_numbers: Optional[Tuple[int, ...]]
+    main_numbers: tuple[int, ...]
+    special_numbers: tuple[int, ...] | None
 
 
 @dataclass(frozen=True)
@@ -55,11 +55,11 @@ class GameRule:
     name: str
     main_pool: NumberPool
     jackpot_combinations: int
-    special_pool: Optional[NumberPool] = None
-    ticket_price: Optional[int] = None
+    special_pool: NumberPool | None = None
+    ticket_price: int | None = None
 
     @property
-    def player_selected_number_types(self) -> Tuple[str, ...]:
+    def player_selected_number_types(self) -> tuple[str, ...]:
         number_types = ["main"]
         if self.special_pool and self.special_pool.is_player_selected:
             number_types.append(self.special_pool.number_type)
@@ -68,7 +68,7 @@ class GameRule:
     def validate_player_selection(
         self,
         main_numbers: Sequence[int],
-        special_numbers: Optional[Sequence[int]] = None,
+        special_numbers: Sequence[int] | None = None,
     ) -> ValidatedNumbers:
         main_values = self.main_pool.validate_numbers(main_numbers)
 
@@ -91,7 +91,7 @@ class GameRule:
     def validate_draw_result(
         self,
         main_numbers: Sequence[int],
-        special_numbers: Optional[Sequence[int]] = None,
+        special_numbers: Sequence[int] | None = None,
     ) -> ValidatedNumbers:
         main_values = self.main_pool.validate_numbers(main_numbers)
 
@@ -123,7 +123,7 @@ class GameRule:
             )
 
 
-GAME_RULES: Dict[str, GameRule] = {
+GAME_RULES: dict[str, GameRule] = {
     "lotto649": GameRule(
         code="lotto649",
         name="大樂透",
@@ -186,7 +186,7 @@ GAME_RULES: Dict[str, GameRule] = {
 }
 
 
-def list_game_rules() -> List[GameRule]:
+def list_game_rules() -> list[GameRule]:
     return [GAME_RULES[code] for code in sorted(GAME_RULES)]
 
 
@@ -201,4 +201,3 @@ def assert_unique_game_codes(game_rules: Iterable[GameRule]) -> None:
     codes = [game.code for game in game_rules]
     if len(codes) != len(set(codes)):
         raise GameRuleValidationError("Game rule codes must be unique.")
-

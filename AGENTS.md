@@ -34,6 +34,55 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - Add tests around data import validation, number range validation, duplicate prevention, scoring behavior, and result checking.
 - Avoid logging passwords, tokens, full emails, or sensitive identifiers.
 
+## Code Style
+
+- Python code in `apps/api` must pass Ruff and mypy using `apps/api/pyproject.toml`.
+- Keep domain logic independent from FastAPI request handlers when practical.
+- Keep API schemas explicit and typed; do not return raw internal objects from route handlers.
+- Prefer deterministic pure functions for validation, scoring, and result checking.
+- Keep tests close to the code they validate when the scope is service-local.
+
+## Prohibited Changes
+
+- Do not commit `.venv`, `node_modules`, caches, generated build output, local database files, or `*.egg-info`.
+- Do not add lottery prediction copy that implies certainty, guaranteed winnings, investment returns, or insider knowledge.
+- Do not place secrets, API keys, passwords, tokens, or personal data in source control.
+- Do not introduce scraping or automated data download behavior without documenting source terms and failure handling.
+- Do not bypass tests or mark broken tests as skipped unless the reason is documented in the same change.
+- Do not rewrite unrelated files or rename established folders unless the WBS item explicitly requires it.
+
+## Local Commands Codex May Use
+
+- `git status --short --branch`
+- `git diff --stat`
+- `git diff`
+- `git log --oneline --decorate --max-count=5`
+- `.\scripts\codex-check.ps1`
+- `.\scripts\codex-check.ps1 -SkipInstall`
+- `.\.venv\Scripts\python -m pytest apps/api`
+- `.\.venv\Scripts\python -m ruff check apps/api/src apps/api/tests`
+- `.\.venv\Scripts\python -m mypy apps/api/src`
+- `.\.venv\Scripts\python -m bandit -q -r apps/api/src`
+- `.\.venv\Scripts\python -m uvicorn tjg_api.main:app --reload --app-dir apps/api/src`
+
+## Required Checks After Codex Changes
+
+Run this before reporting completion for code changes:
+
+```powershell
+.\scripts\codex-check.ps1
+```
+
+The required flow is:
+
+1. Lint.
+2. Type check.
+3. Unit test.
+4. Migration check.
+5. Security scan.
+
+If a check cannot run because the relevant subsystem does not exist yet, the command or final report must state the reason explicitly.
+
 ## First Implementation Bias
 
 Start with a small vertical slice before broad scaffolding:
