@@ -59,6 +59,11 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - `git log --oneline --decorate --max-count=5`
 - `.\scripts\codex-check.ps1`
 - `.\scripts\codex-check.ps1 -SkipInstall`
+- `.\scripts\dev-infra.ps1`
+- `.\scripts\dev-infra.ps1 -CreateEnv`
+- `.\scripts\stop-infra.ps1`
+- `.\scripts\dev-api.ps1`
+- `.\scripts\dev-web.ps1`
 - `.\.venv\Scripts\python -m pytest apps/api`
 - `.\.venv\Scripts\python -m ruff check apps/api/src apps/api/tests`
 - `.\.venv\Scripts\python -m mypy apps/api/src`

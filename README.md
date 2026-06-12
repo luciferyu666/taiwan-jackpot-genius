@@ -49,6 +49,109 @@ Game rules must live in backend configuration and database seed data, not hard-c
 - ML/Data: pandas, NumPy, scikit-learn, LightGBM, MLflow, Great Expectations.
 - DevOps: Docker Compose, GitHub Actions, Sentry, managed PostgreSQL, Cloudflare.
 
+## Development Environment
+
+Required local tool versions:
+
+| Tool | Version |
+| --- | --- |
+| Node.js | `22.22.3` |
+| npm | `10.9.8` |
+| Python | `3.8.10` |
+| Docker Compose | `v2` |
+
+Version files are provided:
+
+- `.nvmrc`
+- `.node-version`
+- `.python-version`
+
+## Local Setup
+
+From the repository root:
+
+```powershell
+Copy-Item .env.example .env
+python -m venv .venv
+.\.venv\Scripts\python -m pip install --upgrade pip
+.\.venv\Scripts\python -m pip install -e "apps/api[dev]"
+```
+
+Start PostgreSQL and Redis:
+
+```powershell
+.\scripts\dev-infra.ps1
+```
+
+This starts:
+
+| Service | Local URL |
+| --- | --- |
+| PostgreSQL | `localhost:15432` |
+| Redis | `localhost:16379` |
+
+The host ports intentionally avoid the common `5432` and `6379` defaults so this project can run beside other local services. Container-internal ports remain `5432` and `6379`.
+
+Stop infrastructure:
+
+```powershell
+.\scripts\stop-infra.ps1
+```
+
+Remove local database and Redis volumes as well:
+
+```powershell
+.\scripts\stop-infra.ps1 -RemoveVolumes
+```
+
+## Run Locally
+
+Start the backend API:
+
+```powershell
+.\scripts\dev-api.ps1
+```
+
+Backend default URL:
+
+```text
+http://127.0.0.1:18080
+```
+
+Health check:
+
+```text
+GET http://127.0.0.1:18080/health
+```
+
+Start the frontend:
+
+```powershell
+.\scripts\dev-web.ps1
+```
+
+Note: `apps/web` has not been scaffolded yet. The frontend script is prepared and will run the web app after the Next.js project is created.
+
+Default frontend URL after `apps/web` is scaffolded:
+
+```text
+http://127.0.0.1:13000
+```
+
+## Project Checks
+
+Run the Codex-required check flow:
+
+```powershell
+.\scripts\codex-check.ps1
+```
+
+Fast repeat run after dependencies are installed:
+
+```powershell
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
 ## Current Status
 
 This repository currently contains the project workspace foundation, planning documents extracted from the local `Taiwan Jackpot Genius 開發計畫 v1.0.pdf` plan, and the first FastAPI vertical slice for game rules and selection validation.

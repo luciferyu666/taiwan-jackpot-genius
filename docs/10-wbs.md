@@ -58,6 +58,58 @@ Status: Done
 .\scripts\codex-check.ps1
 ```
 
+### WBS-00.03 設定開發環境
+
+Status: Done
+
+已完成項目：
+
+- 建立 Node.js 版本規範：
+  - `.nvmrc`
+  - `.node-version`
+- 建立 Python 版本規範：
+  - `.python-version`
+- 更新 `.env.example`。
+- 建立 Docker Compose 開發環境：`compose.yaml`。
+- 建立本機 PostgreSQL service：
+  - container：`tjg-postgres`
+  - host port：`15432`
+  - container port：`5432`
+  - database：`taiwan_jackpot_genius`
+- 建立本機 Redis service：
+  - container：`tjg-redis`
+  - host port：`16379`
+  - container port：`6379`
+- 建立啟動腳本：
+  - `scripts/dev-infra.ps1`
+  - `scripts/stop-infra.ps1`
+  - `scripts/dev-api.ps1`
+  - `scripts/dev-web.ps1`
+- 設定專案專用本機 ports，避免和既有服務衝突：
+  - Web：`13000`
+  - API：`18080`
+  - PostgreSQL：`15432`
+  - Redis：`16379`
+- 更新 `README.md` 專案啟動說明。
+
+驗證指令：
+
+```powershell
+docker compose -f compose.yaml config
+.\scripts\dev-infra.ps1
+.\scripts\codex-check.ps1
+```
+
+目前結果：
+
+```text
+Docker Compose config: passed
+PostgreSQL: healthy, pg_isready accepting connections
+Redis: healthy, redis-cli ping returned PONG
+API startup script: /health returned ok
+Codex check: lint, type check, unit test, migration check, security scan passed
+```
+
 ## WBS-01: Backend API Vertical Slice
 
 ### WBS-01.01 建立 FastAPI 遊戲規則 Vertical Slice
