@@ -21,6 +21,7 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - Backend API lives under `apps/api`.
 - Shared schemas/constants live under `packages/shared`.
 - Shared engineering/tool configuration lives under `packages/config`.
+- MVP architecture is a monorepo. Do not split frontend/backend into separate repos unless a later WBS item explicitly changes this decision.
 - ML, feature engineering, strategy scoring, and backtesting live under `ml`.
 - Operational scripts live under `scripts`.
 - Local raw and processed data files are not committed; keep only reproducible import scripts and small fixtures.
@@ -64,6 +65,9 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - `.\scripts\stop-infra.ps1`
 - `.\scripts\dev-api.ps1`
 - `.\scripts\dev-web.ps1`
+- `npm install`
+- `npm run typecheck`
+- `npm run typecheck:shared`
 - `.\.venv\Scripts\python -m pytest apps/api`
 - `.\.venv\Scripts\python -m ruff check apps/api/src apps/api/tests`
 - `.\.venv\Scripts\python -m mypy apps/api/src`

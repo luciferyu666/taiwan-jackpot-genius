@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import json
+import os
 from dataclasses import dataclass
-from math import comb
-from typing import Iterable, Sequence
+from pathlib import Path
+from typing import Any, Iterable, Mapping, Sequence, cast
 
 
 class GameRuleValidationError(ValueError):
@@ -123,67 +125,7 @@ class GameRule:
             )
 
 
-GAME_RULES: dict[str, GameRule] = {
-    "lotto649": GameRule(
-        code="lotto649",
-        name="大樂透",
-        main_pool=NumberPool(
-            number_type="main",
-            name="主號",
-            min_value=1,
-            max_value=49,
-            pick_count=6,
-            is_player_selected=True,
-        ),
-        special_pool=NumberPool(
-            number_type="special",
-            name="特別號",
-            min_value=1,
-            max_value=49,
-            pick_count=1,
-            is_player_selected=False,
-            allow_overlap_with_main=False,
-        ),
-        jackpot_combinations=comb(49, 6),
-        ticket_price=50,
-    ),
-    "super-lotto638": GameRule(
-        code="super-lotto638",
-        name="威力彩",
-        main_pool=NumberPool(
-            number_type="main",
-            name="第一區",
-            min_value=1,
-            max_value=38,
-            pick_count=6,
-            is_player_selected=True,
-        ),
-        special_pool=NumberPool(
-            number_type="second_area",
-            name="第二區",
-            min_value=1,
-            max_value=8,
-            pick_count=1,
-            is_player_selected=True,
-        ),
-        jackpot_combinations=comb(38, 6) * 8,
-        ticket_price=100,
-    ),
-    "daily-cash": GameRule(
-        code="daily-cash",
-        name="今彩 539",
-        main_pool=NumberPool(
-            number_type="main",
-            name="主號",
-            min_value=1,
-            max_value=39,
-            pick_count=5,
-            is_player_selected=True,
-        ),
-        jackpot_combinations=comb(39, 5),
-        ticket_price=50,
-    ),
-}
+GAME_RULES: dict[str, GameRule] = {}
 
 
 def list_game_rules() -> list[GameRule]:
@@ -201,3 +143,65 @@ def assert_unique_game_codes(game_rules: Iterable[GameRule]) -> None:
     codes = [game.code for game in game_rules]
     if len(codes) != len(set(codes)):
         raise GameRuleValidationError("Game rule codes must be unique.")
+
+
+def _shared_game_config_path() -> Path:
+    env_path = os.environ.get("TJG_GAME_CONFIG_PATH")
+    if env_path:
+        return Path(env_path)
+
+    current_file = Path(__file__).resolve()
+    for parent in current_file.parents:
+        candidate = parent / "packages" / "shared" / "config" / "lottery-games.json"
+        if candidate.exists():
+            return candidate
+
+    raise GameRuleValidationError("Shared lottery game config file was not found.")
+
+
+def _load_game_rules() -> dict[str, GameRule]:
+    config_path = _shared_game_config_path()
+    with config_path.open("r", encoding="utf-8") as file:
+        raw_data = json.load(file)
+
+    if not isinstance(raw_data, list):
+        raise GameRuleValidationError("Shared lottery game config must be a list.")
+
+    game_rules = [
+        _game_rule_from_config(cast(Mapping[str, Any], item)) for item in raw_data
+    ]
+    assert_unique_game_codes(game_rules)
+    return {game.code: game for game in game_rules}
+
+
+def _game_rule_from_config(data: Mapping[str, Any]) -> GameRule:
+    special_pool_data = data.get("specialPool")
+    special_pool = (
+        _number_pool_from_config(cast(Mapping[str, Any], special_pool_data))
+        if special_pool_data is not None
+        else None
+    )
+
+    return GameRule(
+        code=str(data["code"]),
+        name=str(data["name"]),
+        main_pool=_number_pool_from_config(cast(Mapping[str, Any], data["mainPool"])),
+        special_pool=special_pool,
+        jackpot_combinations=int(data["jackpotCombinations"]),
+        ticket_price=int(data["ticketPrice"]),
+    )
+
+
+def _number_pool_from_config(data: Mapping[str, Any]) -> NumberPool:
+    return NumberPool(
+        number_type=str(data["numberType"]),
+        name=str(data["name"]),
+        min_value=int(data["minValue"]),
+        max_value=int(data["maxValue"]),
+        pick_count=int(data["pickCount"]),
+        is_player_selected=bool(data["isPlayerSelected"]),
+        allow_overlap_with_main=bool(data["allowOverlapWithMain"]),
+    )
+
+
+GAME_RULES = _load_game_rules()

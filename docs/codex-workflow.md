@@ -51,6 +51,9 @@ git log --oneline --decorate --max-count=5
 .\scripts\stop-infra.ps1
 .\scripts\dev-api.ps1
 .\scripts\dev-web.ps1
+npm install
+npm run typecheck
+npm run typecheck:shared
 .\.venv\Scripts\python -m pytest apps/api
 .\.venv\Scripts\python -m ruff check apps/api/src apps/api/tests
 .\.venv\Scripts\python -m mypy apps/api/src

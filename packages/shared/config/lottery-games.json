@@ -1,0 +1,66 @@
+[
+  {
+    "code": "daily-cash",
+    "name": "今彩 539",
+    "mainPool": {
+      "numberType": "main",
+      "name": "主號",
+      "minValue": 1,
+      "maxValue": 39,
+      "pickCount": 5,
+      "isPlayerSelected": true,
+      "allowOverlapWithMain": true
+    },
+    "specialPool": null,
+    "jackpotCombinations": 575757,
+    "ticketPrice": 50
+  },
+  {
+    "code": "lotto649",
+    "name": "大樂透",
+    "mainPool": {
+      "numberType": "main",
+      "name": "主號",
+      "minValue": 1,
+      "maxValue": 49,
+      "pickCount": 6,
+      "isPlayerSelected": true,
+      "allowOverlapWithMain": true
+    },
+    "specialPool": {
+      "numberType": "special",
+      "name": "特別號",
+      "minValue": 1,
+      "maxValue": 49,
+      "pickCount": 1,
+      "isPlayerSelected": false,
+      "allowOverlapWithMain": false
+    },
+    "jackpotCombinations": 13983816,
+    "ticketPrice": 50
+  },
+  {
+    "code": "super-lotto638",
+    "name": "威力彩",
+    "mainPool": {
+      "numberType": "main",
+      "name": "第一區",
+      "minValue": 1,
+      "maxValue": 38,
+      "pickCount": 6,
+      "isPlayerSelected": true,
+      "allowOverlapWithMain": true
+    },
+    "specialPool": {
+      "numberType": "second_area",
+      "name": "第二區",
+      "minValue": 1,
+      "maxValue": 8,
+      "pickCount": 1,
+      "isPlayerSelected": true,
+      "allowOverlapWithMain": true
+    },
+    "jackpotCombinations": 22085448,
+    "ticketPrice": 100
+  }
+]

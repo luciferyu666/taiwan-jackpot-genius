@@ -22,6 +22,24 @@ taiwan-jackpot-genius/
   docs/                    Product, architecture, compliance, and planning docs
 ```
 
+## Monorepo Decision
+
+The MVP uses a monorepo instead of separated frontend/backend repositories. This keeps the frontend, FastAPI backend, shared TypeScript contracts, shared game configuration, ML code, infrastructure, and docs in one workspace while the product surface is still changing quickly.
+
+Shared contracts live in:
+
+```text
+packages/shared
+```
+
+The shared package currently provides:
+
+- TypeScript API response and request types.
+- TypeScript lottery game types.
+- Shared lottery game config at `packages/shared/config/lottery-games.json`.
+
+The FastAPI backend also loads game rules from this shared JSON file so API behavior and future frontend rendering use the same game metadata.
+
 ## Initial Scope
 
 MVP supports three Taiwan computer lottery games:
@@ -72,6 +90,7 @@ From the repository root:
 
 ```powershell
 Copy-Item .env.example .env
+npm install
 python -m venv .venv
 .\.venv\Scripts\python -m pip install --upgrade pip
 .\.venv\Scripts\python -m pip install -e "apps/api[dev]"
@@ -150,6 +169,12 @@ Fast repeat run after dependencies are installed:
 
 ```powershell
 .\scripts\codex-check.ps1 -SkipInstall
+```
+
+Run TypeScript workspace checks only:
+
+```powershell
+npm run typecheck
 ```
 
 ## Current Status

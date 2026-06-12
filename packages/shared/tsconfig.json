@@ -1,0 +1,8 @@
+{
+  "extends": "../config/tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "tsBuildInfoFile": "../../node_modules/.cache/tsbuildinfo/shared.tsbuildinfo"
+  },
+  "include": ["src/**/*.ts", "config/**/*.json"]
+}

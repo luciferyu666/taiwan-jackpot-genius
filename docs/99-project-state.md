@@ -11,6 +11,9 @@ Last updated: 2026-06-12
 - Codex workflow documented in `AGENTS.md` and `docs/codex-workflow.md`.
 - Project check script created at `scripts/codex-check.ps1`.
 - Development environment configured with Node/Python version files, `.env.example`, Docker Compose, PostgreSQL, Redis, and local startup scripts.
+- MVP architecture decision: monorepo.
+- Shared TypeScript package created at `packages/shared`.
+- Shared lottery game configuration lives at `packages/shared/config/lottery-games.json`.
 - `apps/api` FastAPI vertical slice has been scaffolded and tested.
 - No `apps/web`, database, Docker, or ML runtime has been scaffolded yet.
 - No dependencies have been installed yet.

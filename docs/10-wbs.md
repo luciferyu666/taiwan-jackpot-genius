@@ -110,6 +110,47 @@ API startup script: /health returned ok
 Codex check: lint, type check, unit test, migration check, security scan passed
 ```
 
+### WBS-00.04 建立 Monorepo 或多服務架構
+
+Status: Done
+
+決策：
+
+- 採用 monorepo。
+- 暫不拆分 frontend/backend repositories。
+
+已完成項目：
+
+- 建立 root npm workspaces：`package.json`。
+- 建立 npm dependency lock：`package-lock.json`。
+- 建立共用 TypeScript config：`packages/config/tsconfig.base.json`。
+- 建立共用 TypeScript package：`packages/shared`。
+- 建立共用 TypeScript types：
+  - `packages/shared/src/lottery-games.ts`
+  - `packages/shared/src/index.ts`
+- 建立共用 API response schema：
+  - `packages/shared/src/api-schemas.ts`
+- 建立共用遊戲設定檔：
+  - `packages/shared/config/lottery-games.json`
+- FastAPI 遊戲規則改由共用 JSON 設定載入。
+- 建立 monorepo 架構文件：
+  - `docs/monorepo-architecture.md`
+
+驗證指令：
+
+```powershell
+npm run typecheck
+.\scripts\codex-check.ps1
+```
+
+目前結果：
+
+```text
+npm run typecheck: passed
+Codex check: lint, Python type check, TypeScript type check, unit test, migration check, security scan passed
+API smoke test: /health returned ok, /api/games returned 3 shared-config-backed games
+```
+
 ## WBS-01: Backend API Vertical Slice
 
 ### WBS-01.01 建立 FastAPI 遊戲規則 Vertical Slice

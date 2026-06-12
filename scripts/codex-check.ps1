@@ -32,6 +32,12 @@ function Invoke-Step {
 }
 
 if (-not $SkipInstall) {
+  if (Test-Path -LiteralPath "package.json") {
+    Invoke-Step "Install Node workspace dependencies" {
+      npm install
+    }
+  }
+
   Invoke-Step "Install API dev dependencies" {
     & $python -m pip install -e "apps/api[dev]"
   }
@@ -43,6 +49,12 @@ Invoke-Step "Lint" {
 
 Invoke-Step "Type check" {
   & $python -m mypy --config-file apps/api/pyproject.toml apps/api/src
+}
+
+if (Test-Path -LiteralPath "package.json") {
+  Invoke-Step "TypeScript type check" {
+    npm run typecheck
+  }
 }
 
 Invoke-Step "Unit test" {
