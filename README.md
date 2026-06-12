@@ -100,6 +100,24 @@ Codex AI Agent content creation foundation:
 docs/content-creation-foundation.md
 ```
 
+Repo-local Codex project skills:
+
+```text
+.agents/skills
+```
+
+Current repo-local skills:
+
+- `tjg-project-planner`
+- `tjg-lottery-domain`
+- `tjg-data-import-pipeline`
+- `tjg-api-tdd`
+- `tjg-ml-backtesting`
+- `tjg-frontend-design-system`
+- `tjg-security-privacy-review`
+- `tjg-release-check`
+- `tjg-content-writer`
+
 ## Initial Scope
 
 MVP supports three Taiwan computer lottery games:

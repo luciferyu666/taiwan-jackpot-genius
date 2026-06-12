@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-12
+最後更新：2026-06-13
 
 ## 1. 目的
 
@@ -26,6 +26,8 @@ Project Skills 不是全域常駐技能；新專案需要依自身產品、產�
 | `draw-stats-workflow` | 開獎統計 workflow | Project | `apps/api/src/tjg_api/domain/draw_stats.py` | active | 管理熱門號、冷門號、頻率、遺漏期數與非預測聲明。 |
 | `recommendation-workflow` | 推薦邏輯 workflow | Project | `apps/api/src/tjg_api/domain/recommendations.py` | active | 管理 rule-based balanced strategy、model version、explanation 與 disclaimer enforcement。 |
 | `result-checking-workflow` | 對獎流程 workflow | Project | `docs/core-user-flows.md`、`docs/03-data-model.md` | candidate | 後續建立推薦對獎、命中結果與 idempotent checking。 |
+
+實體 repo-local Skill implementations 位於 `.agents/skills`，目前 active 清單見第 13 節。
 
 ## 3. Project Skill Rules
 
@@ -141,21 +143,21 @@ Taiwan Jackpot Genius 所有推薦號碼皆根據歷史資料、統計特徵與�
 - Candidate → Active：需有文件、測試或至少一次完成的 vertical slice。
 - Active → Deprecated：若被新架構取代，需保留遷移說明。
 
-## 13. Project-owned Skill Candidates
+## 13. Project-owned Skill Implementations
 
-以下候選來自 `docs/agent-four-layer-skills.md`。它們不是 active Skills；需經 Skill Creator、測試與 evaluation 後才能建立實體 `SKILL.md`。
+以下已建立為 active repo-local Skills。所有 skill 目前只包含 `SKILL.md` protocol，不包含 executable scripts。
 
-| Candidate Skill | Layer | Status | Purpose |
-| --- | --- | --- | --- |
-| `tjg-data-importer` | Layer 1 / 2 | candidate | 官方開獎資料匯入與 fixture 到 DB-backed import 遷移。 |
-| `tjg-lottery-domain-rules` | Layer 1 / 2 | candidate | 彩券規則驗證、獎項判斷與對獎規則。 |
-| `tjg-recommendation-backtesting` | Layer 1 / 2 | candidate | 推薦策略、baseline 比較與模型回測。 |
-| `tjg-security-review` | Layer 1 / 2 | candidate | 權限、個資、外部技能、發布與資料匯入風險審查。 |
-| `tjg-requirement-clarifier` | Layer 2 | candidate | 登入、會員、權限、資料保存、刪除帳號等需求釐清。 |
-| `tjg-task-prioritizer` | Layer 2 | candidate | WBS、缺陷與技術債排序。 |
-| `tjg-architecture-improver` | Layer 2 | candidate | monorepo、API、資料、ML 與前端架構健康度檢查。 |
-| `tjg-uiux-product-design-system` | Layer 3 | candidate | 前端 design system、dashboard layout、chart interaction 與 UX placement。 |
-| `tjg-technical-infographic` | Layer 4 | candidate | 機率、回測、資料流與推薦說明圖解。 |
+| Skill | Layer | Status | Source | Purpose |
+| --- | --- | --- | --- | --- |
+| `tjg-project-planner` | Layer 1 / 2 | active | `.agents/skills/tjg-project-planner/SKILL.md` | 需求、PRD、WBS、Epic、Issue、milestone、風險與驗收標準。 |
+| `tjg-lottery-domain` | Layer 1 / 2 | active | `.agents/skills/tjg-lottery-domain/SKILL.md` | 彩券規則、號碼驗證、對獎、推薦文案與免責邊界。 |
+| `tjg-data-import-pipeline` | Layer 1 / 2 | active | `.agents/skills/tjg-data-import-pipeline/SKILL.md` | 歷史資料匯入、CSV/Excel 正規化、民國/西元日期與資料品質。 |
+| `tjg-api-tdd` | Layer 2 | active | `.agents/skills/tjg-api-tdd/SKILL.md` | FastAPI endpoint、API schema、shared TypeScript contract 與 TDD。 |
+| `tjg-ml-backtesting` | Layer 2 | active | `.agents/skills/tjg-ml-backtesting/SKILL.md` | 推薦策略、模型回測、random baseline、walk-forward validation 與 metrics。 |
+| `tjg-frontend-design-system` | Layer 3 | active | `.agents/skills/tjg-frontend-design-system/SKILL.md` | Tailwind token、number ball、ticket card、chart card、disclaimer banner、RWD。 |
+| `tjg-security-privacy-review` | Layer 1 / 2 | active | `.agents/skills/tjg-security-privacy-review/SKILL.md` | Auth、RBAC、PII、OWASP、secret、Agent supply chain 與外部 API 風險。 |
+| `tjg-release-check` | Layer 2 | active | `.agents/skills/tjg-release-check/SKILL.md` | merge、release、deploy、rollback、env、檢查流程與 release notes。 |
+| `tjg-content-writer` | Layer 4 | active | `.agents/skills/tjg-content-writer/SKILL.md` | 產品文案、教學、公告、技術文章、responsible gaming 與 draft-only publishing。 |
 
 ## 14. Sources
 
@@ -166,3 +168,5 @@ Taiwan Jackpot Genius 所有推薦號碼皆根據歷史資料、統計特徵與�
 - API Contract：`docs/04-api-contract.md`
 - PRD：`docs/prd.md`
 - Core User Flows：`docs/core-user-flows.md`
+- Notion Project Skills Source：`https://app.notion.com/p/359baa9ca5ec80b49188e2d9ee9488ca`
+- OpenAI Codex Agent Skills reference：`https://developers.openai.com/codex/skills`

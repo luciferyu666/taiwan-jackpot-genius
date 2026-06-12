@@ -32,12 +32,14 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - Treat `docs/agent-four-layer-skills.md` as the capability routing map for selecting original capability expansion, engineering delivery, frontend design, or content creation skills.
 - Treat `docs/global-skills-profile.md` as the concise always-on Global Skills profile inherited by new projects.
 - Treat `docs/project-skills-profile.md` as the Taiwan Jackpot Genius Project Skills profile for project-scoped design, compliance, tech-stack, API contract, and lottery domain workflows.
+- Treat `.agents/skills/*/SKILL.md` as active repo-local Project Skills for repeatable Taiwan Jackpot Genius workflows.
 - Use Skill Creator practices when a repeated, verified workflow should become a reusable Skill.
 - Use Find Skills practices before building a new capability that may already exist in a trusted skill repository, plugin, or local skill set.
 - Do not install or execute external Skills blindly; record source, license, purpose, safety review, evaluation result, and status before adopting them.
 - Skills must not override this file, `docs/codex-workflow.md`, product compliance boundaries, or required checks.
 - Keep Global Skills lightweight: detailed frontend, content, publishing, brand, and domain protocols must remain project/task-scoped.
 - Project Skills may add Taiwan Jackpot Genius context, but must not override Global Skills security, testing, versioning, review, or registry rules.
+- Do not add executable scripts to repo-local Skills unless the source, purpose, safety review, and validation plan are documented first.
 
 ## Core Engineering Skills
 

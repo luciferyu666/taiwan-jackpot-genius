@@ -478,6 +478,46 @@ https://app.notion.com/p/59612346acb646929e3b860ed2a6cea0
 AI Agent 四層技能配置已建立為 capability routing 文件；後續任務先用四層判斷能力類型，再用 Global / Project / Task scope 決定載入範圍與治理規則。
 ```
 
+### WBS-00.13 建立 Codex AI Agent repo-local Project Skills
+
+Status: Done
+
+已完成項目：
+
+- 建立 repository-local skills 目錄：
+  - `.agents/skills`
+- 依 Notion「建議建立的專案專屬 Skills」建立 9 個 active Project Skills：
+  - `tjg-project-planner`
+  - `tjg-lottery-domain`
+  - `tjg-data-import-pipeline`
+  - `tjg-api-tdd`
+  - `tjg-ml-backtesting`
+  - `tjg-frontend-design-system`
+  - `tjg-security-privacy-review`
+  - `tjg-release-check`
+  - `tjg-content-writer`
+- 每個 skill 均包含：
+  - `SKILL.md`
+  - YAML frontmatter `name`
+  - YAML frontmatter `description`
+  - 觸發語境
+  - 必須流程或檢查
+  - 禁止事項或合規邊界
+- 初始版本不包含 executable scripts。
+- 更新 `docs/agent-foundation-layer.md`、`docs/agent-four-layer-skills.md`、`docs/project-skills-profile.md`、`AGENTS.md`、`docs/codex-workflow.md`、`README.md` 與 `docs/99-project-state.md`。
+
+來源：
+
+```text
+https://app.notion.com/p/359baa9ca5ec80b49188e2d9ee9488ca
+```
+
+驗證方式：
+
+```text
+Repo-local Project Skills 已建立在 .agents/skills；技能目前只有文字 protocol，後續若要加入 scripts、references 或 assets，需先通過來源、安全、測試與 evaluation review。
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD

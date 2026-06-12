@@ -231,21 +231,21 @@ draft-only mode
 
 Agent 只產出草稿、素材、摘要與發布包，不直接對外發布。外部發布必須有使用者明確授權、可用 connector/API、合規 review 與人工 approval。
 
-## 7. Project-owned Skill Candidate Registry
+## 7. Repo-local Project Skill Registry
 
-| id | Layer | Scope | Status | Trigger |
+| id | Layer | Scope | Status | Source |
 | --- | --- | --- | --- | --- |
-| `tjg-data-importer` | Layer 1 / 2 | project | candidate | 官方開獎資料匯入、fixture 到 DB-backed import 遷移。 |
-| `tjg-lottery-domain-rules` | Layer 1 / 2 | project | candidate | 彩券規則驗證、獎項判斷、對獎規則重複出現。 |
-| `tjg-recommendation-backtesting` | Layer 1 / 2 | project | candidate | 推薦策略與 baseline 回測重複出現。 |
-| `tjg-security-review` | Layer 1 / 2 | project | candidate | 權限、個資、外部技能、發布與資料匯入風險審查。 |
-| `tjg-requirement-clarifier` | Layer 2 | project | candidate | 會員、登入、權限、資料保存、刪除帳號等需求不明確。 |
-| `tjg-task-prioritizer` | Layer 2 | project | candidate | 多條 WBS 或多個缺陷需要排序。 |
-| `tjg-architecture-improver` | Layer 2 | project | candidate | monorepo、API、資料、ML 或前端架構出現重複摩擦。 |
-| `tjg-uiux-product-design-system` | Layer 3 | project | candidate | 前端 scaffold 後建立 reusable UI / design system。 |
-| `tjg-technical-infographic` | Layer 4 | project/task | candidate | 需要將機率、回測、資料流或推薦說明轉成圖解。 |
+| `tjg-project-planner` | Layer 1 / 2 | project | active | `.agents/skills/tjg-project-planner/SKILL.md` |
+| `tjg-lottery-domain` | Layer 1 / 2 | project | active | `.agents/skills/tjg-lottery-domain/SKILL.md` |
+| `tjg-data-import-pipeline` | Layer 1 / 2 | project | active | `.agents/skills/tjg-data-import-pipeline/SKILL.md` |
+| `tjg-api-tdd` | Layer 2 | project | active | `.agents/skills/tjg-api-tdd/SKILL.md` |
+| `tjg-ml-backtesting` | Layer 2 | project | active | `.agents/skills/tjg-ml-backtesting/SKILL.md` |
+| `tjg-frontend-design-system` | Layer 3 | project | active | `.agents/skills/tjg-frontend-design-system/SKILL.md` |
+| `tjg-security-privacy-review` | Layer 1 / 2 | project | active | `.agents/skills/tjg-security-privacy-review/SKILL.md` |
+| `tjg-release-check` | Layer 2 | project | active | `.agents/skills/tjg-release-check/SKILL.md` |
+| `tjg-content-writer` | Layer 4 | project/task | active | `.agents/skills/tjg-content-writer/SKILL.md` |
 
-候選技能升級為 active 之前，需先符合 `docs/agent-foundation-layer.md` 的 Skill Creator、evaluation 與 registry 規則。
+Earlier candidate names are consolidated into the active repo-local skills above. Future expansions must still follow `docs/agent-foundation-layer.md` Skill Creator, evaluation, and registry rules.
 
 ## 8. Governance Rules
 
@@ -258,4 +258,6 @@ Agent 只產出草稿、素材、摘要與發布包，不直接對外發布。�
 ## 9. Source
 
 - Notion source：Taiwan Jackpot Genius：AI Agent 四層技能配置，`https://app.notion.com/p/59612346acb646929e3b860ed2a6cea0`
+- Notion source：建議建立的專案專屬 Skills，`https://app.notion.com/p/359baa9ca5ec80b49188e2d9ee9488ca`
+- OpenAI Codex Agent Skills reference：`https://developers.openai.com/codex/skills`
 - Fetched through Notion connector on 2026-06-13 Asia/Taipei.

@@ -13,6 +13,7 @@ Last updated: 2026-06-13
 - Codex AI Agent Project Skills Profile documented in `docs/project-skills-profile.md`.
 - Codex AI Agent Four-Layer Skills Architecture documented in `docs/agent-four-layer-skills.md`.
 - Codex AI Agent Foundation Layer documented in `docs/agent-foundation-layer.md`.
+- Repo-local Codex Project Skills created under `.agents/skills`.
 - Codex AI Agent Core Skills Foundation documented in `docs/core-skills-foundation.md`.
 - Codex AI Agent Frontend Design Foundation documented in `docs/frontend-design-foundation.md`.
 - Codex AI Agent Content Creation Foundation documented in `docs/content-creation-foundation.md`.
@@ -45,6 +46,7 @@ Last updated: 2026-06-13
 - Global skills baseline: Skill Creator, Find Skills, Superpowers / TDD, Jstack, Review / QA / Ship, security review, testing, versioning, and Skill Registry are configured as concise always-on global protocols.
 - Project skills baseline: Frontend Design, UIUX Pro Max, brand design rules, Design System, compliance copy, tech-stack conventions, API contract sync, and lottery domain workflows are configured as Taiwan Jackpot Genius project protocols.
 - Four-layer skills baseline: original capability expansion, engineering delivery, frontend design, and content creation are configured as Agent capability routing layers.
+- Repo-local skills baseline: 9 active project skills are checked into `.agents/skills` without executable scripts.
 - Agent foundation baseline: Skill Creator and Find Skills are adopted as governed foundation capabilities for skill creation, discovery, management, evaluation, and knowledge-base growth.
 - Core skills baseline: Superpowers, Jstack, and Frontend Expert M are adopted as project engineering protocols for TDD, QA, multi-expert review, requirement discovery, prioritization, architecture governance, and continuous improvement.
 - Frontend design baseline: Anthropic Frontend Design reference and UIUX Pro Max are adopted as project protocols for visual direction, design system growth, usability, accessibility, anti-pattern detection, and design QA.
@@ -62,7 +64,7 @@ FastAPI game-rule vertical slice:
 
 Latest completed planning step:
 
-- WBS-00.12 Codex AI Agent Four-Layer Skills Architecture is documented in `docs/agent-four-layer-skills.md`.
+- WBS-00.13 Codex AI Agent repo-local Project Skills are created under `.agents/skills`.
 
 Latest completed implementation step:
 
