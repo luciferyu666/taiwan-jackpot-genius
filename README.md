@@ -70,6 +70,12 @@ Codex AI Agent global skills profile:
 docs/global-skills-profile.md
 ```
 
+Codex AI Agent project skills profile:
+
+```text
+docs/project-skills-profile.md
+```
+
 Codex AI Agent core engineering skills:
 
 ```text

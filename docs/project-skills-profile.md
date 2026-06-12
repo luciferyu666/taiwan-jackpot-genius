@@ -1,0 +1,151 @@
+# Taiwan Jackpot Genius Project Skills Profile
+
+版本：v0.1
+狀態：Active
+最後更新：2026-06-12
+
+## 1. 目的
+
+本文件定義 Taiwan Jackpot Genius 的專案級技能配置。Project Skills 保存本專案特有的產品定位、品牌方向、使用者角色、合規邊界、技術棧慣例、API contract 同步規則與彩券 domain workflow。
+
+Project Skills 不是全域常駐技能；新專案需要依自身產品、產業、品牌、法規與技術棧重新配置。Global Skills 只提供精簡治理能力，Project Skills 才承載專案脈絡。
+
+## 2. Project Skills Registry
+
+| id | Project Skill | Scope | Source | Status | Purpose |
+| --- | --- | --- | --- | --- | --- |
+| `frontend-design` | Frontend Design | Project | `docs/frontend-design-foundation.md` | active | 建立 Taiwan Jackpot Genius 的前端視覺方向與反 AI 樣板化設計 protocol。 |
+| `uiux-pro-max` | UIUX Pro Max | Project | `docs/frontend-design-foundation.md` | active | 以設計總監視角審查資訊層級、產業適配、可用性與 design system。 |
+| `brand-design-rules` | 產品品牌設計規則 | Project | `docs/frontend-design-foundation.md`、`docs/prd.md` | active | 定義可信、理性、資料導向且不賭博化的品牌視覺與語氣。 |
+| `design-system` | Design System | Project | `docs/frontend-design-foundation.md` | planned | 建立 typography、color、component、layout、interaction、motion 規則。 |
+| `compliance-copy` | 合規文案 | Project | `docs/05-compliance-and-responsible-gaming.md`、`docs/prd.md` | active | 管理不保證中獎、非投資、18+、責任投注與隱私相關文案。 |
+| `tech-stack-conventions` | 技術棧慣例 | Project | `README.md`、`docs/monorepo-architecture.md`、`AGENTS.md` | active | 定義 FastAPI、Python、TypeScript shared schema、monorepo、CI 與檢查流程慣例。 |
+| `api-contract-sync` | API contract 同步規則 | Project | `docs/04-api-contract.md`、`packages/shared/src/api-schemas.ts`、`apps/api/src/tjg_api/schemas.py` | active | 確保 Python API schema、TypeScript types 與文件同步。 |
+| `lottery-game-rules` | 彩券規則驗證 workflow | Project | `apps/api/src/tjg_api/domain/game_rules.py`、`packages/shared/config/lottery-games.json` | active | 管理大樂透、威力彩、今彩 539 規則與選號/開獎驗證。 |
+| `draw-history-workflow` | 開獎歷史 workflow | Project | `apps/api/src/tjg_api/domain/draw_history.py` | active | 管理 fixture-backed draw import、驗證、查詢與未來資料庫替換邊界。 |
+| `draw-stats-workflow` | 開獎統計 workflow | Project | `apps/api/src/tjg_api/domain/draw_stats.py` | active | 管理熱門號、冷門號、頻率、遺漏期數與非預測聲明。 |
+| `recommendation-workflow` | 推薦邏輯 workflow | Project | `apps/api/src/tjg_api/domain/recommendations.py` | active | 管理 rule-based balanced strategy、model version、explanation 與 disclaimer enforcement。 |
+| `result-checking-workflow` | 對獎流程 workflow | Project | `docs/core-user-flows.md`、`docs/03-data-model.md` | candidate | 後續建立推薦對獎、命中結果與 idempotent checking。 |
+
+## 3. Project Skill Rules
+
+- Project Skills 可引用 Global Skills，但不得覆寫 Global Skills 的安全、測試、版本、review 與 registry 規則。
+- Project Skills 可包含專案脈絡、domain rules、品牌語氣、API contract、資料模型與合規邊界。
+- Project Skills 變更時需更新 WBS、project state 與相關 source documents。
+- 若 Project Skill 重複被多個專案採用且無專案耦合，才可評估升級為 Global Skill。
+- 若 Project Skill 只在單次任務使用，應降級為 Task Skill 或候選 workflow。
+
+## 4. Frontend Design Project Skill
+
+本專案前端設計方向：
+
+- 可信資料產品。
+- 理性分析與可解釋推薦。
+- 具台灣電腦型彩券語境，但不使用賭場化或刺激投注的視覺語言。
+- 以資料表、趨勢圖、號碼球、期別資訊、推薦理由與風險聲明建立產品辨識度。
+
+不得使用：
+
+- 暗示必中、破解、保證提升中獎率的視覺。
+- 過度金色財富感或投資報酬感。
+- 無理由漸層、制式卡片牆、缺乏品牌辨識的 AI 樣板介面。
+
+## 5. UIUX Pro Max Project Skill
+
+本專案 UIUX Pro Max 採用以下行業定位：
+
+| Dimension | Taiwan Jackpot Genius Setting |
+| --- | --- |
+| Industry Lens | Financial-like data product + SaaS analytical tool + restrained consumer entertainment |
+| Primary UX Goal | 查詢、理解、產生、保存、對獎都能清楚完成 |
+| Risk Control | 每個推薦、趨勢與回測流程都需避免預測保證感 |
+| Information Density | 比行銷頁高，比內部後台低；優先支援掃描與比較 |
+| Accessibility | 號碼、表格、圖表、CTA 與風險聲明需可讀、可聚焦、可在手機使用 |
+
+## 6. Brand Design Rules
+
+品牌方向：
+
+- Trustworthy：可信。
+- Analytical：資料導向。
+- Calm：理性，不鼓動投注。
+- Transparent：推薦與統計皆可解釋。
+- Taiwan-local：保留台灣彩券語境，但不暗示官方授權。
+
+內容語氣：
+
+- 使用繁體中文。
+- 專業但不艱澀。
+- 避免「必中」、「破解」、「穩賺」、「投資報酬」。
+- 推薦永遠是娛樂與資料分析參考。
+
+## 7. Design System Project Skill
+
+前端 scaffold 後需落地：
+
+- Typography：頁面標題、區塊標題、表格數字、圖表標籤、風險聲明。
+- Color：brand、semantic、chart、warning、neutral。
+- Components：draw number chips、game selector、stats chart cards、recommendation panel、disclaimer block、data table。
+- Layout：遊戲頁、歷史查詢、趨勢分析、推薦流程、會員紀錄、管理後台。
+- Interaction：loading、empty、error、success、disabled、focus、hover、mobile states。
+
+## 8. Compliance Copy Project Skill
+
+固定合規概念：
+
+```text
+Taiwan Jackpot Genius 所有推薦號碼皆根據歷史資料、統計特徵與模型規則產生。
+彩券開獎具有隨機性，任何推薦結果皆不保證中獎。
+請量力而為，勿借貸投注，未滿 18 歲不得購買或兌領彩券。
+```
+
+每個推薦、趨勢、回測、會員保存與結果頁都需有適當風險聲明。
+
+## 9. Tech Stack Conventions Project Skill
+
+本專案慣例：
+
+- Monorepo。
+- Backend：FastAPI, Python 3.12.10, Pydantic, pytest, Ruff, mypy。
+- Frontend：Next.js / React / TypeScript，尚未 scaffold。
+- Shared types：`packages/shared`。
+- Shared game config：`packages/shared/config/lottery-games.json`。
+- Checks：`.\scripts\codex-check.ps1 -SkipInstall`。
+- Docker local infra：PostgreSQL `15432`，Redis `16379`。
+
+## 10. API Contract Sync Project Skill
+
+任何 API 變更需同步：
+
+1. FastAPI route：`apps/api/src/tjg_api/main.py`
+2. Pydantic schema：`apps/api/src/tjg_api/schemas.py`
+3. TypeScript shared schema：`packages/shared/src/api-schemas.ts`
+4. API contract：`docs/04-api-contract.md`
+5. Tests：`apps/api/tests`
+6. WBS / project state / README when behavior changes
+
+## 11. Domain Workflows
+
+| Workflow | Current Status | Next Expected Evolution |
+| --- | --- | --- |
+| 彩券規則驗證 | Done | 保持由 shared config 驅動，不在 UI hard-code。 |
+| 開獎歷史 | Fixture-backed | 未來替換為 DB-backed official import。 |
+| 開獎統計 | Fixture-backed | 可擴充更多統計與快取。 |
+| 推薦邏輯 | Rule-based balanced | 可擴充策略、回測與會員保存。 |
+| 對獎流程 | Candidate | 建立 deterministic result checking 與 idempotent tests。 |
+
+## 12. Promotion / Demotion Rules
+
+- Project Skill → Global Skill：需跨 3 個以上專案成功使用，且可移除 Taiwan Jackpot Genius 耦合。
+- Project Skill → Task Skill：若只在單次內容、單一頁面或一次性活動使用。
+- Candidate → Active：需有文件、測試或至少一次完成的 vertical slice。
+- Active → Deprecated：若被新架構取代，需保留遷移說明。
+
+## 13. Sources
+
+- Global Skills Profile：`docs/global-skills-profile.md`
+- Agent Foundation Layer：`docs/agent-foundation-layer.md`
+- Frontend Design Foundation：`docs/frontend-design-foundation.md`
+- API Contract：`docs/04-api-contract.md`
+- PRD：`docs/prd.md`
+- Core User Flows：`docs/core-user-flows.md`

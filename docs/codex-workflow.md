@@ -10,6 +10,7 @@ This document defines how Codex should work inside the Taiwan Jackpot Genius rep
 - Prefer existing project structure and naming.
 - Update docs when behavior, workflow, architecture, commands, or WBS status changes.
 - Apply `docs/global-skills-profile.md` as the concise always-on Global Skills profile.
+- Apply `docs/project-skills-profile.md` for Taiwan Jackpot Genius project-specific design, compliance, tech-stack, API contract, and domain workflows.
 - Check `docs/agent-foundation-layer.md` before creating, installing, or relying on reusable Agent Skills.
 - Apply `docs/core-skills-foundation.md` for TDD, audits, multi-expert review, prioritization, and architecture governance.
 - Apply `docs/frontend-design-foundation.md` before meaningful frontend UI, visual design, design system, or UX workflow work.
@@ -22,12 +23,13 @@ This document defines how Codex should work inside the Taiwan Jackpot Genius rep
 The project treats Skill Creator and Find Skills as the Foundation Layer for Codex AI Agent capability growth:
 
 - `docs/global-skills-profile.md` defines the Global Skills inherited by all new projects.
+- `docs/project-skills-profile.md` defines the Project Skills configured specifically for Taiwan Jackpot Genius.
 - Skill Creator converts repeated, verified workflows into reusable skills with versioning and evaluation.
 - Find Skills searches trusted local, plugin, repository, or marketplace sources before custom capability work begins.
 - External skills must be reviewed before adoption; do not execute unreviewed scripts or install unclear third-party capabilities.
 - Adopted skills must be recorded in the project Skill Library registry described in `docs/agent-foundation-layer.md`.
 
-Global Skills stay concise and always-on. Project and Task Skills are loaded only when the current project or task needs their detail.
+Global Skills stay concise and always-on. Project Skills provide this product's context. Task Skills are loaded only when the current task needs their detail.
 
 ## Core Skills Workflow
 

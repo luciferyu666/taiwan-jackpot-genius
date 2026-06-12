@@ -401,6 +401,40 @@ Status: Done
 Global Skills Profile 已建立為全域常駐精簡協議；所有新專案可繼承治理能力，專案與任務型重內容仍保留為 Project / Task Skills。
 ```
 
+### WBS-00.11 建立 Codex AI Agent Project Skills Profile
+
+Status: Done
+
+已完成項目：
+
+- 建立專案級技能配置文件：
+  - `docs/project-skills-profile.md`
+- 將以下能力列為 Taiwan Jackpot Genius Project Skills：
+  - `Frontend Design`
+  - `UIUX Pro Max`
+  - 產品品牌設計規則
+  - Design System
+  - 合規文案
+  - 技術棧慣例
+  - API contract 同步規則
+  - 彩券 domain workflow：
+    - 彩券規則驗證
+    - 開獎歷史
+    - 開獎統計
+    - 推薦邏輯
+    - 對獎流程候選
+- 定義 Project Skills 原則：
+  - 依專案配置，不作為全域常駐細節。
+  - 可承載品牌、使用者、產業、合規、技術棧與 domain context。
+  - 不得覆寫 Global Skills 的安全、測試、版本、review 與 registry 治理規則。
+- 更新 `docs/agent-foundation-layer.md`、`AGENTS.md`、`docs/codex-workflow.md`、`README.md`、`docs/global-skills-profile.md` 與 `docs/99-project-state.md`。
+
+驗證方式：
+
+```text
+Project Skills Profile 已建立為 Taiwan Jackpot Genius 專案級協議；新專案需建立自己的 Project Skills，而不是直接繼承本專案的品牌、合規、技術棧或彩券 domain workflow。
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD

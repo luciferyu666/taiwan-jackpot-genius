@@ -15,6 +15,7 @@
 | 模組 | 架構定位 | 專案用途 | 當前狀態 |
 | --- | --- | --- | --- |
 | Global Skills Profile | Global Foundation Layer | 定義所有專案預設繼承的精簡治理技能。 | Active global profile |
+| Project Skills Profile | Project Layer | 定義 Taiwan Jackpot Genius 專案級設計、合規、技術棧、API contract 與 domain workflow 技能。 | Active project profile |
 | Skill Creator | Skill Creation / Evaluation | 將成熟 workflow 轉成可重複使用的 Skill，並建立測試與評估迴圈。 | Adopted as planning standard |
 | Find Skills | Skill Discovery / Management | 搜尋、評估、安裝與登錄外部 Skills，避免重複開發既有能力。 | Adopted as governed workflow |
 | Core Skills Foundation | Engineering Foundation Layer | 定義 TDD、QA、多專家協作、需求分析、優先級與架構治理 protocol。 | Adopted as project protocol |
@@ -89,6 +90,7 @@ Find Skills 是本專案搜尋與採用外部技能的治理流程。它不是�
 | id | name | scope | source | status | version | capability | evaluation |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `global-skills-profile` | Global Skills Profile | global | `docs/global-skills-profile.md` | active | v0.1 global | Cross-project governance, TDD, review, QA, ship, security, testing, registry | Adopted as concise always-on profile |
+| `project-skills-profile` | Project Skills Profile | project | `docs/project-skills-profile.md` | active | v0.1 project | Frontend Design, UIUX Pro Max, brand/design system, compliance copy, tech stack, API sync, lottery domain workflows | Adopted as Taiwan Jackpot Genius project skill profile |
 | `skill-creator` | Skill Creator | global | Local Codex system skill + Anthropic public skill reference | active | v0.1 foundation | Skill creation and evaluation | Adopted as governance workflow |
 | `find-skills` | Find Skills | global | Governed discovery workflow over local skills, plugins, and trusted repositories | active | v0.1 foundation | Skill discovery and management | Adopted as governance workflow |
 | `superpowers-tdd` | Superpowers / TDD | global | `docs/global-skills-profile.md` + `docs/core-skills-foundation.md` | active | v0.1 protocol | Red → Green → Refactor, requirement audit, code quality audit | Adopted as concise always-on engineering protocol |
@@ -115,7 +117,7 @@ Skill 評估至少記錄：
 | Scope | 常駐程度 | 內容 |
 | --- | --- | --- |
 | Global Skills | Always-on concise protocol | Skill Creator、Find Skills、Superpowers / TDD、Jstack、Review / QA / Ship、security/testing/versioning/registry。 |
-| Project Skills | Per-project protocol | PRD、domain rules、brand/design system、compliance、architecture、project-specific workflows。 |
+| Project Skills | Per-project protocol | `docs/project-skills-profile.md` 中登錄的 PRD、domain rules、brand/design system、compliance、architecture、project-specific workflows。 |
 | Task Skills | On-demand only | Cover image、infographic、Markdown2HTML、translation、publishing package、platform-specific tools。 |
 
 Global Skills 不保存長內容與專案脈絡，只保存跨專案必備的短規則。Project 與 Task Skills 可引用 Global Skills，但不得覆寫安全、測試、版本與 registry 治理規則。
@@ -131,19 +133,20 @@ Global Skills 不保存長內容與專案脈絡，只保存跨專案必備的短
 ## 9. 與 Taiwan Jackpot Genius 的優先落地順序
 
 1. Adopt global profile：完成 `docs/global-skills-profile.md`，將全域常駐治理能力壓縮為短規則。
-2. Adopt foundation governance：完成本文件、AGENTS、Codex workflow、WBS 與 project state 的連結。
-3. Adopt engineering protocol：完成 `docs/core-skills-foundation.md`，將 Superpowers、Jstack 與 Frontend Expert M 納入工程技能底座。
-4. Adopt frontend intelligence protocol：完成 `docs/frontend-design-foundation.md`，將 Frontend Design 與 UIUX Pro Max 納入前端設計底座。
-5. Adopt content intelligence protocol：完成 `docs/content-creation-foundation.md`，將內容創作、視覺化、翻譯與發布包納入內容智慧層。
-6. Identify first project-specific skill candidates：
+2. Adopt project profile：完成 `docs/project-skills-profile.md`，將 Frontend Design、UIUX Pro Max、品牌、Design System、合規文案、技術棧、API sync 與彩券 domain workflow 登錄為 Project Skills。
+3. Adopt foundation governance：完成本文件、AGENTS、Codex workflow、WBS 與 project state 的連結。
+4. Adopt engineering protocol：完成 `docs/core-skills-foundation.md`，將 Superpowers、Jstack 與 Frontend Expert M 納入工程技能底座。
+5. Adopt frontend intelligence protocol：完成 `docs/frontend-design-foundation.md`，將 Frontend Design 與 UIUX Pro Max 納入前端設計底座。
+6. Adopt content intelligence protocol：完成 `docs/content-creation-foundation.md`，將內容創作、視覺化、翻譯與發布包納入內容智慧層。
+7. Identify first project-specific skill candidates：
    - FastAPI vertical slice builder。
    - Lottery game rule validation workflow。
    - API contract + shared TypeScript schema synchronization workflow。
    - Frontend design direction workflow。
    - Content-to-publishing package workflow。
-7. For each candidate, wait until workflow has repeated enough times before creating a Skill.
-8. Build project Skill Library registry after the first concrete custom Skill is created.
-9. Add evaluation records when skills start influencing real implementation tasks.
+8. For each candidate, wait until workflow has repeated enough times before creating a Skill.
+9. Build project Skill Library registry after the first concrete custom Skill is created.
+10. Add evaluation records when skills start influencing real implementation tasks.
 
 ## 10. Sources
 

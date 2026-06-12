@@ -52,9 +52,10 @@ Global Skills 必須保持精簡：
 以下能力不列為全域常駐，只能作為 Project Skills 或 Task Skills：
 
 - Frontend Design / UIUX Pro Max 的完整設計細節。
+- 產品品牌設計規則、Design System、合規文案與技術棧慣例。
 - Cover Image、Information Graphic、Xiao Image、Markdown2HTML。
 - 出版級翻譯與一鍵發布系統。
-- 專案 domain rules，例如彩券規則、推薦策略、對獎流程。
+- API contract 同步規則與專案 domain rules，例如彩券規則、推薦策略、對獎流程。
 - 特定平台 API、品牌素材、發布帳號、私有資料來源。
 
 原因：
@@ -63,6 +64,8 @@ Global Skills 必須保持精簡：
 - 平台與品牌差異大。
 - 容易造成不必要輸出或誤觸外部動作。
 - 需要專案或任務授權。
+
+Taiwan Jackpot Genius 的 Project Skills 採用紀錄位於 `docs/project-skills-profile.md`。
 
 ## 6. Promotion Rules
 
