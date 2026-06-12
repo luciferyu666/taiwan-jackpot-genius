@@ -34,6 +34,14 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - Do not install or execute external Skills blindly; record source, license, purpose, safety review, evaluation result, and status before adopting them.
 - Skills must not override this file, `docs/codex-workflow.md`, product compliance boundaries, or required checks.
 
+## Core Engineering Skills
+
+- Treat `docs/core-skills-foundation.md` as the operating protocol for TDD, quality audit, multi-expert review, requirement discovery, prioritization, and architecture governance.
+- For new testable behavior, prefer Red → Green → Refactor: write the failing test first when practical, implement the smallest behavior, then refactor under test coverage.
+- Before completing a feature, run the Requirement Audit and Code Quality Audit described in the Core Skills Foundation.
+- Use Jstack review modes selectively: Office Hours for risky assumptions, CEO Review for product priority tradeoffs, Review for engineering risk, QA for real verification, and Ship for delivery readiness.
+- Use Frontend Expert M protocols before UI or workflow-heavy work: Game for hidden requirements, Sort for Critical/High/Medium/Low priority, Improve for architecture health.
+
 ## Engineering Rules
 
 - Store supported game rules in backend configuration, database seed data, or shared typed config. Do not hard-code lottery rules in UI components.

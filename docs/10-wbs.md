@@ -241,6 +241,48 @@ Status: Done
 Foundation Layer 已建立為專案治理文件；後續新增、搜尋、安裝、評估 Skills 時需遵守此流程。
 ```
 
+### WBS-00.07 建立 Codex AI Agent Core Skills Foundation
+
+Status: Done
+
+已完成項目：
+
+- 建立核心工程技能體系文件：
+  - `docs/core-skills-foundation.md`
+- 配置 Superpowers 技能組為工程品質底座：
+  - TDD Red → Green → Refactor
+  - Requirement Audit
+  - Code Quality Audit
+- 配置 Jstack 多專家協作決策體系：
+  - Office Hours
+  - CEO Review
+  - Review
+  - QA
+  - Ship
+- 配置 Frontend Expert M 技能組：
+  - Game
+  - Sort
+  - Improve
+- 定義啟用矩陣：
+  - Backend API feature
+  - Frontend feature
+  - Product planning
+  - Refactor
+  - Release / deployment
+  - Skill creation
+- 定義後續可抽取為正式 Skill 的候選：
+  - `fastapi-vertical-slice`
+  - `api-contract-sync`
+  - `lottery-domain-validation`
+  - `frontend-product-flow`
+- 更新 `docs/agent-foundation-layer.md`、`AGENTS.md`、`docs/codex-workflow.md`、`README.md` 與 `docs/99-project-state.md`。
+
+驗證方式：
+
+```text
+Core Skills Foundation 已建立為專案工程操作協議；後續新功能、重構、測試與交付需依此選擇 TDD、審計、多專家 review、需求釐清、優先級與架構治理 gate。
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD

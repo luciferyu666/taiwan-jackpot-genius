@@ -10,6 +10,7 @@ This document defines how Codex should work inside the Taiwan Jackpot Genius rep
 - Prefer existing project structure and naming.
 - Update docs when behavior, workflow, architecture, commands, or WBS status changes.
 - Check `docs/agent-foundation-layer.md` before creating, installing, or relying on reusable Agent Skills.
+- Apply `docs/core-skills-foundation.md` for TDD, audits, multi-expert review, prioritization, and architecture governance.
 - Run the required check flow before completion.
 - Commit only coherent changes with a concise English commit message.
 
@@ -21,6 +22,24 @@ The project treats Skill Creator and Find Skills as the Foundation Layer for Cod
 - Find Skills searches trusted local, plugin, repository, or marketplace sources before custom capability work begins.
 - External skills must be reviewed before adoption; do not execute unreviewed scripts or install unclear third-party capabilities.
 - Adopted skills must be recorded in the project Skill Library registry described in `docs/agent-foundation-layer.md`.
+
+## Core Skills Workflow
+
+Use the Core Skills Foundation as follows:
+
+1. Superpowers TDD: for new testable behavior, write a failing test first when practical, implement the minimum behavior, then refactor.
+2. Requirement Audit: verify the implementation matches the request, PRD, user flows, API contract, and acceptance criteria.
+3. Code Quality Audit: review readability, maintainability, security, performance, scalability, and test coverage.
+4. Jstack: activate the relevant expert lens when risk is present:
+   - Office Hours for assumptions and high-risk decisions.
+   - CEO Review for product priority and ROI tradeoffs.
+   - Review for architecture, code, CI/CD, and technical debt.
+   - QA for real execution, UI flow validation, and boundary tests.
+   - Ship for release readiness.
+5. Frontend Expert M:
+   - Game for unclear requirements.
+   - Sort for Critical / High / Medium / Low priority.
+   - Improve for recurring technical debt and architecture health.
 
 ## Required Check Flow
 
@@ -94,6 +113,7 @@ Files likely affected:
 Data model or migration impact:
 API contract impact:
 Tests required:
+Core skills gates:
 Required checks:
 Rollback notes:
 ```
@@ -118,6 +138,7 @@ Reproduction steps:
 Root cause:
 Fix approach:
 Regression tests:
+Core skills gates:
 Required checks:
 ```
 
@@ -140,6 +161,7 @@ Preserved behavior:
 Refactor boundary:
 Files likely affected:
 Tests proving behavior is unchanged:
+Core skills gates:
 Required checks:
 ```
 
@@ -163,6 +185,7 @@ Threats considered:
 Findings:
 Fixes or recommendations:
 Tests or scans:
+Core skills gates:
 Residual risk:
 ```
 
@@ -185,6 +208,7 @@ Existing coverage:
 New test cases:
 Fixtures or mocks:
 Known exclusions:
+Core skills gates:
 Required checks:
 ```
 
