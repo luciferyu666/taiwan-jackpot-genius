@@ -11,6 +11,7 @@ Last updated: 2026-06-13
 - Codex workflow documented in `AGENTS.md` and `docs/codex-workflow.md`.
 - AGENTS.md mandatory workflow rules strengthened from the Notion AGENTS.md core-rules source.
 - Master WBS backlog documented in `docs/wbs-master-backlog.md`.
+- WBS Epic backlog documented in `docs/wbs-epics.md`.
 - Codex AI Agent Development Workflow documented in `docs/agent-development-workflow.md`.
 - Codex AI Agent Productivity Stack documented in `docs/agent-productivity-stack.md`.
 - Codex AI Agent Skill Registry documented in `docs/skill-registry.md`.
@@ -47,7 +48,7 @@ Last updated: 2026-06-13
 - Product name: Taiwan Jackpot Genius
 - MVP games: 大樂透, 威力彩, 今彩 539
 - Preferred architecture: Next.js frontend, FastAPI backend, PostgreSQL, Redis, Python ML/data layer.
-- WBS management baseline: `docs/wbs-master-backlog.md` stores the Notion master backlog, while `docs/10-wbs.md` remains the repo execution log.
+- WBS management baseline: `docs/wbs-master-backlog.md` stores the Notion master backlog, `docs/wbs-epics.md` stores cross-WBS epics, and `docs/10-wbs.md` remains the repo execution log.
 - Recommendation positioning: explainable statistical recommendation, not guaranteed prediction.
 - Compliance baseline: age 18+ notice, non-guarantee disclaimer, responsible gaming prompts, privacy controls, account deletion.
 - Global skills baseline: Skill Creator, Find Skills, Superpowers / TDD, Jstack, Review / QA / Ship, security review, testing, versioning, and Skill Registry are configured as concise always-on global protocols.
@@ -60,6 +61,7 @@ Last updated: 2026-06-13
 - Core skills baseline: Superpowers, Jstack, and Frontend Expert M are adopted as project engineering protocols for TDD, QA, multi-expert review, requirement discovery, prioritization, architecture governance, and continuous improvement.
 - Frontend design baseline: Anthropic Frontend Design reference and UIUX Pro Max are adopted as project protocols for visual direction, design system growth, usability, accessibility, anti-pattern detection, and design QA.
 - Content creation baseline: Cover Image, Information Graphic, Xiao Image, Markdown2HTML, publication-grade translation, and publishing package workflows are adopted as project protocols for content-to-publishing work.
+- Agent governance epics baseline: EPIC-019 and EPIC-020 are done; EPIC-021 is partial pending explicit allowlist/denylist, version lock enforcement, dedicated secrets scan, and structured operation log.
 
 ## Completed Implementation Step
 
@@ -73,7 +75,7 @@ FastAPI game-rule vertical slice:
 
 Latest completed planning step:
 
-- WBS-00.16 Notion Master WBS backlog is documented in `docs/wbs-master-backlog.md`.
+- WBS-00.17 WBS Epic backlog is documented in `docs/wbs-epics.md`.
 
 Latest completed implementation step:
 

@@ -651,6 +651,50 @@ https://app.notion.com/p/37dbaa9ca5ec8043bb8ed002d63feedd
 Notion Master WBS 已落地為 repo 內 backlog 對照文件；後續規劃以 docs/wbs-master-backlog.md 作為完整範圍來源，docs/10-wbs.md 作為執行紀錄。
 ```
 
+### WBS-00.17 建立 WBS Epics Overlay
+
+Status: Done
+
+已完成項目：
+
+- 從 Notion「建議新增到 WBS 的 Epics」建立 repo 版 Epic backlog：
+  - `docs/wbs-epics.md`
+- 將以下 Epic 加入 WBS 管理層：
+  - `EPIC-019 AI Agent Productivity Stack`
+  - `EPIC-020 Project-specific Codex Skills`
+  - `EPIC-021 Agent Security & Skill Governance`
+- 建立 Epic 與 Master WBS 的映射：
+  - EPIC-019：WBS-00.15、WBS-16.02、WBS-16.03。
+  - EPIC-020：WBS-00.13、WBS-16.01、WBS-16.03。
+  - EPIC-021：WBS-00.06、WBS-00.15、WBS-08.01、WBS-08.07、WBS-16.02、WBS-16.03。
+- 為每個 Epic 補上：
+  - goal
+  - non-goals
+  - deliverables
+  - acceptance criteria
+  - status
+  - repo mapping
+- 將 EPIC-019 與 EPIC-020 標為 Done。
+- 將 EPIC-021 標為 Partial，保留後續缺口：
+  - explicit skill allowlist / denylist。
+  - external skill version / commit lock enforcement。
+  - dedicated secrets scan。
+  - structured agent operation log。
+- 更新 `docs/wbs-master-backlog.md`，加入 Epic Overlay summary。
+- 更新 `README.md`、`docs/agent-productivity-stack.md` 與 `docs/99-project-state.md`。
+
+來源：
+
+```text
+https://app.notion.com/p/37dbaa9ca5ec80128160fb311d1b7974
+```
+
+驗證方式：
+
+```text
+WBS Epics 已落地為 repo 內 Epic backlog；後續拆 Issue 或 milestone 時，需同時標註 Master WBS ID 與 Epic ID。
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD

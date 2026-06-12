@@ -8,6 +8,8 @@
 
 本文件將 Notion「Taiwan Jackpot Genius WBS」整理為 repo 內的 master backlog。它用來保存完整產品與工程範圍，並作為後續拆 Epic、Issue、milestone、依賴與驗收標準的來源。
 
+Epic overlay 另存於 `docs/wbs-epics.md`。WBS 保存完整工作分解；Epic 保存跨 WBS 的可交付主題成果。
+
 `docs/10-wbs.md` 是目前 repo 的 execution log，記錄已實際完成的 WBS 與 implementation slices。由於 repo 早期已將 `WBS-02` 用於 Backend API Vertical Slice，而 Notion master WBS 的 `WBS-02` 是資料庫設計，兩者編號不同。為避免破壞已完成紀錄：
 
 - `docs/wbs-master-backlog.md` 保存 Notion master WBS。
@@ -26,7 +28,7 @@
 
 | Master WBS | Title | Current Status | Repo Mapping |
 | --- | --- | --- | --- |
-| WBS-00 | 專案初始化與工程工作區建置 | Done + extended | `docs/10-wbs.md` WBS-00.01 到 WBS-00.15 |
+| WBS-00 | 專案初始化與工程工作區建置 | Done + extended | `docs/10-wbs.md` WBS-00.01 到 WBS-00.17 |
 | WBS-01 | 產品需求、規格文件與資訊架構 | Partial | PRD、roles、core flows done；feature specs / sitemap planned |
 | WBS-02 | 資料庫設計與建置任務 | Partial | `docs/03-data-model.md` exists；migration / DB-backed implementation planned |
 | WBS-03 | 彩券歷史資料蒐集、匯入與處理任務 | Partial | fixture-backed importer and tests exist；official import pipeline planned |
@@ -42,7 +44,7 @@
 | WBS-13 | 理性投注、合規文案與內容頁任務 | Partial | compliance docs and disclaimers exist；pages/components planned |
 | WBS-14 | 測試與品質保證任務 | Partial | API unit tests and codex checks exist；E2E/frontend/ML tests planned |
 | WBS-15 | 部署、維運與 DevOps 任務 | Partial | local Docker Compose and CI exist；staging/production planned |
-| WBS-16 | 文件、開發管理與交付任務 | Partial | many docs exist；templates/runbooks/acceptance docs planned |
+| WBS-16 | 文件、開發管理與交付任務 | Partial | docs and epic overlay exist；templates/runbooks/acceptance docs planned |
 
 ## 4. WBS-00：專案初始化與工程工作區建置
 
@@ -56,7 +58,7 @@
 
 Repo extension:
 
-- WBS-00.06 到 WBS-00.15 已補充 Agent Foundation、Core Skills、Frontend Design、Content Creation、Global / Project Skills、four-layer routing、repo-local skills、AGENTS mandatory workflow、AI Agent development workflow、productivity stack、skill registry、安全 checklist。
+- WBS-00.06 到 WBS-00.17 已補充 Agent Foundation、Core Skills、Frontend Design、Content Creation、Global / Project Skills、four-layer routing、repo-local skills、AGENTS mandatory workflow、AI Agent development workflow、productivity stack、skill registry、安全 checklist、Master WBS backlog 與 WBS Epic overlay。
 
 ## 5. WBS-01：產品需求、規格文件與資訊架構
 
@@ -239,10 +241,20 @@ Repo extension:
 | --- | --- | --- |
 | WBS-16.01 | 技術文件：README、architecture、database schema、api spec、data import、ML pipeline、security、deployment、testing、runbook。 | Partial |
 | WBS-16.02 | 開發流程文件：branch strategy、commit convention、PR/issue templates、review checklists、release checklist、incident response。 | Partial |
-| WBS-16.03 | 專案管理任務拆票：Epic、Issue、priority、dependency、milestone、owner、estimate、acceptance criteria。 | Planned |
+| WBS-16.03 | 專案管理任務拆票：Epic、Issue、priority、dependency、milestone、owner、estimate、acceptance criteria。 | Partial |
 | WBS-16.04 | 驗收標準文件：MVP、v1.0、data correctness、security、UX、API、ML、deployment。 | Planned |
 
-## 21. Suggested Next Master WBS Work
+## 21. Epic Overlay
+
+Detailed epic backlog lives in `docs/wbs-epics.md`.
+
+| Epic | Title | Status | Master WBS Mapping |
+| --- | --- | --- | --- |
+| EPIC-019 | AI Agent Productivity Stack | Done | WBS-00.15, WBS-16.02, WBS-16.03 |
+| EPIC-020 | Project-specific Codex Skills | Done | WBS-00.13, WBS-16.01, WBS-16.03 |
+| EPIC-021 | Agent Security & Skill Governance | Partial | WBS-00.06, WBS-00.15, WBS-08.01, WBS-08.07, WBS-16.02, WBS-16.03 |
+
+## 22. Suggested Next Master WBS Work
 
 Given the current repo state, the next narrow implementation slices should be selected from:
 
@@ -252,7 +264,8 @@ Given the current repo state, the next narrow implementation slices should be se
 4. WBS-03.02 + WBS-03.03：official import format and DB-ready importer.
 5. WBS-02.03：migration system once DB-backed persistence starts.
 
-## 22. Source
+## 23. Source
 
 - Notion source：Taiwan Jackpot Genius WBS，`https://app.notion.com/p/37dbaa9ca5ec8043bb8ed002d63feedd`
+- Notion source：建議新增到 WBS 的 Epics，`https://app.notion.com/p/37dbaa9ca5ec80128160fb311d1b7974`
 - Fetched through Notion connector on 2026-06-13 Asia/Taipei.

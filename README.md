@@ -64,6 +64,12 @@ Master WBS backlog:
 docs/wbs-master-backlog.md
 ```
 
+WBS Epic backlog:
+
+```text
+docs/wbs-epics.md
+```
+
 Codex AI Agent foundation layer:
 
 ```text

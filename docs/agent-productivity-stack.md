@@ -23,7 +23,7 @@
 | Security review | `docs/security-review-checklist.md` | Auth、RBAC、PII、OWASP、Agent supply chain 與 deployment review checklist。 |
 | Verification | `scripts/codex-check.ps1` | lint、type check、unit test、migration check、security/dependency scan。 |
 | Product source | `docs/prd.md`, `docs/user-roles.md`, `docs/core-user-flows.md` | Product scope, roles, and user flows。 |
-| WBS source | `docs/wbs-master-backlog.md`, `docs/10-wbs.md` | Master backlog and execution log。 |
+| WBS source | `docs/wbs-master-backlog.md`, `docs/wbs-epics.md`, `docs/10-wbs.md` | Master backlog, epic backlog, and execution log。 |
 | Architecture source | `docs/02-architecture.md`, `docs/03-data-model.md`, `docs/04-api-contract.md` | Architecture, data model, and API contract。 |
 
 ## 3. Default Agent Sequence
@@ -60,3 +60,4 @@
 ## 6. Source
 
 - Notion source：建議的 AI Agent 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec807c8c4fe4192ffc51d9`
+- Notion source：建議新增到 WBS 的 Epics，`https://app.notion.com/p/37dbaa9ca5ec80128160fb311d1b7974`
