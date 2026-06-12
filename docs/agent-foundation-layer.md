@@ -17,6 +17,7 @@
 | Skill Creator | Skill Creation / Evaluation | 將成熟 workflow 轉成可重複使用的 Skill，並建立測試與評估迴圈。 | Adopted as planning standard |
 | Find Skills | Skill Discovery / Management | 搜尋、評估、安裝與登錄外部 Skills，避免重複開發既有能力。 | Adopted as governed workflow |
 | Core Skills Foundation | Engineering Foundation Layer | 定義 TDD、QA、多專家協作、需求分析、優先級與架構治理 protocol。 | Adopted as project protocol |
+| Frontend Design Foundation | Frontend Intelligence Layer | 定義視覺設計、UI/UX、Design System、可用性與設計 QA protocol。 | Adopted as project protocol |
 | Skill Library | Skill Knowledge Base | 保存本專案採用、候選、淘汰與自製 Skills 的索引與版本資訊。 | Planned |
 | Skill Evaluation | Quality Gate | 驗證 skill 觸發、輸出品質、成本、時間與安全邊界。 | Planned |
 
@@ -88,6 +89,7 @@ Find Skills 是本專案搜尋與採用外部技能的治理流程。它不是�
 | `skill-creator` | Skill Creator | Local Codex system skill + Anthropic public skill reference | active | v0.1 foundation | Skill creation and evaluation | Adopted as governance workflow |
 | `find-skills` | Find Skills | Governed discovery workflow over local skills, plugins, and trusted repositories | active | v0.1 foundation | Skill discovery and management | Adopted as governance workflow |
 | `core-skills-foundation` | Core Skills Foundation | `docs/core-skills-foundation.md` | active | v0.1 protocol | TDD, QA, multi-agent review, requirements, prioritization, architecture governance | Adopted as project engineering protocol |
+| `frontend-design-foundation` | Frontend Design Foundation | `docs/frontend-design-foundation.md` + Anthropic `frontend-design` reference | active | v0.1 protocol | Visual design, UI/UX, design system, usability, design QA | Adopted as project frontend protocol |
 
 ## 6. Evaluation Metrics
 
@@ -112,13 +114,15 @@ Skill 評估至少記錄：
 
 1. Adopt foundation governance：完成本文件、AGENTS、Codex workflow、WBS 與 project state 的連結。
 2. Adopt engineering protocol：完成 `docs/core-skills-foundation.md`，將 Superpowers、Jstack 與 Frontend Expert M 納入工程技能底座。
-3. Identify first project-specific skill candidates：
+3. Adopt frontend intelligence protocol：完成 `docs/frontend-design-foundation.md`，將 Frontend Design 與 UIUX Pro Max 納入前端設計底座。
+4. Identify first project-specific skill candidates：
    - FastAPI vertical slice builder。
    - Lottery game rule validation workflow。
    - API contract + shared TypeScript schema synchronization workflow。
-4. For each candidate, wait until workflow has repeated enough times before creating a Skill.
-5. Build project Skill Library registry after the first concrete custom Skill is created.
-6. Add evaluation records when skills start influencing real implementation tasks.
+   - Frontend design direction workflow。
+5. For each candidate, wait until workflow has repeated enough times before creating a Skill.
+6. Build project Skill Library registry after the first concrete custom Skill is created.
+7. Add evaluation records when skills start influencing real implementation tasks.
 
 ## 9. Sources
 

@@ -70,6 +70,12 @@ Codex AI Agent core engineering skills:
 docs/core-skills-foundation.md
 ```
 
+Codex AI Agent frontend design foundation:
+
+```text
+docs/frontend-design-foundation.md
+```
+
 ## Initial Scope
 
 MVP supports three Taiwan computer lottery games:

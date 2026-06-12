@@ -11,6 +11,7 @@ This document defines how Codex should work inside the Taiwan Jackpot Genius rep
 - Update docs when behavior, workflow, architecture, commands, or WBS status changes.
 - Check `docs/agent-foundation-layer.md` before creating, installing, or relying on reusable Agent Skills.
 - Apply `docs/core-skills-foundation.md` for TDD, audits, multi-expert review, prioritization, and architecture governance.
+- Apply `docs/frontend-design-foundation.md` before meaningful frontend UI, visual design, design system, or UX workflow work.
 - Run the required check flow before completion.
 - Commit only coherent changes with a concise English commit message.
 
@@ -40,6 +41,17 @@ Use the Core Skills Foundation as follows:
    - Game for unclear requirements.
    - Sort for Critical / High / Medium / Low priority.
    - Improve for recurring technical debt and architecture health.
+
+## Frontend Design Workflow
+
+Use the Frontend Design Foundation for product UI work:
+
+1. Define the subject, audience, page job, and business intent.
+2. Create a compact design direction: palette, typography, layout, interaction rules, and signature element.
+3. Run UIUX Pro Max review for industry fit, information hierarchy, design system consistency, accessibility, and conversion or task-flow quality.
+4. Check anti-patterns: generic card grids, decorative gradients, unclear hierarchy, inconsistent components, poor mobile behavior, and unhelpful animation.
+5. Verify the implemented UI with browser or screenshot checks when the frontend exists.
+6. Record design system or UX implications in docs when the implementation changes reusable patterns.
 
 ## Required Check Flow
 
@@ -109,6 +121,7 @@ Task type: feature
 WBS id:
 Goal:
 User-visible behavior:
+Design direction or UIUX impact:
 Files likely affected:
 Data model or migration impact:
 API contract impact:

@@ -42,6 +42,14 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - Use Jstack review modes selectively: Office Hours for risky assumptions, CEO Review for product priority tradeoffs, Review for engineering risk, QA for real verification, and Ship for delivery readiness.
 - Use Frontend Expert M protocols before UI or workflow-heavy work: Game for hidden requirements, Sort for Critical/High/Medium/Low priority, Improve for architecture health.
 
+## Frontend Design Foundation
+
+- Treat `docs/frontend-design-foundation.md` as the operating protocol for product-grade visual design, UI/UX review, design system growth, and design QA.
+- Before implementing a meaningful UI page or workflow, define a design direction: subject, audience, page job, color, typography, layout, and one signature element.
+- Avoid generic AI aesthetics: repeated card grids, decorative gradients, one-note palettes, meaningless animation, and UI that lacks brand-specific visual logic.
+- For Taiwan Jackpot Genius, favor trustworthy data-product clarity over gambling hype; never use design cues that imply guaranteed winning, investment return, or official endorsement.
+- Frontend delivery must include responsive and accessibility checks, and browser or screenshot verification when a local UI exists.
+
 ## Engineering Rules
 
 - Store supported game rules in backend configuration, database seed data, or shared typed config. Do not hard-code lottery rules in UI components.

@@ -25,6 +25,7 @@
 | Frontend Expert M | Game | Requirement Discovery | Active protocol | 在需求不清時追問角色、權限、多租戶、SSO、資料流等隱藏條件。 |
 | Frontend Expert M | Sort | Task Prioritization | Active protocol | 將問題分為 Critical / High / Medium / Low。 |
 | Frontend Expert M | Improve | Architecture Governance | Active protocol | 發現技術債、重構機會、模組邊界與可擴展性問題。 |
+| Frontend Design Foundation | Frontend Intelligence | Active protocol | 建立視覺方向、設計系統、UI/UX 審查與設計 QA。 |
 
 ## 3. Superpowers：TDD 與工程品質保證
 
@@ -146,6 +147,8 @@ Jstack 是專案級 multi-agent collaboration protocol。不是每次任務都�
 
 此技能組雖以 frontend 專家命名，但在本專案中作為需求與架構健康度治理流程，特別適用於開始 UI、會員、權限、管理後台、多租戶或資料流功能前。
 
+完整前端設計與使用者體驗 protocol 定義於 `docs/frontend-design-foundation.md`。
+
 ### 5.1 Game：需求釐清
 
 當需求不明確且合理假設會造成高風險時，不直接開發，先釐清或在文件中明確記錄假設。
@@ -190,6 +193,7 @@ Jstack 是專案級 multi-agent collaboration protocol。不是每次任務都�
 | --- | --- | --- | --- |
 | Backend API feature | TDD, Requirement Audit, Code Quality Audit | Review, QA, Ship | Sort, Improve |
 | Frontend feature | TDD where practical, Requirement Audit, Code Quality Audit | Review, QA, Ship | Game, Sort, Improve |
+| Frontend design / redesign | Requirement Audit, Code Quality Audit | CEO Review when brand/product tradeoff matters, Review, QA, Ship | Game, Sort, Improve, Frontend Design Foundation |
 | Product planning | Requirement Audit | Office Hours, CEO Review | Game, Sort |
 | Refactor | Code Quality Audit | Review, QA | Improve |
 | Release / deployment | Full verification | QA, Ship | Sort |

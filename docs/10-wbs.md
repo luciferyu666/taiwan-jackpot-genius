@@ -283,6 +283,40 @@ Status: Done
 Core Skills Foundation 已建立為專案工程操作協議；後續新功能、重構、測試與交付需依此選擇 TDD、審計、多專家 review、需求釐清、優先級與架構治理 gate。
 ```
 
+### WBS-00.08 建立 Codex AI Agent Frontend Design Foundation
+
+Status: Done
+
+已完成項目：
+
+- 建立前端設計與使用者體驗核心能力文件：
+  - `docs/frontend-design-foundation.md`
+- 將 Anthropic Frontend Design Skill 納入外部官方 reference：
+  - distinctive visual direction
+  - typography hierarchy
+  - layout rhythm
+  - anti-template design critique
+  - self-critique and visual verification
+- 建立 UIUX Pro Max 專案 protocol：
+  - design director review
+  - industry rules engine
+  - design system governance
+  - UX anti-pattern detection
+  - design QA gates
+- 定義 Taiwan Jackpot Genius 前端設計方向：
+  - 可信資料產品
+  - 理性分析
+  - 避免賭博刺激感
+  - 避免保證中獎或投資報酬暗示
+- 更新 `docs/agent-foundation-layer.md` 與 `docs/core-skills-foundation.md`，將 Frontend Intelligence Layer 納入能力 registry。
+- 更新 `AGENTS.md`、`docs/codex-workflow.md`、`README.md` 與 `docs/99-project-state.md`。
+
+驗證方式：
+
+```text
+Frontend Design Foundation 已建立為專案前端設計操作協議；後續 UI、design system、UX flow 與前端交付需依此執行設計方向、UIUX review、anti-pattern check、responsive/accessibility verification。
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD
