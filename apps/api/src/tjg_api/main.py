@@ -9,6 +9,13 @@ from tjg_api.domain.draw_history import (
     LotteryDraw,
     list_draws,
 )
+from tjg_api.domain.draw_stats import (
+    DrawStatsValidationError,
+    GameStats,
+    NumberFrequency,
+    NumberPoolStats,
+    get_draw_stats,
+)
 from tjg_api.domain.game_rules import (
     GameRule,
     GameRuleValidationError,
@@ -19,8 +26,11 @@ from tjg_api.domain.game_rules import (
 )
 from tjg_api.schemas import (
     GameRuleSchema,
+    GameStatsSchema,
     LotteryDrawSchema,
+    NumberFrequencySchema,
     NumberPoolSchema,
+    NumberPoolStatsSchema,
     SelectionValidationRequest,
     SelectionValidationResponse,
 )
@@ -70,6 +80,32 @@ def create_app() -> FastAPI:
         except GameRuleValidationError as exc:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
         except DrawHistoryValidationError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                detail=str(exc),
+            ) from exc
+
+    @app.get("/api/games/{code}/stats", response_model=GameStatsSchema)
+    def get_game_stats(
+        code: str,
+        date_from: Annotated[date | None, Query(alias="dateFrom")] = None,
+        date_to: Annotated[date | None, Query(alias="dateTo")] = None,
+        limit: Annotated[int, Query(ge=1, le=100)] = 100,
+        top: Annotated[int, Query(ge=1, le=20)] = 10,
+    ) -> GameStatsSchema:
+        try:
+            return _game_stats_to_schema(
+                get_draw_stats(
+                    code,
+                    date_from=date_from,
+                    date_to=date_to,
+                    limit=limit,
+                    top_count=top,
+                )
+            )
+        except GameRuleValidationError as exc:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+        except (DrawHistoryValidationError, DrawStatsValidationError) as exc:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail=str(exc),
@@ -132,6 +168,40 @@ def _lottery_draw_to_schema(draw: LotteryDraw) -> LotteryDrawSchema:
         mainNumbers=list(draw.main_numbers),
         specialNumbers=(list(draw.special_numbers) if draw.special_numbers is not None else None),
         source=draw.source,
+    )
+
+
+def _game_stats_to_schema(stats: GameStats) -> GameStatsSchema:
+    return GameStatsSchema(
+        gameCode=stats.game_code,
+        drawCount=stats.draw_count,
+        dateFrom=stats.date_from.isoformat() if stats.date_from else None,
+        dateTo=stats.date_to.isoformat() if stats.date_to else None,
+        latestDrawNo=stats.latest_draw_no,
+        latestDrawDate=stats.latest_draw_date.isoformat() if stats.latest_draw_date else None,
+        pools=[_number_pool_stats_to_schema(pool) for pool in stats.pools],
+        disclaimer=stats.disclaimer,
+    )
+
+
+def _number_pool_stats_to_schema(stats: NumberPoolStats) -> NumberPoolStatsSchema:
+    return NumberPoolStatsSchema(
+        numberType=stats.number_type,
+        name=stats.name,
+        minValue=stats.min_value,
+        maxValue=stats.max_value,
+        hotNumbers=[_number_frequency_to_schema(item) for item in stats.hot_numbers],
+        coldNumbers=[_number_frequency_to_schema(item) for item in stats.cold_numbers],
+        frequencies=[_number_frequency_to_schema(item) for item in stats.frequencies],
+    )
+
+
+def _number_frequency_to_schema(frequency: NumberFrequency) -> NumberFrequencySchema:
+    return NumberFrequencySchema(
+        number=frequency.number,
+        hitCount=frequency.hit_count,
+        hitRate=frequency.hit_rate,
+        missingPeriods=frequency.missing_periods,
     )
 
 

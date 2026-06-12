@@ -36,6 +36,40 @@ class LotteryDrawSchema(BaseModel):
     source: str
 
 
+class NumberFrequencySchema(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    number: int
+    hit_count: int = Field(alias="hitCount")
+    hit_rate: float = Field(alias="hitRate")
+    missing_periods: int = Field(alias="missingPeriods")
+
+
+class NumberPoolStatsSchema(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    number_type: str = Field(alias="numberType")
+    name: str
+    min_value: int = Field(alias="minValue")
+    max_value: int = Field(alias="maxValue")
+    hot_numbers: list[NumberFrequencySchema] = Field(alias="hotNumbers")
+    cold_numbers: list[NumberFrequencySchema] = Field(alias="coldNumbers")
+    frequencies: list[NumberFrequencySchema]
+
+
+class GameStatsSchema(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    game_code: str = Field(alias="gameCode")
+    draw_count: int = Field(alias="drawCount")
+    date_from: str | None = Field(default=None, alias="dateFrom")
+    date_to: str | None = Field(default=None, alias="dateTo")
+    latest_draw_no: str | None = Field(default=None, alias="latestDrawNo")
+    latest_draw_date: str | None = Field(default=None, alias="latestDrawDate")
+    pools: list[NumberPoolStatsSchema]
+    disclaimer: str
+
+
 class SelectionValidationRequest(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 

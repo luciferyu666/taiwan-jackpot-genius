@@ -48,6 +48,41 @@ export interface LotteryDrawResponse {
   readonly source: string;
 }
 
+export interface DrawStatsQuery {
+  readonly dateFrom?: string;
+  readonly dateTo?: string;
+  readonly limit?: number;
+  readonly top?: number;
+}
+
+export interface NumberFrequencyResponse {
+  readonly number: number;
+  readonly hitCount: number;
+  readonly hitRate: number;
+  readonly missingPeriods: number;
+}
+
+export interface NumberPoolStatsResponse {
+  readonly numberType: LotteryNumberType;
+  readonly name: string;
+  readonly minValue: number;
+  readonly maxValue: number;
+  readonly hotNumbers: readonly NumberFrequencyResponse[];
+  readonly coldNumbers: readonly NumberFrequencyResponse[];
+  readonly frequencies: readonly NumberFrequencyResponse[];
+}
+
+export interface GameStatsResponse {
+  readonly gameCode: LotteryGameCode;
+  readonly drawCount: number;
+  readonly dateFrom: string | null;
+  readonly dateTo: string | null;
+  readonly latestDrawNo: string | null;
+  readonly latestDrawDate: string | null;
+  readonly pools: readonly NumberPoolStatsResponse[];
+  readonly disclaimer: string;
+}
+
 export interface SelectionValidationRequest {
   readonly mainNumbers: readonly number[];
   readonly specialNumbers?: readonly number[] | null;

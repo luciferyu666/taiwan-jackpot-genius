@@ -52,6 +52,67 @@ The first vertical slice is fixture-backed and uses apps/api/src/tjg_api/fixture
 Production official data import, source licensing review, database persistence, and scheduled sync remain future work.
 ```
 
+## Draw Statistics Query
+
+`GET /api/games/{code}/stats`
+
+Query parameters:
+
+| Parameter | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `dateFrom` | ISO date | No | Inclusive lower bound. |
+| `dateTo` | ISO date | No | Inclusive upper bound. |
+| `limit` | number | No | Defaults to 100. Allowed range is 1-100. |
+| `top` | number | No | Defaults to 10. Allowed range is 1-20. |
+
+Response:
+
+```json
+{
+  "gameCode": "lotto649",
+  "drawCount": 2,
+  "dateFrom": "2024-01-02",
+  "dateTo": "2024-01-05",
+  "latestDrawNo": "113000002",
+  "latestDrawDate": "2024-01-05",
+  "pools": [
+    {
+      "numberType": "main",
+      "name": "主號",
+      "minValue": 1,
+      "maxValue": 49,
+      "hotNumbers": [
+        {
+          "number": 1,
+          "hitCount": 1,
+          "hitRate": 0.5,
+          "missingPeriods": 0
+        }
+      ],
+      "coldNumbers": [
+        {
+          "number": 2,
+          "hitCount": 0,
+          "hitRate": 0.0,
+          "missingPeriods": 2
+        }
+      ],
+      "frequencies": [
+        {
+          "number": 1,
+          "hitCount": 1,
+          "hitRate": 0.5,
+          "missingPeriods": 0
+        }
+      ]
+    }
+  ],
+  "disclaimer": "Historical frequency and missing-period statistics are for data analysis only. They do not predict or guarantee future draw results."
+}
+```
+
+Statistics currently use the same checked-in development fixture as the draw-history endpoint. `hotNumbers` and `coldNumbers` are deterministic rankings derived from the selected draw set; they are not predictions.
+
 ## Recommendation Request
 
 ```json

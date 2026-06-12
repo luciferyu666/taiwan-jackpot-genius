@@ -91,6 +91,51 @@ def test_get_game_draws_rejects_invalid_date_range():
     assert "dateFrom" in response.json()["detail"]
 
 
+def test_get_game_stats_returns_frequency_hot_cold_and_missing_periods():
+    response = client.get("/api/games/lotto649/stats", params={"top": 3})
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["gameCode"] == "lotto649"
+    assert payload["drawCount"] == 2
+    assert payload["dateFrom"] == "2024-01-02"
+    assert payload["dateTo"] == "2024-01-05"
+    assert payload["latestDrawNo"] == "113000002"
+    assert "do not predict or guarantee" in payload["disclaimer"]
+
+    main_pool = payload["pools"][0]
+    assert main_pool["numberType"] == "main"
+    assert [item["number"] for item in main_pool["hotNumbers"]] == [1, 6, 18]
+    assert [item["number"] for item in main_pool["coldNumbers"]] == [2, 4, 5]
+    assert main_pool["frequencies"][0] == {
+        "number": 1,
+        "hitCount": 1,
+        "hitRate": 0.5,
+        "missingPeriods": 0,
+    }
+
+    special_pool = payload["pools"][1]
+    assert special_pool["numberType"] == "special"
+    assert special_pool["hotNumbers"][0]["number"] == 12
+
+
+def test_get_game_stats_returns_404_for_unknown_game():
+    response = client.get("/api/games/unknown/stats")
+
+    assert response.status_code == 404
+    assert "Unsupported game code" in response.json()["detail"]
+
+
+def test_get_game_stats_rejects_invalid_date_range():
+    response = client.get(
+        "/api/games/lotto649/stats",
+        params={"dateFrom": "2024-01-06", "dateTo": "2024-01-01"},
+    )
+
+    assert response.status_code == 422
+    assert "dateFrom" in response.json()["detail"]
+
+
 def test_validate_selection_accepts_daily_cash_numbers():
     response = client.post(
         "/api/games/daily-cash/validate-selection",

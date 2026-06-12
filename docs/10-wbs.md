@@ -401,3 +401,54 @@ migration dry-run: passed for current stage
 security scan: passed
 dependency vulnerability scan: passed with documented Starlette exception ignored
 ```
+
+### WBS-02.03 建立開獎統計查詢 Vertical Slice
+
+Status: Done
+
+已完成項目：
+
+- 建立 draw statistics domain：
+  - `apps/api/src/tjg_api/domain/draw_stats.py`
+- 直接使用現有 fixture-backed draw repository。
+- 建立統計內容：
+  - 熱門號 `hotNumbers`
+  - 冷門號 `coldNumbers`
+  - 全號碼頻率 `frequencies`
+  - 遺漏期數 `missingPeriods`
+- 支援各遊戲 number pool：
+  - 大樂透主號與特別號。
+  - 威力彩第一區與第二區。
+  - 今彩 539 主號。
+- 建立 fixture-backed 統計 endpoint：
+  - `GET /api/games/{code}/stats`
+- 支援 query parameters：
+  - `dateFrom`
+  - `dateTo`
+  - `limit`
+  - `top`
+- 回應固定包含非預測聲明，避免將歷史統計解讀為保證或預測。
+- 建立 domain 與 API 測試：
+  - `apps/api/tests/test_draw_stats.py`
+  - `apps/api/tests/test_api.py`
+- 更新 shared TypeScript API schema：
+  - `packages/shared/src/api-schemas.ts`
+- 更新 API contract、API README、README 與 project state。
+
+驗證指令：
+
+```powershell
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+目前結果：
+
+```text
+backend lint: passed
+Python type check: passed
+TypeScript type check: passed
+Python tests: 34 passed
+migration dry-run: passed for current stage
+security scan: passed
+dependency vulnerability scan: passed with documented Starlette exception ignored
+```
