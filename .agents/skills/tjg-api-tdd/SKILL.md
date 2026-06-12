@@ -16,6 +16,13 @@ Use this skill for backend API vertical slices and contract changes.
 5. Refactor only under passing tests.
 6. Run `.\scripts\codex-check.ps1 -SkipInstall` before completion.
 
+## Operating System Gate
+
+- API work must produce a narrow vertical slice, not broad scaffolding without executable behavior.
+- Public response shape changes require synchronized FastAPI route, Pydantic schema, shared TypeScript schema, API contract, and tests.
+- Endpoints touching lottery rules, draw data, recommendations, member records, result checking, auth, or admin flows must also load the matching domain/security skill.
+- Do not mark an API task done without concrete test output or an explicit reason the relevant subsystem does not exist yet.
+
 ## API Surfaces
 
 - `GET /api/games`

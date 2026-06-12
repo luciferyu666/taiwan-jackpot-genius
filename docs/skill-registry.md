@@ -38,6 +38,7 @@
 | id | scope | status | source | capability | script_risk | review_note |
 | --- | --- | --- | --- | --- | --- | --- |
 | `project-skills-profile` | project | active | `docs/project-skills-profile.md` | Taiwan Jackpot Genius project context | none | Defines project-level skills and boundaries. |
+| `tjg-agent-operating-system` | project | active | `docs/tjg-agent-operating-system.md` | Project-specific skill gate operating system | none | Turns skills into task gates for lottery randomness, data correctness, TDD, ML, security, frontend, and release. |
 | `agent-four-layer-skills` | project | active | `docs/agent-four-layer-skills.md` | Capability routing | none | Maps work to four capability layers. |
 | `agent-development-workflow` | project | active | `docs/agent-development-workflow.md` | 0-7 phase development workflow | none | Maps request-to-release workflow. |
 | `agent-productivity-stack` | project | active | `docs/agent-productivity-stack.md` | Agent operating stack | none | Indexes operating docs, skills, checks, and gates. |
@@ -51,13 +52,13 @@
 | id | scope | status | source | capability | script_risk | review_note |
 | --- | --- | --- | --- | --- | --- | --- |
 | `tjg-project-planner` | project | active | `.agents/skills/tjg-project-planner/SKILL.md` | PRD, WBS, epic, risk, acceptance planning | none | Text protocol only. |
-| `tjg-lottery-domain` | project | active | `.agents/skills/tjg-lottery-domain/SKILL.md` | Lottery rules, validation, result checking, recommendation copy | none | Text protocol only. |
+| `tjg-lottery-domain` | project | active | `.agents/skills/tjg-lottery-domain/SKILL.md` | Lottery rules, validation, result checking, recommendation copy | none | Text protocol with operating-system gate. |
 | `tjg-data-import-pipeline` | project | active | `.agents/skills/tjg-data-import-pipeline/SKILL.md` | Draw import, CSV/Excel normalization, data quality | none | Text protocol only. |
-| `tjg-api-tdd` | project | active | `.agents/skills/tjg-api-tdd/SKILL.md` | FastAPI endpoint TDD and API contract sync | none | Text protocol only. |
-| `tjg-ml-backtesting` | project | active | `.agents/skills/tjg-ml-backtesting/SKILL.md` | Recommendations, random baseline, backtesting, metrics | none | Text protocol only. |
-| `tjg-frontend-design-system` | project | active | `.agents/skills/tjg-frontend-design-system/SKILL.md` | Tailwind tokens, UI components, responsive design | none | Text protocol only. |
-| `tjg-security-privacy-review` | project | active | `.agents/skills/tjg-security-privacy-review/SKILL.md` | Auth, RBAC, PII, OWASP, Agent supply chain | none | Text protocol only. |
-| `tjg-release-check` | project | active | `.agents/skills/tjg-release-check/SKILL.md` | Release, merge, deploy, rollback, readiness | none | Text protocol only. |
+| `tjg-api-tdd` | project | active | `.agents/skills/tjg-api-tdd/SKILL.md` | FastAPI endpoint TDD and API contract sync | none | Text protocol with operating-system gate. |
+| `tjg-ml-backtesting` | project | active | `.agents/skills/tjg-ml-backtesting/SKILL.md` | Recommendations, random baseline, backtesting, metrics | none | Text protocol with operating-system gate. |
+| `tjg-frontend-design-system` | project | active | `.agents/skills/tjg-frontend-design-system/SKILL.md` | Tailwind tokens, UI components, responsive design | none | Text protocol with operating-system gate. |
+| `tjg-security-privacy-review` | project | active | `.agents/skills/tjg-security-privacy-review/SKILL.md` | Auth, RBAC, PII, OWASP, Agent supply chain | none | Text protocol with operating-system gate. |
+| `tjg-release-check` | project | active | `.agents/skills/tjg-release-check/SKILL.md` | Release, merge, deploy, rollback, readiness | none | Text protocol with operating-system gate. |
 | `tjg-content-writer` | project | active | `.agents/skills/tjg-content-writer/SKILL.md` | Product copy, education, responsible gaming, drafts | none | Text protocol only. |
 
 ## 6. Candidate Skills
@@ -79,4 +80,5 @@
 ## 8. Source
 
 - Notion source：建議的 AI Agent 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec807c8c4fe4192ffc51d9`
+- Notion source：AI Agent 頂級生產力簡報，`https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df`
 - Related registry source：`docs/agent-foundation-layer.md`

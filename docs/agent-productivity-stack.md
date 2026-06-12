@@ -13,6 +13,7 @@
 | Layer | Artifact | Purpose |
 | --- | --- | --- |
 | Operating rules | `AGENTS.md` | Agent 每次工作前的最高層 repo guidance。 |
+| Development operating system | `docs/tjg-agent-operating-system.md` | 將 skills 轉成 Taiwan Jackpot Genius 的任務 gates。 |
 | Development workflow | `docs/agent-development-workflow.md` | 0 到 7 階段開發流程。 |
 | Codex workflow | `docs/codex-workflow.md` | 任務模板、本機指令、檢查流程與 commit 規則。 |
 | Skill governance | `docs/agent-foundation-layer.md` | Skill Creator、Find Skills、registry、evaluation 與 governance。 |
@@ -31,13 +32,14 @@
 
 1. Read `AGENTS.md`.
 2. Check `git status --short --branch`.
-3. Identify the workflow phase in `docs/agent-development-workflow.md`.
-4. Select relevant repo-local skills from `.agents/skills`.
-5. Read the smallest relevant WBS, product, architecture, or domain docs.
-6. Implement the narrowest useful slice.
-7. Run required checks.
-8. Update docs, WBS, and project state when behavior or workflow changes.
-9. Commit coherent changes.
+3. Apply `docs/tjg-agent-operating-system.md` to select the smallest useful skill gates.
+4. Identify the workflow phase in `docs/agent-development-workflow.md`.
+5. Select relevant repo-local skills from `.agents/skills`.
+6. Read the smallest relevant WBS, product, architecture, or domain docs.
+7. Implement the narrowest useful slice.
+8. Run required checks.
+9. Update docs, WBS, and project state when behavior or workflow changes.
+10. Commit coherent changes.
 
 ## 4. Escalation Rules
 
@@ -62,3 +64,4 @@
 
 - Notion source：建議的 AI Agent 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec807c8c4fe4192ffc51d9`
 - Notion source：建議新增到 WBS 的 Epics，`https://app.notion.com/p/37dbaa9ca5ec80128160fb311d1b7974`
+- Notion source：AI Agent 頂級生產力簡報，`https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df`

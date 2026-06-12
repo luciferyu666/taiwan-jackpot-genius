@@ -22,6 +22,13 @@ Use this skill before merge, release, deployment, or final handoff.
 - No secrets are committed.
 - No exaggerated lottery recommendation copy is introduced.
 
+## Operating System Gate
+
+- Release verification is mandatory even for documentation-only changes; use the full project check unless the subsystem absence is explicitly documented by the script.
+- Behavior or workflow changes must update WBS, project state, and related contracts before handoff.
+- Frontend changes require browser or screenshot verification when a local frontend exists.
+- ML/recommendation releases require random baseline, leakage check, model version, and non-guarantee copy review.
+
 ## Default Command
 
 ```powershell

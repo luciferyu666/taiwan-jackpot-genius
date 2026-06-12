@@ -15,6 +15,13 @@ Use this skill for recommendation strategy, model evaluation, and backtesting wo
 - Persist or document model version and feature snapshot requirements.
 - Always state that historical backtesting does not guarantee future results.
 
+## Operating System Gate
+
+- No model, strategy, metric, or report may imply guaranteed winning, expected profit, or predictive certainty.
+- Backtests must make the evaluation window explicit and prove the strategy only uses information available before each target draw.
+- Product-facing model claims must include random baseline comparison and a non-guarantee statement.
+- Saved or API-returned recommendation records must preserve `model_version` / `modelVersion`, strategy, explanation, and feature snapshot requirements when persistence exists.
+
 ## Metrics
 
 Use the smallest meaningful metric set for the task:

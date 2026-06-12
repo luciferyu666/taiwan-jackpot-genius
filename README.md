@@ -100,6 +100,12 @@ Codex AI Agent productivity stack:
 docs/agent-productivity-stack.md
 ```
 
+Taiwan Jackpot Genius Agent operating system:
+
+```text
+docs/tjg-agent-operating-system.md
+```
+
 Codex AI Agent four-layer skills architecture:
 
 ```text

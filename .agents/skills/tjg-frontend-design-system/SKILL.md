@@ -28,6 +28,13 @@ When relevant, define or update:
 - Responsive layout.
 - Empty, loading, error, disabled, focus, and hover states.
 
+## Operating System Gate
+
+- UI must make Taiwan Jackpot Genius feel like a trustworthy data product, not a casino, betting funnel, or generic AI dashboard.
+- Recommendation, trend, and backtest screens must keep risk and non-guarantee language visible in the user flow.
+- Number balls, charts, and cards must support comparison and scanability without implying official endorsement or predictive certainty.
+- Do not add broad design-system abstractions before there is a concrete page or component workflow that needs them.
+
 ## Verification
 
 - Check mobile and desktop layout.

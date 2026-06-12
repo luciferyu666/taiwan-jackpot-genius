@@ -16,6 +16,7 @@ Last updated: 2026-06-13
 - Agent first batch implementation tasks documented in `docs/agent-first-batch-tasks.md`.
 - Codex AI Agent Development Workflow documented in `docs/agent-development-workflow.md`.
 - Codex AI Agent Productivity Stack documented in `docs/agent-productivity-stack.md`.
+- Taiwan Jackpot Genius Agent Operating System documented in `docs/tjg-agent-operating-system.md`.
 - Codex AI Agent Skill Registry documented in `docs/skill-registry.md`.
 - Security Review Checklist documented in `docs/security-review-checklist.md`.
 - Codex AI Agent Global Skills Profile documented in `docs/global-skills-profile.md`.
@@ -67,6 +68,7 @@ Last updated: 2026-06-13
 - Agent governance epics baseline: EPIC-019 and EPIC-020 are done; EPIC-021 is partial pending explicit allowlist/denylist, version lock enforcement, dedicated secrets scan, and structured operation log.
 - Agent first batch baseline: AGENT-001 through AGENT-009, SECURITY-001, DOCS-001, and TEST-001 are tracked as done in `docs/agent-first-batch-tasks.md`.
 - Development plan baseline: Notion v1.0 plan is captured as a source snapshot; canonical implementation details remain in PRD, WBS, roadmap, architecture, data model, API contract, and compliance docs.
+- Agent operating system baseline: skills are treated as project workflow gates, not a quantity goal; TJG gates enforce lottery randomness, data correctness, TDD/API contract sync, frontend design quality, ML backtesting discipline, security/privacy review, and release verification.
 
 ## Completed Implementation Step
 
@@ -80,7 +82,7 @@ FastAPI game-rule vertical slice:
 
 Latest completed planning step:
 
-- WBS-00.19 Notion v1.0 development plan snapshot is documented in `docs/development-plan-v1.0.md`.
+- WBS-00.20 Taiwan Jackpot Genius Agent Operating System is documented in `docs/tjg-agent-operating-system.md`.
 
 Latest completed implementation step:
 

@@ -29,6 +29,7 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 ## Agent Foundation Layer
 
 - Treat `docs/agent-foundation-layer.md` as the governance document for reusable Agent capabilities.
+- Treat `docs/tjg-agent-operating-system.md` as the Taiwan Jackpot Genius development operating system that turns skills into task gates.
 - Treat `docs/agent-development-workflow.md` as the 0-7 phase AI Agent development workflow from request to release.
 - Treat `docs/agent-productivity-stack.md` as the operating index for Agent guidance, skills, checks, and source documents.
 - Treat `docs/agent-four-layer-skills.md` as the capability routing map for selecting original capability expansion, engineering delivery, frontend design, or content creation skills.
@@ -45,6 +46,13 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - Project Skills may add Taiwan Jackpot Genius context, but must not override Global Skills security, testing, versioning, review, or registry rules.
 - Do not add executable scripts to repo-local Skills unless the source, purpose, safety review, and validation plan are documented first.
 - Keep `.agents/skills` and `docs/skill-registry.md` synchronized.
+
+## Development Operating System
+
+- Skills are workflow gates, not a collection target. Select the smallest project-specific skill set that controls the current task.
+- Before non-trivial edits, reduce the request to goal, non-goals, affected modules, required skill gates, acceptance criteria, tests/checks, and docs state.
+- For this project, specialized gates outrank generic coding behavior: lottery randomness, data correctness, recommendation/backtesting discipline, member privacy, security review, frontend design quality, and release verification.
+- Do not introduce new Skills just because they are available. Create, install, or activate a Skill only when it is tied to a repeated Taiwan Jackpot Genius workflow and has source, safety, evaluation, and registry coverage.
 
 ## Mandatory Workflow
 

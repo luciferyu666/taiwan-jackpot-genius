@@ -22,6 +22,13 @@ Use this skill when touching lottery rules, recommendations, result checking, dr
 - Special number or second-area number is valid for the game.
 - User-facing copy does not include phrases like `必中`, `破解`, `保證`, `穩賺`, or `投資報酬`.
 
+## Operating System Gate
+
+- Treat lottery draws as random in every implementation and explanation.
+- Historical statistics, hot/cold numbers, gaps, and model scores must not be described as future predictions.
+- Recommendation, trend, chart, backtest, and result-checking copy must preserve the non-guarantee boundary.
+- If a change touches draw data or recommendation behavior, verify data correctness and model-version traceability before handoff.
+
 ## Required Disclaimer
 
 Any recommendation-facing copy must preserve this concept:

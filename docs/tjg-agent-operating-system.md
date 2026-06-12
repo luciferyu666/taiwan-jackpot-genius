@@ -1,0 +1,173 @@
+# Taiwan Jackpot Genius Agent Operating System
+
+版本：v0.1
+狀態：Active
+最後更新：2026-06-13
+
+## 1. 目的
+
+本文件將 Notion「AI Agent 頂級生產力：四大核心技能組合深度解析簡報」轉成 Taiwan Jackpot Genius 的日常開發作業系統。
+
+核心原則：
+
+```text
+Skills are not collected for quantity. Skills are project workflow gates.
+```
+
+對 Taiwan Jackpot Genius 來說，最有價值的 skills 不是泛用「寫程式」能力，而是能強制 Codex 遵守：
+
+- 彩券開獎隨機性。
+- 資料來源與資料正確性。
+- 推薦與回測紀律。
+- 會員隱私與資料最小化。
+- 安全審查與 Agent supply-chain 治理。
+- 不誇大推薦效果。
+- 可測試、可部署、可維護的交付品質。
+
+## 2. Operating System Layers
+
+| Layer | Role | Canonical Artifacts |
+| --- | --- | --- |
+| Operating Rules | 每次任務的最高層行為規則 | `AGENTS.md` |
+| Project Skills | 專案特有 workflow gates | `.agents/skills`, `docs/project-skills-profile.md` |
+| TDD Workflow | Red -> Green -> Refactor 與 contract sync | `tjg-api-tdd`, `docs/core-skills-foundation.md` |
+| Multi-role Review | Office Hours、CEO Review、Review、QA、Ship | `docs/core-skills-foundation.md` |
+| Frontend Design System | 產品級 UI/UX 與設計系統 | `tjg-frontend-design-system`, `docs/frontend-design-foundation.md` |
+| ML Backtesting Discipline | random baseline、walk-forward、leakage check | `tjg-ml-backtesting` |
+| Security / Privacy Review | auth、RBAC、PII、external skills、deployment | `tjg-security-privacy-review`, `docs/security-review-checklist.md` |
+| Release Verification | lint、type、tests、migration、security、docs state | `tjg-release-check`, `scripts/codex-check.ps1` |
+
+## 3. Default Task Packet
+
+Every non-trivial Codex task should be reduced to a task packet before editing:
+
+| Field | Required Meaning |
+| --- | --- |
+| Goal | User-visible or engineering outcome. |
+| Non-goals | Scope limits and product boundaries. |
+| Affected modules | API, frontend, data, ML, security, docs, infra. |
+| Required skills | Minimal repo-local skills needed for this task. |
+| Acceptance criteria | Observable done conditions. |
+| Tests / checks | Local tests and required full check command. |
+| Docs state | WBS, API contract, README, project state updates if behavior changes. |
+
+The packet can be implicit for small tasks, but the same checks still apply.
+
+## 4. Skill Selection Rule
+
+Select the smallest useful set of skills:
+
+| Task Signal | Required Skill Gate |
+| --- | --- |
+| WBS, PRD, scope, risk, acceptance criteria | `tjg-project-planner` |
+| Lottery rules, draw numbers, result checking, recommendation copy | `tjg-lottery-domain` |
+| Official history, CSV/Excel, ROC dates, data quality | `tjg-data-import-pipeline` |
+| FastAPI endpoint, Pydantic schema, TypeScript API contract | `tjg-api-tdd` |
+| Recommendation strategy, model version, backtest, performance report | `tjg-ml-backtesting` |
+| Frontend route, component, dashboard, chart, design system | `tjg-frontend-design-system` |
+| Auth, member data, admin, external skill/API, export, deployment | `tjg-security-privacy-review` |
+| Merge, release, deploy, final handoff | `tjg-release-check` |
+| Product copy, responsible gaming content, release notes | `tjg-content-writer` |
+
+Do not load unrelated skills just because they sound useful. A skill is a gate, not background decoration.
+
+## 5. Non-negotiable Project Gates
+
+### 5.1 Lottery Randomness Gate
+
+Any recommendation, trend, model, chart, or copy must preserve:
+
+- Lottery draws are random.
+- Historical statistics do not predict or guarantee future draws.
+- No `必中`, `破解`, `保證`, `穩賺`, `投資報酬`, or similar claims.
+- Recommendation outputs are entertainment and data-analysis references only.
+
+### 5.2 Data Correctness Gate
+
+Any draw-history or import work must preserve:
+
+- Source, license/terms, and import timestamp when moving beyond fixtures.
+- Draw number uniqueness per game.
+- Date normalization, including ROC/Gregorian conversion when applicable.
+- Number range, count, duplicate, special number, and second-area validation.
+- Rejected-row reporting; do not silently drop malformed data.
+
+### 5.3 TDD and Contract Gate
+
+Any API or domain behavior change should follow:
+
+1. Write or update a failing test when practical.
+2. Implement the smallest passing behavior.
+3. Refactor only under passing tests.
+4. Sync FastAPI route, Pydantic schema, shared TypeScript schema, API contract, and tests.
+5. Run `.\scripts\codex-check.ps1 -SkipInstall`.
+
+### 5.4 ML Backtesting Gate
+
+Any model, recommendation strategy, or performance claim must include:
+
+- Uniform random baseline.
+- Time-ordered evaluation or walk-forward validation when evaluating over history.
+- Leakage check proving future draw data is not used.
+- Model version and feature snapshot requirements.
+- Disclaimer that backtesting does not guarantee future outcomes.
+
+### 5.5 Member Privacy Gate
+
+Any member, recommendation-record, notification, export, admin, or profile flow must include:
+
+- User boundary.
+- Authorization / RBAC check.
+- Data minimization.
+- No passwords, tokens, full emails, private keys, or sensitive identifiers in logs.
+- Retention, deletion, and export considerations when user data is persisted.
+
+### 5.6 Frontend Design Gate
+
+Any meaningful UI must include:
+
+- A product-specific design direction, not generic AI card walls.
+- Trustworthy data-product styling, not gambling hype.
+- Clear information hierarchy for numbers, charts, explanations, and risk statements.
+- Responsive and accessibility checks.
+- Browser or screenshot verification when a local frontend exists.
+
+### 5.7 Release Verification Gate
+
+Before final handoff:
+
+- Required checks pass or skipped subsystem is explicitly explained.
+- WBS / project state / API contract / README are updated when behavior or workflow changes.
+- No secrets are committed.
+- No exaggerated lottery recommendation copy is introduced.
+- Commit scope is coherent.
+
+## 6. Multi-role Review Routing
+
+Use role review only when it adds control:
+
+| Role | Use When | Output |
+| --- | --- | --- |
+| Office Hours | Assumptions are risky or unclear. | Assumptions, risks, smallest testable slice. |
+| CEO Review | Scope or priority tradeoff exists. | MVP/v1.0 priority decision. |
+| Review | Code, architecture, API, CI, or data contract changed. | Findings or explicit no-issue note. |
+| QA | Flow is executable or user-visible. | Real test/browser/API evidence. |
+| Ship | Final handoff, PR, release, deployment. | Verification, docs state, rollback notes if needed. |
+
+## 7. Project-specific Skill Bias
+
+This project should prefer specialized skills over generic ones:
+
+- Prefer `tjg-lottery-domain` over generic product copy advice for recommendation wording.
+- Prefer `tjg-data-import-pipeline` over generic ETL advice for official draw history.
+- Prefer `tjg-api-tdd` over generic FastAPI coding for endpoints.
+- Prefer `tjg-ml-backtesting` over generic ML advice for strategy evaluation.
+- Prefer `tjg-security-privacy-review` over generic security reminders for member/admin/external-skill work.
+
+Only create or install new skills when an existing workflow is repeated, stable, and valuable enough to govern future work.
+
+## 8. Source
+
+- Notion source：AI Agent 頂級生產力：四大核心技能組合深度解析簡報，`https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df`
+- Related project docs：`AGENTS.md`, `docs/project-skills-profile.md`, `docs/core-skills-foundation.md`, `docs/agent-productivity-stack.md`
+- Fetched through Notion connector on 2026-06-13 Asia/Taipei.

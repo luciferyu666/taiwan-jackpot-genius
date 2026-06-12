@@ -36,6 +36,21 @@ Project Skills 不是全域常駐技能；新專案需要依自身產品、產�
 - Project Skills 變更時需更新 WBS、project state 與相關 source documents。
 - 若 Project Skill 重複被多個專案採用且無專案耦合，才可評估升級為 Global Skill。
 - 若 Project Skill 只在單次任務使用，應降級為 Task Skill 或候選 workflow。
+- Project Skills 的價值在於強制專案 workflow，不在於累積更多泛用能力。Taiwan Jackpot Genius 優先保留能治理彩券隨機性、資料正確性、回測紀律、會員隱私、安全審查與不誇大推薦效果的 skills。
+
+### 3.1 Agent Operating System Mapping
+
+`docs/tjg-agent-operating-system.md` 是本專案 Project Skills 的執行層。每個 repo-local skill 都應扮演一個 gate：
+
+| Gate | Primary Skill | Why it exists |
+| --- | --- | --- |
+| Lottery randomness | `tjg-lottery-domain` | 避免推薦、統計與文案暗示可破解或保證中獎。 |
+| Data correctness | `tjg-data-import-pipeline` | 確保開獎資料來源、期別、日期、號碼與匯入結果可驗證。 |
+| TDD / API contract | `tjg-api-tdd` | 讓 API、schema、shared types、tests 與 docs 同步。 |
+| ML backtesting | `tjg-ml-backtesting` | 強制 random baseline、walk-forward、leakage check 與 model version。 |
+| Frontend design | `tjg-frontend-design-system` | 建立可信資料產品 UI，避免 AI 樣板與賭博刺激感。 |
+| Privacy / security | `tjg-security-privacy-review` | 保護會員資料、RBAC、external skills、secrets 與 deployment 邊界。 |
+| Release verification | `tjg-release-check` | 交付前確認 checks、docs、WBS、無 secrets、無誇大文案。 |
 
 ## 4. Frontend Design Project Skill
 
@@ -169,4 +184,5 @@ Taiwan Jackpot Genius 所有推薦號碼皆根據歷史資料、統計特徵與�
 - PRD：`docs/prd.md`
 - Core User Flows：`docs/core-user-flows.md`
 - Notion Project Skills Source：`https://app.notion.com/p/359baa9ca5ec80b49188e2d9ee9488ca`
+- Notion Agent Productivity Source：`https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df`
 - OpenAI Codex Agent Skills reference：`https://developers.openai.com/codex/skills`

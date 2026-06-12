@@ -27,6 +27,13 @@ Use this skill for security, privacy, permission, and Agent supply-chain review.
 - Agent excessive agency.
 - Skill supply-chain risk, especially executable scripts.
 
+## Operating System Gate
+
+- Member recommendation records must have a clear user boundary before persistence is introduced.
+- Admin, data-reviewer, export, notification, and delete flows must define authorization and audit expectations.
+- Third-party skills, plugins, scripts, external APIs, and data sources require source, purpose, license/terms, execution scope, and safety review before adoption.
+- Do not allow security-sensitive work to complete with only prose review when executable tests or scans are available.
+
 ## Baselines
 
 - OWASP Web Top 10.

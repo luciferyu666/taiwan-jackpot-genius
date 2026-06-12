@@ -794,6 +794,65 @@ https://app.notion.com/p/37dbaa9ca5ec80999164d12599604724
 Notion v1.0 開發計畫已落地為 repo 內 source snapshot；後續若上游計畫更新，先更新 docs/development-plan-v1.0.md，再同步必要 canonical docs。
 ```
 
+### WBS-00.20 建立 Taiwan Jackpot Genius Agent Operating System
+
+Status: Done
+
+已完成項目：
+
+- 從 Notion「AI Agent 頂級生產力：四大核心技能組合深度解析簡報」建立專案作業系統文件：
+  - `docs/tjg-agent-operating-system.md`
+- 將簡報中的四大技能組合轉成 Taiwan Jackpot Genius 的 workflow gates，而不是只保存為觀念內容。
+- 明確定義核心原則：
+  - skills are project workflow gates, not a quantity goal.
+  - 最有價值的 skills 是能強制 Codex 遵守彩券隨機性、資料正確性、回測紀律、會員隱私、安全審查與不誇大推薦效果的 project-specific skills。
+- 建立 operating system layers：
+  - `AGENTS.md`
+  - Project-specific Skills
+  - TDD workflow
+  - Multi-role review
+  - Frontend design system
+  - ML backtesting discipline
+  - Security and privacy review
+  - Release verification
+- 建立 default task packet：
+  - goal
+  - non-goals
+  - affected modules
+  - required skills
+  - acceptance criteria
+  - tests / checks
+  - docs state
+- 建立 non-negotiable gates：
+  - Lottery Randomness Gate
+  - Data Correctness Gate
+  - TDD and Contract Gate
+  - ML Backtesting Gate
+  - Member Privacy Gate
+  - Frontend Design Gate
+  - Release Verification Gate
+- 更新 `AGENTS.md`，將 `docs/tjg-agent-operating-system.md` 設為 Taiwan Jackpot Genius development operating system。
+- 更新 high-risk repo-local skills，加入 Operating System Gate：
+  - `tjg-lottery-domain`
+  - `tjg-api-tdd`
+  - `tjg-ml-backtesting`
+  - `tjg-frontend-design-system`
+  - `tjg-security-privacy-review`
+  - `tjg-release-check`
+- 更新 `docs/project-skills-profile.md`、`docs/agent-productivity-stack.md`、`docs/skill-registry.md`、`docs/agent-foundation-layer.md`、`README.md`、`docs/wbs-master-backlog.md` 與 `docs/99-project-state.md`。
+
+來源：
+
+```text
+https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df
+```
+
+驗證方式：
+
+```text
+AI Agent 頂級生產力簡報已轉成 Taiwan Jackpot Genius 的開發作業系統；後續任務需使用最小必要 Project Skills 作為 gate，而不是累積泛用技能。
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD
