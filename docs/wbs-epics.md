@@ -26,9 +26,9 @@ WBS 保存完整工作分解；Epic 保存可交付的主題型成果。後續�
 
 | Epic | Title | Status | Master WBS Mapping | Primary Artifacts |
 | --- | --- | --- | --- | --- |
-| EPIC-019 | AI Agent Productivity Stack | Done | WBS-00.15, WBS-16.02, WBS-16.03 | `docs/agent-productivity-stack.md`, `docs/agent-development-workflow.md`, `docs/skill-registry.md`, `docs/security-review-checklist.md` |
-| EPIC-020 | Project-specific Codex Skills | Done | WBS-00.13, WBS-16.01, WBS-16.03 | `.agents/skills`, `docs/project-skills-profile.md`, `docs/skill-registry.md` |
-| EPIC-021 | Agent Security & Skill Governance | Partial | WBS-00.06, WBS-00.15, WBS-08.01, WBS-08.07, WBS-16.02, WBS-16.03 | `docs/agent-foundation-layer.md`, `docs/security-review-checklist.md`, `docs/skill-registry.md`, `scripts/codex-check.ps1` |
+| EPIC-019 | AI Agent Productivity Stack | Done | WBS-00.15, WBS-16.02, WBS-16.03 | `docs/agent-productivity-stack.md`, `docs/agent-development-workflow.md`, `docs/skill-registry.md`, `docs/security-review-checklist.md`, `docs/agent-first-batch-tasks.md` |
+| EPIC-020 | Project-specific Codex Skills | Done | WBS-00.13, WBS-16.01, WBS-16.03 | `.agents/skills`, `docs/project-skills-profile.md`, `docs/skill-registry.md`, `docs/agent-first-batch-tasks.md` |
+| EPIC-021 | Agent Security & Skill Governance | Partial | WBS-00.06, WBS-00.15, WBS-08.01, WBS-08.07, WBS-16.02, WBS-16.03 | `docs/agent-foundation-layer.md`, `docs/security-review-checklist.md`, `docs/skill-registry.md`, `scripts/codex-check.ps1`, `docs/agent-first-batch-tasks.md` |
 
 ## 4. EPIC-019：AI Agent Productivity Stack
 
@@ -56,6 +56,7 @@ Acceptance criteria:
 - Agent 可從單一索引找到工作流、skills、WBS、產品文件、架構文件與檢查腳本。
 - 新增或變更 skills 時需同步 registry 與 WBS 狀態。
 - 每次交付前可使用 `scripts/codex-check.ps1` 作為本機檢查入口。
+- 第一批 Agent implementation tasks 可由 `docs/agent-first-batch-tasks.md` 回溯。
 
 ## 5. EPIC-020：Project-specific Codex Skills
 
@@ -132,7 +133,27 @@ Suggested next tasks:
 3. 評估並加入 dedicated secrets scan，例如 gitleaks 或 trufflehog。
 4. 建立 `docs/agent-operation-log.md` 或等價的結構化操作紀錄。
 
-## 7. Source
+## 7. First Batch Implementation Checklist
+
+Detailed first batch task tracking lives in `docs/agent-first-batch-tasks.md`.
+
+Current first batch status:
+
+- AGENT-001 到 AGENT-009：Done。
+- SECURITY-001：Done。
+- DOCS-001：Done。
+- TEST-001：Done。
+
+Remaining follow-up tasks stay under EPIC-021:
+
+- explicit third-party skill allowlist policy。
+- explicit third-party skill denylist policy。
+- external skill version / commit lock enforcement。
+- dedicated secrets scan。
+- structured Agent operation log。
+
+## 8. Source
 
 - Notion source：建議新增到 WBS 的 Epics，`https://app.notion.com/p/37dbaa9ca5ec80128160fb311d1b7974`
+- Conversation source：建議第一批實作任務，2026-06-13 Asia/Taipei.
 - Fetched through Notion connector on 2026-06-13 Asia/Taipei.

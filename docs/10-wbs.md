@@ -695,6 +695,54 @@ https://app.notion.com/p/37dbaa9ca5ec80128160fb311d1b7974
 WBS Epics 已落地為 repo 內 Epic backlog；後續拆 Issue 或 milestone 時，需同時標註 Master WBS ID 與 Epic ID。
 ```
 
+### WBS-00.18 建立第一批 Agent 實作任務追蹤
+
+Status: Done
+
+已完成項目：
+
+- 建立第一批 Codex AI Agent implementation checklist：
+  - `docs/agent-first-batch-tasks.md`
+- 將使用者指定的第一批任務逐項登錄為可追蹤 task：
+  - AGENT-001：Create `AGENTS.md` for taiwan-jackpot-genius。
+  - AGENT-002：Create `docs/agent-productivity-stack.md`。
+  - AGENT-003：Create `docs/skill-registry.md`。
+  - AGENT-004：Create `.agents/skills/tjg-lottery-domain/SKILL.md`。
+  - AGENT-005：Create `.agents/skills/tjg-data-import-pipeline/SKILL.md`。
+  - AGENT-006：Create `.agents/skills/tjg-api-tdd/SKILL.md`。
+  - AGENT-007：Create `.agents/skills/tjg-ml-backtesting/SKILL.md`。
+  - AGENT-008：Create `.agents/skills/tjg-security-privacy-review/SKILL.md`。
+  - AGENT-009：Create `.agents/skills/tjg-release-check/SKILL.md`。
+  - SECURITY-001：Create third-party skill review checklist。
+  - DOCS-001：Add Codex workflow guide。
+  - TEST-001：Add verification checklist for every Codex-generated change。
+- 將上述任務映射到：
+  - EPIC-019
+  - EPIC-020
+  - EPIC-021
+  - Master WBS / execution WBS
+  - repo artifacts
+- 標註第一批任務目前全部 Done。
+- 保留 EPIC-021 後續 hardening tasks：
+  - explicit third-party skill allowlist policy。
+  - explicit third-party skill denylist policy。
+  - external skill version / commit lock enforcement。
+  - dedicated secrets scan。
+  - structured Agent operation log。
+- 更新 `docs/wbs-epics.md`、`docs/wbs-master-backlog.md`、`README.md`、`docs/agent-productivity-stack.md` 與 `docs/99-project-state.md`。
+
+來源：
+
+```text
+User-provided first batch task list in Codex conversation on 2026-06-13 Asia/Taipei.
+```
+
+驗證方式：
+
+```text
+第一批 Agent 實作任務已落地為 repo 內 checklist；後續若新增 hardening tasks，需更新 docs/agent-first-batch-tasks.md、docs/wbs-epics.md 與 project state。
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD

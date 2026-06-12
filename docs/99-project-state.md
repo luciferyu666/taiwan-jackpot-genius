@@ -12,6 +12,7 @@ Last updated: 2026-06-13
 - AGENTS.md mandatory workflow rules strengthened from the Notion AGENTS.md core-rules source.
 - Master WBS backlog documented in `docs/wbs-master-backlog.md`.
 - WBS Epic backlog documented in `docs/wbs-epics.md`.
+- Agent first batch implementation tasks documented in `docs/agent-first-batch-tasks.md`.
 - Codex AI Agent Development Workflow documented in `docs/agent-development-workflow.md`.
 - Codex AI Agent Productivity Stack documented in `docs/agent-productivity-stack.md`.
 - Codex AI Agent Skill Registry documented in `docs/skill-registry.md`.
@@ -62,6 +63,7 @@ Last updated: 2026-06-13
 - Frontend design baseline: Anthropic Frontend Design reference and UIUX Pro Max are adopted as project protocols for visual direction, design system growth, usability, accessibility, anti-pattern detection, and design QA.
 - Content creation baseline: Cover Image, Information Graphic, Xiao Image, Markdown2HTML, publication-grade translation, and publishing package workflows are adopted as project protocols for content-to-publishing work.
 - Agent governance epics baseline: EPIC-019 and EPIC-020 are done; EPIC-021 is partial pending explicit allowlist/denylist, version lock enforcement, dedicated secrets scan, and structured operation log.
+- Agent first batch baseline: AGENT-001 through AGENT-009, SECURITY-001, DOCS-001, and TEST-001 are tracked as done in `docs/agent-first-batch-tasks.md`.
 
 ## Completed Implementation Step
 
@@ -75,7 +77,7 @@ FastAPI game-rule vertical slice:
 
 Latest completed planning step:
 
-- WBS-00.17 WBS Epic backlog is documented in `docs/wbs-epics.md`.
+- WBS-00.18 Agent first batch implementation tasks are documented in `docs/agent-first-batch-tasks.md`.
 
 Latest completed implementation step:
 

@@ -70,6 +70,12 @@ WBS Epic backlog:
 docs/wbs-epics.md
 ```
 
+Agent first batch implementation tasks:
+
+```text
+docs/agent-first-batch-tasks.md
+```
+
 Codex AI Agent foundation layer:
 
 ```text

@@ -28,7 +28,7 @@ Epic overlay 另存於 `docs/wbs-epics.md`。WBS 保存完整工作分解；Epic
 
 | Master WBS | Title | Current Status | Repo Mapping |
 | --- | --- | --- | --- |
-| WBS-00 | 專案初始化與工程工作區建置 | Done + extended | `docs/10-wbs.md` WBS-00.01 到 WBS-00.17 |
+| WBS-00 | 專案初始化與工程工作區建置 | Done + extended | `docs/10-wbs.md` WBS-00.01 到 WBS-00.18 |
 | WBS-01 | 產品需求、規格文件與資訊架構 | Partial | PRD、roles、core flows done；feature specs / sitemap planned |
 | WBS-02 | 資料庫設計與建置任務 | Partial | `docs/03-data-model.md` exists；migration / DB-backed implementation planned |
 | WBS-03 | 彩券歷史資料蒐集、匯入與處理任務 | Partial | fixture-backed importer and tests exist；official import pipeline planned |
@@ -58,7 +58,7 @@ Epic overlay 另存於 `docs/wbs-epics.md`。WBS 保存完整工作分解；Epic
 
 Repo extension:
 
-- WBS-00.06 到 WBS-00.17 已補充 Agent Foundation、Core Skills、Frontend Design、Content Creation、Global / Project Skills、four-layer routing、repo-local skills、AGENTS mandatory workflow、AI Agent development workflow、productivity stack、skill registry、安全 checklist、Master WBS backlog 與 WBS Epic overlay。
+- WBS-00.06 到 WBS-00.18 已補充 Agent Foundation、Core Skills、Frontend Design、Content Creation、Global / Project Skills、four-layer routing、repo-local skills、AGENTS mandatory workflow、AI Agent development workflow、productivity stack、skill registry、安全 checklist、Master WBS backlog、WBS Epic overlay 與第一批 Agent implementation checklist。
 
 ## 5. WBS-01：產品需求、規格文件與資訊架構
 
