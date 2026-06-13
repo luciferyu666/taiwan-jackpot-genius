@@ -64,6 +64,18 @@ Core user flows:
 docs/core-user-flows.md
 ```
 
+Feature specifications:
+
+```text
+docs/feature-specifications.md
+```
+
+Information architecture and UX sitemap:
+
+```text
+docs/information-architecture.md
+```
+
 Master WBS backlog:
 
 ```text
@@ -74,6 +86,12 @@ WBS-00 completion report:
 
 ```text
 docs/wbs-00-completion-report.md
+```
+
+WBS-01 completion report:
+
+```text
+docs/wbs-01-completion-report.md
 ```
 
 WBS Epic backlog:
@@ -110,6 +128,12 @@ Taiwan Jackpot Genius Agent operating system:
 
 ```text
 docs/tjg-agent-operating-system.md
+```
+
+Agent infrastructure tech radar:
+
+```text
+docs/tech-radar/2026-week115-agent-infra.md
 ```
 
 Codex AI Agent four-layer skills architecture:
@@ -338,7 +362,7 @@ One Python dependency scan exception is documented in `docs/security/dependency-
 
 ## Current Status
 
-This repository currently contains the project workspace foundation, planning documents extracted from the local `Taiwan Jackpot Genius 開發計畫 v1.0.pdf` plan, the Notion v1.0 development plan snapshot, the first FastAPI vertical slice for game rules and selection validation, fixture-backed draw history and statistics endpoints, and a deterministic rule-based recommendation endpoint.
+This repository currently contains the project workspace foundation, planning documents extracted from the local `Taiwan Jackpot Genius 開發計畫 v1.0.pdf` plan, the Notion v1.0 development plan snapshot, WBS-01 product requirements / feature specifications / information architecture baseline, the first FastAPI vertical slice for game rules and selection validation, fixture-backed draw history and statistics endpoints, and a deterministic rule-based recommendation endpoint.
 
 Run the API tests:
 

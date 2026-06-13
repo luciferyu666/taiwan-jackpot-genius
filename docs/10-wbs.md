@@ -1012,6 +1012,119 @@ Status: Done
 核心流程已對齊 PRD、使用者角色、合規邊界與後續 API / UI vertical slice 拆分需求。
 ```
 
+### WBS-01.04 建立功能規格文件
+
+Status: Done
+
+已完成項目：
+
+- 建立功能規格文件：
+  - `docs/feature-specifications.md`
+- 收斂以下產品功能規格：
+  - 首頁。
+  - 遊戲詳情。
+  - 歷史查詢。
+  - 趨勢分析。
+  - AI 推薦。
+  - 推薦紀錄。
+  - 回測中心。
+  - 會員與帳號。
+  - 管理後台。
+  - 理性投注。
+  - 隱私權政策。
+  - 服務條款。
+- 每個功能定義：
+  - 目標。
+  - 主要角色。
+  - 入口路由。
+  - 主要工作。
+  - 主要資料 / API。
+  - 驗收條件。
+  - deferred work。
+- 明確保留產品邊界：
+  - 不販售彩券。
+  - 不代購彩券。
+  - 不兌獎。
+  - 不保證中獎。
+  - 不提供投資報酬承諾。
+  - 不宣稱精準預測或破解開獎。
+
+驗證方式：
+
+```text
+功能規格已對齊 PRD、使用者角色、核心流程、v1.0 開發計畫與目前 API vertical slice 狀態，後續 WBS-06 frontend、WBS-11 recommendation records、WBS-12 admin、WBS-13 compliance pages 可依此拆 implementation tasks。
+```
+
+### WBS-01.05 建立 UX Sitemap 與資訊架構
+
+Status: Done
+
+已完成項目：
+
+- 建立資訊架構文件：
+  - `docs/information-architecture.md`
+- 定義 route inventory：
+  - `/`
+  - `/games`
+  - `/games/lotto649`
+  - `/games/super-lotto638`
+  - `/games/daily-cash`
+  - `/history`
+  - `/analytics`
+  - `/recommend`
+  - `/dashboard`
+  - `/dashboard/recommendations`
+  - `/backtesting`
+  - `/account`
+  - `/responsible-gaming`
+  - `/privacy`
+  - `/terms`
+  - `/admin`
+  - `/admin/data-import`
+  - `/admin/models`
+  - `/admin/users`
+  - `/admin/system`
+- 定義資訊層級：
+  - Public Data Layer。
+  - Recommendation Layer。
+  - Member Layer。
+  - Admin / Ops Layer。
+  - Compliance Layer。
+- 定義 primary navigation、mobile navigation、access matrix、user-flow route mapping、page-level content rules 與 SEO/public route 策略。
+
+驗證方式：
+
+```text
+UX sitemap 已對齊核心使用者流程與角色權限邊界；apps/web 仍屬 WBS-06 planned，前端 scaffold 時需以此文件建立 routes、layout、navigation 與 protected route behavior。
+```
+
+### WBS-01.06 完成 WBS-01 產品需求與資訊架構驗收
+
+Status: Done
+
+已完成項目：
+
+- 建立 WBS-01 completion report：
+  - `docs/wbs-01-completion-report.md`
+- 收斂 WBS-01.01 到 WBS-01.05 的 acceptance matrix。
+- 更新 master backlog，將 WBS-01 標記為 Done。
+- 更新 README、Agent productivity stack、v1.0 source snapshot 與 project state。
+- 明確標註 deferred work：
+  - frontend scaffold。
+  - DB migrations。
+  - official import pipeline。
+  - recommendation save/list/check APIs。
+  - auth / RBAC。
+  - admin dashboard。
+  - backtesting runtime。
+  - production compliance pages。
+
+驗證方式：
+
+```text
+WBS-01 已完成目前階段的產品需求、功能規格與資訊架構驗收；後續 implementation work 應從 WBS-02+、WBS-03、WBS-06、WBS-07、WBS-08、WBS-09、WBS-11、WBS-12 或 WBS-13 的 narrow vertical slice 接續。
+```
+
 ## WBS-02: Backend API Vertical Slice
 
 ### WBS-02.01 建立 FastAPI 遊戲規則 Vertical Slice

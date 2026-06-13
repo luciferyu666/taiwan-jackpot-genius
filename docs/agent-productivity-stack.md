@@ -22,10 +22,11 @@
 | Repo-local skills | `.agents/skills` | Taiwan Jackpot Genius active Project Skills。 |
 | Skill registry | `docs/skill-registry.md` | Active/candidate/deprecated skill index。 |
 | Security review | `docs/security-review-checklist.md` | Auth、RBAC、PII、OWASP、Agent supply chain 與 deployment review checklist。 |
+| Tech radar | `docs/tech-radar/` | External Agent infrastructure, tooling, and methodology intake。 |
 | First batch tasks | `docs/agent-first-batch-tasks.md` | Initial Agent infrastructure implementation checklist。 |
 | Verification | `scripts/codex-check.ps1` | lint、type check、unit test、migration check、security/dependency scan。 |
-| Product source | `docs/development-plan-v1.0.md`, `docs/prd.md`, `docs/user-roles.md`, `docs/core-user-flows.md` | Development plan, product scope, roles, and user flows。 |
-| WBS source | `docs/wbs-master-backlog.md`, `docs/wbs-00-completion-report.md`, `docs/wbs-epics.md`, `docs/10-wbs.md` | Master backlog, WBS-00 closure, epic backlog, and execution log。 |
+| Product source | `docs/development-plan-v1.0.md`, `docs/prd.md`, `docs/user-roles.md`, `docs/core-user-flows.md`, `docs/feature-specifications.md`, `docs/information-architecture.md` | Development plan, product scope, roles, user flows, feature specs, and IA。 |
+| WBS source | `docs/wbs-master-backlog.md`, `docs/wbs-00-completion-report.md`, `docs/wbs-01-completion-report.md`, `docs/wbs-epics.md`, `docs/10-wbs.md` | Master backlog, WBS closure reports, epic backlog, and execution log。 |
 | Architecture source | `docs/02-architecture.md`, `docs/03-data-model.md`, `docs/04-api-contract.md` | Architecture, data model, and API contract。 |
 
 ## 3. Default Agent Sequence
@@ -59,6 +60,7 @@
 - Add executable skill scripts only after safety review.
 - Keep `docs/skill-registry.md` synchronized with `.agents/skills`.
 - Review this stack when Codex runtime, plugins, CI, deployment, or security policy changes.
+- Add tech radar notes under `docs/tech-radar/` when external Agent tools or methodology sources may affect project workflow.
 
 ## 6. Source
 

@@ -36,6 +36,7 @@ Skills are not collected for quantity. Skills are project workflow gates.
 | ML Backtesting Discipline | random baseline、walk-forward、leakage check | `tjg-ml-backtesting` |
 | Security / Privacy Review | auth、RBAC、PII、external skills、deployment | `tjg-security-privacy-review`, `docs/security-review-checklist.md` |
 | Release Verification | lint、type、tests、migration、security、docs state | `tjg-release-check`, `scripts/codex-check.ps1` |
+| Tech Radar Intake | 外部 Agent 工具、方法論與風險的評估入口 | `docs/tech-radar/` |
 
 ## 3. Default Task Packet
 
@@ -171,3 +172,18 @@ Only create or install new skills when an existing workflow is repeated, stable,
 - Notion source：AI Agent 頂級生產力：四大核心技能組合深度解析簡報，`https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df`
 - Related project docs：`AGENTS.md`, `docs/project-skills-profile.md`, `docs/core-skills-foundation.md`, `docs/agent-productivity-stack.md`
 - Fetched through Notion connector on 2026-06-13 Asia/Taipei.
+
+## 9. Tech Radar Intake
+
+External Agent infrastructure ideas should enter the project through `docs/tech-radar/` before becoming tools, skills, scripts, or dependencies.
+
+Current radar notes:
+
+- `docs/tech-radar/2026-week115-agent-infra.md`
+
+Rules:
+
+- Treat radar items as methodology input, not automatic adoption.
+- Promote an item only after source, license, security, privacy, local evaluation, and maintenance review.
+- Browser anti-detection, scraping, desktop memory, repo indexing, GUI automation, and executable skill tools require `tjg-security-privacy-review`.
+- Productivity claims must be validated against Taiwan Jackpot Genius tasks before changing default workflow.

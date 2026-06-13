@@ -18,6 +18,7 @@ Last updated: 2026-06-13
 - Codex AI Agent Development Workflow documented in `docs/agent-development-workflow.md`.
 - Codex AI Agent Productivity Stack documented in `docs/agent-productivity-stack.md`.
 - Taiwan Jackpot Genius Agent Operating System documented in `docs/tjg-agent-operating-system.md`.
+- Tech radar intake started under `docs/tech-radar`, beginning with `docs/tech-radar/2026-week115-agent-infra.md`.
 - Codex AI Agent Skill Registry documented in `docs/skill-registry.md`.
 - Security Review Checklist documented in `docs/security-review-checklist.md`.
 - Codex AI Agent Global Skills Profile documented in `docs/global-skills-profile.md`.
@@ -40,13 +41,16 @@ Last updated: 2026-06-13
 - Development plan v1.0 source snapshot created at `docs/development-plan-v1.0.md`.
 - User roles and permission boundaries documented at `docs/user-roles.md`.
 - Core user flows documented at `docs/core-user-flows.md`.
+- Feature specifications documented at `docs/feature-specifications.md`.
+- Information architecture and UX sitemap documented at `docs/information-architecture.md`.
+- WBS-01 completion report documented in `docs/wbs-01-completion-report.md`.
 - `apps/api` FastAPI vertical slice has been scaffolded and tested.
 - Fixture-backed draw history API has been scaffolded at `GET /api/games/{code}/draws`.
 - Fixture-backed draw statistics API has been scaffolded at `GET /api/games/{code}/stats`.
 - Rule-based recommendation API has been scaffolded at `POST /api/recommendations`.
 - Docker Compose local PostgreSQL and Redis services are configured and currently used for development checks.
 - `apps/web` and ML runtime have not been scaffolded yet.
-- Git history contains the workspace initialization, API vertical slice, collaboration workflow, local environment, monorepo, CI, PRD, user roles, and core user-flow documentation commits.
+- Git history contains the workspace initialization, API vertical slice, collaboration workflow, local environment, monorepo, CI, PRD, user roles, core user-flow, feature-specification, and information-architecture documentation commits.
 
 ## Decisions Already Captured
 
@@ -71,7 +75,9 @@ Last updated: 2026-06-13
 - Agent first batch baseline: AGENT-001 through AGENT-009, SECURITY-001, DOCS-001, and TEST-001 are tracked as done in `docs/agent-first-batch-tasks.md`.
 - Development plan baseline: Notion v1.0 plan is captured as a source snapshot; canonical implementation details remain in PRD, WBS, roadmap, architecture, data model, API contract, and compliance docs.
 - Agent operating system baseline: skills are treated as project workflow gates, not a quantity goal; TJG gates enforce lottery randomness, data correctness, TDD/API contract sync, frontend design quality, ML backtesting discipline, security/privacy review, and release verification.
+- Tech radar baseline: external Agent infrastructure and tooling ideas are captured as methodology input under `docs/tech-radar/`, not adopted automatically as tools or dependencies.
 - WBS-00 closure baseline: project initialization, local environment, monorepo structure, CI, Codex workflow, Agent governance, repo-local skills, and release checks are complete; frontend scaffold, DB migrations, official import, auth, backtesting, deployment, and secrets-scan hardening remain under later WBS items.
+- WBS-01 closure baseline: PRD, user roles, core flows, feature specifications, information architecture, and UX sitemap are complete for the current planning baseline; implementation remains under later WBS vertical slices.
 
 ## Completed Implementation Step
 
@@ -85,7 +91,7 @@ FastAPI game-rule vertical slice:
 
 Latest completed planning step:
 
-- WBS-00.21 WBS-00 completion report is documented in `docs/wbs-00-completion-report.md`.
+- WBS-01.06 WBS-01 completion report is documented in `docs/wbs-01-completion-report.md`.
 
 Latest completed implementation step:
 

@@ -42,6 +42,7 @@
 | `agent-four-layer-skills` | project | active | `docs/agent-four-layer-skills.md` | Capability routing | none | Maps work to four capability layers. |
 | `agent-development-workflow` | project | active | `docs/agent-development-workflow.md` | 0-7 phase development workflow | none | Maps request-to-release workflow. |
 | `agent-productivity-stack` | project | active | `docs/agent-productivity-stack.md` | Agent operating stack | none | Indexes operating docs, skills, checks, and gates. |
+| `tech-radar` | project | active | `docs/tech-radar/` | External Agent infrastructure and tooling intake | none | Radar items are methodology inputs, not automatic tool adoption. |
 | `core-skills-foundation` | project | active | `docs/core-skills-foundation.md` | TDD, review, QA, prioritization, architecture governance | none | Engineering protocol. |
 | `frontend-design-foundation` | project | active | `docs/frontend-design-foundation.md` | Visual design, UI/UX, design system | none | Frontend design protocol. |
 | `content-creation-foundation` | project | active | `docs/content-creation-foundation.md` | Content, translation, publishing packages | none | Draft-only unless explicitly authorized. |

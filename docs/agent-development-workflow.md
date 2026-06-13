@@ -35,6 +35,7 @@ Required artifacts:
 - `docs/codex-workflow.md`
 - `docs/skill-registry.md`
 - `docs/security-review-checklist.md`
+- `docs/tech-radar/` when external Agent infrastructure, tools, or methods influence project workflow
 
 Done criteria:
 
@@ -42,6 +43,7 @@ Done criteria:
 - Global / Project / Task Skill scope 已清楚區分。
 - Skill Registry 已記錄 active skills、來源、狀態與安全邊界。
 - Required checks 有單一入口。
+- Tech radar items are documented as assessment inputs before they become dependencies, scripts, tools, or skills.
 
 ## 4. Phase 1：需求階段
 

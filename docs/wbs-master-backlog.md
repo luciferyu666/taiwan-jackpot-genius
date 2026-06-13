@@ -29,7 +29,7 @@ Epic overlay 另存於 `docs/wbs-epics.md`。WBS 保存完整工作分解；Epic
 | Master WBS | Title | Current Status | Repo Mapping |
 | --- | --- | --- | --- |
 | WBS-00 | 專案初始化與工程工作區建置 | Done + extended | `docs/10-wbs.md` WBS-00.01 到 WBS-00.21 |
-| WBS-01 | 產品需求、規格文件與資訊架構 | Partial | PRD、roles、core flows done；feature specs / sitemap planned |
+| WBS-01 | 產品需求、規格文件與資訊架構 | Done | PRD、roles、core flows、feature specs、information architecture done |
 | WBS-02 | 資料庫設計與建置任務 | Partial | `docs/03-data-model.md` exists；migration / DB-backed implementation planned |
 | WBS-03 | 彩券歷史資料蒐集、匯入與處理任務 | Partial | fixture-backed importer and tests exist；official import pipeline planned |
 | WBS-04 | 後端系統開發任務 | Partial | FastAPI skeleton, games, draws, stats, recommendations done |
@@ -67,8 +67,8 @@ Repo extension:
 | WBS-01.01 | 建立 PRD，定義產品目標、MVP、v1.0、不做事項、支援遊戲。 | Done |
 | WBS-01.02 | 建立使用者角色：訪客、會員、管理員、維運、內容／資料審核。 | Done |
 | WBS-01.03 | 建立核心使用者流程。 | Done |
-| WBS-01.04 | 建立功能規格文件：首頁、遊戲詳情、歷史查詢、趨勢、AI 推薦、紀錄、回測、會員、後台、合規頁。 | Planned |
-| WBS-01.05 | 建立 UX sitemap：`/`, `/games/*`, `/history`, `/analytics`, `/recommend`, `/backtesting`, `/dashboard`, `/account`, `/responsible-gaming`, `/privacy`, `/terms`, `/admin`。 | Planned |
+| WBS-01.04 | 建立功能規格文件：首頁、遊戲詳情、歷史查詢、趨勢、AI 推薦、紀錄、回測、會員、後台、合規頁。 | Done |
+| WBS-01.05 | 建立 UX sitemap：`/`, `/games/*`, `/history`, `/analytics`, `/recommend`, `/backtesting`, `/dashboard`, `/account`, `/responsible-gaming`, `/privacy`, `/terms`, `/admin`。 | Done |
 
 ## 6. WBS-02：資料庫設計與建置任務
 

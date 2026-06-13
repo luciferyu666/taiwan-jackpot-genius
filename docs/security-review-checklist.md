@@ -16,6 +16,7 @@
 - 新增或修改會員資料、推薦紀錄、個資保存或刪除帳號。
 - 新增或修改管理後台、資料審核、系統維運功能。
 - 新增外部 API、connector、plugin、skill、script 或資料來源。
+- 新增或評估 desktop Agent、repo indexing、browser automation、anti-detection browser、GUI-to-CLI、external code-generation tools。
 - 新增資料匯出、通知、排程、部署或 production 設定。
 - 修改 `.env.example`、secrets、logging、rate limit、CORS 或 CSRF 設定。
 
@@ -63,6 +64,8 @@
 - 是否限制執行範圍。
 - 是否有代表性 task evaluation。
 - 是否已登錄 `docs/skill-registry.md`。
+- Browser automation 是否遵守資料來源條款、robots、授權與平台風控，不得用於繞過 Cloudflare、CAPTCHA 或登入限制。
+- Repo indexing / knowledge graph 是否只在本地執行，且不外傳 private repo、secrets、會員資料或 source documents。
 
 ## 8. Deployment / Release
 

@@ -11,6 +11,8 @@
 本文件不是取代下列 canonical 文件：
 
 - `docs/prd.md`
+- `docs/feature-specifications.md`
+- `docs/information-architecture.md`
 - `docs/wbs-master-backlog.md`
 - `docs/10-wbs.md`
 - `docs/00-project-brief.md`
