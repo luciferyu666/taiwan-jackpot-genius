@@ -995,6 +995,57 @@ Status: Done
 CLI-Anything 已登錄為 Agent 可操作工具層候選；本次未安裝或執行 CLI-Anything、CLI-Hub、Codex skill 或 generated harness。後續若啟用，需先完成 source、license、version、script review、sandbox、filesystem/network scope、artifact review 與 rollback gate。
 ```
 
+### WBS-00.24 建立 Agent 工具導入優先級矩陣
+
+Status: Done
+
+已完成項目：
+
+- 從 Notion「對 Taiwan Jackpot Genius 的導入優先級」建立 repo 版導入優先級矩陣：
+  - `docs/agent-tool-adoption-priority.md`
+- 將 Agent 工具導入分為：
+  - A 級：CodeGraph。
+  - B 級：CLI-Anything。
+  - Personal Assess：OpenHuman。
+- 明確標註 CodeGraph：
+  - 建議優先試行。
+  - 導入時機為 Milestone 1 Project Foundation 後。
+  - 對應 WBS-00、WBS-04、WBS-06、WBS-14、WBS-16。
+  - 具體 tooling 仍需 version、telemetry、MCP、安全審查與本地 POC。
+- 明確標註 CLI-Anything：
+  - 建議 v1.0 之後小規模 sandbox trial。
+  - 只用於報表、PDF、圖表素材與 agent-native internal tooling 等非敏感開發支援。
+  - 不接 production data、member/admin data、secrets 或 external publishing。
+- 明確標註 OpenHuman：
+  - 個人環境可評估。
+  - 不列為團隊標準工具。
+  - 不接正式資料、secrets、會員資料、production context 或 authenticated sessions。
+- 更新：
+  - `AGENTS.md`
+  - `README.md`
+  - `docs/tjg-agent-operating-system.md`
+  - `docs/agent-productivity-stack.md`
+  - `docs/skill-registry.md`
+  - `docs/security-review-checklist.md`
+  - `docs/tech-radar/2026-week115-agent-infra.md`
+  - `docs/codegraph-codex-workflow.md`
+  - `docs/agent-operable-tool-layer.md`
+  - `docs/wbs-epics.md`
+  - `docs/wbs-master-backlog.md`
+  - `docs/99-project-state.md`
+
+來源：
+
+```text
+https://app.notion.com/p/Taiwan-Jackpot-Genius-37ebaa9ca5ec80a2b6ddfac6c1887309
+```
+
+驗證方式：
+
+```text
+Agent 工具導入優先級矩陣已建立；本次未安裝或執行 CodeGraph、CLI-Anything、CLI-Hub、OpenHuman、MCP server、Codex skill 或 generated harness。後續若提升任何工具狀態，需同步 priority matrix、Skill Registry、安全審查、WBS 與 project state。
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD

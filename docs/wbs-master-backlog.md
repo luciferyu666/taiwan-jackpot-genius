@@ -28,7 +28,7 @@ Epic overlay 另存於 `docs/wbs-epics.md`。WBS 保存完整工作分解；Epic
 
 | Master WBS | Title | Current Status | Repo Mapping |
 | --- | --- | --- | --- |
-| WBS-00 | 專案初始化與工程工作區建置 | Done + extended | `docs/10-wbs.md` WBS-00.01 到 WBS-00.23 |
+| WBS-00 | 專案初始化與工程工作區建置 | Done + extended | `docs/10-wbs.md` WBS-00.01 到 WBS-00.24 |
 | WBS-01 | 產品需求、規格文件與資訊架構 | Done | PRD、roles、core flows、feature specs、information architecture done |
 | WBS-02 | 資料庫設計與建置任務 | Partial | `docs/03-data-model.md` exists；migration / DB-backed implementation planned |
 | WBS-03 | 彩券歷史資料蒐集、匯入與處理任務 | Partial | fixture-backed importer and tests exist；official import pipeline planned |
@@ -58,7 +58,7 @@ Epic overlay 另存於 `docs/wbs-epics.md`。WBS 保存完整工作分解；Epic
 
 Repo extension:
 
-- WBS-00.06 到 WBS-00.23 已補充 Agent Foundation、Core Skills、Frontend Design、Content Creation、Global / Project Skills、four-layer routing、repo-local skills、AGENTS mandatory workflow、AI Agent development workflow、productivity stack、skill registry、安全 checklist、Master WBS backlog、WBS Epic overlay、第一批 Agent implementation checklist、Notion v1.0 development plan snapshot、Taiwan Jackpot Genius Agent Operating System、WBS-00 completion report、CodeGraph Codex workflow priority trial 與 Agent 可操作工具層候選治理。
+- WBS-00.06 到 WBS-00.24 已補充 Agent Foundation、Core Skills、Frontend Design、Content Creation、Global / Project Skills、four-layer routing、repo-local skills、AGENTS mandatory workflow、AI Agent development workflow、productivity stack、skill registry、安全 checklist、Master WBS backlog、WBS Epic overlay、第一批 Agent implementation checklist、Notion v1.0 development plan snapshot、Taiwan Jackpot Genius Agent Operating System、WBS-00 completion report、CodeGraph Codex workflow priority trial、Agent 可操作工具層候選治理與 Agent 工具導入優先級矩陣。
 
 ## 5. WBS-01：產品需求、規格文件與資訊架構
 
@@ -255,6 +255,7 @@ Detailed epic backlog lives in `docs/wbs-epics.md`.
 | EPIC-021 | Agent Security & Skill Governance | Partial | WBS-00.06, WBS-00.15, WBS-08.01, WBS-08.07, WBS-16.02, WBS-16.03 |
 | EPIC-022 | Codebase Intelligence with CodeGraph | Partial | WBS-00.22, WBS-08.01, WBS-14.07, WBS-16.02, WBS-16.03 |
 | EPIC-023 | Agent Operable Tool Layer | Partial | WBS-00.23, WBS-08.01, WBS-14.07, WBS-16.02, WBS-16.03 |
+| EPIC-024 | Agent Tool Adoption Priority Matrix | Done | WBS-00.24, WBS-16.02, WBS-16.03 |
 
 ## 22. Suggested Next Master WBS Work
 
@@ -274,4 +275,5 @@ Given the current repo state, the next narrow implementation slices should be se
 - Notion source：AI Agent 頂級生產力簡報，`https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df`
 - Notion source：CodeGraph：高度建議納入 Codex 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec802da4d4fa8bfaa30eca`
 - Notion source：CLI-Anything：適合列為「Agent 可操作工具層」候選，`https://app.notion.com/p/37dbaa9ca5ec80bfae5bd1e7e470bd3f`
+- Notion source：對 Taiwan Jackpot Genius 的導入優先級，`https://app.notion.com/p/Taiwan-Jackpot-Genius-37ebaa9ca5ec80a2b6ddfac6c1887309`
 - Fetched through Notion connector on 2026-06-13 Asia/Taipei.

@@ -31,6 +31,7 @@ WBS 保存完整工作分解；Epic 保存可交付的主題型成果。後續�
 | EPIC-021 | Agent Security & Skill Governance | Partial | WBS-00.06, WBS-00.15, WBS-08.01, WBS-08.07, WBS-16.02, WBS-16.03 | `docs/agent-foundation-layer.md`, `docs/security-review-checklist.md`, `docs/skill-registry.md`, `scripts/codex-check.ps1`, `docs/agent-first-batch-tasks.md` |
 | EPIC-022 | Codebase Intelligence with CodeGraph | Partial | WBS-00.22, WBS-08.01, WBS-14.07, WBS-16.02, WBS-16.03 | `docs/codegraph-codex-workflow.md`, `docs/tech-radar/2026-week115-agent-infra.md`, `docs/security-review-checklist.md`, `.gitignore` |
 | EPIC-023 | Agent Operable Tool Layer | Partial | WBS-00.23, WBS-08.01, WBS-14.07, WBS-16.02, WBS-16.03 | `docs/agent-operable-tool-layer.md`, `docs/security-review-checklist.md`, `docs/skill-registry.md`, `.gitignore` |
+| EPIC-024 | Agent Tool Adoption Priority Matrix | Done | WBS-00.24, WBS-16.02, WBS-16.03 | `docs/agent-tool-adoption-priority.md`, `docs/skill-registry.md`, `docs/tech-radar/2026-week115-agent-infra.md`, `docs/security-review-checklist.md` |
 
 ## 4. EPIC-019：AI Agent Productivity Stack
 
@@ -224,7 +225,37 @@ Suggested next tasks:
 2. Run a sandboxed LibreOffice report-export trial with non-sensitive local input.
 3. Record installed packages, generated files, outputs, cleanup commands, and residual risk.
 
-## 9. First Batch Implementation Checklist
+## 9. EPIC-024：Agent Tool Adoption Priority Matrix
+
+Goal:
+
+- 將 CodeGraph、CLI-Anything、OpenHuman 的導入優先級轉成可治理、可追蹤、可同步的 project decision matrix。
+
+Non-goals:
+
+- 不安裝或執行任何外部工具。
+- 不把 personal context assistant 類工具列為團隊標準。
+- 不讓 candidate tooling 繞過 security review、Skill Registry 或 WBS 狀態。
+
+Deliverables:
+
+| Item | Status | Repo Mapping / Gap |
+| --- | --- | --- |
+| Agent tool adoption priority matrix。 | Done | `docs/agent-tool-adoption-priority.md` |
+| CodeGraph A-level priority trial decision。 | Done | `docs/codegraph-codex-workflow.md`, `docs/skill-registry.md` |
+| CLI-Anything B-level sandbox candidate decision。 | Done | `docs/agent-operable-tool-layer.md`, `docs/skill-registry.md` |
+| OpenHuman personal-assess only decision。 | Done | `docs/agent-tool-adoption-priority.md`, `docs/security-review-checklist.md` |
+| Tech radar priority overlay。 | Done | `docs/tech-radar/2026-week115-agent-infra.md` |
+| WBS / project state synchronization。 | Done | `docs/10-wbs.md`, `docs/wbs-master-backlog.md`, `docs/99-project-state.md` |
+
+Acceptance criteria:
+
+- CodeGraph is clearly marked A-level priority trial and remains gated before active tooling.
+- CLI-Anything is clearly marked B-level sandbox candidate and deferred from MVP-critical scope.
+- OpenHuman is clearly marked personal-assess only and blocked from official data, secrets, member data, production context, and authenticated sessions by default.
+- No external tooling is installed or executed as part of this epic.
+
+## 10. First Batch Implementation Checklist
 
 Detailed first batch task tracking lives in `docs/agent-first-batch-tasks.md`.
 
@@ -243,10 +274,11 @@ Remaining follow-up tasks stay under EPIC-021:
 - dedicated secrets scan。
 - structured Agent operation log。
 
-## 10. Source
+## 11. Source
 
 - Notion source：建議新增到 WBS 的 Epics，`https://app.notion.com/p/37dbaa9ca5ec80128160fb311d1b7974`
 - Notion source：CodeGraph：高度建議納入 Codex 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec802da4d4fa8bfaa30eca`
 - Notion source：CLI-Anything：適合列為「Agent 可操作工具層」候選，`https://app.notion.com/p/37dbaa9ca5ec80bfae5bd1e7e470bd3f`
+- Notion source：對 Taiwan Jackpot Genius 的導入優先級，`https://app.notion.com/p/Taiwan-Jackpot-Genius-37ebaa9ca5ec80a2b6ddfac6c1887309`
 - Conversation source：建議第一批實作任務，2026-06-13 Asia/Taipei.
 - Fetched through Notion connector on 2026-06-13 Asia/Taipei.

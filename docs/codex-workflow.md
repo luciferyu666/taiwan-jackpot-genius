@@ -13,6 +13,7 @@ This document defines how Codex should work inside the Taiwan Jackpot Genius rep
 - Use `docs/agent-development-workflow.md` to identify the current 0-7 development phase.
 - Use `docs/agent-productivity-stack.md` as the operating index when selecting guidance, skills, source docs, and checks.
 - Use `docs/agent-four-layer-skills.md` to select the relevant capability layer before loading detailed skill context.
+- Use `docs/agent-tool-adoption-priority.md` before promoting, installing, or trialing external Agent tools.
 - Apply `docs/global-skills-profile.md` as the concise always-on Global Skills profile.
 - Apply `docs/project-skills-profile.md` for Taiwan Jackpot Genius project-specific design, compliance, tech-stack, API contract, and domain workflows.
 - Load the matching `.agents/skills/*/SKILL.md` when a repo-local Project Skill directly matches the task.
@@ -40,6 +41,7 @@ The project treats Skill Creator and Find Skills as the Foundation Layer for Cod
 - Find Skills searches trusted local, plugin, repository, or marketplace sources before custom capability work begins.
 - External skills must be reviewed before adoption; do not execute unreviewed scripts or install unclear third-party capabilities.
 - Adopted skills must be recorded in the project Skill Library registry described in `docs/agent-foundation-layer.md`.
+- External Agent tools must also follow `docs/agent-tool-adoption-priority.md`: CodeGraph is A-level priority trial, CLI-Anything is B-level sandbox candidate, and OpenHuman is personal-assess only unless a future WBS item changes that status after review.
 
 Global Skills stay concise and always-on. Project Skills provide this product's context. Task Skills are loaded only when the current task needs their detail.
 

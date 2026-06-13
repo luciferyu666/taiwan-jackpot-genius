@@ -10,6 +10,8 @@
 
 本文件不是安裝指令，也不是允許 Codex 自動安裝 CLI-Hub package。任何外部 CLI、skill、harness、desktop automation 或 generated command interface 在使用前都必須通過本文件與 `docs/security-review-checklist.md`。
 
+導入優先級以 `docs/agent-tool-adoption-priority.md` 為準：CLI-Anything 是 B 級 sandbox candidate，建議 v1.0 之後或 frontend/report workflows 穩定後再試行；不得作為 MVP blocker，也不得用於 production、member、admin、secrets 或 external publishing flows。
+
 ## 2. Layer Definition
 
 Agent 可操作工具層的目標是把原本需要 GUI、截圖、OCR、滑鼠座標或人工操作的軟體能力，轉成 Agent 可以穩定呼叫的結構化 CLI / command interface。
@@ -28,6 +30,7 @@ Agent 可操作工具層的目標是把原本需要 GUI、截圖、OCR、滑鼠�
 | --- | --- |
 | Candidate ID | `cli-anything-tool-layer` |
 | Status | Candidate |
+| Priority | B-level sandbox trial |
 | Source | `https://github.com/HKUDS/CLI-Anything` |
 | Hub | `https://clianything.cc/` |
 | License | Apache-2.0, per official GitHub repository. |

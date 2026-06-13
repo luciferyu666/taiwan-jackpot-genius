@@ -43,6 +43,7 @@
 | `agent-development-workflow` | project | active | `docs/agent-development-workflow.md` | 0-7 phase development workflow | none | Maps request-to-release workflow. |
 | `agent-productivity-stack` | project | active | `docs/agent-productivity-stack.md` | Agent operating stack | none | Indexes operating docs, skills, checks, and gates. |
 | `tech-radar` | project | active | `docs/tech-radar/` | External Agent infrastructure and tooling intake | none | Radar items are methodology inputs, not automatic tool adoption. |
+| `agent-tool-adoption-priority` | project | active | `docs/agent-tool-adoption-priority.md` | Agent tool priority matrix | none | Canonical A/B/Personal Assess adoption priority for CodeGraph, CLI-Anything, OpenHuman, and future Agent tools. |
 | `codegraph-codex-workflow` | project | active | `docs/codegraph-codex-workflow.md` | Priority-trial repo intelligence workflow for Codex | external executable risk if installed | Workflow adopted; specific tool install remains gated. |
 | `agent-operable-tool-layer` | project | active | `docs/agent-operable-tool-layer.md` | Candidate governance for CLI-Anything-style agent-operable tools | external executable risk if installed | Layer documented; concrete tools remain candidates. |
 | `core-skills-foundation` | project | active | `docs/core-skills-foundation.md` | TDD, review, QA, prioritization, architecture governance | none | Engineering protocol. |
@@ -72,8 +73,9 @@
 | `api-contract-sync` | project | candidate | `docs/project-skills-profile.md` | API docs and TypeScript schema synchronization | none | Currently handled by `tjg-api-tdd`. |
 | `lottery-result-checking` | project | candidate | `docs/project-skills-profile.md`, `docs/core-user-flows.md` | Recommendation result checking and prize tier logic | none | Promote after implementation slice. |
 | `content-to-publishing-package` | task | candidate | `docs/content-creation-foundation.md` | Draft-only publication packages | possible future scripts | External publishing remains blocked without authorization. |
-| `codegraph-tooling` | project | candidate | `https://github.com/colbymchenry/codegraph`, `docs/codegraph-codex-workflow.md` | Local repo knowledge graph and MCP context for Codex | yes, external CLI / MCP | Priority trial only; requires version pin, telemetry decision, MCP review, and local evaluation before active use. |
-| `cli-anything-tooling` | project | candidate | `https://github.com/HKUDS/CLI-Anything`, `docs/agent-operable-tool-layer.md` | Agent-native CLI harnesses for GUI / desktop / document / creative tools | yes, external CLI / generated harnesses | Candidate only; no autonomous CLI-Hub install, no production/member/admin data, requires script and artifact review. |
+| `codegraph-tooling` | project | candidate | `https://github.com/colbymchenry/codegraph`, `docs/codegraph-codex-workflow.md`, `docs/agent-tool-adoption-priority.md` | Local repo knowledge graph and MCP context for Codex | yes, external CLI / MCP | A-level priority trial only; requires version pin, telemetry decision, MCP review, and local evaluation before active use. |
+| `cli-anything-tooling` | project | candidate | `https://github.com/HKUDS/CLI-Anything`, `docs/agent-operable-tool-layer.md`, `docs/agent-tool-adoption-priority.md` | Agent-native CLI harnesses for GUI / desktop / document / creative tools | yes, external CLI / generated harnesses | B-level sandbox candidate; no autonomous CLI-Hub install, no production/member/admin data, no external publishing, requires script and artifact review. |
+| `openhuman-personal-context-assistant` | task | candidate | Notion priority source, `docs/agent-tool-adoption-priority.md` | Personal knowledge base and developer context assistant | possible external desktop / memory tooling | Personal Assess only; not a team standard, no official data, no secrets, no member data, no production context, no authenticated browser sessions by default. |
 
 ## 7. Adoption Rules
 
@@ -86,4 +88,5 @@
 
 - Notion source：建議的 AI Agent 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec807c8c4fe4192ffc51d9`
 - Notion source：AI Agent 頂級生產力簡報，`https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df`
+- Notion source：對 Taiwan Jackpot Genius 的導入優先級，`https://app.notion.com/p/Taiwan-Jackpot-Genius-37ebaa9ca5ec80a2b6ddfac6c1887309`
 - Related registry source：`docs/agent-foundation-layer.md`

@@ -37,6 +37,7 @@ Skills are not collected for quantity. Skills are project workflow gates.
 | Security / Privacy Review | auth、RBAC、PII、external skills、deployment | `tjg-security-privacy-review`, `docs/security-review-checklist.md` |
 | Release Verification | lint、type、tests、migration、security、docs state | `tjg-release-check`, `scripts/codex-check.ps1` |
 | Tech Radar Intake | 外部 Agent 工具、方法論與風險的評估入口 | `docs/tech-radar/` |
+| Tool Adoption Priority | Agent 工具 A/B/Personal Assess 導入優先級與 promotion gate | `docs/agent-tool-adoption-priority.md` |
 | Agent Operable Tool Layer | GUI / desktop / document / creative tools 的可審查 CLI 操作層 | `docs/agent-operable-tool-layer.md` |
 
 ## 3. Default Task Packet
@@ -204,3 +205,19 @@ Rules:
 - Generated harnesses and desktop automation require source, version, script, sandbox, file/network scope, artifact, and rollback review.
 - Priority use cases are local development support: report export, chart screenshots, release note formatting, and demo assets.
 - Core product, member data, admin, production, browser-authenticated, and external publishing flows remain blocked without dedicated authorization and audit controls.
+
+## 11. Agent Tool Adoption Priority
+
+External Agent tools must follow `docs/agent-tool-adoption-priority.md` before installation, trial, or promotion.
+
+Current priorities:
+
+| Priority | Tool | Operating Decision |
+| --- | --- | --- |
+| A | CodeGraph | Priority trial after Milestone 1 Project Foundation; concrete tooling remains gated by version, telemetry, MCP, security review, and local POC. |
+| B | CLI-Anything | Small sandbox trial after v1.0 or stable frontend/report workflows; local development-support only. |
+| Personal Assess | OpenHuman | Personal knowledge/context evaluation only; not a team standard and not connected to official data, secrets, member data, production context, or authenticated sessions. |
+
+Promotion rule:
+
+- Do not move any external Agent tool to a higher status without updating the priority matrix, Skill Registry, security review notes, WBS, and project state.

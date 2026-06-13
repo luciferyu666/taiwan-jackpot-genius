@@ -24,6 +24,7 @@
 | Skill registry | `docs/skill-registry.md` | Active/candidate/deprecated skill index。 |
 | Security review | `docs/security-review-checklist.md` | Auth、RBAC、PII、OWASP、Agent supply chain 與 deployment review checklist。 |
 | Tech radar | `docs/tech-radar/` | External Agent infrastructure, tooling, and methodology intake。 |
+| Tool adoption priority | `docs/agent-tool-adoption-priority.md` | CodeGraph、CLI-Anything、OpenHuman 與 future Agent tools 的 A/B/Personal Assess priority matrix。 |
 | Agent operable tools | `docs/agent-operable-tool-layer.md` | Candidate layer for CLI-Anything-style reviewed CLI operation of GUI / desktop / document tools。 |
 | First batch tasks | `docs/agent-first-batch-tasks.md` | Initial Agent infrastructure implementation checklist。 |
 | Verification | `scripts/codex-check.ps1` | lint、type check、unit test、migration check、security/dependency scan。 |
@@ -37,14 +38,15 @@
 2. Check `git status --short --branch`.
 3. Apply `docs/tjg-agent-operating-system.md` to select the smallest useful skill gates.
 4. Identify the workflow phase in `docs/agent-development-workflow.md`.
-5. If CodeGraph is installed and approved, use `docs/codegraph-codex-workflow.md` for cross-file impact analysis.
-6. If external CLI / GUI tooling is involved, apply `docs/agent-operable-tool-layer.md`.
-7. Select relevant repo-local skills from `.agents/skills`.
-8. Read the smallest relevant WBS, product, architecture, or domain docs.
-9. Implement the narrowest useful slice.
-10. Run required checks.
-11. Update docs, WBS, and project state when behavior or workflow changes.
-12. Commit coherent changes.
+5. Check `docs/agent-tool-adoption-priority.md` before any external Agent tool is promoted, installed, or trialed.
+6. If CodeGraph is installed and approved, use `docs/codegraph-codex-workflow.md` for cross-file impact analysis.
+7. If external CLI / GUI tooling is involved, apply `docs/agent-operable-tool-layer.md`.
+8. Select relevant repo-local skills from `.agents/skills`.
+9. Read the smallest relevant WBS, product, architecture, or domain docs.
+10. Implement the narrowest useful slice.
+11. Run required checks.
+12. Update docs, WBS, and project state when behavior or workflow changes.
+13. Commit coherent changes.
 
 ## 4. Escalation Rules
 
@@ -65,6 +67,7 @@
 - Keep `docs/skill-registry.md` synchronized with `.agents/skills`.
 - Review this stack when Codex runtime, plugins, CI, deployment, or security policy changes.
 - Add tech radar notes under `docs/tech-radar/` when external Agent tools or methodology sources may affect project workflow.
+- Keep `docs/agent-tool-adoption-priority.md` synchronized with tool status, trial timing, allowed use cases, prohibited use cases, and Skill Registry entries.
 - Keep `docs/codegraph-codex-workflow.md` synchronized with CodeGraph trial status, telemetry policy, version pinning, and evaluation results.
 - Keep `docs/agent-operable-tool-layer.md` synchronized with CLI-Anything / CLI-Hub candidate status, allowed use cases, denied use cases, and trial evidence.
 
@@ -73,3 +76,4 @@
 - Notion source：建議的 AI Agent 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec807c8c4fe4192ffc51d9`
 - Notion source：建議新增到 WBS 的 Epics，`https://app.notion.com/p/37dbaa9ca5ec80128160fb311d1b7974`
 - Notion source：AI Agent 頂級生產力簡報，`https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df`
+- Notion source：對 Taiwan Jackpot Genius 的導入優先級，`https://app.notion.com/p/Taiwan-Jackpot-Genius-37ebaa9ca5ec80a2b6ddfac6c1887309`

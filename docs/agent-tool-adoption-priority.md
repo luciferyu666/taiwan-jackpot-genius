@@ -1,0 +1,123 @@
+# Agent Tool Adoption Priority
+
+版本：v0.1
+狀態：Active
+最後更新：2026-06-13
+
+## 1. 目的
+
+本文件將 Notion「對 Taiwan Jackpot Genius 的導入優先級」轉成 repo 內的 Agent 工具導入優先級矩陣。
+
+它的用途是：
+
+- 決定 CodeGraph、CLI-Anything、OpenHuman 等外部 Agent 工具的導入順序。
+- 避免每個工具都被視為立即採用。
+- 讓 `docs/tech-radar/`、`docs/skill-registry.md`、`docs/security-review-checklist.md` 與 WBS 使用同一套 adoption priority。
+- 明確區分 methodology adopted、candidate tooling、sandbox trial、active tooling。
+
+本文件不是安裝指令，也不是允許 Codex 自動下載、安裝或啟用外部工具。
+
+## 2. Priority Model
+
+| Priority | Meaning | Default Action |
+| --- | --- | --- |
+| A | 建議優先導入。對目前 monorepo / Codex workflow 有直接價值。 | 先完成治理與本地 POC，再考慮 active tooling。 |
+| B | 建議小規模試用。對未來工作有價值，但不是 MVP / current foundation blocker。 | 僅在 sandbox、非敏感資料、明確任務下試用。 |
+| Personal Assess | 可在個人環境評估，但不列為團隊標準工具。 | 不接正式資料、secrets、會員資料或 production context。 |
+| Hold | 暫不導入。風險或關聯性不符合目前階段。 | 保留於 tech radar 或 security risk notes。 |
+
+## 3. Decision Summary
+
+| Tool | Priority | Current TJG Status | Adoption Time | Allowed Uses | Prohibited Uses | Owning Docs | WBS / Epic |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| CodeGraph | A | Priority Trial workflow active; concrete tooling candidate | After Milestone 1 Project Foundation; current next step is gated POC | Monorepo repo intelligence, API/service/test impact analysis, route tracing, shared schema discovery | Unreviewed installer, unknown telemetry, unpinned MCP config, indexing secrets/member/production data, replacing source reads/tests | `docs/codegraph-codex-workflow.md`, `docs/tech-radar/2026-week115-agent-infra.md`, `docs/skill-registry.md` | WBS-00, WBS-04, WBS-06, WBS-14, WBS-16; EPIC-022 |
+| CLI-Anything | B | Candidate governance active; concrete tooling candidate | v1.0 後或 frontend/report workflows 穩定後 | Report generation, PDF export, chart screenshot/export, release-note formatting, reviewed agent-native internal tooling | Direct production data access, member/admin data, secrets, autonomous external publishing, unknown CLI-Hub installs, browser protection bypass | `docs/agent-operable-tool-layer.md`, `docs/tech-radar/2026-week115-agent-infra.md`, `docs/skill-registry.md` | WBS-14, WBS-16; EPIC-023 |
+| OpenHuman | Personal Assess | Personal-only candidate; not a team standard | 個人環境可試，不列入 project dependency | Personal knowledge base, developer context assistant, technical article/document organization | Official data, secrets, member data, production context, team-required workflow, automatic repo or browser-session ingestion | `docs/tech-radar/2026-week115-agent-infra.md`, `docs/skill-registry.md` | WBS-16 only if future personal-assess note is needed |
+
+## 4. Adoption Ladder
+
+External Agent tools must move through this ladder before becoming active project tooling:
+
+1. Methodology accepted：只接受概念或工作流方向，不安裝工具。
+2. Candidate registry：登錄 `docs/skill-registry.md`，記錄 source、license、script risk、review note。
+3. Security review：依 `docs/security-review-checklist.md` 檢查 source、version、telemetry、scripts、scope、secrets、rollback。
+4. Sandbox trial：使用非敏感本地任務，禁止 production、member、admin、secrets 與外部發布。
+5. Measured project evidence：用 Taiwan Jackpot Genius 任務記錄效益、風險、失敗模式與維護成本。
+6. Active tooling：只有在 gate 通過且有明確 owner / uninstall / refresh path 後，才可升級。
+
+## 5. Current Implementation Decisions
+
+### 5.1 CodeGraph
+
+Decision:
+
+- A 級，建議優先試行。
+- `CodeGraph-style repository intelligence` 已納入 Codex workflow。
+- 具體 CodeGraph tooling 仍是 candidate，不是 active dependency。
+
+Next gated task:
+
+- Pin version or commit。
+- Confirm license and package identity。
+- Disable or explicitly approve telemetry。
+- Review generated MCP config before enabling。
+- Run a representative POC on API route / service / test impact analysis。
+- Record whether it improves search count, file reads, elapsed time, or missed-file rate.
+
+### 5.2 CLI-Anything
+
+Decision:
+
+- B 級，小規模 sandbox trial。
+- 適合作為未來 Agent 可操作工具層，不適合作為 MVP blocker。
+- 具體 CLI-Anything / CLI-Hub package / generated harness 仍是 candidate。
+
+Next gated task:
+
+- Defer until v1.0+ or until frontend/report workflows are stable enough to justify a sandbox.
+- Preferred first trial：LibreOffice PDF/report export with a non-sensitive local source.
+- Record installer, generated files, output artifacts, cleanup path, and residual risk.
+
+### 5.3 OpenHuman
+
+Decision:
+
+- Personal Assess only。
+- 可作為個人知識庫或 context assistant 方向觀察。
+- 不列為 Taiwan Jackpot Genius team standard、project dependency 或 required workflow。
+
+Default boundaries:
+
+- 不接正式資料。
+- 不接 secrets。
+- 不接會員資料。
+- 不接 production context。
+- 不讀 authenticated browser sessions unless a future explicit review approves a narrow case.
+
+## 6. Security / Privacy Boundaries
+
+All priority levels inherit these boundaries:
+
+- No production data。
+- No member data。
+- No admin workflow control。
+- No secrets, tokens, `.env`, private keys, browser cookies, or authenticated sessions。
+- No autonomous install of third-party tools, skills, packages, MCP servers, generated harnesses, or scripts。
+- No external publishing, upload, or SaaS-side mutation without explicit authorization, connector setup, artifact review, and rollback plan。
+- No use of tools to bypass CAPTCHA、Cloudflare、login restrictions、platform rate limits、source terms、robots、or permission prompts。
+
+## 7. Maintenance Rules
+
+- Update this file whenever a tool moves between Priority, Status, Adoption Time, or Allowed Uses.
+- Keep `docs/skill-registry.md` synchronized with the active/candidate status.
+- Keep `docs/tech-radar/2026-week115-agent-infra.md` synchronized with radar ring and priority overlay.
+- If a trial runs, record evidence in the owning workflow doc before promoting any tooling.
+- If a tool adds executable scripts, generated harnesses, MCP servers, browser automation, desktop control, or repo indexing, rerun the security review before use.
+
+## 8. Source
+
+- Notion source：對 Taiwan Jackpot Genius 的導入優先級，`https://app.notion.com/p/Taiwan-Jackpot-Genius-37ebaa9ca5ec80a2b6ddfac6c1887309`
+- Related doc：`docs/codegraph-codex-workflow.md`
+- Related doc：`docs/agent-operable-tool-layer.md`
+- Related doc：`docs/tech-radar/2026-week115-agent-infra.md`
+- Fetched through Notion connector on 2026-06-13 Asia/Taipei.

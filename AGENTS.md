@@ -33,6 +33,7 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - Treat `docs/agent-development-workflow.md` as the 0-7 phase AI Agent development workflow from request to release.
 - Treat `docs/codegraph-codex-workflow.md` as the priority-trial workflow for CodeGraph-style repository intelligence in Codex tasks.
 - Treat `docs/agent-operable-tool-layer.md` as the candidate governance document for CLI-Anything-style agent-operable tools.
+- Treat `docs/agent-tool-adoption-priority.md` as the canonical priority matrix for CodeGraph, CLI-Anything, OpenHuman, and future Agent tooling adoption.
 - Treat `docs/agent-productivity-stack.md` as the operating index for Agent guidance, skills, checks, and source documents.
 - Treat `docs/agent-four-layer-skills.md` as the capability routing map for selecting original capability expansion, engineering delivery, frontend design, or content creation skills.
 - Treat `docs/skill-registry.md` as the canonical active/candidate/deprecated Skill Registry.
@@ -57,6 +58,8 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - Do not introduce new Skills just because they are available. Create, install, or activate a Skill only when it is tied to a repeated Taiwan Jackpot Genius workflow and has source, safety, evaluation, and registry coverage.
 - CodeGraph-style repository intelligence may be used only after the source, version, telemetry, MCP configuration, `.codegraph/` ignore state, and rollback path are reviewed. Use it as navigation assistance, not final verification.
 - CLI-Anything-style tool layers may be evaluated only as candidates. Do not let Codex auto-install unknown CLI-Hub packages or run generated harnesses without source, version, script, scope, sandbox, artifact, and rollback review.
+- Do not promote any external Agent tool beyond the status in `docs/agent-tool-adoption-priority.md` without updating the priority matrix, Skill Registry, security review notes, and WBS state.
+- OpenHuman-style desktop or personal context assistants are personal-assess only unless a future WBS item explicitly promotes them after security review; they must not read official data, secrets, member data, production context, or authenticated browser sessions by default.
 
 ## Mandatory Workflow
 

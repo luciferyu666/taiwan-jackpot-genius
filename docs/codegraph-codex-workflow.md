@@ -11,10 +11,12 @@
 結論：
 
 - Adopt：CodeGraph-style repository intelligence 工作流。
-- Trial：具體 CodeGraph 工具導入。
+- A 級 Priority Trial：具體 CodeGraph 工具導入。
 - Hold：未審查的 remote installer、未關閉或未審核 telemetry、未鎖版本的自動 MCP 配置。
 
 CodeGraph 的價值不是取代 `rg`、測試或工程 review，而是讓 Codex 在大型 monorepo 中先透過本地 code knowledge graph 理解 API route、service dependency、frontend component、ML pipeline 與 test impact，再決定要讀哪些檔案。
+
+導入優先級以 `docs/agent-tool-adoption-priority.md` 為準：CodeGraph 是 A 級 priority trial，建議在 Milestone 1 Project Foundation 後優先執行本地 POC；在 version、telemetry、MCP、安全審查與 evaluation 完成前，不得升級為 active tooling。
 
 ## 2. Scope
 

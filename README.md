@@ -130,6 +130,12 @@ Agent operable tool layer:
 docs/agent-operable-tool-layer.md
 ```
 
+Agent tool adoption priority:
+
+```text
+docs/agent-tool-adoption-priority.md
+```
+
 Codex AI Agent productivity stack:
 
 ```text

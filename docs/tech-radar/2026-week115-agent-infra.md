@@ -40,7 +40,7 @@ Adoption gate：
 - 用 repo knowledge graph 或索引降低 Agent 盲目搜尋成本。
 - 將成熟、可重複的 workflow 轉成可治理的 skills。
 - 對 GUI-to-CLI 工具保持關注，因為它可能降低前端、資料工具、設計工具與本機軟體自動化成本。
-- 對 desktop memory agent 保持評估，但不得在未審查前接觸會員資料、secrets 或 production 資料。
+- 對 OpenHuman / desktop memory agent 保持個人評估等級；不得列為團隊標準工具，且不得在未審查前接觸會員資料、secrets 或 production 資料。
 - 對反檢測瀏覽器保持 Hold，僅作安全風險與資料來源合規提醒。
 - 對即時 3D 重建保持遠期觀察，不列入 Taiwan Jackpot Genius MVP / v1.0。
 
@@ -50,16 +50,30 @@ Adoption gate：
 | --- | --- | --- | --- | --- |
 | CodeGraph-style repository knowledge graph | Coding Agent Infrastructure | Priority Trial | 可降低大型 monorepo 中 Agent 檢索與 token 成本，且官方已明確支援 Codex。 | 使用 `docs/codegraph-codex-workflow.md` 作為導入 gate；先做本地 proof-of-concept，評估 module graph、API graph、test impact。 |
 | Skill economy and skill registry discipline | Agent Methodology | Adopt | 已符合本專案 Global / Project / Task skills 架構。 | 持續使用 `docs/skill-registry.md` 與 `.agents/skills`，只把成熟 workflow 轉成 skills。 |
-| Desktop AI assistant memory layer | Agent Infrastructure | Assess | 可能幫助跨工具記憶與長期工作流，但有隱私風險。 | 僅允許非敏感、本地 sandbox 評估；不得讀取會員資料、secrets、browser session。 |
+| OpenHuman / desktop AI assistant memory layer | Agent Infrastructure | Personal Assess | 可能幫助個人知識庫、開發者 context assistant、技術文章與文件整理，但有隱私風險。 | 僅允許個人非敏感 sandbox 評估；不列為團隊標準工具；不得讀取正式資料、會員資料、secrets、production context 或 authenticated browser session。 |
 | CLI-Anything / GUI-to-CLI generation | Agent Operable Tooling | Candidate | 可將 GUI / desktop / document / creative tools 轉成 Agent 可操作 CLI，降低 screenshot / OCR / click brittleness。 | 使用 `docs/agent-operable-tool-layer.md` 作為候選治理；不允許自動安裝未知 CLI-Hub package。 |
 | Cloak Browser-style anti-detection browser | Browser Automation | Hold | 反檢測與繞驗證能力有合規與平台條款風險。 | 不作為資料匯入或瀏覽自動化預設工具；僅列入 security risk radar。 |
 | LLaVA-Map real-time 3D reconstruction | Multimodal / 3D | Assess | 與彩券分析產品無直接 MVP 關係，但代表 spatial AI 方向。 | 不納入 WBS；只保留為長期技術觀察。 |
 | AI Agent industry reports | Market / Strategy | Assess | 可用於 Agent productivity 與企業治理趨勢判斷。 | 只抽取治理、skill management、enterprise adoption 方法，不直接改產品範圍。 |
 | Humanoid robotics market report | Market / Strategy | Hold | 與本產品短中期無直接關係。 | 不納入 WBS 或技術棧。 |
 
-## 5. TJG Methodology Updates
+## 5. Adoption Priority Overlay
 
-### 5.1 Repository Knowledge Graph Direction
+Notion「對 Taiwan Jackpot Genius 的導入優先級」補充後，本 radar 的導入排序如下：
+
+| Priority | Tool | Decision |
+| --- | --- | --- |
+| A | CodeGraph | Milestone 1 Project Foundation 後優先試行；先完成 version、telemetry、MCP、安全審查與本地 POC。 |
+| B | CLI-Anything | v1.0 之後小規模 sandbox；只用於報表、PDF、圖表素材、agent-native internal tooling 等非敏感開發支援。 |
+| Personal Assess | OpenHuman | 個人環境可試；不接正式資料、secrets、會員資料或 production context；不列為團隊標準工具。 |
+
+Canonical priority matrix:
+
+- `docs/agent-tool-adoption-priority.md`
+
+## 6. TJG Methodology Updates
+
+### 6.1 Repository Knowledge Graph Direction
 
 CodeGraph 類工具的核心啟發是：Agent 不應永遠靠全文搜尋與大量讀檔理解 repo。Taiwan Jackpot Genius 可以逐步建立 repo-aware context：
 
@@ -83,7 +97,7 @@ Current TJG action:
 - 將 `codegraph-codex-workflow` 登錄為 active workflow document。
 - 將具體 `codegraph-tooling` 登錄為 candidate capability，需完成版本鎖定、telemetry、MCP config 與本地 POC 後才能提升為 active tooling。
 
-### 5.2 Skill Library Discipline
+### 6.2 Skill Library Discipline
 
 第 115 期提到的 Agent 生態、Skill 經濟與企業級治理，和本專案現有架構一致。TJG 的結論：
 
@@ -99,7 +113,7 @@ Current TJG action:
 3. 是否需要 script？若需要，是否已通過 supply-chain review？
 4. 是否能降低未來錯誤率，而不只是增加上下文負擔？
 
-### 5.3 GUI-to-CLI as Future Agent Productivity Layer
+### 6.3 GUI-to-CLI as Future Agent Productivity Layer
 
 GUI-to-CLI 的方法值得追蹤，原因是 Agent 控制穩定 CLI 通常比截圖、OCR、點擊座標更可測。對 TJG 的可能應用：
 
@@ -123,9 +137,9 @@ Current TJG action:
 - 將具體 `cli-anything-tooling` 登錄為 candidate capability。
 - 優先評估低風險開發輔助：PDF 報告、圖表截圖、release note formatting、demo assets。
 
-### 5.4 Desktop Memory Agents
+### 6.4 Desktop Memory Agents
 
-桌面助理與 memory layer 的方向值得評估，但本專案預設不允許它們讀取：
+OpenHuman / 桌面助理與 memory layer 的方向值得個人環境評估，但本專案預設不將它列為團隊標準工具，也不允許它們讀取：
 
 - `.env`
 - tokens / credentials
@@ -134,9 +148,9 @@ Current TJG action:
 - production database dumps
 - private source documents not explicitly approved
 
-任何 desktop memory agent 都只能在明確 sandbox 與非敏感資料環境中試驗。
+任何 desktop memory agent 都只能在明確 sandbox 與非敏感資料環境中試驗。若未來要從 Personal Assess 提升為 project candidate，需先更新 `docs/agent-tool-adoption-priority.md`、`docs/skill-registry.md` 與 security review。
 
-### 5.5 Browser Anti-detection Risk
+### 6.5 Browser Anti-detection Risk
 
 Cloak Browser 類工具顯示 browser automation 正在走向更底層的反檢測能力。對 TJG 的方法論結論是 Hold：
 
@@ -145,7 +159,7 @@ Cloak Browser 類工具顯示 browser automation 正在走向更底層的反檢�
 - 資料匯入應優先使用官方可下載資料、手動匯入或合法 API。
 - Browser automation 僅用於本地 UI QA、公開頁驗證或已授權測試。
 
-## 6. Impact on WBS
+## 7. Impact on WBS
 
 | WBS | Impact |
 | --- | --- |
@@ -156,7 +170,7 @@ Cloak Browser 類工具顯示 browser automation 正在走向更底層的反檢�
 | WBS-14 | repo knowledge graph 可成為測試覆蓋、route mapping 與 regression selection 輔助。 |
 | WBS-16 | 技術雷達文件需作為長期方法論與決策記錄的一部分。 |
 
-## 7. Candidate Follow-up Tasks
+## 8. Candidate Follow-up Tasks
 
 | ID | Task | Priority | Notes |
 | --- | --- | --- | --- |
@@ -167,16 +181,18 @@ Cloak Browser 類工具顯示 browser automation 正在走向更底層的反檢�
 | RADAR-005 | 研究 GUI-to-CLI 對 frontend QA 的可用性。 | Low | 等 apps/web scaffold 後再評估。 |
 | RADAR-006 | 執行 CodeGraph priority trial。 | High | 依 `docs/codegraph-codex-workflow.md`，先完成 source/license/version/telemetry/MCP review。 |
 | RADAR-007 | 建立 CLI-Anything Agent 可操作工具層候選。 | High | 依 `docs/agent-operable-tool-layer.md`，先完成 registry、script、sandbox、artifact、rollback review。 |
+| RADAR-008 | 建立 Agent tool adoption priority matrix。 | Done | 已建立 `docs/agent-tool-adoption-priority.md`，並同步 CodeGraph A 級、CLI-Anything B 級、OpenHuman Personal Assess。 |
 
-## 8. Source
+## 9. Source
 
 - Notion source：GitHub 一週熱點第 115 期技術簡報：桌面 AI 助理、編程 Agent 強化與實時 3D 重建新進展，`https://app.notion.com/p/359baa9ca5ec804a90fae7749a5232b0`
 - Notion source：CodeGraph：高度建議納入 Codex 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec802da4d4fa8bfaa30eca`
 - Notion source：CLI-Anything：適合列為「Agent 可操作工具層」候選，`https://app.notion.com/p/37dbaa9ca5ec80bfae5bd1e7e470bd3f`
+- Notion source：對 Taiwan Jackpot Genius 的導入優先級，`https://app.notion.com/p/Taiwan-Jackpot-Genius-37ebaa9ca5ec80a2b6ddfac6c1887309`
 - Official CodeGraph repository：`https://github.com/colbymchenry/codegraph`
 - Official CLI-Anything repository：`https://github.com/HKUDS/CLI-Anything`
 - Fetched through Notion connector on 2026-06-13 Asia/Taipei.
 
-## 9. Current Decision
+## 10. Current Decision
 
-This radar is accepted as methodology input, not tool adoption. The only immediate project changes are documentation, Agent methodology alignment, and security review awareness.
+This radar is accepted as methodology input, not automatic tool adoption. The only immediate project changes are documentation, Agent methodology alignment, priority-matrix routing, and security review awareness.

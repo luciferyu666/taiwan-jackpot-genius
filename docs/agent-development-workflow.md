@@ -14,7 +14,7 @@
 
 | Phase | 名稱 | 主要 Skills / Protocol | 主要產出 |
 | --- | --- | --- | --- |
-| 0 | 專案啟動 | Global Skills, Project Skills, Skill Creator, Find Skills, CodeGraph trial gate | `AGENTS.md`, `.agents/skills`, workflow docs, registry, security checklist |
+| 0 | 專案啟動 | Global Skills, Project Skills, Skill Creator, Find Skills, Agent tool priority, CodeGraph trial gate | `AGENTS.md`, `.agents/skills`, workflow docs, registry, security checklist |
 | 1 | 需求階段 | `tjg-project-planner`, Office Hours, CEO Review | PRD, WBS, Epic, acceptance criteria, non-goals, risk list |
 | 2 | 架構階段 | `tjg-project-planner`, `tjg-security-privacy-review`, engineering review | architecture, data model, API contract, ML pipeline, security notes |
 | 3 | 開發階段 | Superpowers-style TDD, `tjg-api-tdd`, `tjg-data-import-pipeline`, `tjg-lottery-domain` | tests, minimum implementation, refactor, API docs, migrations, fixtures |
@@ -36,6 +36,7 @@ Required artifacts:
 - `docs/skill-registry.md`
 - `docs/security-review-checklist.md`
 - `docs/tech-radar/` when external Agent infrastructure, tools, or methods influence project workflow
+- `docs/agent-tool-adoption-priority.md` before any external Agent tool is promoted, installed, or trialed
 - `docs/codegraph-codex-workflow.md` when repo intelligence is used to accelerate Codex exploration
 - `docs/agent-operable-tool-layer.md` when CLI-Anything-style tooling may let agents operate GUI, desktop, document, creative, browser, or SaaS tools
 
@@ -46,6 +47,7 @@ Done criteria:
 - Skill Registry 已記錄 active skills、來源、狀態與安全邊界。
 - Required checks 有單一入口。
 - Tech radar items are documented as assessment inputs before they become dependencies, scripts, tools, or skills.
+- Agent tool adoption priority is documented before a tool moves from methodology input to trial or active tooling.
 - CodeGraph or any repo indexing tool has source, license, version, telemetry, local-only, ignore, evaluation, and rollback gates before use.
 - Agent-operable tools have source, license, version, script review, sandbox, filesystem/network scope, artifact review, and rollback gates before use.
 
@@ -219,4 +221,5 @@ Gate:
 ## 11. Source
 
 - Notion source：建議的 AI Agent 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec807c8c4fe4192ffc51d9`
+- Notion source：對 Taiwan Jackpot Genius 的導入優先級，`https://app.notion.com/p/Taiwan-Jackpot-Genius-37ebaa9ca5ec80a2b6ddfac6c1887309`
 - Fetched through Notion connector on 2026-06-13 Asia/Taipei.
