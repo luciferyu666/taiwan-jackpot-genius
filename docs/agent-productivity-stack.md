@@ -15,6 +15,7 @@
 | Operating rules | `AGENTS.md` | Agent 每次工作前的最高層 repo guidance。 |
 | Development operating system | `docs/tjg-agent-operating-system.md` | 將 skills 轉成 Taiwan Jackpot Genius 的任務 gates。 |
 | Development workflow | `docs/agent-development-workflow.md` | 0 到 7 階段開發流程。 |
+| CodeGraph workflow | `docs/codegraph-codex-workflow.md` | Priority-trial repo intelligence workflow for Codex exploration and impact analysis。 |
 | Codex workflow | `docs/codex-workflow.md` | 任務模板、本機指令、檢查流程與 commit 規則。 |
 | Skill governance | `docs/agent-foundation-layer.md` | Skill Creator、Find Skills、registry、evaluation 與 governance。 |
 | Skill routing | `docs/agent-four-layer-skills.md` | 原能力擴展、工程化開發、前端設計、內容創作四層 capability routing。 |
@@ -35,12 +36,13 @@
 2. Check `git status --short --branch`.
 3. Apply `docs/tjg-agent-operating-system.md` to select the smallest useful skill gates.
 4. Identify the workflow phase in `docs/agent-development-workflow.md`.
-5. Select relevant repo-local skills from `.agents/skills`.
-6. Read the smallest relevant WBS, product, architecture, or domain docs.
-7. Implement the narrowest useful slice.
-8. Run required checks.
-9. Update docs, WBS, and project state when behavior or workflow changes.
-10. Commit coherent changes.
+5. If CodeGraph is installed and approved, use `docs/codegraph-codex-workflow.md` for cross-file impact analysis.
+6. Select relevant repo-local skills from `.agents/skills`.
+7. Read the smallest relevant WBS, product, architecture, or domain docs.
+8. Implement the narrowest useful slice.
+9. Run required checks.
+10. Update docs, WBS, and project state when behavior or workflow changes.
+11. Commit coherent changes.
 
 ## 4. Escalation Rules
 
@@ -61,6 +63,7 @@
 - Keep `docs/skill-registry.md` synchronized with `.agents/skills`.
 - Review this stack when Codex runtime, plugins, CI, deployment, or security policy changes.
 - Add tech radar notes under `docs/tech-radar/` when external Agent tools or methodology sources may affect project workflow.
+- Keep `docs/codegraph-codex-workflow.md` synchronized with CodeGraph trial status, telemetry policy, version pinning, and evaluation results.
 
 ## 6. Source
 

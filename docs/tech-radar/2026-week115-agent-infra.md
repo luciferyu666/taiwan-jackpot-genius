@@ -48,7 +48,7 @@ Adoption gate：
 
 | Item | Category | Ring | TJG Relevance | Required Action |
 | --- | --- | --- | --- | --- |
-| CodeGraph-style repository knowledge graph | Coding Agent Infrastructure | Trial | 可降低大型 monorepo 中 Agent 檢索與 token 成本。 | 先做本地 proof-of-concept，評估能否產出 module graph、API graph、test coverage graph。 |
+| CodeGraph-style repository knowledge graph | Coding Agent Infrastructure | Priority Trial | 可降低大型 monorepo 中 Agent 檢索與 token 成本，且官方已明確支援 Codex。 | 使用 `docs/codegraph-codex-workflow.md` 作為導入 gate；先做本地 proof-of-concept，評估 module graph、API graph、test impact。 |
 | Skill economy and skill registry discipline | Agent Methodology | Adopt | 已符合本專案 Global / Project / Task skills 架構。 | 持續使用 `docs/skill-registry.md` 與 `.agents/skills`，只把成熟 workflow 轉成 skills。 |
 | Desktop AI assistant memory layer | Agent Infrastructure | Assess | 可能幫助跨工具記憶與長期工作流，但有隱私風險。 | 僅允許非敏感、本地 sandbox 評估；不得讀取會員資料、secrets、browser session。 |
 | GUI-to-CLI generation | Agent Tooling | Assess | 未來可讓 Agent 更穩定操作設計、資料、瀏覽器或桌面工具。 | 追蹤是否能支援 Figma、資料視覺化、測試工具；需要 supply-chain review。 |
@@ -72,8 +72,16 @@ Trial acceptance：
 
 - 必須本地執行。
 - 不上傳 repo、secrets 或 private docs。
+- telemetry 必須關閉或完成明確審核。
+- `.codegraph/` 必須保持 untracked。
 - 能用實際任務降低檔案搜索量或 token 消耗。
 - 不取代 `rg`、測試與人工 review，只作為導航輔助。
+
+Current TJG action:
+
+- 建立 `docs/codegraph-codex-workflow.md`。
+- 將 `codegraph-codex-workflow` 登錄為 active workflow document。
+- 將具體 `codegraph-tooling` 登錄為 candidate capability，需完成版本鎖定、telemetry、MCP config 與本地 POC 後才能提升為 active tooling。
 
 ### 5.2 Skill Library Discipline
 
@@ -150,10 +158,13 @@ Cloak Browser 類工具顯示 browser automation 正在走向更底層的反檢�
 | RADAR-003 | 補強 external agent tool review template。 | High | 可接 EPIC-021 security hardening。 |
 | RADAR-004 | 定義 browser automation allowed / denied use policy。 | High | 對資料匯入與 UI QA 都有價值。 |
 | RADAR-005 | 研究 GUI-to-CLI 對 frontend QA 的可用性。 | Low | 等 apps/web scaffold 後再評估。 |
+| RADAR-006 | 執行 CodeGraph priority trial。 | High | 依 `docs/codegraph-codex-workflow.md`，先完成 source/license/version/telemetry/MCP review。 |
 
 ## 8. Source
 
 - Notion source：GitHub 一週熱點第 115 期技術簡報：桌面 AI 助理、編程 Agent 強化與實時 3D 重建新進展，`https://app.notion.com/p/359baa9ca5ec804a90fae7749a5232b0`
+- Notion source：CodeGraph：高度建議納入 Codex 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec802da4d4fa8bfaa30eca`
+- Official CodeGraph repository：`https://github.com/colbymchenry/codegraph`
 - Fetched through Notion connector on 2026-06-13 Asia/Taipei.
 
 ## 9. Current Decision

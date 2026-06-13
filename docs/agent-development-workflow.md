@@ -14,7 +14,7 @@
 
 | Phase | 名稱 | 主要 Skills / Protocol | 主要產出 |
 | --- | --- | --- | --- |
-| 0 | 專案啟動 | Global Skills, Project Skills, Skill Creator, Find Skills | `AGENTS.md`, `.agents/skills`, workflow docs, registry, security checklist |
+| 0 | 專案啟動 | Global Skills, Project Skills, Skill Creator, Find Skills, CodeGraph trial gate | `AGENTS.md`, `.agents/skills`, workflow docs, registry, security checklist |
 | 1 | 需求階段 | `tjg-project-planner`, Office Hours, CEO Review | PRD, WBS, Epic, acceptance criteria, non-goals, risk list |
 | 2 | 架構階段 | `tjg-project-planner`, `tjg-security-privacy-review`, engineering review | architecture, data model, API contract, ML pipeline, security notes |
 | 3 | 開發階段 | Superpowers-style TDD, `tjg-api-tdd`, `tjg-data-import-pipeline`, `tjg-lottery-domain` | tests, minimum implementation, refactor, API docs, migrations, fixtures |
@@ -36,6 +36,7 @@ Required artifacts:
 - `docs/skill-registry.md`
 - `docs/security-review-checklist.md`
 - `docs/tech-radar/` when external Agent infrastructure, tools, or methods influence project workflow
+- `docs/codegraph-codex-workflow.md` when repo intelligence is used to accelerate Codex exploration
 
 Done criteria:
 
@@ -44,6 +45,7 @@ Done criteria:
 - Skill Registry 已記錄 active skills、來源、狀態與安全邊界。
 - Required checks 有單一入口。
 - Tech radar items are documented as assessment inputs before they become dependencies, scripts, tools, or skills.
+- CodeGraph or any repo indexing tool has source, license, version, telemetry, local-only, ignore, evaluation, and rollback gates before use.
 
 ## 4. Phase 1：需求階段
 
@@ -96,6 +98,7 @@ Gate:
 Use:
 
 - Superpowers-style TDD.
+- CodeGraph-style repository intelligence after trial approval.
 - `tjg-api-tdd`
 - `tjg-data-import-pipeline`
 - `tjg-lottery-domain`
@@ -108,12 +111,14 @@ Required outputs:
 - API docs updates.
 - Migration or migration dry-run note.
 - Data fixtures for import/rules behavior.
+- Cross-file impact map when the task spans API routes, shared schemas, domain services, frontend components, or ML pipeline.
 
 Gate:
 
 - Backend behavior changes require Python tests.
 - API response changes require Pydantic schema, shared TypeScript schema, API contract docs, and tests.
 - Data import changes require fixture tests and invalid-data coverage.
+- CodeGraph output must be verified against source files before editing and must not replace tests or release checks.
 
 ## 7. Phase 4：前端階段
 

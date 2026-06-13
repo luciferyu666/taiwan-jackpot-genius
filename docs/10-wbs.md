@@ -901,6 +901,51 @@ Status: Done
 WBS-00 已完成目前階段的工程初始化驗收；後續工程工作應從 WBS-02+、WBS-03、WBS-06、WBS-07、WBS-08、WBS-09、WBS-11 或 WBS-15 的 vertical slice 接續。
 ```
 
+### WBS-00.22 建立 CodeGraph Codex Workflow Priority Trial
+
+Status: Done
+
+已完成項目：
+
+- 從 Notion「CodeGraph：高度建議納入 Codex 開發工作流」建立 repo 版 workflow：
+  - `docs/codegraph-codex-workflow.md`
+- 將 CodeGraph-style repository intelligence 納入 Codex 開發流程：
+  - cross-file impact analysis。
+  - API route / handler / service tracing。
+  - shared schema usage discovery。
+  - frontend component relationship mapping，待 `apps/web` scaffold。
+  - ML pipeline dependency discovery，待 ML runtime 建立。
+  - test selection hints。
+- 採用分層決策：
+  - Adopt：CodeGraph-style workflow。
+  - Trial：具體 CodeGraph tooling。
+  - Hold：未審查 remote installer、未鎖版本、未審核 telemetry、未審核 MCP config。
+- 補強安全與 supply-chain gate：
+  - version / commit lock。
+  - telemetry off or explicit approval。
+  - MCP config review。
+  - `.codegraph/` 不進 Git。
+  - no secrets / no member data / no production dumps。
+  - uninstall / uninit rollback path。
+- 更新：
+  - `.gitignore`
+  - `AGENTS.md`
+  - `README.md`
+  - `docs/agent-development-workflow.md`
+  - `docs/agent-productivity-stack.md`
+  - `docs/skill-registry.md`
+  - `docs/security-review-checklist.md`
+  - `docs/tech-radar/2026-week115-agent-infra.md`
+  - `docs/wbs-epics.md`
+  - `docs/wbs-master-backlog.md`
+  - `docs/99-project-state.md`
+
+驗證方式：
+
+```text
+CodeGraph 已納入 Codex 開發工作流作為 priority trial；本次未安裝或執行外部 CodeGraph CLI / MCP。後續若啟用具體 tooling，需先完成版本鎖定、telemetry、MCP config、安全審查與本地代表性任務評估。
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD

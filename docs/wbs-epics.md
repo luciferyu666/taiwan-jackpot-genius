@@ -29,6 +29,7 @@ WBS 保存完整工作分解；Epic 保存可交付的主題型成果。後續�
 | EPIC-019 | AI Agent Productivity Stack | Done | WBS-00.15, WBS-16.02, WBS-16.03 | `docs/agent-productivity-stack.md`, `docs/agent-development-workflow.md`, `docs/skill-registry.md`, `docs/security-review-checklist.md`, `docs/agent-first-batch-tasks.md` |
 | EPIC-020 | Project-specific Codex Skills | Done | WBS-00.13, WBS-16.01, WBS-16.03 | `.agents/skills`, `docs/project-skills-profile.md`, `docs/skill-registry.md`, `docs/agent-first-batch-tasks.md` |
 | EPIC-021 | Agent Security & Skill Governance | Partial | WBS-00.06, WBS-00.15, WBS-08.01, WBS-08.07, WBS-16.02, WBS-16.03 | `docs/agent-foundation-layer.md`, `docs/security-review-checklist.md`, `docs/skill-registry.md`, `scripts/codex-check.ps1`, `docs/agent-first-batch-tasks.md` |
+| EPIC-022 | Codebase Intelligence with CodeGraph | Partial | WBS-00.22, WBS-08.01, WBS-14.07, WBS-16.02, WBS-16.03 | `docs/codegraph-codex-workflow.md`, `docs/tech-radar/2026-week115-agent-infra.md`, `docs/security-review-checklist.md`, `.gitignore` |
 
 ## 4. EPIC-019：AI Agent Productivity Stack
 
@@ -133,7 +134,53 @@ Suggested next tasks:
 3. 評估並加入 dedicated secrets scan，例如 gitleaks 或 trufflehog。
 4. 建立 `docs/agent-operation-log.md` 或等價的結構化操作紀錄。
 
-## 7. First Batch Implementation Checklist
+## 7. EPIC-022：Codebase Intelligence with CodeGraph
+
+Goal:
+
+- 將 CodeGraph-style repository intelligence 納入 Codex 開發工作流，讓 Agent 在大型 monorepo 中先建立可查詢的本地 code graph，再進行跨檔 impact analysis、route tracing、service dependency tracing 與 test selection。
+
+Non-goals:
+
+- 不在未審查前安裝或執行外部 CLI / MCP server。
+- 不將 CodeGraph output 視為最終真相。
+- 不索引 secrets、會員資料、production dumps 或未授權 source documents。
+
+Deliverables:
+
+| Item | Status | Repo Mapping / Gap |
+| --- | --- | --- |
+| CodeGraph Codex workflow 文件。 | Done | `docs/codegraph-codex-workflow.md` |
+| 技術雷達升級為 priority trial。 | Done | `docs/tech-radar/2026-week115-agent-infra.md` |
+| `.codegraph/` Git ignore。 | Done | `.gitignore` |
+| Skill Registry 登錄 workflow 與 candidate tooling。 | Done | `docs/skill-registry.md` |
+| Security review checklist 補強 CodeGraph gate。 | Done | `docs/security-review-checklist.md` |
+| Version pin / commit lock。 | Planned | Required before install. |
+| Telemetry policy execution。 | Planned | Disable or explicitly approve before install. |
+| MCP config review。 | Planned | Review generated config before enabling. |
+| Representative TJG evaluation。 | Planned | Compare with / without CodeGraph on API route, draw history, stats/recommendation impact tasks. |
+
+Acceptance criteria:
+
+- CodeGraph-style workflow is documented in the Codex development sequence.
+- Concrete CodeGraph tooling remains candidate until source, license, version, telemetry, MCP config, local-only scope, ignore rules, evaluation, and rollback are complete.
+- `.codegraph/` is ignored.
+- Trial results must show actual benefit on Taiwan Jackpot Genius tasks before promoting tooling to active.
+
+Risks:
+
+- External executable and MCP configuration may alter Agent behavior globally if not reviewed.
+- Telemetry is available in the upstream tool and must be explicitly disabled or approved.
+- Stale or incomplete graph output can mislead edits if not verified against source.
+
+Suggested next tasks:
+
+1. Pin CodeGraph version or commit for TJG trial.
+2. Review install and MCP config diff in a non-sensitive local environment.
+3. Disable or explicitly approve telemetry.
+4. Run representative API impact-analysis trial and record results.
+
+## 8. First Batch Implementation Checklist
 
 Detailed first batch task tracking lives in `docs/agent-first-batch-tasks.md`.
 
@@ -152,8 +199,9 @@ Remaining follow-up tasks stay under EPIC-021:
 - dedicated secrets scan。
 - structured Agent operation log。
 
-## 8. Source
+## 9. Source
 
 - Notion source：建議新增到 WBS 的 Epics，`https://app.notion.com/p/37dbaa9ca5ec80128160fb311d1b7974`
+- Notion source：CodeGraph：高度建議納入 Codex 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec802da4d4fa8bfaa30eca`
 - Conversation source：建議第一批實作任務，2026-06-13 Asia/Taipei.
 - Fetched through Notion connector on 2026-06-13 Asia/Taipei.

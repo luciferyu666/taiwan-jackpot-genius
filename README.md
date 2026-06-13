@@ -118,6 +118,12 @@ Codex AI Agent development workflow:
 docs/agent-development-workflow.md
 ```
 
+CodeGraph Codex workflow:
+
+```text
+docs/codegraph-codex-workflow.md
+```
+
 Codex AI Agent productivity stack:
 
 ```text

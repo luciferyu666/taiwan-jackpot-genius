@@ -43,6 +43,7 @@
 | `agent-development-workflow` | project | active | `docs/agent-development-workflow.md` | 0-7 phase development workflow | none | Maps request-to-release workflow. |
 | `agent-productivity-stack` | project | active | `docs/agent-productivity-stack.md` | Agent operating stack | none | Indexes operating docs, skills, checks, and gates. |
 | `tech-radar` | project | active | `docs/tech-radar/` | External Agent infrastructure and tooling intake | none | Radar items are methodology inputs, not automatic tool adoption. |
+| `codegraph-codex-workflow` | project | active | `docs/codegraph-codex-workflow.md` | Priority-trial repo intelligence workflow for Codex | external executable risk if installed | Workflow adopted; specific tool install remains gated. |
 | `core-skills-foundation` | project | active | `docs/core-skills-foundation.md` | TDD, review, QA, prioritization, architecture governance | none | Engineering protocol. |
 | `frontend-design-foundation` | project | active | `docs/frontend-design-foundation.md` | Visual design, UI/UX, design system | none | Frontend design protocol. |
 | `content-creation-foundation` | project | active | `docs/content-creation-foundation.md` | Content, translation, publishing packages | none | Draft-only unless explicitly authorized. |
@@ -70,6 +71,7 @@
 | `api-contract-sync` | project | candidate | `docs/project-skills-profile.md` | API docs and TypeScript schema synchronization | none | Currently handled by `tjg-api-tdd`. |
 | `lottery-result-checking` | project | candidate | `docs/project-skills-profile.md`, `docs/core-user-flows.md` | Recommendation result checking and prize tier logic | none | Promote after implementation slice. |
 | `content-to-publishing-package` | task | candidate | `docs/content-creation-foundation.md` | Draft-only publication packages | possible future scripts | External publishing remains blocked without authorization. |
+| `codegraph-tooling` | project | candidate | `https://github.com/colbymchenry/codegraph`, `docs/codegraph-codex-workflow.md` | Local repo knowledge graph and MCP context for Codex | yes, external CLI / MCP | Priority trial only; requires version pin, telemetry decision, MCP review, and local evaluation before active use. |
 
 ## 7. Adoption Rules
 

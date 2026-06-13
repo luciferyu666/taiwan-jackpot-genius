@@ -66,6 +66,7 @@
 - 是否已登錄 `docs/skill-registry.md`。
 - Browser automation 是否遵守資料來源條款、robots、授權與平台風控，不得用於繞過 Cloudflare、CAPTCHA 或登入限制。
 - Repo indexing / knowledge graph 是否只在本地執行，且不外傳 private repo、secrets、會員資料或 source documents。
+- CodeGraph 類工具是否已確認 version / commit、license、telemetry 狀態、MCP config diff、`.codegraph/` ignore、uninstall / uninit path。
 
 ## 8. Deployment / Release
 
