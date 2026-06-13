@@ -51,7 +51,7 @@ Adoption gate：
 | CodeGraph-style repository knowledge graph | Coding Agent Infrastructure | Priority Trial | 可降低大型 monorepo 中 Agent 檢索與 token 成本，且官方已明確支援 Codex。 | 使用 `docs/codegraph-codex-workflow.md` 作為導入 gate；先做本地 proof-of-concept，評估 module graph、API graph、test impact。 |
 | Skill economy and skill registry discipline | Agent Methodology | Adopt | 已符合本專案 Global / Project / Task skills 架構。 | 持續使用 `docs/skill-registry.md` 與 `.agents/skills`，只把成熟 workflow 轉成 skills。 |
 | Desktop AI assistant memory layer | Agent Infrastructure | Assess | 可能幫助跨工具記憶與長期工作流，但有隱私風險。 | 僅允許非敏感、本地 sandbox 評估；不得讀取會員資料、secrets、browser session。 |
-| GUI-to-CLI generation | Agent Tooling | Assess | 未來可讓 Agent 更穩定操作設計、資料、瀏覽器或桌面工具。 | 追蹤是否能支援 Figma、資料視覺化、測試工具；需要 supply-chain review。 |
+| CLI-Anything / GUI-to-CLI generation | Agent Operable Tooling | Candidate | 可將 GUI / desktop / document / creative tools 轉成 Agent 可操作 CLI，降低 screenshot / OCR / click brittleness。 | 使用 `docs/agent-operable-tool-layer.md` 作為候選治理；不允許自動安裝未知 CLI-Hub package。 |
 | Cloak Browser-style anti-detection browser | Browser Automation | Hold | 反檢測與繞驗證能力有合規與平台條款風險。 | 不作為資料匯入或瀏覽自動化預設工具；僅列入 security risk radar。 |
 | LLaVA-Map real-time 3D reconstruction | Multimodal / 3D | Assess | 與彩券分析產品無直接 MVP 關係，但代表 spatial AI 方向。 | 不納入 WBS；只保留為長期技術觀察。 |
 | AI Agent industry reports | Market / Strategy | Assess | 可用於 Agent productivity 與企業治理趨勢判斷。 | 只抽取治理、skill management、enterprise adoption 方法，不直接改產品範圍。 |
@@ -116,6 +116,13 @@ GUI-to-CLI 的方法值得追蹤，原因是 Agent 控制穩定 CLI 通常比截
 - minimal local POC。
 - rollback and uninstall plan。
 
+Current TJG action:
+
+- 建立 `docs/agent-operable-tool-layer.md`。
+- 將 `agent-operable-tool-layer` 登錄為 active governance document。
+- 將具體 `cli-anything-tooling` 登錄為 candidate capability。
+- 優先評估低風險開發輔助：PDF 報告、圖表截圖、release note formatting、demo assets。
+
 ### 5.4 Desktop Memory Agents
 
 桌面助理與 memory layer 的方向值得評估，但本專案預設不允許它們讀取：
@@ -159,12 +166,15 @@ Cloak Browser 類工具顯示 browser automation 正在走向更底層的反檢�
 | RADAR-004 | 定義 browser automation allowed / denied use policy。 | High | 對資料匯入與 UI QA 都有價值。 |
 | RADAR-005 | 研究 GUI-to-CLI 對 frontend QA 的可用性。 | Low | 等 apps/web scaffold 後再評估。 |
 | RADAR-006 | 執行 CodeGraph priority trial。 | High | 依 `docs/codegraph-codex-workflow.md`，先完成 source/license/version/telemetry/MCP review。 |
+| RADAR-007 | 建立 CLI-Anything Agent 可操作工具層候選。 | High | 依 `docs/agent-operable-tool-layer.md`，先完成 registry、script、sandbox、artifact、rollback review。 |
 
 ## 8. Source
 
 - Notion source：GitHub 一週熱點第 115 期技術簡報：桌面 AI 助理、編程 Agent 強化與實時 3D 重建新進展，`https://app.notion.com/p/359baa9ca5ec804a90fae7749a5232b0`
 - Notion source：CodeGraph：高度建議納入 Codex 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec802da4d4fa8bfaa30eca`
+- Notion source：CLI-Anything：適合列為「Agent 可操作工具層」候選，`https://app.notion.com/p/37dbaa9ca5ec80bfae5bd1e7e470bd3f`
 - Official CodeGraph repository：`https://github.com/colbymchenry/codegraph`
+- Official CLI-Anything repository：`https://github.com/HKUDS/CLI-Anything`
 - Fetched through Notion connector on 2026-06-13 Asia/Taipei.
 
 ## 9. Current Decision

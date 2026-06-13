@@ -67,6 +67,8 @@
 - Browser automation 是否遵守資料來源條款、robots、授權與平台風控，不得用於繞過 Cloudflare、CAPTCHA 或登入限制。
 - Repo indexing / knowledge graph 是否只在本地執行，且不外傳 private repo、secrets、會員資料或 source documents。
 - CodeGraph 類工具是否已確認 version / commit、license、telemetry 狀態、MCP config diff、`.codegraph/` ignore、uninstall / uninit path。
+- CLI-Anything / CLI-Hub 類工具是否已確認 registry entry、upstream software license、installer script、generated harness code、filesystem/network scope、artifact output、sandbox、uninstall path。
+- Agent-operable CLI 是否禁止自動安裝未知 package、操作 production/admin/member data、繞過 GUI 權限提示或對外發布。
 
 ## 8. Deployment / Release
 

@@ -24,6 +24,7 @@
 | Skill registry | `docs/skill-registry.md` | Active/candidate/deprecated skill index。 |
 | Security review | `docs/security-review-checklist.md` | Auth、RBAC、PII、OWASP、Agent supply chain 與 deployment review checklist。 |
 | Tech radar | `docs/tech-radar/` | External Agent infrastructure, tooling, and methodology intake。 |
+| Agent operable tools | `docs/agent-operable-tool-layer.md` | Candidate layer for CLI-Anything-style reviewed CLI operation of GUI / desktop / document tools。 |
 | First batch tasks | `docs/agent-first-batch-tasks.md` | Initial Agent infrastructure implementation checklist。 |
 | Verification | `scripts/codex-check.ps1` | lint、type check、unit test、migration check、security/dependency scan。 |
 | Product source | `docs/development-plan-v1.0.md`, `docs/prd.md`, `docs/user-roles.md`, `docs/core-user-flows.md`, `docs/feature-specifications.md`, `docs/information-architecture.md` | Development plan, product scope, roles, user flows, feature specs, and IA。 |
@@ -37,12 +38,13 @@
 3. Apply `docs/tjg-agent-operating-system.md` to select the smallest useful skill gates.
 4. Identify the workflow phase in `docs/agent-development-workflow.md`.
 5. If CodeGraph is installed and approved, use `docs/codegraph-codex-workflow.md` for cross-file impact analysis.
-6. Select relevant repo-local skills from `.agents/skills`.
-7. Read the smallest relevant WBS, product, architecture, or domain docs.
-8. Implement the narrowest useful slice.
-9. Run required checks.
-10. Update docs, WBS, and project state when behavior or workflow changes.
-11. Commit coherent changes.
+6. If external CLI / GUI tooling is involved, apply `docs/agent-operable-tool-layer.md`.
+7. Select relevant repo-local skills from `.agents/skills`.
+8. Read the smallest relevant WBS, product, architecture, or domain docs.
+9. Implement the narrowest useful slice.
+10. Run required checks.
+11. Update docs, WBS, and project state when behavior or workflow changes.
+12. Commit coherent changes.
 
 ## 4. Escalation Rules
 
@@ -64,6 +66,7 @@
 - Review this stack when Codex runtime, plugins, CI, deployment, or security policy changes.
 - Add tech radar notes under `docs/tech-radar/` when external Agent tools or methodology sources may affect project workflow.
 - Keep `docs/codegraph-codex-workflow.md` synchronized with CodeGraph trial status, telemetry policy, version pinning, and evaluation results.
+- Keep `docs/agent-operable-tool-layer.md` synchronized with CLI-Anything / CLI-Hub candidate status, allowed use cases, denied use cases, and trial evidence.
 
 ## 6. Source
 

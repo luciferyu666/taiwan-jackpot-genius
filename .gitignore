@@ -38,6 +38,9 @@ logs/
 *.sqlite
 *.sqlite3
 .codegraph/
+.cli-anything/
+.cli-hub/
+cli-anything-output/
 data/raw/*
 data/processed/*
 !data/raw/.gitkeep

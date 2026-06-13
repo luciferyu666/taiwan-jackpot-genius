@@ -946,6 +946,55 @@ Status: Done
 CodeGraph 已納入 Codex 開發工作流作為 priority trial；本次未安裝或執行外部 CodeGraph CLI / MCP。後續若啟用具體 tooling，需先完成版本鎖定、telemetry、MCP config、安全審查與本地代表性任務評估。
 ```
 
+### WBS-00.23 建立 Agent 可操作工具層候選治理
+
+Status: Done
+
+已完成項目：
+
+- 從 Notion「CLI-Anything：適合列為 Agent 可操作工具層候選」建立 repo 版治理文件：
+  - `docs/agent-operable-tool-layer.md`
+- 將 CLI-Anything / CLI-Hub / generated harnesses 列為候選能力：
+  - 不安裝。
+  - 不自動啟用。
+  - 不允許 Codex 自動安裝未知 CLI-Hub package。
+- 定義 Agent 可操作工具層定位：
+  - structured commands over screenshots。
+  - explicit state over pixel guessing。
+  - deterministic feedback over coordinate clicks。
+  - reviewed harnesses over ad hoc desktop automation。
+- 定義 Taiwan Jackpot Genius 優先候選用途：
+  - PDF 報告匯出。
+  - 圖表截圖匯出。
+  - release note 文件格式化。
+  - demo assets 產生。
+  - LibreOffice 報表操作。
+- 定義禁止預設用途：
+  - production / admin / member data。
+  - secrets。
+  - authenticated browser sessions。
+  - external publishing。
+  - browser protection bypass。
+- 更新：
+  - `.gitignore`
+  - `AGENTS.md`
+  - `README.md`
+  - `docs/tjg-agent-operating-system.md`
+  - `docs/agent-development-workflow.md`
+  - `docs/agent-productivity-stack.md`
+  - `docs/skill-registry.md`
+  - `docs/security-review-checklist.md`
+  - `docs/tech-radar/2026-week115-agent-infra.md`
+  - `docs/wbs-epics.md`
+  - `docs/wbs-master-backlog.md`
+  - `docs/99-project-state.md`
+
+驗證方式：
+
+```text
+CLI-Anything 已登錄為 Agent 可操作工具層候選；本次未安裝或執行 CLI-Anything、CLI-Hub、Codex skill 或 generated harness。後續若啟用，需先完成 source、license、version、script review、sandbox、filesystem/network scope、artifact review 與 rollback gate。
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD

@@ -124,6 +124,12 @@ CodeGraph Codex workflow:
 docs/codegraph-codex-workflow.md
 ```
 
+Agent operable tool layer:
+
+```text
+docs/agent-operable-tool-layer.md
+```
+
 Codex AI Agent productivity stack:
 
 ```text

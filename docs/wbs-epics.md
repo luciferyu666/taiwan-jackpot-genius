@@ -30,6 +30,7 @@ WBS 保存完整工作分解；Epic 保存可交付的主題型成果。後續�
 | EPIC-020 | Project-specific Codex Skills | Done | WBS-00.13, WBS-16.01, WBS-16.03 | `.agents/skills`, `docs/project-skills-profile.md`, `docs/skill-registry.md`, `docs/agent-first-batch-tasks.md` |
 | EPIC-021 | Agent Security & Skill Governance | Partial | WBS-00.06, WBS-00.15, WBS-08.01, WBS-08.07, WBS-16.02, WBS-16.03 | `docs/agent-foundation-layer.md`, `docs/security-review-checklist.md`, `docs/skill-registry.md`, `scripts/codex-check.ps1`, `docs/agent-first-batch-tasks.md` |
 | EPIC-022 | Codebase Intelligence with CodeGraph | Partial | WBS-00.22, WBS-08.01, WBS-14.07, WBS-16.02, WBS-16.03 | `docs/codegraph-codex-workflow.md`, `docs/tech-radar/2026-week115-agent-infra.md`, `docs/security-review-checklist.md`, `.gitignore` |
+| EPIC-023 | Agent Operable Tool Layer | Partial | WBS-00.23, WBS-08.01, WBS-14.07, WBS-16.02, WBS-16.03 | `docs/agent-operable-tool-layer.md`, `docs/security-review-checklist.md`, `docs/skill-registry.md`, `.gitignore` |
 
 ## 4. EPIC-019：AI Agent Productivity Stack
 
@@ -180,7 +181,50 @@ Suggested next tasks:
 3. Disable or explicitly approve telemetry.
 4. Run representative API impact-analysis trial and record results.
 
-## 8. First Batch Implementation Checklist
+## 8. EPIC-023：Agent Operable Tool Layer
+
+Goal:
+
+- 建立 Agent 可操作工具層候選治理，讓 CLI-Anything / CLI-Hub / generated harnesses 這類工具能在安全審查後用於本地開發輔助，而不是讓 Codex 直接自動安裝或操作未知軟體。
+
+Non-goals:
+
+- 不安裝 CLI-Anything、CLI-Hub 或 Codex skill。
+- 不允許自動安裝未知 CLI-Hub package。
+- 不操作 production、admin、member data、secrets、authenticated browser sessions 或外部發布平台。
+
+Deliverables:
+
+| Item | Status | Repo Mapping / Gap |
+| --- | --- | --- |
+| Agent 可操作工具層治理文件。 | Done | `docs/agent-operable-tool-layer.md` |
+| CLI-Anything / GUI-to-CLI 技術雷達候選狀態。 | Done | `docs/tech-radar/2026-week115-agent-infra.md` |
+| Skill Registry 登錄 governance document 與 candidate tooling。 | Done | `docs/skill-registry.md` |
+| Security review checklist 補強 CLI-Anything / CLI-Hub gate。 | Done | `docs/security-review-checklist.md` |
+| Local/generated CLI state ignore。 | Done | `.gitignore` |
+| First sandbox trial。 | Planned | Suggested: LibreOffice report export with non-sensitive local source. |
+| Generated harness review template。 | Planned | Needed before any generated CLI is used beyond throwaway tests. |
+
+Acceptance criteria:
+
+- CLI-Anything-style tools remain candidates until source, license, version, script, sandbox, filesystem/network scope, artifact, and rollback review pass.
+- Codex cannot autonomously install unknown CLI-Hub packages by default.
+- Initial trials are restricted to non-sensitive local development-support artifacts.
+- Generated outputs are inspected before use or publication.
+
+Risks:
+
+- CLI-Hub packages may execute external installers or operate real desktop/backend software.
+- Generated harnesses can write files, call networks, or mutate app state if scope is not constrained.
+- Browser or SaaS harnesses can cross compliance boundaries if used on authenticated sessions or external platforms.
+
+Suggested next tasks:
+
+1. Define a generated harness review template.
+2. Run a sandboxed LibreOffice report-export trial with non-sensitive local input.
+3. Record installed packages, generated files, outputs, cleanup commands, and residual risk.
+
+## 9. First Batch Implementation Checklist
 
 Detailed first batch task tracking lives in `docs/agent-first-batch-tasks.md`.
 
@@ -199,9 +243,10 @@ Remaining follow-up tasks stay under EPIC-021:
 - dedicated secrets scan。
 - structured Agent operation log。
 
-## 9. Source
+## 10. Source
 
 - Notion source：建議新增到 WBS 的 Epics，`https://app.notion.com/p/37dbaa9ca5ec80128160fb311d1b7974`
 - Notion source：CodeGraph：高度建議納入 Codex 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec802da4d4fa8bfaa30eca`
+- Notion source：CLI-Anything：適合列為「Agent 可操作工具層」候選，`https://app.notion.com/p/37dbaa9ca5ec80bfae5bd1e7e470bd3f`
 - Conversation source：建議第一批實作任務，2026-06-13 Asia/Taipei.
 - Fetched through Notion connector on 2026-06-13 Asia/Taipei.

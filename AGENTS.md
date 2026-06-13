@@ -32,6 +32,7 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - Treat `docs/tjg-agent-operating-system.md` as the Taiwan Jackpot Genius development operating system that turns skills into task gates.
 - Treat `docs/agent-development-workflow.md` as the 0-7 phase AI Agent development workflow from request to release.
 - Treat `docs/codegraph-codex-workflow.md` as the priority-trial workflow for CodeGraph-style repository intelligence in Codex tasks.
+- Treat `docs/agent-operable-tool-layer.md` as the candidate governance document for CLI-Anything-style agent-operable tools.
 - Treat `docs/agent-productivity-stack.md` as the operating index for Agent guidance, skills, checks, and source documents.
 - Treat `docs/agent-four-layer-skills.md` as the capability routing map for selecting original capability expansion, engineering delivery, frontend design, or content creation skills.
 - Treat `docs/skill-registry.md` as the canonical active/candidate/deprecated Skill Registry.
@@ -55,6 +56,7 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - For this project, specialized gates outrank generic coding behavior: lottery randomness, data correctness, recommendation/backtesting discipline, member privacy, security review, frontend design quality, and release verification.
 - Do not introduce new Skills just because they are available. Create, install, or activate a Skill only when it is tied to a repeated Taiwan Jackpot Genius workflow and has source, safety, evaluation, and registry coverage.
 - CodeGraph-style repository intelligence may be used only after the source, version, telemetry, MCP configuration, `.codegraph/` ignore state, and rollback path are reviewed. Use it as navigation assistance, not final verification.
+- CLI-Anything-style tool layers may be evaluated only as candidates. Do not let Codex auto-install unknown CLI-Hub packages or run generated harnesses without source, version, script, scope, sandbox, artifact, and rollback review.
 
 ## Mandatory Workflow
 
@@ -63,6 +65,7 @@ Before implementation:
 - Clarify the requirement and identify affected modules.
 - Check relevant `.agents/skills` and project documents before editing.
 - When CodeGraph is installed and approved, use it for cross-file impact analysis before broad exploratory reads, then verify against source files with `rg` and direct reads.
+- When evaluating CLI-Anything-style tooling, restrict it to non-sensitive local development support tasks and inspect generated artifacts before use.
 - For backend, data, rules, recommendation, and result-checking behavior, write or update tests first when practical.
 - Never change public API response shape without updating API docs, shared TypeScript contracts, and tests.
 

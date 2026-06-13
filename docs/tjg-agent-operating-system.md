@@ -37,6 +37,7 @@ Skills are not collected for quantity. Skills are project workflow gates.
 | Security / Privacy Review | auth、RBAC、PII、external skills、deployment | `tjg-security-privacy-review`, `docs/security-review-checklist.md` |
 | Release Verification | lint、type、tests、migration、security、docs state | `tjg-release-check`, `scripts/codex-check.ps1` |
 | Tech Radar Intake | 外部 Agent 工具、方法論與風險的評估入口 | `docs/tech-radar/` |
+| Agent Operable Tool Layer | GUI / desktop / document / creative tools 的可審查 CLI 操作層 | `docs/agent-operable-tool-layer.md` |
 
 ## 3. Default Task Packet
 
@@ -187,3 +188,19 @@ Rules:
 - Promote an item only after source, license, security, privacy, local evaluation, and maintenance review.
 - Browser anti-detection, scraping, desktop memory, repo indexing, GUI automation, and executable skill tools require `tjg-security-privacy-review`.
 - Productivity claims must be validated against Taiwan Jackpot Genius tasks before changing default workflow.
+
+## 10. Agent Operable Tool Layer
+
+CLI-Anything-style tooling may be evaluated as a candidate layer for turning GUI or desktop software into structured CLI workflows.
+
+Current candidate:
+
+- `docs/agent-operable-tool-layer.md`
+
+Rules:
+
+- Treat CLI-Anything and CLI-Hub as candidate tooling, not active project dependencies.
+- Do not allow autonomous CLI-Hub install by default.
+- Generated harnesses and desktop automation require source, version, script, sandbox, file/network scope, artifact, and rollback review.
+- Priority use cases are local development support: report export, chart screenshots, release note formatting, and demo assets.
+- Core product, member data, admin, production, browser-authenticated, and external publishing flows remain blocked without dedicated authorization and audit controls.

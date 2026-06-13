@@ -17,6 +17,7 @@ Last updated: 2026-06-13
 - Agent first batch implementation tasks documented in `docs/agent-first-batch-tasks.md`.
 - Codex AI Agent Development Workflow documented in `docs/agent-development-workflow.md`.
 - CodeGraph Codex workflow documented in `docs/codegraph-codex-workflow.md`.
+- Agent operable tool layer candidate governance documented in `docs/agent-operable-tool-layer.md`.
 - Codex AI Agent Productivity Stack documented in `docs/agent-productivity-stack.md`.
 - Taiwan Jackpot Genius Agent Operating System documented in `docs/tjg-agent-operating-system.md`.
 - Tech radar intake started under `docs/tech-radar`, beginning with `docs/tech-radar/2026-week115-agent-infra.md`.
@@ -74,11 +75,12 @@ Last updated: 2026-06-13
 - Content creation baseline: Cover Image, Information Graphic, Xiao Image, Markdown2HTML, publication-grade translation, and publishing package workflows are adopted as project protocols for content-to-publishing work.
 - Agent governance epics baseline: EPIC-019 and EPIC-020 are done; EPIC-021 is partial pending explicit allowlist/denylist, version lock enforcement, dedicated secrets scan, and structured operation log.
 - CodeGraph baseline: CodeGraph-style repository intelligence is priority-trial workflow; concrete CodeGraph tooling remains candidate until version pinning, telemetry policy, MCP config review, local evaluation, and rollback are complete.
+- Agent operable tool baseline: CLI-Anything-style tooling is a candidate layer for local development-support tasks only; concrete CLI-Hub packages or generated harnesses require source, license, version, script, sandbox, artifact, and rollback review.
 - Agent first batch baseline: AGENT-001 through AGENT-009, SECURITY-001, DOCS-001, and TEST-001 are tracked as done in `docs/agent-first-batch-tasks.md`.
 - Development plan baseline: Notion v1.0 plan is captured as a source snapshot; canonical implementation details remain in PRD, WBS, roadmap, architecture, data model, API contract, and compliance docs.
 - Agent operating system baseline: skills are treated as project workflow gates, not a quantity goal; TJG gates enforce lottery randomness, data correctness, TDD/API contract sync, frontend design quality, ML backtesting discipline, security/privacy review, and release verification.
 - Tech radar baseline: external Agent infrastructure and tooling ideas are captured as methodology input under `docs/tech-radar/`, not adopted automatically as tools or dependencies.
-- WBS-00 closure baseline: project initialization, local environment, monorepo structure, CI, Codex workflow, Agent governance, repo-local skills, release checks, and CodeGraph Codex workflow priority-trial documentation are complete; frontend scaffold, DB migrations, official import, auth, backtesting, deployment, CodeGraph tooling activation, and secrets-scan hardening remain under later WBS items.
+- WBS-00 closure baseline: project initialization, local environment, monorepo structure, CI, Codex workflow, Agent governance, repo-local skills, release checks, CodeGraph Codex workflow priority-trial documentation, and Agent operable tool layer candidate governance are complete; frontend scaffold, DB migrations, official import, auth, backtesting, deployment, CodeGraph tooling activation, CLI-Anything tooling activation, and secrets-scan hardening remain under later WBS items.
 - WBS-01 closure baseline: PRD, user roles, core flows, feature specifications, information architecture, and UX sitemap are complete for the current planning baseline; implementation remains under later WBS vertical slices.
 
 ## Completed Implementation Step
@@ -93,7 +95,7 @@ FastAPI game-rule vertical slice:
 
 Latest completed planning step:
 
-- WBS-00.22 CodeGraph Codex workflow priority-trial documentation is complete in `docs/codegraph-codex-workflow.md`.
+- WBS-00.23 Agent operable tool layer candidate governance is complete in `docs/agent-operable-tool-layer.md`.
 
 Latest completed implementation step:
 

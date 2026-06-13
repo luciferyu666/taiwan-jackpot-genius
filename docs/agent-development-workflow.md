@@ -37,6 +37,7 @@ Required artifacts:
 - `docs/security-review-checklist.md`
 - `docs/tech-radar/` when external Agent infrastructure, tools, or methods influence project workflow
 - `docs/codegraph-codex-workflow.md` when repo intelligence is used to accelerate Codex exploration
+- `docs/agent-operable-tool-layer.md` when CLI-Anything-style tooling may let agents operate GUI, desktop, document, creative, browser, or SaaS tools
 
 Done criteria:
 
@@ -46,6 +47,7 @@ Done criteria:
 - Required checks 有單一入口。
 - Tech radar items are documented as assessment inputs before they become dependencies, scripts, tools, or skills.
 - CodeGraph or any repo indexing tool has source, license, version, telemetry, local-only, ignore, evaluation, and rollback gates before use.
+- Agent-operable tools have source, license, version, script review, sandbox, filesystem/network scope, artifact review, and rollback gates before use.
 
 ## 4. Phase 1：需求階段
 
@@ -195,6 +197,7 @@ Use:
 - `tjg-content-writer`
 - Content Creation Foundation.
 - Infographic / cover image skills when the task requires visuals.
+- `docs/agent-operable-tool-layer.md` for candidate CLI-driven document, report, screenshot, or demo-asset generation.
 
 Required outputs:
 
@@ -211,6 +214,7 @@ Gate:
 - Default to draft-only mode for external publishing.
 - Do not publish externally without explicit user authorization, connector/API setup, compliance review, and human approval.
 - Recommendation copy must not imply guaranteed winning or investment return.
+- CLI-Anything / CLI-Hub tooling cannot publish, upload, install unknown packages, or operate authenticated production tools without explicit authorization and review.
 
 ## 11. Source
 
