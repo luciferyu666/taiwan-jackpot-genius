@@ -1046,6 +1046,60 @@ https://app.notion.com/p/Taiwan-Jackpot-Genius-37ebaa9ca5ec80a2b6ddfac6c1887309
 Agent 工具導入優先級矩陣已建立；本次未安裝或執行 CodeGraph、CLI-Anything、CLI-Hub、OpenHuman、MCP server、Codex skill 或 generated harness。後續若提升任何工具狀態，需同步 priority matrix、Skill Registry、安全審查、WBS 與 project state。
 ```
 
+### WBS-00.25 建立 Headroom Context Compression 與 Token Cost Governance
+
+Status: Done
+
+已完成項目：
+
+- 從 Notion「GitHub 上的 Project Headroom」建立 repo 版 context compression governance：
+  - `docs/agent/headroom-context-compression-layer.md`
+- 建立 token / cost / latency / quality benchmark schema：
+  - `docs/engineering/token-cost-benchmark.md`
+- 將 Headroom 納入 Agent 工具導入優先級矩陣：
+  - A 級 Priority PoC candidate。
+  - 具體 proxy / SDK / MCP / wrap / memory tooling 仍是 candidate，不是 active dependency。
+- 建立 Layer 6：Context Compression & Cost Optimization：
+  - context budget。
+  - protected fields。
+  - no-compression zones。
+  - original retrieval。
+  - benchmark evidence。
+  - rollback gate。
+- 建立 3 個 repo-local Project Skills：
+  - `.agents/skills/tjg-context-budget/SKILL.md`
+  - `.agents/skills/tjg-headroom-evaluation/SKILL.md`
+  - `.agents/skills/tjg-token-cost-benchmark/SKILL.md`
+- 將 Headroom PoC 與 token-cost governance 接入：
+  - `AGENTS.md`
+  - `README.md`
+  - `docs/tjg-agent-operating-system.md`
+  - `docs/agent-development-workflow.md`
+  - `docs/agent-productivity-stack.md`
+  - `docs/agent-four-layer-skills.md`
+  - `docs/agent-foundation-layer.md`
+  - `docs/project-skills-profile.md`
+  - `docs/skill-registry.md`
+  - `docs/security-review-checklist.md`
+  - `docs/tech-radar/2026-week115-agent-infra.md`
+  - `docs/wbs-epics.md`
+  - `docs/wbs-master-backlog.md`
+  - `docs/codex-workflow.md`
+  - `docs/99-project-state.md`
+- 更新 `.gitignore`，排除未來 Headroom PoC 可能產生的本機虛擬環境、cache、DB 與 benchmark output。
+
+來源：
+
+```text
+https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31
+```
+
+驗證方式：
+
+```text
+Headroom 已加入 Taiwan Jackpot Genius Codex Agent 技能體系，定位為 context compression 與 token-cost optimization 的 A 級 Priority PoC candidate；本次未安裝、未執行、未啟用 Headroom proxy、SDK、MCP、wrap、memory 或 learn feature。後續若要提升為 active tooling，需先完成 source/license/version、telemetry/cache、Windows reliability、protected-field preservation、benchmark、security review、rollback 與 WBS/registry/project-state 同步。
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD

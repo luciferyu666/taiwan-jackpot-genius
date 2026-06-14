@@ -23,6 +23,7 @@ coverage/
 __pycache__/
 *.py[cod]
 .venv/
+.venv-headroom/
 venv/
 .pytest_cache/
 .mypy_cache/
@@ -38,8 +39,15 @@ logs/
 *.sqlite
 *.sqlite3
 .codegraph/
+.headroom/
+.headroom-cache/
 .cli-anything/
 .cli-hub/
+headroom-cache/
+headroom-data/
+headroom-benchmark-output/
+headroom*.sqlite*
+headroom*.db
 cli-anything-output/
 data/raw/*
 data/processed/*

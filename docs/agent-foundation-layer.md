@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Draft
-最後更新：2026-06-13
+最後更新：2026-06-14
 
 ## 1. 目的
 
@@ -27,6 +27,7 @@
 | Core Skills Foundation | Engineering Foundation Layer | 定義 TDD、QA、多專家協作、需求分析、優先級與架構治理 protocol。 | Adopted as project protocol |
 | Frontend Design Foundation | Frontend Intelligence Layer | 定義視覺設計、UI/UX、Design System、可用性與設計 QA protocol。 | Adopted as project protocol |
 | Content Creation Foundation | Content Intelligence Layer | 定義內容創作、視覺包裝、資訊圖、翻譯、本地化與發布包 protocol。 | Adopted as project protocol |
+| Context Compression & Cost Optimization | Agent Context Infrastructure | 定義 Headroom PoC、context budget、token-cost benchmark、protected fields 與 no-compression zones。 | Priority PoC candidate governance |
 | Skill Library | Skill Knowledge Base | 保存本專案採用、候選、淘汰與自製 Skills 的索引與版本資訊。 | Planned |
 | Skill Evaluation | Quality Gate | 驗證 skill 觸發、輸出品質、成本、時間與安全邊界。 | Planned |
 
@@ -112,6 +113,10 @@ Find Skills 是本專案搜尋與採用外部技能的治理流程。它不是�
 | `tjg-security-privacy-review` | TJG Security Privacy Review | project | `.agents/skills/tjg-security-privacy-review/SKILL.md` | active | v0.1 repo | Auth, RBAC, PII, OWASP, secrets, Agent supply-chain risk | Initial repo-local skill; no scripts |
 | `tjg-release-check` | TJG Release Check | project | `.agents/skills/tjg-release-check/SKILL.md` | active | v0.1 repo | Merge, release, deployment, rollback, environment, checks, release notes | Initial repo-local skill; no scripts |
 | `tjg-content-writer` | TJG Content Writer | project | `.agents/skills/tjg-content-writer/SKILL.md` | active | v0.1 repo | Product copy, education, announcements, responsible gaming, draft-only publishing | Initial repo-local skill; no scripts |
+| `tjg-context-budget` | TJG Context Budget | project | `.agents/skills/tjg-context-budget/SKILL.md` | active | v0.1 repo | Large output triage, context budget, protected fields, no-compression zones | Initial repo-local skill; no scripts |
+| `tjg-headroom-evaluation` | TJG Headroom Evaluation | project | `.agents/skills/tjg-headroom-evaluation/SKILL.md` | active | v0.1 repo | Headroom source review, PoC gate, Windows tests, cache/telemetry, adoption decision | Initial repo-local skill; no scripts |
+| `tjg-token-cost-benchmark` | TJG Token Cost Benchmark | project | `.agents/skills/tjg-token-cost-benchmark/SKILL.md` | active | v0.1 repo | Token, latency, quality, retrieval, and false-omission benchmark | Initial repo-local skill; no scripts |
+| `headroom-tooling` | Headroom Tooling | project | `https://github.com/chopratejas/headroom` + `docs/agent/headroom-context-compression-layer.md` | candidate | pinned version required | Proxy, SDK, MCP, wrap, memory, reversible context compression | Candidate only; requires source/license/version/security/benchmark review |
 | `skill-creator` | Skill Creator | global | Local Codex system skill + Anthropic public skill reference | active | v0.1 foundation | Skill creation and evaluation | Adopted as governance workflow |
 | `find-skills` | Find Skills | global | Governed discovery workflow over local skills, plugins, and trusted repositories | active | v0.1 foundation | Skill discovery and management | Adopted as governance workflow |
 | `superpowers-tdd` | Superpowers / TDD | global | `docs/global-skills-profile.md` + `docs/core-skills-foundation.md` | active | v0.1 protocol | Red → Green → Refactor, requirement audit, code quality audit | Adopted as concise always-on engineering protocol |
@@ -153,6 +158,8 @@ Capability Layers 定義於 `docs/agent-four-layer-skills.md`：
 | Layer 2：工程化開發層 | TDD、multi-role review、QA、release、需求釐清、優先級與架構改善。 |
 | Layer 3：前端設計層 | Frontend Design、UIUX Pro Max、design system、dashboard 與產品級 UI/UX。 |
 | Layer 4：內容創作層 | Cover image、infographic、Markdown2HTML、翻譯、本地化與 draft-only publishing package。 |
+| Layer 5：整合與自動化層 | CodeGraph、CLI-Anything、MCP、SaaS connector 與外部工具治理。 |
+| Layer 6：上下文壓縮與成本優化層 | Headroom、context budget、token-cost benchmark、protected fields 與 reversible retrieve。 |
 
 Skill Scope 決定技能規則放在哪裡；Capability Layer 決定任務執行時應啟用哪一類能力。
 
@@ -169,7 +176,7 @@ Skill Scope 決定技能規則放在哪裡；Capability Layer 決定任務執行
 1. Adopt global profile：完成 `docs/global-skills-profile.md`，將全域常駐治理能力壓縮為短規則。
 2. Adopt project profile：完成 `docs/project-skills-profile.md`，將 Frontend Design、UIUX Pro Max、品牌、Design System、合規文案、技術棧、API sync 與彩券 domain workflow 登錄為 Project Skills。
 3. Adopt four-layer capability routing：完成 `docs/agent-four-layer-skills.md`，將原能力擴展、工程化開發、前端設計與內容創作四層能力路由寫入 repo。
-4. Adopt repo-local project skills：完成 `.agents/skills` 的 9 個 active Project Skills。
+4. Adopt repo-local project skills：完成 `.agents/skills` 的 active Project Skills。
 5. Adopt development workflow and productivity stack：完成 `docs/agent-development-workflow.md`、`docs/agent-productivity-stack.md`、`docs/skill-registry.md`、`docs/security-review-checklist.md`。
 6. Adopt foundation governance：完成本文件、AGENTS、Codex workflow、WBS 與 project state 的連結。
 7. Adopt engineering protocol：完成 `docs/core-skills-foundation.md`，將 Superpowers、Jstack 與 Frontend Expert M 納入工程技能底座。
@@ -182,7 +189,8 @@ Skill Scope 決定技能規則放在哪裡；Capability Layer 決定任務執行
    - Frontend design direction workflow。
    - Content-to-publishing package workflow。
 11. For each candidate, wait until workflow has repeated enough times before creating or expanding a Skill.
-12. Add evaluation records when skills start influencing real implementation tasks.
+12. Add context compression governance：完成 Headroom PoC governance、context budget skills、token benchmark schema、no-compression zones 與 protected fields。
+13. Add evaluation records when skills start influencing real implementation tasks.
 
 ## 11. Sources
 
@@ -193,3 +201,4 @@ Skill Scope 決定技能規則放在哪裡；Capability Layer 決定任務執行
 - Taiwan Jackpot Genius Notion four-layer skills source: https://app.notion.com/p/59612346acb646929e3b860ed2a6cea0
 - Taiwan Jackpot Genius Notion project skills source: https://app.notion.com/p/359baa9ca5ec80b49188e2d9ee9488ca
 - Taiwan Jackpot Genius Notion AI Agent development workflow source: https://app.notion.com/p/37dbaa9ca5ec807c8c4fe4192ffc51d9
+- Taiwan Jackpot Genius Notion Headroom source: https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31

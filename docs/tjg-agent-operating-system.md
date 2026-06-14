@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-13
+最後更新：2026-06-14
 
 ## 1. 目的
 
@@ -38,6 +38,7 @@ Skills are not collected for quantity. Skills are project workflow gates.
 | Release Verification | lint、type、tests、migration、security、docs state | `tjg-release-check`, `scripts/codex-check.ps1` |
 | Tech Radar Intake | 外部 Agent 工具、方法論與風險的評估入口 | `docs/tech-radar/` |
 | Tool Adoption Priority | Agent 工具 A/B/Personal Assess 導入優先級與 promotion gate | `docs/agent-tool-adoption-priority.md` |
+| Context Compression & Cost Optimization | 大型上下文、logs、tool outputs、token 成本與 Headroom PoC gate | `tjg-context-budget`, `tjg-headroom-evaluation`, `tjg-token-cost-benchmark`, `docs/agent/headroom-context-compression-layer.md` |
 | Agent Operable Tool Layer | GUI / desktop / document / creative tools 的可審查 CLI 操作層 | `docs/agent-operable-tool-layer.md` |
 
 ## 3. Default Task Packet
@@ -69,6 +70,9 @@ Select the smallest useful set of skills:
 | Recommendation strategy, model version, backtest, performance report | `tjg-ml-backtesting` |
 | Frontend route, component, dashboard, chart, design system | `tjg-frontend-design-system` |
 | Auth, member data, admin, external skill/API, export, deployment | `tjg-security-privacy-review` |
+| Large logs, JSON, CSV reports, MCP outputs, token pressure | `tjg-context-budget` |
+| Headroom proxy, SDK, MCP, wrap, memory, or compression PoC | `tjg-headroom-evaluation` |
+| Token savings, compression ratio, context cost, benchmark evidence | `tjg-token-cost-benchmark` |
 | Merge, release, deploy, final handoff | `tjg-release-check` |
 | Product copy, responsible gaming content, release notes | `tjg-content-writer` |
 
@@ -172,8 +176,9 @@ Only create or install new skills when an existing workflow is repeated, stable,
 ## 8. Source
 
 - Notion source：AI Agent 頂級生產力：四大核心技能組合深度解析簡報，`https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df`
+- Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
 - Related project docs：`AGENTS.md`, `docs/project-skills-profile.md`, `docs/core-skills-foundation.md`, `docs/agent-productivity-stack.md`
-- Fetched through Notion connector on 2026-06-13 Asia/Taipei.
+- Fetched through Notion connector on 2026-06-14 Asia/Taipei.
 
 ## 9. Tech Radar Intake
 
@@ -216,8 +221,31 @@ Current priorities:
 | --- | --- | --- |
 | A | CodeGraph | Priority trial after Milestone 1 Project Foundation; concrete tooling remains gated by version, telemetry, MCP, security review, and local POC. |
 | B | CLI-Anything | Small sandbox trial after v1.0 or stable frontend/report workflows; local development-support only. |
+| A | Headroom | Priority PoC candidate for local context compression and cost optimization; not installed or default until source, version, telemetry/cache, Windows reliability, benchmark, and rollback gates pass. |
 | Personal Assess | OpenHuman | Personal knowledge/context evaluation only; not a team standard and not connected to official data, secrets, member data, production context, or authenticated sessions. |
 
 Promotion rule:
 
 - Do not move any external Agent tool to a higher status without updating the priority matrix, Skill Registry, security review notes, WBS, and project state.
+
+## 12. Context Compression & Cost Optimization
+
+Headroom may be evaluated as a local context compression layer, but only through the project PoC gate.
+
+Current artifacts:
+
+- `docs/agent/headroom-context-compression-layer.md`
+- `docs/engineering/token-cost-benchmark.md`
+- `tjg-context-budget`
+- `tjg-headroom-evaluation`
+- `tjg-token-cost-benchmark`
+
+Rules:
+
+- Treat Headroom as candidate tooling, not an active project dependency.
+- Use context budgeting before compression: targeted reads, filtering, chunking, and deterministic summaries remain preferred first steps.
+- Never compress legal, privacy, responsible-gaming, security, auth, RBAC, permission, deployment approval, raw lottery data, secrets, member data, or production data by default.
+- Benchmark Headroom on Taiwan Jackpot Genius tasks before trusting savings claims.
+- Preserve or retrieve protected fields such as draw numbers, dates, number fields, model versions, request IDs, file paths, line numbers, permission scopes, and approval requirements.
+- Do not allow Headroom learning features to rewrite `AGENTS.md` or governance files without a separate reviewed WBS task.
+- Do not enable production runtime compression until local PoC, benchmark, security review, and rollback evidence are complete.

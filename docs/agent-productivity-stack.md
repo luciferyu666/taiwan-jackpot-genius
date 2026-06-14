@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-13
+最後更新：2026-06-14
 
 ## 1. 目的
 
@@ -25,6 +25,7 @@
 | Security review | `docs/security-review-checklist.md` | Auth、RBAC、PII、OWASP、Agent supply chain 與 deployment review checklist。 |
 | Tech radar | `docs/tech-radar/` | External Agent infrastructure, tooling, and methodology intake。 |
 | Tool adoption priority | `docs/agent-tool-adoption-priority.md` | CodeGraph、CLI-Anything、OpenHuman 與 future Agent tools 的 A/B/Personal Assess priority matrix。 |
+| Context compression | `docs/agent/headroom-context-compression-layer.md`, `docs/engineering/token-cost-benchmark.md` | Headroom PoC governance, context budget policy, token-cost benchmark schema。 |
 | Agent operable tools | `docs/agent-operable-tool-layer.md` | Candidate layer for CLI-Anything-style reviewed CLI operation of GUI / desktop / document tools。 |
 | First batch tasks | `docs/agent-first-batch-tasks.md` | Initial Agent infrastructure implementation checklist。 |
 | Verification | `scripts/codex-check.ps1` | lint、type check、unit test、migration check、security/dependency scan。 |
@@ -39,14 +40,15 @@
 3. Apply `docs/tjg-agent-operating-system.md` to select the smallest useful skill gates.
 4. Identify the workflow phase in `docs/agent-development-workflow.md`.
 5. Check `docs/agent-tool-adoption-priority.md` before any external Agent tool is promoted, installed, or trialed.
-6. If CodeGraph is installed and approved, use `docs/codegraph-codex-workflow.md` for cross-file impact analysis.
-7. If external CLI / GUI tooling is involved, apply `docs/agent-operable-tool-layer.md`.
-8. Select relevant repo-local skills from `.agents/skills`.
-9. Read the smallest relevant WBS, product, architecture, or domain docs.
-10. Implement the narrowest useful slice.
-11. Run required checks.
-12. Update docs, WBS, and project state when behavior or workflow changes.
-13. Commit coherent changes.
+6. If large logs, JSON, CSV reports, MCP outputs, or context compression are involved, apply `docs/agent/headroom-context-compression-layer.md` and `tjg-context-budget`.
+7. If CodeGraph is installed and approved, use `docs/codegraph-codex-workflow.md` for cross-file impact analysis.
+8. If external CLI / GUI tooling is involved, apply `docs/agent-operable-tool-layer.md`.
+9. Select relevant repo-local skills from `.agents/skills`.
+10. Read the smallest relevant WBS, product, architecture, or domain docs.
+11. Implement the narrowest useful slice.
+12. Run required checks.
+13. Update docs, WBS, and project state when behavior or workflow changes.
+14. Commit coherent changes.
 
 ## 4. Escalation Rules
 
@@ -57,6 +59,9 @@
 - ML/backtesting：use `tjg-ml-backtesting`.
 - Frontend UI：use `tjg-frontend-design-system`.
 - Auth/privacy/admin/external APIs/deployment：use `tjg-security-privacy-review`.
+- Large logs/JSON/CSV/MCP outputs/context pressure：use `tjg-context-budget`.
+- Headroom evaluation：use `tjg-headroom-evaluation`.
+- Token or cost claims：use `tjg-token-cost-benchmark`.
 - Release/merge/deploy：use `tjg-release-check`.
 - Product copy/content/release notes：use `tjg-content-writer`.
 
@@ -68,6 +73,8 @@
 - Review this stack when Codex runtime, plugins, CI, deployment, or security policy changes.
 - Add tech radar notes under `docs/tech-radar/` when external Agent tools or methodology sources may affect project workflow.
 - Keep `docs/agent-tool-adoption-priority.md` synchronized with tool status, trial timing, allowed use cases, prohibited use cases, and Skill Registry entries.
+- Keep `docs/agent/headroom-context-compression-layer.md` synchronized with Headroom source, package version, Windows issue status, cache/telemetry policy, and PoC evidence.
+- Keep `docs/engineering/token-cost-benchmark.md` synchronized with benchmark fields before promoting context compression workflows.
 - Keep `docs/codegraph-codex-workflow.md` synchronized with CodeGraph trial status, telemetry policy, version pinning, and evaluation results.
 - Keep `docs/agent-operable-tool-layer.md` synchronized with CLI-Anything / CLI-Hub candidate status, allowed use cases, denied use cases, and trial evidence.
 
@@ -77,3 +84,4 @@
 - Notion source：建議新增到 WBS 的 Epics，`https://app.notion.com/p/37dbaa9ca5ec80128160fb311d1b7974`
 - Notion source：AI Agent 頂級生產力簡報，`https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df`
 - Notion source：對 Taiwan Jackpot Genius 的導入優先級，`https://app.notion.com/p/Taiwan-Jackpot-Genius-37ebaa9ca5ec80a2b6ddfac6c1887309`
+- Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`

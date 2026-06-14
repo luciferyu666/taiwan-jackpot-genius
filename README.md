@@ -136,6 +136,18 @@ Agent tool adoption priority:
 docs/agent-tool-adoption-priority.md
 ```
 
+Headroom context compression layer:
+
+```text
+docs/agent/headroom-context-compression-layer.md
+```
+
+Token cost benchmark:
+
+```text
+docs/engineering/token-cost-benchmark.md
+```
+
 Codex AI Agent productivity stack:
 
 ```text
@@ -219,6 +231,9 @@ Current repo-local skills:
 - `tjg-security-privacy-review`
 - `tjg-release-check`
 - `tjg-content-writer`
+- `tjg-context-budget`
+- `tjg-headroom-evaluation`
+- `tjg-token-cost-benchmark`
 
 ## Initial Scope
 

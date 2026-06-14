@@ -1,6 +1,6 @@
 # Project State
 
-Last updated: 2026-06-13
+Last updated: 2026-06-14
 
 ## Current Repository State
 
@@ -19,6 +19,8 @@ Last updated: 2026-06-13
 - CodeGraph Codex workflow documented in `docs/codegraph-codex-workflow.md`.
 - Agent operable tool layer candidate governance documented in `docs/agent-operable-tool-layer.md`.
 - Agent tool adoption priority matrix documented in `docs/agent-tool-adoption-priority.md`.
+- Headroom context compression governance documented in `docs/agent/headroom-context-compression-layer.md`.
+- Token cost benchmark schema documented in `docs/engineering/token-cost-benchmark.md`.
 - Codex AI Agent Productivity Stack documented in `docs/agent-productivity-stack.md`.
 - Taiwan Jackpot Genius Agent Operating System documented in `docs/tjg-agent-operating-system.md`.
 - Tech radar intake started under `docs/tech-radar`, beginning with `docs/tech-radar/2026-week115-agent-infra.md`.
@@ -66,8 +68,8 @@ Last updated: 2026-06-13
 - Compliance baseline: age 18+ notice, non-guarantee disclaimer, responsible gaming prompts, privacy controls, account deletion.
 - Global skills baseline: Skill Creator, Find Skills, Superpowers / TDD, Jstack, Review / QA / Ship, security review, testing, versioning, and Skill Registry are configured as concise always-on global protocols.
 - Project skills baseline: Frontend Design, UIUX Pro Max, brand design rules, Design System, compliance copy, tech-stack conventions, API contract sync, and lottery domain workflows are configured as Taiwan Jackpot Genius project protocols.
-- Four-layer skills baseline: original capability expansion, engineering delivery, frontend design, and content creation are configured as Agent capability routing layers.
-- Repo-local skills baseline: 9 active project skills are checked into `.agents/skills` without executable scripts.
+- Skills routing baseline: original capability expansion, engineering delivery, frontend design, content creation, integration automation, and context compression / cost optimization are configured as Agent capability routing layers.
+- Repo-local skills baseline: 12 active project skills are checked into `.agents/skills` without executable scripts.
 - AGENTS.md mandatory workflow baseline: requirement clarification, affected-module identification, relevant skill checks, TDD preference, API contract sync, lottery/recommendation safeguards, security review triggers, and verification evidence are required.
 - Agent development workflow baseline: 0-7 phases from project startup through requirements, architecture, development, frontend, AI/ML, QA, and content/release are documented.
 - Agent foundation baseline: Skill Creator and Find Skills are adopted as governed foundation capabilities for skill creation, discovery, management, evaluation, and knowledge-base growth.
@@ -77,12 +79,13 @@ Last updated: 2026-06-13
 - Agent governance epics baseline: EPIC-019 and EPIC-020 are done; EPIC-021 is partial pending explicit allowlist/denylist, version lock enforcement, dedicated secrets scan, and structured operation log.
 - CodeGraph baseline: CodeGraph-style repository intelligence is priority-trial workflow; concrete CodeGraph tooling remains candidate until version pinning, telemetry policy, MCP config review, local evaluation, and rollback are complete.
 - Agent operable tool baseline: CLI-Anything-style tooling is a candidate layer for local development-support tasks only; concrete CLI-Hub packages or generated harnesses require source, license, version, script, sandbox, artifact, and rollback review.
-- Agent tool adoption priority baseline: CodeGraph is A-level priority trial; CLI-Anything is B-level sandbox candidate; OpenHuman is personal-assess only and not a team standard.
+- Agent tool adoption priority baseline: CodeGraph is A-level priority trial; Headroom is A-level priority PoC candidate; CLI-Anything is B-level sandbox candidate; OpenHuman is personal-assess only and not a team standard.
+- Context compression baseline: Headroom is governed as a candidate local context compression layer only; no Codex, MCP, SDK, proxy, LLM, memory, or learn routing is active until source/version/telemetry/cache/Windows/protected-field/benchmark/security/rollback gates pass.
 - Agent first batch baseline: AGENT-001 through AGENT-009, SECURITY-001, DOCS-001, and TEST-001 are tracked as done in `docs/agent-first-batch-tasks.md`.
 - Development plan baseline: Notion v1.0 plan is captured as a source snapshot; canonical implementation details remain in PRD, WBS, roadmap, architecture, data model, API contract, and compliance docs.
 - Agent operating system baseline: skills are treated as project workflow gates, not a quantity goal; TJG gates enforce lottery randomness, data correctness, TDD/API contract sync, frontend design quality, ML backtesting discipline, security/privacy review, and release verification.
-- Tech radar baseline: external Agent infrastructure and tooling ideas are captured as methodology input under `docs/tech-radar/`, not adopted automatically as tools or dependencies.
-- WBS-00 closure baseline: project initialization, local environment, monorepo structure, CI, Codex workflow, Agent governance, repo-local skills, release checks, CodeGraph Codex workflow priority-trial documentation, Agent operable tool layer candidate governance, and Agent tool adoption priority matrix are complete; frontend scaffold, DB migrations, official import, auth, backtesting, deployment, CodeGraph tooling activation, CLI-Anything tooling activation, OpenHuman team adoption, and secrets-scan hardening remain under later WBS items.
+- Tech radar baseline: external Agent infrastructure and tooling ideas are captured as methodology input under `docs/tech-radar/`, not adopted automatically as tools or dependencies; Headroom is tracked as a context compression / token-cost PoC candidate.
+- WBS-00 closure baseline: project initialization, local environment, monorepo structure, CI, Codex workflow, Agent governance, repo-local skills, release checks, CodeGraph Codex workflow priority-trial documentation, Agent operable tool layer candidate governance, Agent tool adoption priority matrix, and Headroom context compression governance are complete; frontend scaffold, DB migrations, official import, auth, backtesting, deployment, CodeGraph tooling activation, Headroom tooling activation, CLI-Anything tooling activation, OpenHuman team adoption, and secrets-scan hardening remain under later WBS items.
 - WBS-01 closure baseline: PRD, user roles, core flows, feature specifications, information architecture, and UX sitemap are complete for the current planning baseline; implementation remains under later WBS vertical slices.
 
 ## Completed Implementation Step
@@ -97,7 +100,7 @@ FastAPI game-rule vertical slice:
 
 Latest completed planning step:
 
-- WBS-00.24 Agent tool adoption priority matrix is complete in `docs/agent-tool-adoption-priority.md`.
+- WBS-00.25 Headroom context compression and token-cost governance is complete in `docs/agent/headroom-context-compression-layer.md`, `docs/engineering/token-cost-benchmark.md`, and the related repo-local skills.
 
 Latest completed implementation step:
 

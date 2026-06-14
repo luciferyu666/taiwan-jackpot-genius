@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-13
+最後更新：2026-06-14
 
 ## 1. 目的
 
@@ -14,12 +14,12 @@
 
 | Phase | 名稱 | 主要 Skills / Protocol | 主要產出 |
 | --- | --- | --- | --- |
-| 0 | 專案啟動 | Global Skills, Project Skills, Skill Creator, Find Skills, Agent tool priority, CodeGraph trial gate | `AGENTS.md`, `.agents/skills`, workflow docs, registry, security checklist |
+| 0 | 專案啟動 | Global Skills, Project Skills, Skill Creator, Find Skills, Agent tool priority, CodeGraph trial gate, Headroom PoC gate | `AGENTS.md`, `.agents/skills`, workflow docs, registry, security checklist |
 | 1 | 需求階段 | `tjg-project-planner`, Office Hours, CEO Review | PRD, WBS, Epic, acceptance criteria, non-goals, risk list |
 | 2 | 架構階段 | `tjg-project-planner`, `tjg-security-privacy-review`, engineering review | architecture, data model, API contract, ML pipeline, security notes |
-| 3 | 開發階段 | Superpowers-style TDD, `tjg-api-tdd`, `tjg-data-import-pipeline`, `tjg-lottery-domain` | tests, minimum implementation, refactor, API docs, migrations, fixtures |
+| 3 | 開發階段 | Superpowers-style TDD, `tjg-api-tdd`, `tjg-data-import-pipeline`, `tjg-lottery-domain`, `tjg-context-budget` | tests, minimum implementation, refactor, API docs, migrations, fixtures, context budget notes |
 | 4 | 前端階段 | `tjg-frontend-design-system`, Frontend Design, UIUX Pro Max | design system, page components, chart components, responsive UI, accessibility, screenshot QA |
-| 5 | AI / ML 階段 | `tjg-ml-backtesting`, `tjg-lottery-domain` | baseline strategy, rule-based strategy, ML ranker, backtest report, model version, explanation |
+| 5 | AI / ML 階段 | `tjg-ml-backtesting`, `tjg-lottery-domain`, `tjg-token-cost-benchmark` | baseline strategy, rule-based strategy, ML ranker, backtest report, model version, explanation, token/cost evidence when compression is evaluated |
 | 6 | QA 階段 | QA role, `tjg-release-check`, `tjg-security-privacy-review` | E2E tests, API tests, permission tests, security checks, mobile checks, release readiness |
 | 7 | 內容與發布階段 | `tjg-content-writer`, content/infographic/cover image skills | homepage copy, game explanations, AI recommendation copy, responsible gaming page, release notes, technical drafts |
 
@@ -37,6 +37,8 @@ Required artifacts:
 - `docs/security-review-checklist.md`
 - `docs/tech-radar/` when external Agent infrastructure, tools, or methods influence project workflow
 - `docs/agent-tool-adoption-priority.md` before any external Agent tool is promoted, installed, or trialed
+- `docs/agent/headroom-context-compression-layer.md` when Headroom or context compression is evaluated
+- `docs/engineering/token-cost-benchmark.md` when token savings, compression ratio, latency, or context-cost claims are made
 - `docs/codegraph-codex-workflow.md` when repo intelligence is used to accelerate Codex exploration
 - `docs/agent-operable-tool-layer.md` when CLI-Anything-style tooling may let agents operate GUI, desktop, document, creative, browser, or SaaS tools
 
@@ -48,6 +50,7 @@ Done criteria:
 - Required checks 有單一入口。
 - Tech radar items are documented as assessment inputs before they become dependencies, scripts, tools, or skills.
 - Agent tool adoption priority is documented before a tool moves from methodology input to trial or active tooling.
+- Context compression has no-compression zones, protected fields, benchmark requirements, cache/store policy, and rollback gates before use.
 - CodeGraph or any repo indexing tool has source, license, version, telemetry, local-only, ignore, evaluation, and rollback gates before use.
 - Agent-operable tools have source, license, version, script review, sandbox, filesystem/network scope, artifact review, and rollback gates before use.
 
@@ -103,6 +106,7 @@ Use:
 
 - Superpowers-style TDD.
 - CodeGraph-style repository intelligence after trial approval.
+- `tjg-context-budget` for large logs, JSON, CSV reports, MCP outputs, or long command output.
 - `tjg-api-tdd`
 - `tjg-data-import-pipeline`
 - `tjg-lottery-domain`
@@ -123,6 +127,7 @@ Gate:
 - API response changes require Pydantic schema, shared TypeScript schema, API contract docs, and tests.
 - Data import changes require fixture tests and invalid-data coverage.
 - CodeGraph output must be verified against source files before editing and must not replace tests or release checks.
+- Headroom or other context compression output must not replace original source files, exact test failure lines, API contracts, security findings, legal/compliance text, or raw lottery data.
 
 ## 7. Phase 4：前端階段
 
@@ -153,6 +158,7 @@ Use:
 
 - `tjg-ml-backtesting`
 - `tjg-lottery-domain`
+- `tjg-token-cost-benchmark` when evaluating context compression for backtest reports or model logs.
 
 Required outputs:
 
@@ -168,6 +174,7 @@ Gate:
 - Never use future draw data in training, scoring, or evaluation.
 - Every strategy must compare against random baseline.
 - Backtest output must state that historical performance does not guarantee future results.
+- Compression of model/backtest logs must preserve split definitions, random baseline, leakage check, model version, and final metrics.
 
 ## 9. Phase 6：QA 階段
 
@@ -191,6 +198,7 @@ Gate:
 - `.\scripts\codex-check.ps1 -SkipInstall` must pass before completion.
 - Production-impacting changes need rollback notes.
 - Security-sensitive changes need review notes or residual-risk notes.
+- Headroom or context compression trials need source, version, telemetry/cache, protected-field, no-compression-zone, benchmark, and rollback notes.
 
 ## 10. Phase 7：內容與發布階段
 
@@ -222,4 +230,5 @@ Gate:
 
 - Notion source：建議的 AI Agent 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec807c8c4fe4192ffc51d9`
 - Notion source：對 Taiwan Jackpot Genius 的導入優先級，`https://app.notion.com/p/Taiwan-Jackpot-Genius-37ebaa9ca5ec80a2b6ddfac6c1887309`
-- Fetched through Notion connector on 2026-06-13 Asia/Taipei.
+- Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
+- Fetched through Notion connector on 2026-06-14 Asia/Taipei.

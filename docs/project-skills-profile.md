@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-13
+最後更新：2026-06-14
 
 ## 1. 目的
 
@@ -26,6 +26,9 @@ Project Skills 不是全域常駐技能；新專案需要依自身產品、產�
 | `draw-stats-workflow` | 開獎統計 workflow | Project | `apps/api/src/tjg_api/domain/draw_stats.py` | active | 管理熱門號、冷門號、頻率、遺漏期數與非預測聲明。 |
 | `recommendation-workflow` | 推薦邏輯 workflow | Project | `apps/api/src/tjg_api/domain/recommendations.py` | active | 管理 rule-based balanced strategy、model version、explanation 與 disclaimer enforcement。 |
 | `result-checking-workflow` | 對獎流程 workflow | Project | `docs/core-user-flows.md`、`docs/03-data-model.md` | candidate | 後續建立推薦對獎、命中結果與 idempotent checking。 |
+| `context-budget-workflow` | Context budget workflow | Project | `docs/agent/headroom-context-compression-layer.md`, `.agents/skills/tjg-context-budget/SKILL.md` | active | 管理大型 logs、JSON、CSV、MCP outputs、長對話與 token/cost pressure 的保留、摘要、切分或壓縮決策。 |
+| `headroom-evaluation-workflow` | Headroom evaluation workflow | Project | `docs/agent/headroom-context-compression-layer.md`, `.agents/skills/tjg-headroom-evaluation/SKILL.md` | active | 管理 Headroom source review、PoC gate、Windows 測試、cache/telemetry、benchmark 與 adoption decision。 |
+| `token-cost-benchmark-workflow` | Token cost benchmark workflow | Project | `docs/engineering/token-cost-benchmark.md`, `.agents/skills/tjg-token-cost-benchmark/SKILL.md` | active | 管理 token、latency、quality、retrieval、protected-field preservation 與 false omission evidence。 |
 
 實體 repo-local Skill implementations 位於 `.agents/skills`，目前 active 清單見第 13 節。
 
@@ -50,6 +53,9 @@ Project Skills 不是全域常駐技能；新專案需要依自身產品、產�
 | ML backtesting | `tjg-ml-backtesting` | 強制 random baseline、walk-forward、leakage check 與 model version。 |
 | Frontend design | `tjg-frontend-design-system` | 建立可信資料產品 UI，避免 AI 樣板與賭博刺激感。 |
 | Privacy / security | `tjg-security-privacy-review` | 保護會員資料、RBAC、external skills、secrets 與 deployment 邊界。 |
+| Context budget | `tjg-context-budget` | 避免大型 logs、JSON、CSV、MCP outputs 直接塞入上下文，並保護不可壓縮區域。 |
+| Headroom evaluation | `tjg-headroom-evaluation` | 讓 Headroom 只能透過 PoC、benchmark、安全審查與 rollback gate 逐步評估。 |
+| Token cost evidence | `tjg-token-cost-benchmark` | 要求以本專案任務量測 token savings、latency、quality 與資訊遺漏。 |
 | Release verification | `tjg-release-check` | 交付前確認 checks、docs、WBS、無 secrets、無誇大文案。 |
 
 ## 4. Frontend Design Project Skill
@@ -173,6 +179,9 @@ Taiwan Jackpot Genius 所有推薦號碼皆根據歷史資料、統計特徵與�
 | `tjg-security-privacy-review` | Layer 1 / 2 | active | `.agents/skills/tjg-security-privacy-review/SKILL.md` | Auth、RBAC、PII、OWASP、secret、Agent supply chain 與外部 API 風險。 |
 | `tjg-release-check` | Layer 2 | active | `.agents/skills/tjg-release-check/SKILL.md` | merge、release、deploy、rollback、env、檢查流程與 release notes。 |
 | `tjg-content-writer` | Layer 4 | active | `.agents/skills/tjg-content-writer/SKILL.md` | 產品文案、教學、公告、技術文章、responsible gaming 與 draft-only publishing。 |
+| `tjg-context-budget` | Layer 2 / 6 | active | `.agents/skills/tjg-context-budget/SKILL.md` | 大型 logs、JSON、CSV、tool outputs 與長對話的 context budget gate。 |
+| `tjg-headroom-evaluation` | Layer 1 / 6 | active | `.agents/skills/tjg-headroom-evaluation/SKILL.md` | Headroom PoC、source/license/version、Windows reliability、cache/telemetry 與 adoption gate。 |
+| `tjg-token-cost-benchmark` | Layer 6 | active | `.agents/skills/tjg-token-cost-benchmark/SKILL.md` | token/cost/latency/quality/retrieval benchmark 與 promotion evidence。 |
 
 ## 14. Sources
 
@@ -185,4 +194,5 @@ Taiwan Jackpot Genius 所有推薦號碼皆根據歷史資料、統計特徵與�
 - Core User Flows：`docs/core-user-flows.md`
 - Notion Project Skills Source：`https://app.notion.com/p/359baa9ca5ec80b49188e2d9ee9488ca`
 - Notion Agent Productivity Source：`https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df`
+- Notion Headroom Source：`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
 - OpenAI Codex Agent Skills reference：`https://developers.openai.com/codex/skills`

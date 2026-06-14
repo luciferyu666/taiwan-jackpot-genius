@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-13
+最後更新：2026-06-14
 
 ## 1. 目的
 
@@ -32,6 +32,9 @@ WBS 保存完整工作分解；Epic 保存可交付的主題型成果。後續�
 | EPIC-022 | Codebase Intelligence with CodeGraph | Partial | WBS-00.22, WBS-08.01, WBS-14.07, WBS-16.02, WBS-16.03 | `docs/codegraph-codex-workflow.md`, `docs/tech-radar/2026-week115-agent-infra.md`, `docs/security-review-checklist.md`, `.gitignore` |
 | EPIC-023 | Agent Operable Tool Layer | Partial | WBS-00.23, WBS-08.01, WBS-14.07, WBS-16.02, WBS-16.03 | `docs/agent-operable-tool-layer.md`, `docs/security-review-checklist.md`, `docs/skill-registry.md`, `.gitignore` |
 | EPIC-024 | Agent Tool Adoption Priority Matrix | Done | WBS-00.24, WBS-16.02, WBS-16.03 | `docs/agent-tool-adoption-priority.md`, `docs/skill-registry.md`, `docs/tech-radar/2026-week115-agent-infra.md`, `docs/security-review-checklist.md` |
+| EPIC-031 | Context Budgeting & Token Cost Optimization | Partial | WBS-00.25, WBS-14.07, WBS-16.02, WBS-16.03 | `docs/agent/headroom-context-compression-layer.md`, `docs/engineering/token-cost-benchmark.md`, `.agents/skills/tjg-context-budget` |
+| EPIC-032 | Headroom PoC & Evaluation | Planned | WBS-08.01, WBS-14.07, WBS-16.03 | `docs/agent/headroom-context-compression-layer.md`, `.agents/skills/tjg-headroom-evaluation`, `.gitignore` |
+| EPIC-033 | Agent Context Observability | Planned | WBS-14.07, WBS-16.02, WBS-16.03 | `docs/engineering/token-cost-benchmark.md`, `.agents/skills/tjg-token-cost-benchmark` |
 
 ## 4. EPIC-019：AI Agent Productivity Stack
 
@@ -255,7 +258,66 @@ Acceptance criteria:
 - OpenHuman is clearly marked personal-assess only and blocked from official data, secrets, member data, production context, and authenticated sessions by default.
 - No external tooling is installed or executed as part of this epic.
 
-## 10. First Batch Implementation Checklist
+## 10. EPIC-031：Context Budgeting & Token Cost Optimization
+
+Goal:
+
+- 建立大型 logs、JSON、CSV、MCP outputs、長對話與 token/cost pressure 的上下文治理規則，避免 Agent 因上下文膨脹而丟失關鍵資訊或浪費成本。
+
+Non-goals:
+
+- 不安裝 Headroom。
+- 不壓縮法律、隱私、資安、raw lottery data、secrets、member data 或 production data。
+- 不以外部 savings claims 作為本專案採用依據。
+
+Deliverables:
+
+| Item | Status | Repo Mapping / Gap |
+| --- | --- | --- |
+| Context compression governance document。 | Done | `docs/agent/headroom-context-compression-layer.md` |
+| Token-cost benchmark schema。 | Done | `docs/engineering/token-cost-benchmark.md` |
+| Context budget repo-local skill。 | Done | `.agents/skills/tjg-context-budget/SKILL.md` |
+| Headroom evaluation repo-local skill。 | Done | `.agents/skills/tjg-headroom-evaluation/SKILL.md` |
+| Token benchmark repo-local skill。 | Done | `.agents/skills/tjg-token-cost-benchmark/SKILL.md` |
+| Real 10-task benchmark evidence。 | Planned | Required before active tooling promotion. |
+
+## 11. EPIC-032：Headroom PoC & Evaluation
+
+Goal:
+
+- 評估 Headroom 是否適合 Taiwan Jackpot Genius 的 Codex 長任務、logs、tool outputs、data import reports、ML/backtesting reports 與 MCP outputs。
+
+Non-goals:
+
+- 不把 Headroom 設為 default Codex routing。
+- 不進 production runtime。
+- 不允許 remote install scripts、未審查 MCP config、未受控 proxy routing 或 governance-file auto rewrite。
+
+Acceptance criteria:
+
+- Source、license、version、package identity、telemetry、cache/store、runtime assets、rollback path 都被記錄。
+- Windows PowerShell、path with spaces、大 JSON、MCP stdio、proxy mode、SDK mode、retrieve、timeout handling 都被測試。
+- Protected fields 可保留或 retrieve。
+- `docs/engineering/token-cost-benchmark.md` 有代表性任務結果。
+- Security review 無 high-severity unresolved issue。
+
+## 12. EPIC-033：Agent Context Observability
+
+Goal:
+
+- 建立 Agent 任務的 token usage、compression ratio、latency、retrieval、false omission 與 protected-field preservation 觀測紀錄。
+
+Initial scope:
+
+- 先用文件化 benchmark schema，不建立 dashboard 或 runtime instrumentation。
+- 後續若有 Headroom PoC 成功，再評估 weekly token report、context bloat alert 與 CodeGraph / MCP 工具使用紀錄關聯。
+
+Acceptance criteria:
+
+- 任務能記錄 token before/after、compression ratio、latency、retrieval count、critical info preserved、false omission count 與 adoption decision。
+- 失敗案例與不壓縮決策與成功節省案例同等重要。
+
+## 13. First Batch Implementation Checklist
 
 Detailed first batch task tracking lives in `docs/agent-first-batch-tasks.md`.
 
@@ -274,11 +336,12 @@ Remaining follow-up tasks stay under EPIC-021:
 - dedicated secrets scan。
 - structured Agent operation log。
 
-## 11. Source
+## 14. Source
 
 - Notion source：建議新增到 WBS 的 Epics，`https://app.notion.com/p/37dbaa9ca5ec80128160fb311d1b7974`
 - Notion source：CodeGraph：高度建議納入 Codex 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec802da4d4fa8bfaa30eca`
 - Notion source：CLI-Anything：適合列為「Agent 可操作工具層」候選，`https://app.notion.com/p/37dbaa9ca5ec80bfae5bd1e7e470bd3f`
 - Notion source：對 Taiwan Jackpot Genius 的導入優先級，`https://app.notion.com/p/Taiwan-Jackpot-Genius-37ebaa9ca5ec80a2b6ddfac6c1887309`
+- Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
 - Conversation source：建議第一批實作任務，2026-06-13 Asia/Taipei.
-- Fetched through Notion connector on 2026-06-13 Asia/Taipei.
+- Fetched through Notion connector on 2026-06-14 Asia/Taipei.

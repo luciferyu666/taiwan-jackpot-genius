@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-13
+最後更新：2026-06-14
 
 ## 1. 目的
 
@@ -10,7 +10,7 @@
 
 它的用途是：
 
-- 決定 CodeGraph、CLI-Anything、OpenHuman 等外部 Agent 工具的導入順序。
+- 決定 CodeGraph、Headroom、CLI-Anything、OpenHuman 等外部 Agent 工具的導入順序。
 - 避免每個工具都被視為立即採用。
 - 讓 `docs/tech-radar/`、`docs/skill-registry.md`、`docs/security-review-checklist.md` 與 WBS 使用同一套 adoption priority。
 - 明確區分 methodology adopted、candidate tooling、sandbox trial、active tooling。
@@ -31,6 +31,7 @@
 | Tool | Priority | Current TJG Status | Adoption Time | Allowed Uses | Prohibited Uses | Owning Docs | WBS / Epic |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | CodeGraph | A | Priority Trial workflow active; concrete tooling candidate | After Milestone 1 Project Foundation; current next step is gated POC | Monorepo repo intelligence, API/service/test impact analysis, route tracing, shared schema discovery | Unreviewed installer, unknown telemetry, unpinned MCP config, indexing secrets/member/production data, replacing source reads/tests | `docs/codegraph-codex-workflow.md`, `docs/tech-radar/2026-week115-agent-infra.md`, `docs/skill-registry.md` | WBS-00, WBS-04, WBS-06, WBS-14, WBS-16; EPIC-022 |
+| Headroom | A | Priority PoC candidate; concrete tooling not installed | After governance docs and before any default context-compression workflow | Local context compression for large logs, tool outputs, JSON/API responses, data-quality reports, ML/backtest reports, token-cost benchmarks | Compressing legal/privacy/security text, raw lottery source data, secrets, member data, production runtime, unreviewed remote installers, uncontrolled cache/store, governance-file rewrites | `docs/agent/headroom-context-compression-layer.md`, `docs/engineering/token-cost-benchmark.md`, `docs/skill-registry.md` | WBS-00, WBS-08, WBS-14, WBS-16; EPIC-031, EPIC-032, EPIC-033 |
 | CLI-Anything | B | Candidate governance active; concrete tooling candidate | v1.0 後或 frontend/report workflows 穩定後 | Report generation, PDF export, chart screenshot/export, release-note formatting, reviewed agent-native internal tooling | Direct production data access, member/admin data, secrets, autonomous external publishing, unknown CLI-Hub installs, browser protection bypass | `docs/agent-operable-tool-layer.md`, `docs/tech-radar/2026-week115-agent-infra.md`, `docs/skill-registry.md` | WBS-14, WBS-16; EPIC-023 |
 | OpenHuman | Personal Assess | Personal-only candidate; not a team standard | 個人環境可試，不列入 project dependency | Personal knowledge base, developer context assistant, technical article/document organization | Official data, secrets, member data, production context, team-required workflow, automatic repo or browser-session ingestion | `docs/tech-radar/2026-week115-agent-infra.md`, `docs/skill-registry.md` | WBS-16 only if future personal-assess note is needed |
 
@@ -78,7 +79,25 @@ Next gated task:
 - Preferred first trial：LibreOffice PDF/report export with a non-sensitive local source.
 - Record installer, generated files, output artifacts, cleanup path, and residual risk.
 
-### 5.3 OpenHuman
+### 5.3 Headroom
+
+Decision:
+
+- A 級 priority PoC candidate。
+- 適合作為 Context Compression & Cost Optimization Layer。
+- 具體 Headroom proxy / SDK / MCP / wrap / memory tooling 仍是 candidate，不是 active dependency。
+
+Next gated task:
+
+- Pin exact `headroom-ai` version or commit before PoC.
+- Use isolated local environment, not project `.venv`.
+- Disable or explicitly approve telemetry.
+- Define cache/store location, TTL, cleanup, and git ignore rules.
+- Test Windows path-with-spaces, proxy mode, MCP stdio, SDK mode, large JSON timeout behavior, and reversible retrieve.
+- Benchmark with `tjg-token-cost-benchmark` on at least representative logs, JSON, CSV validation reports, and ML/backtest reports.
+- Keep legal, privacy, security, raw lottery data, and member data out of compression.
+
+### 5.4 OpenHuman
 
 Decision:
 
@@ -117,7 +136,9 @@ All priority levels inherit these boundaries:
 ## 8. Source
 
 - Notion source：對 Taiwan Jackpot Genius 的導入優先級，`https://app.notion.com/p/Taiwan-Jackpot-Genius-37ebaa9ca5ec80a2b6ddfac6c1887309`
+- Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
 - Related doc：`docs/codegraph-codex-workflow.md`
 - Related doc：`docs/agent-operable-tool-layer.md`
+- Related doc：`docs/agent/headroom-context-compression-layer.md`
 - Related doc：`docs/tech-radar/2026-week115-agent-infra.md`
-- Fetched through Notion connector on 2026-06-13 Asia/Taipei.
+- Fetched through Notion connector on 2026-06-14 Asia/Taipei.

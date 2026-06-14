@@ -2,13 +2,18 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-13
+最後更新：2026-06-14
 
 ## 1. 目的
 
 本文件將 Notion 規格「Taiwan Jackpot Genius：AI Agent 四層技能配置」落地為 repo 內的 Codex AI Agent capability routing 文件。
 
 四層技能配置回答的是：「當前任務應啟用哪一類能力」。它不取代 `docs/global-skills-profile.md` 與 `docs/project-skills-profile.md` 的 scope 分層；Global / Project / Task Skills 仍負責決定技能規則應放在哪個常駐範圍。
+
+2026-06-14 起，本文件保留原四層作為核心基線，並新增 extension layers 來承接外部工具治理與 context compression：
+
+- Layer 5：Integration & Automation。
+- Layer 6：Context Compression & Cost Optimization。
 
 ## 2. 與既有 Skill Scope 的關係
 
@@ -18,6 +23,8 @@
 | Layer 2：工程化開發層 | Codex 如何依需求釐清、TDD、review、QA、release 工作？ | Global concise protocol + Project engineering protocol |
 | Layer 3：前端設計層 | Codex 如何產出符合產品定位的 UI/UX？ | Project Skills |
 | Layer 4：內容創作層 | Codex 如何產出文件、圖解、翻譯與發布草稿？ | Project Skills + Task Skills |
+| Layer 5：整合與自動化層 | Codex 如何審查、操作或串接外部工具、MCP、CLI、SaaS？ | Project governance + Task Skills |
+| Layer 6：上下文壓縮與成本優化層 | Codex 如何管理大型上下文、logs、tool outputs、token 成本與可逆壓縮？ | Project Skills + candidate tooling |
 
 使用順序：
 
@@ -231,7 +238,46 @@ draft-only mode
 
 Agent 只產出草稿、素材、摘要與發布包，不直接對外發布。外部發布必須有使用者明確授權、可用 connector/API、合規 review 與人工 approval。
 
-## 7. Repo-local Project Skill Registry
+## 7. Layer 5：Integration & Automation Extension
+
+目標：讓 Codex 對外部工具保持可治理，而不是直接自動安裝或操作。
+
+目前對應：
+
+- CodeGraph：repo intelligence priority trial。
+- CLI-Anything：agent-operable tool layer candidate。
+- OpenHuman：personal assess only。
+- Future MCP / SaaS connectors：需走 security review 與 priority matrix。
+
+Canonical docs:
+
+- `docs/agent-tool-adoption-priority.md`
+- `docs/codegraph-codex-workflow.md`
+- `docs/agent-operable-tool-layer.md`
+- `docs/security-review-checklist.md`
+
+## 8. Layer 6：Context Compression & Cost Optimization Extension
+
+目標：讓 Codex 能在長時間任務與大型輸出中控制 context growth、token 成本與資訊遺漏風險。
+
+目前對應：
+
+- `tjg-context-budget`：判斷大型內容應保留、摘要、切分、壓縮或回查原文。
+- `tjg-headroom-evaluation`：治理 Headroom source review、PoC gate、Windows reliability、cache/telemetry 與 adoption decision。
+- `tjg-token-cost-benchmark`：量測 token、latency、quality、retrieval、protected-field preservation 與 false omission。
+
+Canonical docs:
+
+- `docs/agent/headroom-context-compression-layer.md`
+- `docs/engineering/token-cost-benchmark.md`
+
+Default decision:
+
+- Headroom is A-level priority PoC candidate.
+- It is not installed, not active, and not a default dependency.
+- Legal, privacy, responsible-gaming, security, raw lottery data, secrets, member data, and production data are no-compression zones.
+
+## 9. Repo-local Project Skill Registry
 
 | id | Layer | Scope | Status | Source |
 | --- | --- | --- | --- | --- |
@@ -244,10 +290,13 @@ Agent 只產出草稿、素材、摘要與發布包，不直接對外發布。�
 | `tjg-security-privacy-review` | Layer 1 / 2 | project | active | `.agents/skills/tjg-security-privacy-review/SKILL.md` |
 | `tjg-release-check` | Layer 2 | project | active | `.agents/skills/tjg-release-check/SKILL.md` |
 | `tjg-content-writer` | Layer 4 | project/task | active | `.agents/skills/tjg-content-writer/SKILL.md` |
+| `tjg-context-budget` | Layer 2 / 6 | project | active | `.agents/skills/tjg-context-budget/SKILL.md` |
+| `tjg-headroom-evaluation` | Layer 1 / 6 | project | active | `.agents/skills/tjg-headroom-evaluation/SKILL.md` |
+| `tjg-token-cost-benchmark` | Layer 6 | project | active | `.agents/skills/tjg-token-cost-benchmark/SKILL.md` |
 
 Earlier candidate names are consolidated into the active repo-local skills above. Future expansions must still follow `docs/agent-foundation-layer.md` Skill Creator, evaluation, and registry rules.
 
-## 8. Governance Rules
+## 10. Governance Rules
 
 - Four-layer architecture 是 routing map，不是常駐長上下文。
 - Layer 1 與 Layer 2 的精簡治理能力可保留在 Global Skills。
@@ -255,9 +304,10 @@ Earlier candidate names are consolidated into the active repo-local skills above
 - 任何外部技能、腳本或發布 connector 都需先做安全與來源審查。
 - 任何技能不得覆寫 `AGENTS.md`、`docs/codex-workflow.md`、合規邊界或 required checks。
 
-## 9. Source
+## 11. Source
 
 - Notion source：Taiwan Jackpot Genius：AI Agent 四層技能配置，`https://app.notion.com/p/59612346acb646929e3b860ed2a6cea0`
 - Notion source：建議建立的專案專屬 Skills，`https://app.notion.com/p/359baa9ca5ec80b49188e2d9ee9488ca`
+- Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
 - OpenAI Codex Agent Skills reference：`https://developers.openai.com/codex/skills`
-- Fetched through Notion connector on 2026-06-13 Asia/Taipei.
+- Fetched through Notion connector on 2026-06-14 Asia/Taipei.

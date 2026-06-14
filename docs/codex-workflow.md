@@ -14,6 +14,7 @@ This document defines how Codex should work inside the Taiwan Jackpot Genius rep
 - Use `docs/agent-productivity-stack.md` as the operating index when selecting guidance, skills, source docs, and checks.
 - Use `docs/agent-four-layer-skills.md` to select the relevant capability layer before loading detailed skill context.
 - Use `docs/agent-tool-adoption-priority.md` before promoting, installing, or trialing external Agent tools.
+- Use `docs/agent/headroom-context-compression-layer.md` and `tjg-context-budget` before evaluating context compression, large output handling, or token-cost optimization.
 - Apply `docs/global-skills-profile.md` as the concise always-on Global Skills profile.
 - Apply `docs/project-skills-profile.md` for Taiwan Jackpot Genius project-specific design, compliance, tech-stack, API contract, and domain workflows.
 - Load the matching `.agents/skills/*/SKILL.md` when a repo-local Project Skill directly matches the task.
@@ -41,7 +42,8 @@ The project treats Skill Creator and Find Skills as the Foundation Layer for Cod
 - Find Skills searches trusted local, plugin, repository, or marketplace sources before custom capability work begins.
 - External skills must be reviewed before adoption; do not execute unreviewed scripts or install unclear third-party capabilities.
 - Adopted skills must be recorded in the project Skill Library registry described in `docs/agent-foundation-layer.md`.
-- External Agent tools must also follow `docs/agent-tool-adoption-priority.md`: CodeGraph is A-level priority trial, CLI-Anything is B-level sandbox candidate, and OpenHuman is personal-assess only unless a future WBS item changes that status after review.
+- External Agent tools must also follow `docs/agent-tool-adoption-priority.md`: CodeGraph and Headroom are A-level priority PoC/trial candidates, CLI-Anything is B-level sandbox candidate, and OpenHuman is personal-assess only unless a future WBS item changes that status after review.
+- Headroom and context compression workflows must preserve no-compression zones, protected fields, original retrieval, benchmark evidence, cache/store boundaries, and rollback plans before promotion.
 
 Global Skills stay concise and always-on. Project Skills provide this product's context. Task Skills are loaded only when the current task needs their detail.
 
@@ -296,6 +298,34 @@ Content creation completion criteria:
 - Visual output has a clear brief and size/platform target.
 - Translation output includes analysis/review/polishing when publication quality is requested.
 - External publishing is not performed without explicit authorization and available tooling.
+- Required checks pass when repository files are changed.
+
+### Context Compression / Benchmark Task
+
+Use this template when evaluating Headroom, token cost, context compression, large logs, or large tool outputs.
+
+```text
+Task type: context compression / benchmark
+WBS id:
+Goal:
+Input type:
+No-compression zones:
+Protected fields:
+Candidate tool or workflow:
+Sandbox / cache / telemetry scope:
+Benchmark metrics:
+Retrieval requirements:
+Security review notes:
+Rollback notes:
+Required checks:
+```
+
+Context compression completion criteria:
+
+- Source, license, version, cache/store, telemetry, and rollback are documented when external tooling is involved.
+- Legal, privacy, security, raw lottery data, secrets, member data, and production data are not compressed by default.
+- Protected fields are preserved or retrievable.
+- Benchmark records include savings, latency, quality, retrieval, and false omission evidence.
 - Required checks pass when repository files are changed.
 
 ## Commit Guidance

@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active radar note
-最後更新：2026-06-13
+最後更新：2026-06-14
 
 ## 1. 目的
 
@@ -38,6 +38,7 @@ Adoption gate：
 對 Taiwan Jackpot Genius 最有價值的方向不是直接導入所有熱門工具，而是吸收下列方法論：
 
 - 用 repo knowledge graph 或索引降低 Agent 盲目搜尋成本。
+- 用 context compression 和 token-cost benchmark 控制長時間 Agent 任務的上下文膨脹。
 - 將成熟、可重複的 workflow 轉成可治理的 skills。
 - 對 GUI-to-CLI 工具保持關注，因為它可能降低前端、資料工具、設計工具與本機軟體自動化成本。
 - 對 OpenHuman / desktop memory agent 保持個人評估等級；不得列為團隊標準工具，且不得在未審查前接觸會員資料、secrets 或 production 資料。
@@ -49,6 +50,7 @@ Adoption gate：
 | Item | Category | Ring | TJG Relevance | Required Action |
 | --- | --- | --- | --- | --- |
 | CodeGraph-style repository knowledge graph | Coding Agent Infrastructure | Priority Trial | 可降低大型 monorepo 中 Agent 檢索與 token 成本，且官方已明確支援 Codex。 | 使用 `docs/codegraph-codex-workflow.md` 作為導入 gate；先做本地 proof-of-concept，評估 module graph、API graph、test impact。 |
+| Headroom context compression layer | Agent Context Infrastructure | Priority PoC | 可壓縮 logs、tool outputs、RAG chunks、files、API responses、conversation history，適合長時間 Codex 任務與成本控制。 | 使用 `docs/agent/headroom-context-compression-layer.md` 作為 PoC gate；先做 Windows proxy / MCP / SDK / large JSON benchmark，不直接設為預設工具。 |
 | Skill economy and skill registry discipline | Agent Methodology | Adopt | 已符合本專案 Global / Project / Task skills 架構。 | 持續使用 `docs/skill-registry.md` 與 `.agents/skills`，只把成熟 workflow 轉成 skills。 |
 | OpenHuman / desktop AI assistant memory layer | Agent Infrastructure | Personal Assess | 可能幫助個人知識庫、開發者 context assistant、技術文章與文件整理，但有隱私風險。 | 僅允許個人非敏感 sandbox 評估；不列為團隊標準工具；不得讀取正式資料、會員資料、secrets、production context 或 authenticated browser session。 |
 | CLI-Anything / GUI-to-CLI generation | Agent Operable Tooling | Candidate | 可將 GUI / desktop / document / creative tools 轉成 Agent 可操作 CLI，降低 screenshot / OCR / click brittleness。 | 使用 `docs/agent-operable-tool-layer.md` 作為候選治理；不允許自動安裝未知 CLI-Hub package。 |
@@ -64,6 +66,7 @@ Notion「對 Taiwan Jackpot Genius 的導入優先級」補充後，本 radar �
 | Priority | Tool | Decision |
 | --- | --- | --- |
 | A | CodeGraph | Milestone 1 Project Foundation 後優先試行；先完成 version、telemetry、MCP、安全審查與本地 POC。 |
+| A | Headroom | 優先 PoC；先完成 source/license/version、telemetry/cache、Windows reliability、benchmark、rollback，不做 production default。 |
 | B | CLI-Anything | v1.0 之後小規模 sandbox；只用於報表、PDF、圖表素材、agent-native internal tooling 等非敏感開發支援。 |
 | Personal Assess | OpenHuman | 個人環境可試；不接正式資料、secrets、會員資料或 production context；不列為團隊標準工具。 |
 
@@ -159,6 +162,30 @@ Cloak Browser 類工具顯示 browser automation 正在走向更底層的反檢�
 - 資料匯入應優先使用官方可下載資料、手動匯入或合法 API。
 - Browser automation 僅用於本地 UI QA、公開頁驗證或已授權測試。
 
+### 6.6 Context Compression and Headroom Direction
+
+Headroom 的核心啟發是：Agent 長時間工作時，很多 token 來自重複 logs、tool metadata、JSON schema、RAG chunks、file reads 與 conversation history。對 TJG 的方法論結論：
+
+- Adopt：context budget policy。
+- Adopt：token-cost benchmark discipline。
+- Trial：Headroom proxy / SDK / MCP as local PoC candidate。
+- Hold：production runtime compression until benchmark and security review pass。
+
+Current TJG action:
+
+- 建立 `docs/agent/headroom-context-compression-layer.md`。
+- 建立 `docs/engineering/token-cost-benchmark.md`。
+- 建立 repo-local skills：`tjg-context-budget`、`tjg-headroom-evaluation`、`tjg-token-cost-benchmark`。
+- 將 `headroom-tooling` 登錄為 candidate capability。
+
+PoC constraints:
+
+- 不壓縮 legal、privacy、responsible-gaming、security、auth、RBAC、raw lottery source data、secrets、member data、production data。
+- 不直接使用 remote install scripts。
+- 不允許 `headroom learn` 自動改寫 governance files。
+- Windows 上必測 path with spaces、大 JSON、MCP stdio、proxy routing、timeout、retrieve。
+- 外部 savings claims 只能作為 hypothesis；採用前需有 TJG benchmark。
+
 ## 7. Impact on WBS
 
 | WBS | Impact |
@@ -167,7 +194,7 @@ Cloak Browser 類工具顯示 browser automation 正在走向更底層的反檢�
 | WBS-03 | official import pipeline 需避免反檢測瀏覽器作為預設資料來源策略。 |
 | WBS-06 | GUI-to-CLI / browser automation 可作為未來 frontend QA 降本方向。 |
 | WBS-08 | external agent tools、browser tools、repo indexing tools 需走 supply-chain review。 |
-| WBS-14 | repo knowledge graph 可成為測試覆蓋、route mapping 與 regression selection 輔助。 |
+| WBS-14 | repo knowledge graph 與 context compression benchmark 可成為測試覆蓋、route mapping、regression selection、長 logs 處理與非功能測試輔助。 |
 | WBS-16 | 技術雷達文件需作為長期方法論與決策記錄的一部分。 |
 
 ## 8. Candidate Follow-up Tasks
@@ -182,6 +209,7 @@ Cloak Browser 類工具顯示 browser automation 正在走向更底層的反檢�
 | RADAR-006 | 執行 CodeGraph priority trial。 | High | 依 `docs/codegraph-codex-workflow.md`，先完成 source/license/version/telemetry/MCP review。 |
 | RADAR-007 | 建立 CLI-Anything Agent 可操作工具層候選。 | High | 依 `docs/agent-operable-tool-layer.md`，先完成 registry、script、sandbox、artifact、rollback review。 |
 | RADAR-008 | 建立 Agent tool adoption priority matrix。 | Done | 已建立 `docs/agent-tool-adoption-priority.md`，並同步 CodeGraph A 級、CLI-Anything B 級、OpenHuman Personal Assess。 |
+| RADAR-009 | 建立 Headroom context compression PoC governance。 | Done | 已建立 Headroom governance doc、token benchmark doc、3 個 repo-local skills、registry 與 security gate；未安裝 tooling。 |
 
 ## 9. Source
 
@@ -189,9 +217,12 @@ Cloak Browser 類工具顯示 browser automation 正在走向更底層的反檢�
 - Notion source：CodeGraph：高度建議納入 Codex 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec802da4d4fa8bfaa30eca`
 - Notion source：CLI-Anything：適合列為「Agent 可操作工具層」候選，`https://app.notion.com/p/37dbaa9ca5ec80bfae5bd1e7e470bd3f`
 - Notion source：對 Taiwan Jackpot Genius 的導入優先級，`https://app.notion.com/p/Taiwan-Jackpot-Genius-37ebaa9ca5ec80a2b6ddfac6c1887309`
+- Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
 - Official CodeGraph repository：`https://github.com/colbymchenry/codegraph`
+- Official Headroom repository：`https://github.com/chopratejas/headroom`
+- Official Headroom package：`https://pypi.org/project/headroom-ai/`
 - Official CLI-Anything repository：`https://github.com/HKUDS/CLI-Anything`
-- Fetched through Notion connector on 2026-06-13 Asia/Taipei.
+- Fetched through Notion connector and checked with official sources on 2026-06-14 Asia/Taipei.
 
 ## 10. Current Decision
 

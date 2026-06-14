@@ -34,6 +34,7 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - Treat `docs/codegraph-codex-workflow.md` as the priority-trial workflow for CodeGraph-style repository intelligence in Codex tasks.
 - Treat `docs/agent-operable-tool-layer.md` as the candidate governance document for CLI-Anything-style agent-operable tools.
 - Treat `docs/agent-tool-adoption-priority.md` as the canonical priority matrix for CodeGraph, CLI-Anything, OpenHuman, and future Agent tooling adoption.
+- Treat `docs/agent/headroom-context-compression-layer.md` as the candidate governance document for Headroom context compression and token-cost optimization.
 - Treat `docs/agent-productivity-stack.md` as the operating index for Agent guidance, skills, checks, and source documents.
 - Treat `docs/agent-four-layer-skills.md` as the capability routing map for selecting original capability expansion, engineering delivery, frontend design, or content creation skills.
 - Treat `docs/skill-registry.md` as the canonical active/candidate/deprecated Skill Registry.
@@ -58,6 +59,7 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - Do not introduce new Skills just because they are available. Create, install, or activate a Skill only when it is tied to a repeated Taiwan Jackpot Genius workflow and has source, safety, evaluation, and registry coverage.
 - CodeGraph-style repository intelligence may be used only after the source, version, telemetry, MCP configuration, `.codegraph/` ignore state, and rollback path are reviewed. Use it as navigation assistance, not final verification.
 - CLI-Anything-style tool layers may be evaluated only as candidates. Do not let Codex auto-install unknown CLI-Hub packages or run generated harnesses without source, version, script, scope, sandbox, artifact, and rollback review.
+- Headroom-style context compression may be evaluated only as a priority PoC candidate. Do not route Codex, MCP, SDK, or LLM traffic through Headroom until source, version, telemetry, cache/store, Windows reliability, protected-field preservation, benchmark, and rollback gates are reviewed.
 - Do not promote any external Agent tool beyond the status in `docs/agent-tool-adoption-priority.md` without updating the priority matrix, Skill Registry, security review notes, and WBS state.
 - OpenHuman-style desktop or personal context assistants are personal-assess only unless a future WBS item explicitly promotes them after security review; they must not read official data, secrets, member data, production context, or authenticated browser sessions by default.
 
@@ -69,6 +71,7 @@ Before implementation:
 - Check relevant `.agents/skills` and project documents before editing.
 - When CodeGraph is installed and approved, use it for cross-file impact analysis before broad exploratory reads, then verify against source files with `rg` and direct reads.
 - When evaluating CLI-Anything-style tooling, restrict it to non-sensitive local development support tasks and inspect generated artifacts before use.
+- When handling large logs, JSON, CSV reports, RAG chunks, or long tool outputs, use `tjg-context-budget` before considering compression. Use Headroom only through the candidate PoC gate.
 - For backend, data, rules, recommendation, and result-checking behavior, write or update tests first when practical.
 - Never change public API response shape without updating API docs, shared TypeScript contracts, and tests.
 
@@ -120,6 +123,17 @@ For security-sensitive work:
 - Content packages must preserve sources, copyright constraints, platform rules, brand review, compliance review, and human approval gates.
 - Generated visuals must have a brief, platform size, source/prompt trace, and brand/compliance constraints before delivery.
 - Translation work must use analysis, translation, review, and polishing stages when publication quality is requested.
+
+## Context Compression Policy
+
+- Headroom is a candidate local context compression layer, not an installed or default dependency.
+- Do not compress legal, privacy, responsible-gaming, compliance, auth, RBAC, security review, deployment approval, or destructive-operation text by default.
+- Do not compress production secrets, credentials, tokens, private keys, browser cookies, member data, `.env`, production dumps, or raw official lottery source data.
+- Compression may apply only to agent-readable copies, generated logs, summaries, tool outputs, and benchmark artifacts.
+- Original files, raw import data, exact error lines, stack traces, draw numbers, dates, number fields, request IDs, permission scopes, and approval requirements must remain preserved or retrievable.
+- Any Headroom integration must be benchmarked with `tjg-token-cost-benchmark` before becoming a default workflow.
+- Do not run remote install scripts. Prefer reviewed, pinned package installation in an isolated environment only after approval.
+- Do not allow `headroom learn` or similar features to rewrite `AGENTS.md` or governance files without an explicit reviewed WBS task.
 
 ## Engineering Rules
 
