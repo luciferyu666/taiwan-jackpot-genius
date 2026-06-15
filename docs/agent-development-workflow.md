@@ -2,11 +2,11 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-14
+最後更新：2026-06-15
 
 ## 1. 目的
 
-本文件定義 Taiwan Jackpot Genius 的 AI Agent 開發工作流。它把 Notion「建議的 AI Agent 開發工作流」落地為 repo 內可執行的 8 階段流程，串接 `AGENTS.md`、`.agents/skills`、WBS、產品文件、架構文件、測試與交付檢查。
+本文件定義 Taiwan Jackpot Genius 的 AI Agent 開發工作流。它把 Notion「建議的 AI Agent 開發工作流」落地為 repo 內可執行的 8 階段流程，串接 `AGENTS.md`、`.agents/memory`、`.agents/skills`、WBS、產品文件、架構文件、測試與交付檢查。
 
 本文件回答：「一個需求從提出到交付，Agent 應該走哪幾個階段、使用哪些 skills、產出哪些 artifact。」
 
@@ -14,7 +14,7 @@
 
 | Phase | 名稱 | 主要 Skills / Protocol | 主要產出 |
 | --- | --- | --- | --- |
-| 0 | 專案啟動 | Global Skills, Project Skills, Skill Creator, Find Skills, Agent tool priority, CodeGraph trial gate, Headroom PoC gate | `AGENTS.md`, `.agents/skills`, workflow docs, registry, security checklist |
+| 0 | 專案啟動 | Memory Layer, Global Skills, Project Skills, Skill Creator, Find Skills, Agent tool priority, CodeGraph trial gate, Headroom PoC gate | `AGENTS.md`, `.agents/memory`, `.agents/skills`, workflow docs, registry, security checklist |
 | 1 | 需求階段 | `tjg-project-planner`, Office Hours, CEO Review | PRD, WBS, Epic, acceptance criteria, non-goals, risk list |
 | 2 | 架構階段 | `tjg-project-planner`, `tjg-security-privacy-review`, engineering review | architecture, data model, API contract, ML pipeline, security notes |
 | 3 | 開發階段 | Superpowers-style TDD, `tjg-api-tdd`, `tjg-data-import-pipeline`, `tjg-lottery-domain`, `tjg-context-budget` | tests, minimum implementation, refactor, API docs, migrations, fixtures, context budget notes |
@@ -30,6 +30,10 @@
 Required artifacts:
 
 - `AGENTS.md`
+- `docs/agent/memory-layer.md`
+- `.agents/memory/README.md`
+- `.agents/memory/project.md`
+- `.agents/memory/tasks/`
 - `.agents/skills`
 - `docs/agent-productivity-stack.md`
 - `docs/codex-workflow.md`
@@ -45,6 +49,9 @@ Required artifacts:
 Done criteria:
 
 - Repo-local Project Skills 已建立或登錄。
+- Global / Project / Task Memory scope 已清楚區分。
+- Repo-local Project / Task Memory 已建立，且不含 secrets、個資、raw official data 或未審核商業資訊。
+- Dreaming-style consolidation 有 reviewable output、不自動覆寫 source memory 的規則。
 - Global / Project / Task Skill scope 已清楚區分。
 - Skill Registry 已記錄 active skills、來源、狀態與安全邊界。
 - Required checks 有單一入口。
@@ -53,6 +60,12 @@ Done criteria:
 - Context compression has no-compression zones, protected fields, benchmark requirements, cache/store policy, and rollback gates before use.
 - CodeGraph or any repo indexing tool has source, license, version, telemetry, local-only, ignore, evaluation, and rollback gates before use.
 - Agent-operable tools have source, license, version, script review, sandbox, filesystem/network scope, artifact review, and rollback gates before use.
+
+Memory gate:
+
+- Before moving from Phase 0 to implementation, read `.agents/memory/project.md` and relevant task memory.
+- When a phase completes, update task memory only with reusable decisions, pitfalls, state, and next-step handoff.
+- Promote memory to Global Memory only after sanitization and cross-project validation.
 
 ## 4. Phase 1：需求階段
 
@@ -186,6 +199,7 @@ Use:
 
 Required outputs:
 
+- Memory update or explicit no-update note when the task changes durable project knowledge.
 - E2E tests where available.
 - API tests.
 - Permission tests.
@@ -198,6 +212,7 @@ Gate:
 - `.\scripts\codex-check.ps1 -SkipInstall` must pass before completion.
 - Production-impacting changes need rollback notes.
 - Security-sensitive changes need review notes or residual-risk notes.
+- Dreaming-style memory consolidation must be reviewable and must not auto-overwrite project or global memory.
 - Headroom or context compression trials need source, version, telemetry/cache, protected-field, no-compression-zone, benchmark, and rollback notes.
 
 ## 10. Phase 7：內容與發布階段
@@ -231,4 +246,6 @@ Gate:
 - Notion source：建議的 AI Agent 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec807c8c4fe4192ffc51d9`
 - Notion source：對 Taiwan Jackpot Genius 的導入優先級，`https://app.notion.com/p/Taiwan-Jackpot-Genius-37ebaa9ca5ec80a2b6ddfac6c1887309`
 - Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
+- Reference：Anthropic Dreams documentation，`https://platform.claude.com/docs/en/managed-agents/dreams`
+- User request：Memory Layer / Dreaming-style Codex architecture upgrade, 2026-06-15。
 - Fetched through Notion connector on 2026-06-14 Asia/Taipei.

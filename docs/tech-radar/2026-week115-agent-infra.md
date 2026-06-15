@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active radar note
-最後更新：2026-06-14
+最後更新：2026-06-15
 
 ## 1. 目的
 
@@ -39,6 +39,7 @@ Adoption gate：
 
 - 用 repo knowledge graph 或索引降低 Agent 盲目搜尋成本。
 - 用 context compression 和 token-cost benchmark 控制長時間 Agent 任務的上下文膨脹。
+- 用 Memory Layer 將跨專案、專案與任務經驗沉澱為可審查記憶，而不是把所有內容都轉成常駐 skill。
 - 將成熟、可重複的 workflow 轉成可治理的 skills。
 - 對 GUI-to-CLI 工具保持關注，因為它可能降低前端、資料工具、設計工具與本機軟體自動化成本。
 - 對 OpenHuman / desktop memory agent 保持個人評估等級；不得列為團隊標準工具，且不得在未審查前接觸會員資料、secrets 或 production 資料。
@@ -51,6 +52,7 @@ Adoption gate：
 | --- | --- | --- | --- | --- |
 | CodeGraph-style repository knowledge graph | Coding Agent Infrastructure | Priority Trial | 可降低大型 monorepo 中 Agent 檢索與 token 成本，且官方已明確支援 Codex。 | 使用 `docs/codegraph-codex-workflow.md` 作為導入 gate；先做本地 proof-of-concept，評估 module graph、API graph、test impact。 |
 | Headroom context compression layer | Agent Context Infrastructure | Priority PoC | 可壓縮 logs、tool outputs、RAG chunks、files、API responses、conversation history，適合長時間 Codex 任務與成本控制。 | 使用 `docs/agent/headroom-context-compression-layer.md` 作為 PoC gate；先做 Windows proxy / MCP / SDK / large JSON benchmark，不直接設為預設工具。 |
+| Managed Dreaming / Memory Store | Agent Memory Infrastructure | Hold | Dreaming-style consolidation 對長期 Agent productivity 有價值，但 external memory store 涉及 retention、privacy、cost、cross-project leakage。 | 採用 repo-local Markdown Memory Layer；外部 managed memory store 不啟用，除非完成 API、retention、privacy、export/delete、cost 與 rollback review。 |
 | Skill economy and skill registry discipline | Agent Methodology | Adopt | 已符合本專案 Global / Project / Task skills 架構。 | 持續使用 `docs/skill-registry.md` 與 `.agents/skills`，只把成熟 workflow 轉成 skills。 |
 | OpenHuman / desktop AI assistant memory layer | Agent Infrastructure | Personal Assess | 可能幫助個人知識庫、開發者 context assistant、技術文章與文件整理，但有隱私風險。 | 僅允許個人非敏感 sandbox 評估；不列為團隊標準工具；不得讀取正式資料、會員資料、secrets、production context 或 authenticated browser session。 |
 | CLI-Anything / GUI-to-CLI generation | Agent Operable Tooling | Candidate | 可將 GUI / desktop / document / creative tools 轉成 Agent 可操作 CLI，降低 screenshot / OCR / click brittleness。 | 使用 `docs/agent-operable-tool-layer.md` 作為候選治理；不允許自動安裝未知 CLI-Hub package。 |
@@ -68,6 +70,7 @@ Notion「對 Taiwan Jackpot Genius 的導入優先級」補充後，本 radar �
 | A | CodeGraph | Milestone 1 Project Foundation 後優先試行；先完成 version、telemetry、MCP、安全審查與本地 POC。 |
 | A | Headroom | 優先 PoC；先完成 source/license/version、telemetry/cache、Windows reliability、benchmark、rollback，不做 production default。 |
 | B | CLI-Anything | v1.0 之後小規模 sandbox；只用於報表、PDF、圖表素材、agent-native internal tooling 等非敏感開發支援。 |
+| Hold | Managed Dreaming / Memory Store | 先採 repo-local Markdown memory；外部 managed memory store 需等待 privacy、retention、cost 與 rollback review。 |
 | Personal Assess | OpenHuman | 個人環境可試；不接正式資料、secrets、會員資料或 production context；不列為團隊標準工具。 |
 
 Canonical priority matrix:
@@ -210,6 +213,7 @@ PoC constraints:
 | RADAR-007 | 建立 CLI-Anything Agent 可操作工具層候選。 | High | 依 `docs/agent-operable-tool-layer.md`，先完成 registry、script、sandbox、artifact、rollback review。 |
 | RADAR-008 | 建立 Agent tool adoption priority matrix。 | Done | 已建立 `docs/agent-tool-adoption-priority.md`，並同步 CodeGraph A 級、CLI-Anything B 級、OpenHuman Personal Assess。 |
 | RADAR-009 | 建立 Headroom context compression PoC governance。 | Done | 已建立 Headroom governance doc、token benchmark doc、3 個 repo-local skills、registry 與 security gate；未安裝 tooling。 |
+| RADAR-010 | 建立 Codex Agent Memory Layer。 | Done | 已建立 `docs/agent/memory-layer.md` 與 `.agents/memory/`；managed Dreaming / external memory store 維持 Hold。 |
 
 ## 9. Source
 
@@ -221,6 +225,7 @@ PoC constraints:
 - Official CodeGraph repository：`https://github.com/colbymchenry/codegraph`
 - Official Headroom repository：`https://github.com/chopratejas/headroom`
 - Official Headroom package：`https://pypi.org/project/headroom-ai/`
+- Anthropic Dreams documentation：`https://platform.claude.com/docs/en/managed-agents/dreams`
 - Official CLI-Anything repository：`https://github.com/HKUDS/CLI-Anything`
 - Fetched through Notion connector and checked with official sources on 2026-06-14 Asia/Taipei.
 

@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-14
+最後更新：2026-06-15
 
 ## 1. 目的
 
@@ -28,6 +28,7 @@ Skills are not collected for quantity. Skills are project workflow gates.
 
 | Layer | Role | Canonical Artifacts |
 | --- | --- | --- |
+| Memory Layer | 跨任務決策、教訓、phase state 與 Dreaming-style consolidation | `docs/agent/memory-layer.md`, `.agents/memory/` |
 | Operating Rules | 每次任務的最高層行為規則 | `AGENTS.md` |
 | Project Skills | 專案特有 workflow gates | `.agents/skills`, `docs/project-skills-profile.md` |
 | TDD Workflow | Red -> Green -> Refactor 與 contract sync | `tjg-api-tdd`, `docs/core-skills-foundation.md` |
@@ -41,6 +42,20 @@ Skills are not collected for quantity. Skills are project workflow gates.
 | Context Compression & Cost Optimization | 大型上下文、logs、tool outputs、token 成本與 Headroom PoC gate | `tjg-context-budget`, `tjg-headroom-evaluation`, `tjg-token-cost-benchmark`, `docs/agent/headroom-context-compression-layer.md` |
 | Agent Operable Tool Layer | GUI / desktop / document / creative tools 的可審查 CLI 操作層 | `docs/agent-operable-tool-layer.md` |
 
+### 2.1 Memory-first Routing
+
+Memory Layer is above Skills Layer.
+
+Default read order:
+
+1. `AGENTS.md`.
+2. `.agents/memory/project.md`.
+3. Relevant `.agents/memory/tasks/*.md`.
+4. Current WBS, PRD, architecture, or API contract source.
+5. Smallest relevant `.agents/skills/*/SKILL.md`.
+
+Use memory for stable decisions, pitfalls, and phase state. Use skills only for repeatable execution protocols that should gate future work.
+
 ## 3. Default Task Packet
 
 Every non-trivial Codex task should be reduced to a task packet before editing:
@@ -50,6 +65,7 @@ Every non-trivial Codex task should be reduced to a task packet before editing:
 | Goal | User-visible or engineering outcome. |
 | Non-goals | Scope limits and product boundaries. |
 | Affected modules | API, frontend, data, ML, security, docs, infra. |
+| Memory state | Relevant project memory, task memory, or promotion candidate. |
 | Required skills | Minimal repo-local skills needed for this task. |
 | Acceptance criteria | Observable done conditions. |
 | Tests / checks | Local tests and required full check command. |
@@ -76,7 +92,7 @@ Select the smallest useful set of skills:
 | Merge, release, deploy, final handoff | `tjg-release-check` |
 | Product copy, responsible gaming content, release notes | `tjg-content-writer` |
 
-Do not load unrelated skills just because they sound useful. A skill is a gate, not background decoration.
+Do not load unrelated skills just because they sound useful. A skill is a gate, not background decoration. If the task only needs a remembered decision or pitfall, update Memory instead of adding a Skill.
 
 ## 5. Non-negotiable Project Gates
 

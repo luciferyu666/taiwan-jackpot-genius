@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Done
-最後更新：2026-06-13
+最後更新：2026-06-15
 
 ## 1. 目的
 
@@ -43,6 +43,12 @@
 | WBS-00.18 | First batch Agent implementation tasks。 | Done | `docs/agent-first-batch-tasks.md` |
 | WBS-00.19 | Notion v1.0 development plan snapshot。 | Done | `docs/development-plan-v1.0.md` |
 | WBS-00.20 | Taiwan Jackpot Genius Agent Operating System。 | Done | `docs/tjg-agent-operating-system.md` |
+| WBS-00.21 | WBS-00 工程驗收與收斂報告。 | Done | `docs/wbs-00-completion-report.md` |
+| WBS-00.22 | CodeGraph Codex workflow priority trial governance。 | Done | `docs/codegraph-codex-workflow.md` |
+| WBS-00.23 | Agent 可操作工具層候選治理。 | Done | `docs/agent-operable-tool-layer.md` |
+| WBS-00.24 | Agent 工具導入優先級矩陣。 | Done | `docs/agent-tool-adoption-priority.md` |
+| WBS-00.25 | Headroom context compression 與 token-cost governance。 | Done | `docs/agent/headroom-context-compression-layer.md`, `docs/engineering/token-cost-benchmark.md` |
+| WBS-00.26 | Codex Agent Memory Layer。 | Done | `docs/agent/memory-layer.md`, `.agents/memory/` |
 
 ## 4. Engineering Baseline
 
@@ -113,10 +119,11 @@ These items are intentionally not part of WBS-00 completion:
 | Backtesting runtime and model evaluation | WBS-09 |
 | Deployment, monitoring, backups, incident SOP | WBS-15 |
 | Explicit third-party skill allowlist / denylist, version lock, dedicated secrets scan | EPIC-021 |
+| Managed Dreaming / external memory store activation | EPIC-034 future extension |
 
 ## 7. Closure Decision
 
-WBS-00 is complete for current project stage.
+WBS-00 is complete for current project stage, including the 2026-06-15 extensions through WBS-00.26.
 
 The repo is ready for feature vertical slices under the master WBS. The recommended next implementation line remains:
 

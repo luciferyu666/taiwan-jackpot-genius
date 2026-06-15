@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-14
+最後更新：2026-06-15
 
 ## 1. 目的
 
@@ -35,6 +35,7 @@ WBS 保存完整工作分解；Epic 保存可交付的主題型成果。後續�
 | EPIC-031 | Context Budgeting & Token Cost Optimization | Partial | WBS-00.25, WBS-14.07, WBS-16.02, WBS-16.03 | `docs/agent/headroom-context-compression-layer.md`, `docs/engineering/token-cost-benchmark.md`, `.agents/skills/tjg-context-budget` |
 | EPIC-032 | Headroom PoC & Evaluation | Planned | WBS-08.01, WBS-14.07, WBS-16.03 | `docs/agent/headroom-context-compression-layer.md`, `.agents/skills/tjg-headroom-evaluation`, `.gitignore` |
 | EPIC-033 | Agent Context Observability | Planned | WBS-14.07, WBS-16.02, WBS-16.03 | `docs/engineering/token-cost-benchmark.md`, `.agents/skills/tjg-token-cost-benchmark` |
+| EPIC-034 | Agent Memory Layer | Done | WBS-00.26, WBS-16.02, WBS-16.03 | `docs/agent/memory-layer.md`, `.agents/memory/`, `docs/skill-registry.md`, `docs/security-review-checklist.md` |
 
 ## 4. EPIC-019：AI Agent Productivity Stack
 
@@ -317,7 +318,35 @@ Acceptance criteria:
 - 任務能記錄 token before/after、compression ratio、latency、retrieval count、critical info preserved、false omission count 與 adoption decision。
 - 失敗案例與不壓縮決策與成功節省案例同等重要。
 
-## 13. First Batch Implementation Checklist
+## 13. EPIC-034：Agent Memory Layer
+
+Goal:
+
+- 建立 Memory-first Codex Agent 架構，讓專案經驗能在 Global / Project / Task scope 中安全沉澱與複用。
+
+Initial scope:
+
+- 只落地 repo-local Markdown memory governance。
+- 不啟用外部 managed memory store、Dreaming API 或自動覆寫工具。
+- 不把 secrets、個資、raw official lottery data 或未審核商業資訊保存到 committed memory。
+
+Deliverables:
+
+| Item | Status | Repo Mapping |
+| --- | --- | --- |
+| 建立 Memory Layer governance。 | Done | `docs/agent/memory-layer.md` |
+| 建立 Project Memory。 | Done | `.agents/memory/project.md` |
+| 建立 Task Memory baseline。 | Done | `.agents/memory/tasks/phase-0-project-foundation.md` |
+| 同步 AGENTS、workflow、registry、安全檢查與 WBS。 | Done | `AGENTS.md`, `docs/codex-workflow.md`, `docs/skill-registry.md`, `docs/security-review-checklist.md`, `docs/10-wbs.md` |
+
+Acceptance criteria:
+
+- Agent 架構清楚升級為 Layer 1 Memory、Layer 2 Skills、Layer 3 Tools、Layer 4 Agents、Layer 5 Projects。
+- Project / Task Memory 有明確讀取順序、資料安全邊界與更新規則。
+- Managed Dreaming / external memory store 被列為 candidate only，不是已啟用依賴。
+- Future sessions 可用 `.agents/memory` 取得專案決策、pitfalls 與 phase handoff。
+
+## 14. First Batch Implementation Checklist
 
 Detailed first batch task tracking lives in `docs/agent-first-batch-tasks.md`.
 
@@ -336,7 +365,7 @@ Remaining follow-up tasks stay under EPIC-021:
 - dedicated secrets scan。
 - structured Agent operation log。
 
-## 14. Source
+## 15. Source
 
 - Notion source：建議新增到 WBS 的 Epics，`https://app.notion.com/p/37dbaa9ca5ec80128160fb311d1b7974`
 - Notion source：CodeGraph：高度建議納入 Codex 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec802da4d4fa8bfaa30eca`
@@ -344,4 +373,6 @@ Remaining follow-up tasks stay under EPIC-021:
 - Notion source：對 Taiwan Jackpot Genius 的導入優先級，`https://app.notion.com/p/Taiwan-Jackpot-Genius-37ebaa9ca5ec80a2b6ddfac6c1887309`
 - Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
 - Conversation source：建議第一批實作任務，2026-06-13 Asia/Taipei.
+- Conversation source：Memory Layer / Dreaming-style Codex architecture upgrade, 2026-06-15 Asia/Taipei.
+- Reference：Anthropic Dreams documentation，`https://platform.claude.com/docs/en/managed-agents/dreams`
 - Fetched through Notion connector on 2026-06-14 Asia/Taipei.

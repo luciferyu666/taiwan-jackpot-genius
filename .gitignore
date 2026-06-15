@@ -43,6 +43,10 @@ logs/
 .headroom-cache/
 .cli-anything/
 .cli-hub/
+.codex-memory/
+.agents/memory/private/
+.agents/memory/drafts/
+.agents/memory/review/
 headroom-cache/
 headroom-data/
 headroom-benchmark-output/

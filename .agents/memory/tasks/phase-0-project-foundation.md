@@ -1,0 +1,48 @@
+# Task Memory: Phase 0 Project Foundation
+
+狀態：Active
+最後更新：2026-06-15
+
+## Scope
+
+This memory covers the initial Taiwan Jackpot Genius project foundation:
+
+- WBS-00 project initialization and engineering workspace.
+- WBS-01 product requirements and information architecture.
+- First FastAPI backend vertical slices.
+- Agent governance, tool governance, and memory-layer upgrade.
+
+## What Worked
+
+| id | memory | evidence |
+| --- | --- | --- |
+| `phase0-vertical-slice-001` | The most effective implementation pattern was a narrow vertical slice: game rules first, then draw history, stats, and recommendation. | `docs/10-wbs.md`, commits `c7d6f90`, `06d4322`, `03dbb20` |
+| `phase0-shared-config-001` | Shared lottery game config should live in `packages/shared/config/lottery-games.json` and be loaded by the FastAPI backend, preventing frontend/backend rule drift. | `docs/monorepo-architecture.md`, `README.md` |
+| `phase0-checks-001` | `.\scripts\codex-check.ps1 -SkipInstall` is the release gate even for docs/governance changes. | `docs/codex-workflow.md`, `docs/99-project-state.md` |
+| `phase0-agent-docs-001` | Agent governance works best when every new layer is linked from AGENTS, README, productivity stack, skill registry, WBS, and project state. | WBS-00.22 to WBS-00.26 |
+| `phase0-tooling-001` | External tools should be documented as candidate/trial first; do not install CodeGraph, Headroom, CLI-Anything, or memory tooling just because they are useful. | `docs/agent-tool-adoption-priority.md`, `docs/security-review-checklist.md` |
+
+## Known Pitfalls
+
+| id | pitfall | mitigation |
+| --- | --- | --- |
+| `phase0-pitfall-001` | Editable Python install can generate `*.egg-info`; this must not be committed. | `.gitignore` includes `*.egg-info/`. |
+| `phase0-pitfall-002` | Windows PowerShell can mis-handle long commands, backticks, and path strings with `:` after variables. | Prefer targeted scripts, explicit `${var}`, and verification reads. |
+| `phase0-pitfall-003` | Docs can drift when WBS, README, Project State, Skill Registry, and AGENTS are not updated together. | Use release checklist and cross-file `rg` scans. |
+| `phase0-pitfall-004` | Memory can accidentally become another skill registry. | Keep memory as facts, decisions, pitfalls, and retrieval notes; keep workflows in skills/docs. |
+
+## Task Exit State
+
+- WBS-00 completed and extended to Memory Layer governance.
+- WBS-01 completed for PRD, roles, flows, specs, and information architecture.
+- Backend API has 43 passing tests.
+- Frontend is not scaffolded.
+- DB migrations and persistence are not implemented.
+- Auth, RBAC, member recommendation records, and notifications are not implemented.
+- ML/backtesting runtime is not implemented.
+
+## Next Useful Task Memories
+
+- `phase-1-api-persistence.md` after DB/migration work starts.
+- `phase-2-frontend-scaffold.md` after `apps/web` exists.
+- `phase-3-ml-backtesting.md` after recommendation strategy evaluation begins.

@@ -6,11 +6,13 @@ This document defines how Codex should work inside the Taiwan Jackpot Genius rep
 
 - Start every task by checking `git status --short --branch`.
 - Read the smallest relevant set of files before editing.
+- Read `.agents/memory/project.md` and relevant `.agents/memory/tasks/*.md` before non-trivial planning, implementation, or review.
 - Keep changes scoped to the requested WBS item or bug.
 - Prefer existing project structure and naming.
 - Update docs when behavior, workflow, architecture, commands, or WBS status changes.
 - Clarify requirements and identify affected modules before implementation.
 - Use `docs/agent-development-workflow.md` to identify the current 0-7 development phase.
+- Use `docs/agent/memory-layer.md` as the Layer 1 Memory governance document before selecting skills or tools.
 - Use `docs/agent-productivity-stack.md` as the operating index when selecting guidance, skills, source docs, and checks.
 - Use `docs/agent-four-layer-skills.md` to select the relevant capability layer before loading detailed skill context.
 - Use `docs/agent-tool-adoption-priority.md` before promoting, installing, or trialing external Agent tools.
@@ -29,10 +31,13 @@ This document defines how Codex should work inside the Taiwan Jackpot Genius rep
 - Run the required check flow before completion.
 - Commit only coherent changes with a concise English commit message.
 
-## Agent Skill Foundation
+## Agent Memory and Skill Foundation
 
-The project treats Skill Creator and Find Skills as the Foundation Layer for Codex AI Agent capability growth:
+The project treats Memory as Layer 1 and Skill Creator / Find Skills as the governed foundation for Codex AI Agent capability growth:
 
+- `docs/agent/memory-layer.md` defines Global / Project / Task Memory, Dreaming-style consolidation, and promotion rules.
+- `.agents/memory/project.md` stores sanitized Taiwan Jackpot Genius project memory.
+- `.agents/memory/tasks/` stores phase and vertical-slice handoff memory.
 - `docs/agent-four-layer-skills.md` maps Agent capability routing across original capability expansion, engineering delivery, frontend design, and content creation.
 - `docs/global-skills-profile.md` defines the Global Skills inherited by all new projects.
 - `docs/project-skills-profile.md` defines the Project Skills configured specifically for Taiwan Jackpot Genius.
@@ -43,9 +48,9 @@ The project treats Skill Creator and Find Skills as the Foundation Layer for Cod
 - External skills must be reviewed before adoption; do not execute unreviewed scripts or install unclear third-party capabilities.
 - Adopted skills must be recorded in the project Skill Library registry described in `docs/agent-foundation-layer.md`.
 - External Agent tools must also follow `docs/agent-tool-adoption-priority.md`: CodeGraph and Headroom are A-level priority PoC/trial candidates, CLI-Anything is B-level sandbox candidate, and OpenHuman is personal-assess only unless a future WBS item changes that status after review.
-- Headroom and context compression workflows must preserve no-compression zones, protected fields, original retrieval, benchmark evidence, cache/store boundaries, and rollback plans before promotion.
+- External managed memory stores, Dreaming-style tools, Headroom, and context compression workflows must preserve privacy boundaries, no-compression zones, protected fields, original retrieval, benchmark evidence, cache/store boundaries, and rollback plans before promotion.
 
-Global Skills stay concise and always-on. Project Skills provide this product's context. Task Skills are loaded only when the current task needs their detail.
+Global Memory is outside this repo. Project Memory and Task Memory stay sanitized and repo-local. Global Skills stay concise and always-on. Project Skills provide this product's context. Task Skills are loaded only when the current task needs their detail.
 
 ## Core Skills Workflow
 
@@ -298,6 +303,33 @@ Content creation completion criteria:
 - Visual output has a clear brief and size/platform target.
 - Translation output includes analysis/review/polishing when publication quality is requested.
 - External publishing is not performed without explicit authorization and available tooling.
+- Required checks pass when repository files are changed.
+
+### Memory Consolidation Task
+
+Use this template when converting session history, phase outcomes, or repeated project lessons into durable memory.
+
+```text
+Task type: memory consolidation
+WBS id:
+Goal:
+Memory scope:
+Input sources:
+Facts to preserve:
+Pitfalls / decisions:
+Do-not-store fields:
+Promotion candidate:
+Review owner:
+Security review notes:
+Required checks:
+```
+
+Memory consolidation completion criteria:
+
+- Output is reviewable before replacing or promoting memory.
+- Project and task memory contain only sanitized, reusable decisions, lessons, pitfalls, phase state, and retrieval notes.
+- Secrets, tokens, full emails, member data, raw official lottery data, production data, and private client commercial details are excluded.
+- Global Memory promotion is explicitly marked and requires cross-project validation.
 - Required checks pass when repository files are changed.
 
 ### Context Compression / Benchmark Task

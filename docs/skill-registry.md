@@ -2,11 +2,11 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-14
+最後更新：2026-06-15
 
 ## 1. 目的
 
-本文件是 Taiwan Jackpot Genius 的 Skill Registry。它集中記錄 Global Skills、Project Skills、repo-local Skills 與候選能力，避免技能散落在多份文件中而無法治理。
+本文件是 Taiwan Jackpot Genius 的 Skill Registry。它集中記錄 Global Skills、Project Skills、repo-local Skills、Memory governance 與候選能力，避免技能與記憶散落在多份文件中而無法治理。
 
 詳細治理規則仍以 `docs/agent-foundation-layer.md` 為準。
 
@@ -39,11 +39,14 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | `project-skills-profile` | project | active | `docs/project-skills-profile.md` | Taiwan Jackpot Genius project context | none | Defines project-level skills and boundaries. |
 | `tjg-agent-operating-system` | project | active | `docs/tjg-agent-operating-system.md` | Project-specific skill gate operating system | none | Turns skills into task gates for lottery randomness, data correctness, TDD, ML, security, frontend, and release. |
-| `agent-four-layer-skills` | project | active | `docs/agent-four-layer-skills.md` | Capability routing | none | Maps work to four capability layers. |
+| `agent-four-layer-skills` | project | active | `docs/agent-four-layer-skills.md` | Skills / tools capability routing | none | Maps work to skill/tool capability layers with extensions; Memory Layer remains above it. |
 | `agent-development-workflow` | project | active | `docs/agent-development-workflow.md` | 0-7 phase development workflow | none | Maps request-to-release workflow. |
 | `agent-productivity-stack` | project | active | `docs/agent-productivity-stack.md` | Agent operating stack | none | Indexes operating docs, skills, checks, and gates. |
 | `tech-radar` | project | active | `docs/tech-radar/` | External Agent infrastructure and tooling intake | none | Radar items are methodology inputs, not automatic tool adoption. |
 | `agent-tool-adoption-priority` | project | active | `docs/agent-tool-adoption-priority.md` | Agent tool priority matrix | none | Canonical A/B/Personal Assess adoption priority for CodeGraph, Headroom, CLI-Anything, OpenHuman, and future Agent tools. |
+| `agent-memory-layer` | project | active | `docs/agent/memory-layer.md` | Global / Project / Task Memory governance and Dreaming-style consolidation | none | Layer 1 governance; external managed memory tools remain candidate only. |
+| `repo-local-project-memory` | project | active | `.agents/memory/project.md` | Taiwan Jackpot Genius project decisions, constraints, pitfalls, and retrieval notes | none | Sanitized project memory committed to repo. |
+| `repo-local-task-memory` | project | active | `.agents/memory/tasks/` | Phase and vertical-slice task memory | none | Task handoff files committed only when safe and useful. |
 | `headroom-context-compression-layer` | project | active | `docs/agent/headroom-context-compression-layer.md` | Candidate governance for context compression and token-cost optimization | external executable risk if installed | Headroom policy adopted as PoC governance; concrete tooling remains candidate. |
 | `token-cost-benchmark` | project | active | `docs/engineering/token-cost-benchmark.md` | Benchmark schema for token, latency, quality, retrieval, and safety evidence | none | Required before context compression tooling promotion. |
 | `codegraph-codex-workflow` | project | active | `docs/codegraph-codex-workflow.md` | Priority-trial repo intelligence workflow for Codex | external executable risk if installed | Workflow adopted; specific tool install remains gated. |
@@ -80,6 +83,7 @@
 | `content-to-publishing-package` | task | candidate | `docs/content-creation-foundation.md` | Draft-only publication packages | possible future scripts | External publishing remains blocked without authorization. |
 | `codegraph-tooling` | project | candidate | `https://github.com/colbymchenry/codegraph`, `docs/codegraph-codex-workflow.md`, `docs/agent-tool-adoption-priority.md` | Local repo knowledge graph and MCP context for Codex | yes, external CLI / MCP | A-level priority trial only; requires version pin, telemetry decision, MCP review, and local evaluation before active use. |
 | `headroom-tooling` | project | candidate | `https://github.com/chopratejas/headroom`, `https://pypi.org/project/headroom-ai/`, `docs/agent/headroom-context-compression-layer.md` | Local context compression through proxy, SDK, MCP, wrap, memory, and retrieval | yes, external CLI / SDK / MCP / cache | A-level priority PoC candidate; not installed; requires version pin, telemetry/cache review, Windows reliability test, benchmark, and rollback before active use. |
+| `managed-dreaming-memory` | project | candidate | `https://platform.claude.com/docs/en/managed-agents/dreams`, `docs/agent/memory-layer.md` | Managed memory-store consolidation inspired by Dreaming | external API / memory store risk if adopted | Not installed or enabled; current implementation is repo-local Markdown memory only. Requires API, retention, privacy, cost, and rollback review before use. |
 | `cli-anything-tooling` | project | candidate | `https://github.com/HKUDS/CLI-Anything`, `docs/agent-operable-tool-layer.md`, `docs/agent-tool-adoption-priority.md` | Agent-native CLI harnesses for GUI / desktop / document / creative tools | yes, external CLI / generated harnesses | B-level sandbox candidate; no autonomous CLI-Hub install, no production/member/admin data, no external publishing, requires script and artifact review. |
 | `openhuman-personal-context-assistant` | task | candidate | Notion priority source, `docs/agent-tool-adoption-priority.md` | Personal knowledge base and developer context assistant | possible external desktop / memory tooling | Personal Assess only; not a team standard, no official data, no secrets, no member data, no production context, no authenticated browser sessions by default. |
 
@@ -88,7 +92,7 @@
 - Active repo-local skills may not contain executable scripts unless safety review is documented.
 - External skills require source, license, version or commit, script review, and evaluation before active status.
 - Deprecated skills must retain migration notes.
-- Update this registry when `.agents/skills`, skill docs, or external skill adoption changes.
+- Update this registry when `.agents/memory`, `.agents/skills`, skill docs, external memory stores, or external skill adoption changes.
 
 ## 8. Source
 
@@ -96,4 +100,6 @@
 - Notion source：AI Agent 頂級生產力簡報，`https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df`
 - Notion source：對 Taiwan Jackpot Genius 的導入優先級，`https://app.notion.com/p/Taiwan-Jackpot-Genius-37ebaa9ca5ec80a2b6ddfac6c1887309`
 - Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
+- Reference：Anthropic Dreams documentation，`https://platform.claude.com/docs/en/managed-agents/dreams`
+- User request：Memory Layer / Dreaming-style Codex architecture upgrade, 2026-06-15。
 - Related registry source：`docs/agent-foundation-layer.md`

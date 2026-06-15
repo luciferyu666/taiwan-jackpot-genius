@@ -2,11 +2,11 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-14
+最後更新：2026-06-15
 
 ## 1. 目的
 
-本文件定義 Taiwan Jackpot Genius 的安全、隱私、權限與 Agent supply-chain 審查清單。當任務涉及 auth、member data、admin、exports、notifications、external skills、external APIs、deployment scripts 或 production readiness 時，必須搭配 `tjg-security-privacy-review` 使用。
+本文件定義 Taiwan Jackpot Genius 的安全、隱私、權限、Agent memory 與 Agent supply-chain 審查清單。當任務涉及 auth、member data、admin、exports、notifications、memory store、external skills、external APIs、deployment scripts 或 production readiness 時，必須搭配 `tjg-security-privacy-review` 使用。
 
 ## 2. Trigger
 
@@ -16,7 +16,7 @@
 - 新增或修改會員資料、推薦紀錄、個資保存或刪除帳號。
 - 新增或修改管理後台、資料審核、系統維運功能。
 - 新增外部 API、connector、plugin、skill、script 或資料來源。
-- 新增或評估 desktop Agent、repo indexing、context compression、browser automation、anti-detection browser、GUI-to-CLI、external code-generation tools。
+- 新增或評估 Agent memory、Dreaming-style consolidation、desktop Agent、repo indexing、context compression、browser automation、anti-detection browser、GUI-to-CLI、external code-generation tools。
 - 新增資料匯出、通知、排程、部署或 production 設定。
 - 修改 `.env.example`、secrets、logging、rate limit、CORS 或 CSRF 設定。
 
@@ -64,6 +64,11 @@
 - 是否限制執行範圍。
 - 是否有代表性 task evaluation。
 - 是否已登錄 `docs/skill-registry.md`。
+- Memory Layer 是否禁止保存 secrets、credentials、tokens、private keys、browser cookies、full emails、會員資料、production dumps、raw official lottery source data 或未授權客戶商業資訊。
+- Project / Task Memory 是否只保存 sanitized decisions、pitfalls、phase state 與可重用工程教訓。
+- Global Memory promotion 是否已去識別化、跨至少兩個情境驗證，且不含 Taiwan Jackpot Genius 專屬商業或會員資料。
+- Dreaming-style consolidation 是否只產生 reviewable output，不自動覆寫、刪除或提升來源 memory。
+- External memory store / managed Dreaming 類工具是否已確認 API provider、retention policy、region、encryption、access control、cost、export/delete path、rollback 與 audit trail。
 - Browser automation 是否遵守資料來源條款、robots、授權與平台風控，不得用於繞過 Cloudflare、CAPTCHA 或登入限制。
 - Repo indexing / knowledge graph 是否只在本地執行，且不外傳 private repo、secrets、會員資料或 source documents。
 - CodeGraph 類工具是否已確認 version / commit、license、telemetry 狀態、MCP config diff、`.codegraph/` ignore、uninstall / uninit path。
@@ -97,4 +102,5 @@ Security-sensitive tasks must include:
 
 - Notion source：建議的 AI Agent 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec807c8c4fe4192ffc51d9`
 - Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
+- Reference：Anthropic Dreams documentation，`https://platform.claude.com/docs/en/managed-agents/dreams`
 - Repo skill：`.agents/skills/tjg-security-privacy-review/SKILL.md`

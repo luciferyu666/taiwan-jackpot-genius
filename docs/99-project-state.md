@@ -1,6 +1,6 @@
 # Project State
 
-Last updated: 2026-06-14
+Last updated: 2026-06-15
 
 ## Current Repository State
 
@@ -21,6 +21,8 @@ Last updated: 2026-06-14
 - Agent tool adoption priority matrix documented in `docs/agent-tool-adoption-priority.md`.
 - Headroom context compression governance documented in `docs/agent/headroom-context-compression-layer.md`.
 - Token cost benchmark schema documented in `docs/engineering/token-cost-benchmark.md`.
+- Codex Agent Memory Layer governance documented in `docs/agent/memory-layer.md`.
+- Repo-local Project / Task Memory created under `.agents/memory`.
 - Codex AI Agent Productivity Stack documented in `docs/agent-productivity-stack.md`.
 - Taiwan Jackpot Genius Agent Operating System documented in `docs/tjg-agent-operating-system.md`.
 - Tech radar intake started under `docs/tech-radar`, beginning with `docs/tech-radar/2026-week115-agent-infra.md`.
@@ -81,11 +83,13 @@ Last updated: 2026-06-14
 - Agent operable tool baseline: CLI-Anything-style tooling is a candidate layer for local development-support tasks only; concrete CLI-Hub packages or generated harnesses require source, license, version, script, sandbox, artifact, and rollback review.
 - Agent tool adoption priority baseline: CodeGraph is A-level priority trial; Headroom is A-level priority PoC candidate; CLI-Anything is B-level sandbox candidate; OpenHuman is personal-assess only and not a team standard.
 - Context compression baseline: Headroom is governed as a candidate local context compression layer only; no Codex, MCP, SDK, proxy, LLM, memory, or learn routing is active until source/version/telemetry/cache/Windows/protected-field/benchmark/security/rollback gates pass.
+- Memory layer baseline: Codex Agent architecture is Layer 1 Memory, Layer 2 Skills, Layer 3 Tools, Layer 4 Agents, Layer 5 Projects. Project memory lives in `.agents/memory/project.md`; task memory lives in `.agents/memory/tasks/`; Global Memory remains outside the repo and is not committed.
+- Dreaming-style memory baseline: consolidation produces reviewable output and must not automatically overwrite or delete source memory. Managed Dreaming / external memory stores remain candidate only; no external memory API or memory store is enabled.
 - Agent first batch baseline: AGENT-001 through AGENT-009, SECURITY-001, DOCS-001, and TEST-001 are tracked as done in `docs/agent-first-batch-tasks.md`.
 - Development plan baseline: Notion v1.0 plan is captured as a source snapshot; canonical implementation details remain in PRD, WBS, roadmap, architecture, data model, API contract, and compliance docs.
 - Agent operating system baseline: skills are treated as project workflow gates, not a quantity goal; TJG gates enforce lottery randomness, data correctness, TDD/API contract sync, frontend design quality, ML backtesting discipline, security/privacy review, and release verification.
 - Tech radar baseline: external Agent infrastructure and tooling ideas are captured as methodology input under `docs/tech-radar/`, not adopted automatically as tools or dependencies; Headroom is tracked as a context compression / token-cost PoC candidate.
-- WBS-00 closure baseline: project initialization, local environment, monorepo structure, CI, Codex workflow, Agent governance, repo-local skills, release checks, CodeGraph Codex workflow priority-trial documentation, Agent operable tool layer candidate governance, Agent tool adoption priority matrix, and Headroom context compression governance are complete; frontend scaffold, DB migrations, official import, auth, backtesting, deployment, CodeGraph tooling activation, Headroom tooling activation, CLI-Anything tooling activation, OpenHuman team adoption, and secrets-scan hardening remain under later WBS items.
+- WBS-00 closure baseline: project initialization, local environment, monorepo structure, CI, Codex workflow, Agent governance, repo-local skills, release checks, CodeGraph Codex workflow priority-trial documentation, Agent operable tool layer candidate governance, Agent tool adoption priority matrix, Headroom context compression governance, and Memory Layer repo-local project/task memory are complete; frontend scaffold, DB migrations, official import, auth, backtesting, deployment, CodeGraph tooling activation, Headroom tooling activation, managed Dreaming / external memory store activation, CLI-Anything tooling activation, OpenHuman team adoption, and secrets-scan hardening remain under later WBS items.
 - WBS-01 closure baseline: PRD, user roles, core flows, feature specifications, information architecture, and UX sitemap are complete for the current planning baseline; implementation remains under later WBS vertical slices.
 
 ## Completed Implementation Step
@@ -100,7 +104,7 @@ FastAPI game-rule vertical slice:
 
 Latest completed planning step:
 
-- WBS-00.25 Headroom context compression and token-cost governance is complete in `docs/agent/headroom-context-compression-layer.md`, `docs/engineering/token-cost-benchmark.md`, and the related repo-local skills.
+- WBS-00.26 Codex Agent Memory Layer is complete in `docs/agent/memory-layer.md`, `.agents/memory/README.md`, `.agents/memory/project.md`, and `.agents/memory/tasks/phase-0-project-foundation.md`.
 
 Latest completed implementation step:
 

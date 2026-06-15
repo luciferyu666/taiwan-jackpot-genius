@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-14
+最後更新：2026-06-15
 
 ## 1. 目的
 
@@ -10,7 +10,7 @@
 
 它的用途是：
 
-- 決定 CodeGraph、Headroom、CLI-Anything、OpenHuman 等外部 Agent 工具的導入順序。
+- 決定 CodeGraph、Headroom、CLI-Anything、OpenHuman、managed memory store 等外部 Agent 工具的導入順序。
 - 避免每個工具都被視為立即採用。
 - 讓 `docs/tech-radar/`、`docs/skill-registry.md`、`docs/security-review-checklist.md` 與 WBS 使用同一套 adoption priority。
 - 明確區分 methodology adopted、candidate tooling、sandbox trial、active tooling。
@@ -32,6 +32,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | CodeGraph | A | Priority Trial workflow active; concrete tooling candidate | After Milestone 1 Project Foundation; current next step is gated POC | Monorepo repo intelligence, API/service/test impact analysis, route tracing, shared schema discovery | Unreviewed installer, unknown telemetry, unpinned MCP config, indexing secrets/member/production data, replacing source reads/tests | `docs/codegraph-codex-workflow.md`, `docs/tech-radar/2026-week115-agent-infra.md`, `docs/skill-registry.md` | WBS-00, WBS-04, WBS-06, WBS-14, WBS-16; EPIC-022 |
 | Headroom | A | Priority PoC candidate; concrete tooling not installed | After governance docs and before any default context-compression workflow | Local context compression for large logs, tool outputs, JSON/API responses, data-quality reports, ML/backtest reports, token-cost benchmarks | Compressing legal/privacy/security text, raw lottery source data, secrets, member data, production runtime, unreviewed remote installers, uncontrolled cache/store, governance-file rewrites | `docs/agent/headroom-context-compression-layer.md`, `docs/engineering/token-cost-benchmark.md`, `docs/skill-registry.md` | WBS-00, WBS-08, WBS-14, WBS-16; EPIC-031, EPIC-032, EPIC-033 |
+| Managed Dreaming / Memory Store | Hold | Concept adopted as repo-local Markdown memory; external service not installed | Only after repo-local memory proves insufficient and privacy/cost/retention review passes | Optional future memory-store consolidation, reviewed session-to-memory output, cross-session retrieval | Secrets, member data, raw official data, private client commercial data, automatic overwrite/delete, unreviewed retention, unbounded cross-project sharing | `docs/agent/memory-layer.md`, `.agents/memory/`, `docs/security-review-checklist.md`, `docs/skill-registry.md` | WBS-00.26, WBS-16; EPIC-034 |
 | CLI-Anything | B | Candidate governance active; concrete tooling candidate | v1.0 後或 frontend/report workflows 穩定後 | Report generation, PDF export, chart screenshot/export, release-note formatting, reviewed agent-native internal tooling | Direct production data access, member/admin data, secrets, autonomous external publishing, unknown CLI-Hub installs, browser protection bypass | `docs/agent-operable-tool-layer.md`, `docs/tech-radar/2026-week115-agent-infra.md`, `docs/skill-registry.md` | WBS-14, WBS-16; EPIC-023 |
 | OpenHuman | Personal Assess | Personal-only candidate; not a team standard | 個人環境可試，不列入 project dependency | Personal knowledge base, developer context assistant, technical article/document organization | Official data, secrets, member data, production context, team-required workflow, automatic repo or browser-session ingestion | `docs/tech-radar/2026-week115-agent-infra.md`, `docs/skill-registry.md` | WBS-16 only if future personal-assess note is needed |
 
@@ -113,6 +114,21 @@ Default boundaries:
 - 不接 production context。
 - 不讀 authenticated browser sessions unless a future explicit review approves a narrow case.
 
+### 5.5 Managed Dreaming / Memory Store
+
+Decision:
+
+- Hold for external tooling; methodology adopted through repo-local Memory Layer.
+- Current implementation is Markdown Project / Task Memory under `.agents/memory`.
+- No external managed memory API, memory store, or automatic Dreaming job is active.
+
+Next gated task:
+
+- Prove repo-local memory is insufficient before evaluating managed memory.
+- Review provider, API, retention, region, encryption, access control, export/delete path, cost, and rollback.
+- Use sanitized session summaries only; never include secrets, member data, raw official draw data, production data, or private client commercial terms.
+- Require reviewable output before promotion to Project or Global Memory.
+
 ## 6. Security / Privacy Boundaries
 
 All priority levels inherit these boundaries:
@@ -137,6 +153,7 @@ All priority levels inherit these boundaries:
 
 - Notion source：對 Taiwan Jackpot Genius 的導入優先級，`https://app.notion.com/p/Taiwan-Jackpot-Genius-37ebaa9ca5ec80a2b6ddfac6c1887309`
 - Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
+- Reference：Anthropic Dreams documentation，`https://platform.claude.com/docs/en/managed-agents/dreams`
 - Related doc：`docs/codegraph-codex-workflow.md`
 - Related doc：`docs/agent-operable-tool-layer.md`
 - Related doc：`docs/agent/headroom-context-compression-layer.md`

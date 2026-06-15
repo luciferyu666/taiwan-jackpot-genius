@@ -2,23 +2,24 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-14
+最後更新：2026-06-15
 
 ## 1. 目的
 
-本文件定義 Taiwan Jackpot Genius 的 AI Agent productivity stack。它不是新流程，而是把 Agent 長期協作所需的指令、skills、文件、檢查、registry 與交付門檻整理成一個操作索引。
+本文件定義 Taiwan Jackpot Genius 的 AI Agent productivity stack。它不是新流程，而是把 Agent 長期協作所需的記憶、指令、skills、文件、檢查、registry 與交付門檻整理成一個操作索引。
 
 ## 2. Stack Layers
 
 | Layer | Artifact | Purpose |
 | --- | --- | --- |
+| Memory layer | `docs/agent/memory-layer.md`, `.agents/memory/` | Layer 1 project / task memory governance, Dreaming-style consolidation, and reusable lessons before skill selection。 |
 | Operating rules | `AGENTS.md` | Agent 每次工作前的最高層 repo guidance。 |
 | Development operating system | `docs/tjg-agent-operating-system.md` | 將 skills 轉成 Taiwan Jackpot Genius 的任務 gates。 |
 | Development workflow | `docs/agent-development-workflow.md` | 0 到 7 階段開發流程。 |
 | CodeGraph workflow | `docs/codegraph-codex-workflow.md` | Priority-trial repo intelligence workflow for Codex exploration and impact analysis。 |
 | Codex workflow | `docs/codex-workflow.md` | 任務模板、本機指令、檢查流程與 commit 規則。 |
 | Skill governance | `docs/agent-foundation-layer.md` | Skill Creator、Find Skills、registry、evaluation 與 governance。 |
-| Skill routing | `docs/agent-four-layer-skills.md` | 原能力擴展、工程化開發、前端設計、內容創作四層 capability routing。 |
+| Skills / tools routing | `docs/agent-four-layer-skills.md` | Skills Layer 與 Tools Layer 的 capability routing；原四層技能基線保留為 execution routing。 |
 | Skill scope | `docs/global-skills-profile.md`, `docs/project-skills-profile.md` | 決定哪些 skills 是 global、project、task scope。 |
 | Repo-local skills | `.agents/skills` | Taiwan Jackpot Genius active Project Skills。 |
 | Skill registry | `docs/skill-registry.md` | Active/candidate/deprecated skill index。 |
@@ -36,19 +37,20 @@
 ## 3. Default Agent Sequence
 
 1. Read `AGENTS.md`.
-2. Check `git status --short --branch`.
-3. Apply `docs/tjg-agent-operating-system.md` to select the smallest useful skill gates.
-4. Identify the workflow phase in `docs/agent-development-workflow.md`.
-5. Check `docs/agent-tool-adoption-priority.md` before any external Agent tool is promoted, installed, or trialed.
-6. If large logs, JSON, CSV reports, MCP outputs, or context compression are involved, apply `docs/agent/headroom-context-compression-layer.md` and `tjg-context-budget`.
-7. If CodeGraph is installed and approved, use `docs/codegraph-codex-workflow.md` for cross-file impact analysis.
-8. If external CLI / GUI tooling is involved, apply `docs/agent-operable-tool-layer.md`.
-9. Select relevant repo-local skills from `.agents/skills`.
-10. Read the smallest relevant WBS, product, architecture, or domain docs.
-11. Implement the narrowest useful slice.
-12. Run required checks.
-13. Update docs, WBS, and project state when behavior or workflow changes.
-14. Commit coherent changes.
+2. Read `.agents/memory/project.md` and the relevant `.agents/memory/tasks/*.md`.
+3. Check `git status --short --branch`.
+4. Apply `docs/tjg-agent-operating-system.md` to select the smallest useful skill gates.
+5. Identify the workflow phase in `docs/agent-development-workflow.md`.
+6. Check `docs/agent-tool-adoption-priority.md` before any external Agent tool is promoted, installed, or trialed.
+7. If large logs, JSON, CSV reports, MCP outputs, or context compression are involved, apply `docs/agent/headroom-context-compression-layer.md` and `tjg-context-budget`.
+8. If CodeGraph is installed and approved, use `docs/codegraph-codex-workflow.md` for cross-file impact analysis.
+9. If external CLI / GUI tooling is involved, apply `docs/agent-operable-tool-layer.md`.
+10. Select relevant repo-local skills from `.agents/skills`.
+11. Read the smallest relevant WBS, product, architecture, or domain docs.
+12. Implement the narrowest useful slice.
+13. Run required checks.
+14. Update memory, docs, WBS, and project state when behavior, workflow, or phase state changes.
+15. Commit coherent changes.
 
 ## 4. Escalation Rules
 
@@ -68,6 +70,9 @@
 ## 5. Maintenance
 
 - Add new skills to `.agents/skills` only after defining trigger conditions, prohibited behavior, and validation gates.
+- Add stable project lessons to `.agents/memory/project.md` before creating new skills.
+- Add or update task memory under `.agents/memory/tasks/` when a phase, vertical slice, or WBS stream reaches a useful handoff point.
+- Keep `docs/agent/memory-layer.md` synchronized with Global / Project / Task Memory policy and Dreaming-style consolidation rules.
 - Add executable skill scripts only after safety review.
 - Keep `docs/skill-registry.md` synchronized with `.agents/skills`.
 - Review this stack when Codex runtime, plugins, CI, deployment, or security policy changes.
@@ -85,3 +90,5 @@
 - Notion source：AI Agent 頂級生產力簡報，`https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df`
 - Notion source：對 Taiwan Jackpot Genius 的導入優先級，`https://app.notion.com/p/Taiwan-Jackpot-Genius-37ebaa9ca5ec80a2b6ddfac6c1887309`
 - Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
+- User request：Memory Layer / Dreaming-style Codex architecture upgrade, 2026-06-15。
+- Reference：Anthropic Dreams documentation, `https://platform.claude.com/docs/en/managed-agents/dreams`

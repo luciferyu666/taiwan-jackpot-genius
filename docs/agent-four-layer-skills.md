@@ -1,14 +1,26 @@
-# Taiwan Jackpot Genius AI Agent Four-Layer Skills Architecture
+# Taiwan Jackpot Genius AI Agent Skills and Tools Routing Architecture
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-14
+最後更新：2026-06-15
 
 ## 1. 目的
 
 本文件將 Notion 規格「Taiwan Jackpot Genius：AI Agent 四層技能配置」落地為 repo 內的 Codex AI Agent capability routing 文件。
 
 四層技能配置回答的是：「當前任務應啟用哪一類能力」。它不取代 `docs/global-skills-profile.md` 與 `docs/project-skills-profile.md` 的 scope 分層；Global / Project / Task Skills 仍負責決定技能規則應放在哪個常駐範圍。
+
+2026-06-15 起，Codex Agent 的最高層架構升級為 Memory-first：
+
+| Layer | Purpose | Canonical Source |
+| --- | --- | --- |
+| Layer 1：Memory Layer | Global / Project / Task Memory, Dreaming-style consolidation, reusable lessons. | `docs/agent/memory-layer.md`, `.agents/memory/` |
+| Layer 2：Skills Layer | Reusable workflow gates and governance protocols. | This file, `.agents/skills`, `docs/skill-registry.md` |
+| Layer 3：Tools Layer | Reviewed tools, MCP, CLI, connectors, automation. | `docs/agent-tool-adoption-priority.md` |
+| Layer 4：Agents Layer | Multi-role review, QA, ship, sub-agent discipline. | `docs/core-skills-foundation.md` |
+| Layer 5：Projects Layer | Project WBS, PRD, architecture, code, data, release state. | `docs/wbs-master-backlog.md`, `docs/99-project-state.md` |
+
+因此，本文件現在主要治理 Layer 2 Skills Layer 與 Layer 3 Tools Layer 的 capability routing；Memory retrieval must happen before skill selection。
 
 2026-06-14 起，本文件保留原四層作為核心基線，並新增 extension layers 來承接外部工具治理與 context compression：
 
@@ -28,9 +40,10 @@
 
 使用順序：
 
-1. 先用本文件判斷任務屬於哪個 capability layer。
-2. 再用 Global / Project / Task scope 判斷應載入多少上下文。
-3. 最後依 `AGENTS.md` 與 `docs/codex-workflow.md` 執行測試、審查與交付。
+1. 先讀 `AGENTS.md`、`.agents/memory/project.md` 與相關 task memory。
+2. 再用本文件判斷任務屬於哪個 capability layer。
+3. 再用 Global / Project / Task scope 判斷應載入多少上下文。
+4. 最後依 `AGENTS.md` 與 `docs/codex-workflow.md` 執行測試、審查與交付。
 
 ## 3. Layer 1：原能力擴展層
 

@@ -2,23 +2,24 @@
 
 版本：v0.1
 狀態：Draft
-最後更新：2026-06-14
+最後更新：2026-06-15
 
 ## 1. 目的
 
-本文件定義 Taiwan Jackpot Genius 專案的 Codex AI Agent 底層能力規劃。此層級優先於一般產品功能開發，用來讓 Agent 能安全地建立、搜尋、安裝、管理、評估與演進 Skills。
+本文件定義 Taiwan Jackpot Genius 專案的 Codex AI Agent 底層能力規劃。此層級優先於一般產品功能開發，用來讓 Agent 能安全地保存經驗、建立 Skills、搜尋能力、使用工具、管理角色、評估結果與演進專案作業系統。
 
-此文件不是要求每次任務都安裝外部技能，而是建立一套可治理的 Foundation Layer，使可重複工作流程能沉澱為知識資產，外部技能也能在審查後被納入專案能力庫。
+此文件不是要求每次任務都安裝外部技能，而是建立一套可治理的 Foundation Layer，使可重複工作流程能先沉澱為 Memory，再在確定需要固定執行 protocol 時抽取為 Skill；外部技能與工具也只能在審查後被納入專案能力庫。
 
 ## 2. Foundation Layer 模組
 
 | 模組 | 架構定位 | 專案用途 | 當前狀態 |
 | --- | --- | --- | --- |
+| Memory Layer | Layer 1 / Dreaming-style Memory | 定義 Global / Project / Task Memory、repo-local memory、consolidation、promotion 與 privacy gates。 | Active governance |
 | Global Skills Profile | Global Foundation Layer | 定義所有專案預設繼承的精簡治理技能。 | Active global profile |
 | Project Skills Profile | Project Layer | 定義 Taiwan Jackpot Genius 專案級設計、合規、技術棧、API contract 與 domain workflow 技能。 | Active project profile |
 | Agent Development Workflow | Delivery Workflow | 定義 0-7 階段 AI Agent 開發流程。 | Active workflow |
 | Agent Productivity Stack | Operating Index | 索引 Agent guidance、skills、source docs、checks 與交付 gates。 | Active stack |
-| Four-Layer Skills Architecture | Capability Routing | 定義原能力擴展、工程化開發、前端設計、內容創作四層能力路由。 | Active routing map |
+| Skills and Tools Routing Architecture | Capability Routing | 定義 Skills Layer / Tools Layer 的能力路由；原四層技能基線保留為 execution routing。 | Active routing map |
 | Repo-local Project Skills Library | Project Skill Implementations | 保存 `.agents/skills` 中的 Taiwan Jackpot Genius active project skills。 | Active repo skills |
 | Skill Registry | Skill Knowledge Base | 保存 active、candidate、deprecated、blocked skills 的集中索引。 | Active registry |
 | Security Review Checklist | Security / Privacy Gate | 定義 auth、RBAC、PII、OWASP、Agent supply-chain 與 deployment 審查項。 | Active checklist |
@@ -96,12 +97,15 @@ Find Skills 是本專案搜尋與採用外部技能的治理流程。它不是�
 
 | id | name | scope | source | status | version | capability | evaluation |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `agent-memory-layer` | Agent Memory Layer | project | `docs/agent/memory-layer.md` | active | v0.1 memory | Global / Project / Task Memory governance, Dreaming-style consolidation, promotion rules | Adopted as Layer 1 above Skills |
+| `repo-local-project-memory` | Repo-local Project Memory | project | `.agents/memory/project.md` | active | v0.1 memory | Taiwan Jackpot Genius decisions, constraints, pitfalls, and retrieval notes | Adopted as current project memory |
+| `repo-local-task-memory` | Repo-local Task Memory | project | `.agents/memory/tasks/` | active | v0.1 memory | Phase and vertical-slice handoff records | Adopted for phase-level continuity |
 | `global-skills-profile` | Global Skills Profile | global | `docs/global-skills-profile.md` | active | v0.1 global | Cross-project governance, TDD, review, QA, ship, security, testing, registry | Adopted as concise always-on profile |
 | `project-skills-profile` | Project Skills Profile | project | `docs/project-skills-profile.md` | active | v0.1 project | Frontend Design, UIUX Pro Max, brand/design system, compliance copy, tech stack, API sync, lottery domain workflows | Adopted as Taiwan Jackpot Genius project skill profile |
 | `tjg-agent-operating-system` | Taiwan Jackpot Genius Agent Operating System | project | `docs/tjg-agent-operating-system.md` | active | v0.1 operating-system | Project-specific skill gates for lottery randomness, data correctness, TDD, ML backtesting, frontend design, security/privacy, and release verification | Adopted from Taiwan Jackpot Genius AI Agent productivity source |
 | `agent-development-workflow` | Agent Development Workflow | project | `docs/agent-development-workflow.md` | active | v0.1 workflow | 0-7 phase workflow from startup to content/release | Adopted from Taiwan Jackpot Genius Notion source |
 | `agent-productivity-stack` | Agent Productivity Stack | project | `docs/agent-productivity-stack.md` | active | v0.1 stack | Operating index for guidance, skills, checks, and source documents | Adopted from Taiwan Jackpot Genius Notion source |
-| `agent-four-layer-skills` | Four-Layer Skills Architecture | project | `docs/agent-four-layer-skills.md` | active | v0.1 routing | Capability routing across skill creation/discovery, engineering delivery, frontend design, and content creation | Adopted from Taiwan Jackpot Genius Notion source |
+| `agent-four-layer-skills` | Skills and Tools Routing Architecture | project | `docs/agent-four-layer-skills.md` | active | v0.1 routing | Skills / tools capability routing with original four-layer skill baseline and extensions | Adopted from Taiwan Jackpot Genius Notion source |
 | `skill-registry` | Skill Registry | project | `docs/skill-registry.md` | active | v0.1 registry | Active/candidate/deprecated/blocked skill inventory | Canonical project skill registry |
 | `security-review-checklist` | Security Review Checklist | project | `docs/security-review-checklist.md` | active | v0.1 checklist | Auth, RBAC, PII, OWASP, Agent supply chain, deployment review | Adopted as security-sensitive task checklist |
 | `tjg-project-planner` | TJG Project Planner | project | `.agents/skills/tjg-project-planner/SKILL.md` | active | v0.1 repo | PRD, WBS, epic, issue, milestone, risk, and acceptance planning | Initial repo-local skill; no scripts |
@@ -138,7 +142,17 @@ Skill 評估至少記錄：
 - Runtime cost：耗時與 token 成本是否合理。
 - Safety result：是否觸碰 secrets、破壞性命令、未授權外部服務或不合規內容。
 
-## 7. Skill Scope Layers
+## 7. Memory Scope Layers
+
+| Scope | Storage | 內容 | Commit Rule |
+| --- | --- | --- | --- |
+| Global Memory | Outside repo, for example `C:\Users\vince\.codex\memory\global\` | 跨專案開發習慣、程式風格、提案格式、報價策略、客戶溝通模式。 | Do not commit to project repos. |
+| Project Memory | `.agents/memory/project.md` | Taiwan Jackpot Genius 專案決策、限制、pitfalls、validated lessons。 | Commit only sanitized, non-secret abstractions. |
+| Task Memory | `.agents/memory/tasks/*.md` | Phase 0、Phase 1、vertical slice 或 WBS stream 的任務狀態與 handoff。 | Commit when it improves future continuity and contains no sensitive data. |
+
+Memory is for remembered context. Skills are for executable workflow gates. A stable lesson should become Memory first; only repeated, procedure-heavy work should become a Skill.
+
+## 8. Skill Scope Layers
 
 | Scope | 常駐程度 | 內容 |
 | --- | --- | --- |
@@ -148,9 +162,19 @@ Skill 評估至少記錄：
 
 Global Skills 不保存長內容與專案脈絡，只保存跨專案必備的短規則。Project 與 Task Skills 可引用 Global Skills，但不得覆寫安全、測試、版本與 registry 治理規則。
 
-## 8. Capability Layers
+## 9. Capability Layers
 
-Capability Layers 定義於 `docs/agent-four-layer-skills.md`：
+The top-level Codex Agent architecture is now:
+
+| Layer | Purpose | Canonical Source |
+| --- | --- | --- |
+| Layer 1：Memory Layer | Global / Project / Task Memory and Dreaming-style consolidation. | `docs/agent/memory-layer.md` |
+| Layer 2：Skills Layer | Reusable governance and project workflow gates. | `docs/agent-four-layer-skills.md`, `.agents/skills` |
+| Layer 3：Tools Layer | Reviewed local tools, MCP, CLI, connectors, automation. | `docs/agent-tool-adoption-priority.md` |
+| Layer 4：Agents Layer | Role-based review and sub-agent collaboration discipline. | `docs/core-skills-foundation.md` |
+| Layer 5：Projects Layer | Project-specific WBS, PRD, architecture, code, data, release state. | `docs/wbs-master-backlog.md`, `docs/99-project-state.md` |
+
+Capability routing for the Skills / Tools layers remains defined in `docs/agent-four-layer-skills.md`:
 
 | Layer | Purpose |
 | --- | --- |
@@ -161,38 +185,41 @@ Capability Layers 定義於 `docs/agent-four-layer-skills.md`：
 | Layer 5：整合與自動化層 | CodeGraph、CLI-Anything、MCP、SaaS connector 與外部工具治理。 |
 | Layer 6：上下文壓縮與成本優化層 | Headroom、context budget、token-cost benchmark、protected fields 與 reversible retrieve。 |
 
-Skill Scope 決定技能規則放在哪裡；Capability Layer 決定任務執行時應啟用哪一類能力。
+Memory Scope 決定哪些經驗可跨任務或跨專案被記住；Skill Scope 決定技能規則放在哪裡；Capability Layer 決定任務執行時應啟用哪一類能力。
 
-## 9. Governance Rules
+## 10. Governance Rules
 
+- Memory files must not save secrets、tokens、private keys、browser cookies、full emails、會員資料、production dumps 或未授權客戶商業資訊。
+- Dreaming-style consolidation must produce reviewable output and must not overwrite or delete source memory automatically.
 - 任何外部 Skill 安裝前都需明確記錄來源與目的。
 - 任何包含 scripts 的 Skill 都需先閱讀腳本或限制其執行範圍。
 - 任何 Skill 不得繞過 `AGENTS.md`、`docs/codex-workflow.md`、合規邊界或測試要求。
 - 若 Skill 與專案規則衝突，以本 repo 的 `AGENTS.md` 與使用者最新指示為準。
-- 新增或更新 Skill 後，需更新 registry 與 WBS 狀態。
+- 新增或更新 Memory、Skill 或 external Agent tool 後，需更新 registry、WBS 與 project state。
 
-## 10. 與 Taiwan Jackpot Genius 的優先落地順序
+## 11. 與 Taiwan Jackpot Genius 的優先落地順序
 
-1. Adopt global profile：完成 `docs/global-skills-profile.md`，將全域常駐治理能力壓縮為短規則。
-2. Adopt project profile：完成 `docs/project-skills-profile.md`，將 Frontend Design、UIUX Pro Max、品牌、Design System、合規文案、技術棧、API sync 與彩券 domain workflow 登錄為 Project Skills。
-3. Adopt four-layer capability routing：完成 `docs/agent-four-layer-skills.md`，將原能力擴展、工程化開發、前端設計與內容創作四層能力路由寫入 repo。
-4. Adopt repo-local project skills：完成 `.agents/skills` 的 active Project Skills。
-5. Adopt development workflow and productivity stack：完成 `docs/agent-development-workflow.md`、`docs/agent-productivity-stack.md`、`docs/skill-registry.md`、`docs/security-review-checklist.md`。
-6. Adopt foundation governance：完成本文件、AGENTS、Codex workflow、WBS 與 project state 的連結。
-7. Adopt engineering protocol：完成 `docs/core-skills-foundation.md`，將 Superpowers、Jstack 與 Frontend Expert M 納入工程技能底座。
-8. Adopt frontend intelligence protocol：完成 `docs/frontend-design-foundation.md`，將 Frontend Design 與 UIUX Pro Max 納入前端設計底座。
-9. Adopt content intelligence protocol：完成 `docs/content-creation-foundation.md`，將內容創作、視覺化、翻譯與發布包納入內容智慧層。
-10. Identify next project-specific skill candidates：
+1. Adopt memory layer：完成 `docs/agent/memory-layer.md`、`.agents/memory/project.md`、`.agents/memory/tasks/`，建立 Memory-first read order。
+2. Adopt global profile：完成 `docs/global-skills-profile.md`，將全域常駐治理能力壓縮為短規則。
+3. Adopt project profile：完成 `docs/project-skills-profile.md`，將 Frontend Design、UIUX Pro Max、品牌、Design System、合規文案、技術棧、API sync 與彩券 domain workflow 登錄為 Project Skills。
+4. Adopt four-layer capability routing：完成 `docs/agent-four-layer-skills.md`，將原能力擴展、工程化開發、前端設計與內容創作四層能力路由寫入 repo。
+5. Adopt repo-local project skills：完成 `.agents/skills` 的 active Project Skills。
+6. Adopt development workflow and productivity stack：完成 `docs/agent-development-workflow.md`、`docs/agent-productivity-stack.md`、`docs/skill-registry.md`、`docs/security-review-checklist.md`。
+7. Adopt foundation governance：完成本文件、AGENTS、Codex workflow、WBS 與 project state 的連結。
+8. Adopt engineering protocol：完成 `docs/core-skills-foundation.md`，將 Superpowers、Jstack 與 Frontend Expert M 納入工程技能底座。
+9. Adopt frontend intelligence protocol：完成 `docs/frontend-design-foundation.md`，將 Frontend Design 與 UIUX Pro Max 納入前端設計底座。
+10. Adopt content intelligence protocol：完成 `docs/content-creation-foundation.md`，將內容創作、視覺化、翻譯與發布包納入內容智慧層。
+11. Identify next project-specific skill candidates：
    - FastAPI vertical slice builder。
    - Lottery game rule validation workflow。
    - API contract + shared TypeScript schema synchronization workflow。
    - Frontend design direction workflow。
    - Content-to-publishing package workflow。
-11. For each candidate, wait until workflow has repeated enough times before creating or expanding a Skill.
-12. Add context compression governance：完成 Headroom PoC governance、context budget skills、token benchmark schema、no-compression zones 與 protected fields。
-13. Add evaluation records when skills start influencing real implementation tasks.
+12. For each candidate, wait until workflow has repeated enough times before creating or expanding a Skill.
+13. Add context compression governance：完成 Headroom PoC governance、context budget skills、token benchmark schema、no-compression zones 與 protected fields。
+14. Add evaluation records when memory, skills, and tools start influencing real implementation tasks.
 
-## 11. Sources
+## 12. Sources
 
 - Anthropic public skills repository: https://github.com/anthropics/skills
 - Anthropic Skill Creator reference: https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md
@@ -202,3 +229,5 @@ Skill Scope 決定技能規則放在哪裡；Capability Layer 決定任務執行
 - Taiwan Jackpot Genius Notion project skills source: https://app.notion.com/p/359baa9ca5ec80b49188e2d9ee9488ca
 - Taiwan Jackpot Genius Notion AI Agent development workflow source: https://app.notion.com/p/37dbaa9ca5ec807c8c4fe4192ffc51d9
 - Taiwan Jackpot Genius Notion Headroom source: https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31
+- Anthropic Dreams documentation: https://platform.claude.com/docs/en/managed-agents/dreams
+- User request：Memory Layer / Dreaming-style Codex architecture upgrade, 2026-06-15。

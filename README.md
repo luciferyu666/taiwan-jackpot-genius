@@ -112,6 +112,13 @@ Codex AI Agent foundation layer:
 docs/agent-foundation-layer.md
 ```
 
+Codex AI Agent memory layer:
+
+```text
+docs/agent/memory-layer.md
+.agents/memory/
+```
+
 Codex AI Agent development workflow:
 
 ```text
@@ -166,7 +173,7 @@ Agent infrastructure tech radar:
 docs/tech-radar/2026-week115-agent-infra.md
 ```
 
-Codex AI Agent four-layer skills architecture:
+Codex AI Agent skills and tools routing architecture:
 
 ```text
 docs/agent-four-layer-skills.md
@@ -395,7 +402,7 @@ One Python dependency scan exception is documented in `docs/security/dependency-
 
 ## Current Status
 
-This repository currently contains the project workspace foundation, planning documents extracted from the local `Taiwan Jackpot Genius 開發計畫 v1.0.pdf` plan, the Notion v1.0 development plan snapshot, WBS-01 product requirements / feature specifications / information architecture baseline, the first FastAPI vertical slice for game rules and selection validation, fixture-backed draw history and statistics endpoints, and a deterministic rule-based recommendation endpoint.
+This repository currently contains the project workspace foundation, planning documents extracted from the local `Taiwan Jackpot Genius 開發計畫 v1.0.pdf` plan, the Notion v1.0 development plan snapshot, WBS-01 product requirements / feature specifications / information architecture baseline, Memory-first Codex Agent governance, the first FastAPI vertical slice for game rules and selection validation, fixture-backed draw history and statistics endpoints, and a deterministic rule-based recommendation endpoint.
 
 Run the API tests:
 

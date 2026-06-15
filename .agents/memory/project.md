@@ -1,0 +1,35 @@
+# Taiwan Jackpot Genius Project Memory
+
+狀態：Active
+最後更新：2026-06-15
+
+## Purpose
+
+This file stores project-level memory for Taiwan Jackpot Genius. It should help future Codex sessions avoid re-deriving stable decisions and avoid repeating known mistakes.
+
+## Active Memories
+
+| id | scope | status | source | memory | evidence | do_not_generalize |
+| --- | --- | --- | --- | --- | --- | --- |
+| `tjg-product-boundary-001` | project | active | PRD, AGENTS, user instructions | Taiwan Jackpot Genius must not sell tickets, buy tickets for users, redeem prizes, guarantee winnings, promise investment return, claim precise prediction, or imply Taiwan Lottery affiliation. | `AGENTS.md`, `docs/prd.md`, `docs/05-compliance-and-responsible-gaming.md` | Do not apply lottery-specific compliance wording to non-lottery projects without review. |
+| `tjg-architecture-001` | project | active | WBS-00.04 | MVP architecture is a monorepo with `apps/web`, `apps/api`, `packages/shared`, `packages/config`, `ml`, `data`, `infra`, `docs`, `scripts`, and `tests`. | `README.md`, `docs/monorepo-architecture.md` | Do not force monorepo on unrelated projects. |
+| `tjg-backend-001` | project | active | API vertical slices | FastAPI backend currently has game rules, draw history, draw stats, and deterministic rule-based recommendation endpoints. | `docs/10-wbs.md`, `docs/99-project-state.md`, API tests | Do not assume DB-backed persistence exists yet. |
+| `tjg-checks-001` | project | active | WBS-00.05 | Required verification command is `.\scripts\codex-check.ps1 -SkipInstall` for repeat checks after dependencies are installed. Current baseline has 43 Python tests. | `scripts/codex-check.ps1`, `docs/99-project-state.md` | Frontend lint is skipped only because `apps/web` is not scaffolded. |
+| `tjg-agent-governance-001` | project | active | WBS-00.06 to WBS-00.26 | Agent productivity should improve through governed memory, project-specific workflow gates, and verified skills, not by accumulating generic skills. | `docs/agent/memory-layer.md`, `docs/tjg-agent-operating-system.md` | Do not promote external tools or skills without registry/security review. |
+| `tjg-tooling-001` | project | active | Tool priority docs | CodeGraph is A-level priority trial, Headroom is A-level priority PoC candidate, CLI-Anything is B-level sandbox candidate, Managed Dreaming / external memory store is Hold, and OpenHuman is personal-assess only. | `docs/agent-tool-adoption-priority.md`, `docs/tech-radar/2026-week115-agent-infra.md` | Candidate or Hold status is not authorization to install or run tools. |
+| `tjg-memory-001` | project | active | 2026-06-15 memory upgrade | Memory Layer is now Layer 1 in the Codex Agent architecture. Skills, tools, agents, and projects come after memory retrieval. | `docs/agent/memory-layer.md`, `.agents/memory/README.md` | Global memory must not be committed into this repo. |
+
+## Retrieval Notes
+
+- Read this file before selecting skills for broad planning, architecture, tooling, or release tasks.
+- Use `docs/99-project-state.md` for current state if this memory seems stale.
+- Use `docs/10-wbs.md` for execution history.
+- Use Git log and tests for verified implementation state.
+
+## Review Triggers
+
+- After completing a major WBS item.
+- After adding a new external Agent tool candidate.
+- After implementing frontend scaffold.
+- After introducing DB persistence, auth, member data, or ML backtesting runtime.
+- After changing product boundary or compliance wording.

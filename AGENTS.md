@@ -28,6 +28,7 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 
 ## Agent Foundation Layer
 
+- Treat `docs/agent/memory-layer.md` as the canonical Memory Layer governance document for project memory, task memory, and Dreaming-style consolidation.
 - Treat `docs/agent-foundation-layer.md` as the governance document for reusable Agent capabilities.
 - Treat `docs/tjg-agent-operating-system.md` as the Taiwan Jackpot Genius development operating system that turns skills into task gates.
 - Treat `docs/agent-development-workflow.md` as the 0-7 phase AI Agent development workflow from request to release.
@@ -41,7 +42,9 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - Treat `docs/security-review-checklist.md` as the security, privacy, permission, and Agent supply-chain review checklist.
 - Treat `docs/global-skills-profile.md` as the concise always-on Global Skills profile inherited by new projects.
 - Treat `docs/project-skills-profile.md` as the Taiwan Jackpot Genius Project Skills profile for project-scoped design, compliance, tech-stack, API contract, and lottery domain workflows.
+- Treat `.agents/memory/README.md`, `.agents/memory/project.md`, and `.agents/memory/tasks/*.md` as active repo-local Project / Task Memory for repeatable Taiwan Jackpot Genius decisions, pitfalls, and phase state.
 - Treat `.agents/skills/*/SKILL.md` as active repo-local Project Skills for repeatable Taiwan Jackpot Genius workflows.
+- Memory is Layer 1; skills are Layer 2. Use memory to retrieve prior decisions and lessons before choosing skills or tools.
 - Use Skill Creator practices when a repeated, verified workflow should become a reusable Skill.
 - Use Find Skills practices before building a new capability that may already exist in a trusted skill repository, plugin, or local skill set.
 - Do not install or execute external Skills blindly; record source, license, purpose, safety review, evaluation result, and status before adopting them.
@@ -51,8 +54,21 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - Do not add executable scripts to repo-local Skills unless the source, purpose, safety review, and validation plan are documented first.
 - Keep `.agents/skills` and `docs/skill-registry.md` synchronized.
 
+## Memory Layer
+
+- Codex Agent architecture is memory-first: Layer 1 Memory, Layer 2 Skills, Layer 3 Tools, Layer 4 Agents, Layer 5 Projects.
+- Global Memory belongs outside this repository, for example `C:\Users\vince\.codex\memory\global\`, and should contain cross-project habits, code style, proposal format, pricing strategy, and client communication patterns only after privacy review.
+- Project Memory for Taiwan Jackpot Genius lives in `.agents/memory/project.md`; Task Memory lives in `.agents/memory/tasks/`.
+- Read `AGENTS.md`, `.agents/memory/project.md`, and the relevant task memory before non-trivial planning, implementation, or review work.
+- Use Memory for stable decisions, lessons, constraints, pitfalls, and phase state. Do not turn every note into a Skill.
+- Do not store secrets, credentials, tokens, private keys, browser cookies, full emails, member data, raw official lottery source dumps, or private client commercial details in committed memory files.
+- Dreaming-style consolidation must create reviewable output and must not overwrite or delete source memory automatically.
+- Promote project memory to global memory only when it is project-agnostic, validated in at least two contexts, sanitized, and explicitly marked for promotion.
+- Keep `.agents/memory` synchronized with `docs/agent/memory-layer.md`, `docs/skill-registry.md`, WBS state, and project state.
+
 ## Development Operating System
 
+- Memory gates precede skill gates. Retrieve prior decisions and phase state before selecting skills, tools, or implementation approach.
 - Skills are workflow gates, not a collection target. Select the smallest project-specific skill set that controls the current task.
 - Before non-trivial edits, reduce the request to goal, non-goals, affected modules, required skill gates, acceptance criteria, tests/checks, and docs state.
 - For this project, specialized gates outrank generic coding behavior: lottery randomness, data correctness, recommendation/backtesting discipline, member privacy, security review, frontend design quality, and release verification.
@@ -68,6 +84,7 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 Before implementation:
 
 - Clarify the requirement and identify affected modules.
+- Read `.agents/memory/project.md` and relevant `.agents/memory/tasks/*.md` before choosing skills for non-trivial work.
 - Check relevant `.agents/skills` and project documents before editing.
 - When CodeGraph is installed and approved, use it for cross-file impact analysis before broad exploratory reads, then verify against source files with `rg` and direct reads.
 - When evaluating CLI-Anything-style tooling, restrict it to non-sensitive local development support tasks and inspect generated artifacts before use.

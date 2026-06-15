@@ -1100,6 +1100,61 @@ https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac3
 Headroom 已加入 Taiwan Jackpot Genius Codex Agent 技能體系，定位為 context compression 與 token-cost optimization 的 A 級 Priority PoC candidate；本次未安裝、未執行、未啟用 Headroom proxy、SDK、MCP、wrap、memory 或 learn feature。後續若要提升為 active tooling，需先完成 source/license/version、telemetry/cache、Windows reliability、protected-field preservation、benchmark、security review、rollback 與 WBS/registry/project-state 同步。
 ```
 
+### WBS-00.26 建立 Codex Agent Memory Layer
+
+Status: Done
+
+已完成項目：
+
+- 將 Codex Agent 架構升級為 Memory-first 五層架構：
+  - Layer 1：Memory Layer。
+  - Layer 2：Skills Layer。
+  - Layer 3：Tools Layer。
+  - Layer 4：Agents Layer。
+  - Layer 5：Projects Layer。
+- 建立 Memory Layer governance：
+  - `docs/agent/memory-layer.md`
+- 建立 repo-local Project / Task Memory：
+  - `.agents/memory/README.md`
+  - `.agents/memory/project.md`
+  - `.agents/memory/tasks/phase-0-project-foundation.md`
+- 定義 memory scope：
+  - Global Memory：跨專案開發習慣、程式風格、提案格式、報價策略、客戶溝通模式；存放於 repo 外，不 commit。
+  - Project Memory：Taiwan Jackpot Genius 專案決策、限制、pitfalls、validated lessons。
+  - Task Memory：Phase 0 PoC、Phase 1、Phase 2 或 vertical slice handoff。
+- 定義 Dreaming-style consolidation 規則：
+  - 產生 reviewable output。
+  - 不自動覆寫或刪除 source memory。
+  - 不把 managed memory store 或外部 API 視為已啟用依賴。
+- 將 Memory Layer 接入：
+  - `AGENTS.md`
+  - `README.md`
+  - `docs/codex-workflow.md`
+  - `docs/agent-development-workflow.md`
+  - `docs/agent-productivity-stack.md`
+  - `docs/tjg-agent-operating-system.md`
+  - `docs/agent-foundation-layer.md`
+  - `docs/agent-four-layer-skills.md`
+  - `docs/skill-registry.md`
+  - `docs/security-review-checklist.md`
+  - `docs/wbs-epics.md`
+  - `docs/wbs-master-backlog.md`
+  - `docs/99-project-state.md`
+- 更新 `.gitignore`，排除 private / draft / review memory 與 local `.codex-memory`。
+
+來源：
+
+```text
+User request: Memory Layer / Dreaming-style Codex architecture upgrade, 2026-06-15 Asia/Taipei.
+Anthropic Dreams documentation: https://platform.claude.com/docs/en/managed-agents/dreams
+```
+
+驗證方式：
+
+```text
+Memory Layer 已建立為 Taiwan Jackpot Genius Codex Agent 的 Layer 1。Project / Task Memory 採 repo-local Markdown；Global Memory 保持 repo 外；managed Dreaming / external memory store 僅列為 candidate，尚未安裝、啟用或串接。後續 session 應先讀 AGENTS.md、.agents/memory/project.md 與相關 task memory，再選擇 skills 與 tools。
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD
