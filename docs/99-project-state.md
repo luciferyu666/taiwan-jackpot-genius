@@ -45,7 +45,7 @@ Last updated: 2026-06-17
 - Codex AI Agent Frontend Design Foundation documented in `docs/frontend-design-foundation.md`.
 - Codex AI Agent Content Creation Foundation documented in `docs/content-creation-foundation.md`.
 - Project check script created at `scripts/codex-check.ps1`.
-- Traceable verification evidence schema documented in `docs/verification/README.md`; local evidence skeleton generator created at `scripts/verification-evidence.ps1`; first local baseline evidence recorded in `docs/verification/2026-06-17-local-baseline.md`; StraTA methodology governance verification recorded in `docs/verification/2026-06-17-strata-methodology.md`; member recommendation frontend verification recorded in `docs/verification/2026-06-17-member-recommendations-frontend.md`.
+- Traceable verification evidence schema documented in `docs/verification/README.md`; local evidence skeleton generator created at `scripts/verification-evidence.ps1`; first local baseline evidence recorded in `docs/verification/2026-06-17-local-baseline.md`; StraTA methodology governance verification recorded in `docs/verification/2026-06-17-strata-methodology.md`; member recommendation frontend verification recorded in `docs/verification/2026-06-17-member-recommendations-frontend.md`; homepage Games/Stats API frontend verification recorded in `docs/verification/2026-06-17-homepage-games-stats.md`.
 - Development environment configured with Node/Python version files, `.env.example`, Docker Compose, PostgreSQL, Redis, and local startup scripts.
 - MVP architecture decision: monorepo.
 - Shared TypeScript package created at `packages/shared`.
@@ -68,7 +68,7 @@ Last updated: 2026-06-17
 - Initial Alembic / SQLAlchemy persistence slice exists for lottery games, draw history, and draw numbers.
 - Draw-history and draw-statistics APIs can use the database-backed repository when `TJG_DRAW_HISTORY_BACKEND=database`; fixture-backed mode remains the default.
 - MVP auth/RBAC backend slice exists with register, login, current-user profile, bearer-token member boundary, and authenticated recommendation record save/list.
-- `apps/web` Next.js frontend scaffold has been created with TypeScript, Tailwind CSS, ESLint, API client helpers, loading/error states, a responsive home dashboard, disclaimer copy, and the first member recommendation records page at `/dashboard/recommendations`.
+- `apps/web` Next.js frontend scaffold has been created with TypeScript, Tailwind CSS, ESLint, API client helpers, loading/error states, an API-backed responsive home dashboard for Games/Stats, disclaimer copy, and the first member recommendation records page at `/dashboard/recommendations`.
 - Docker Compose local PostgreSQL and Redis services are configured and currently used for development checks.
 - ML backtesting has a first local executable baseline under `apps/api/src/tjg_api/domain/backtesting.py`, `scripts/run-backtest.ps1`, and `docs/ml/backtesting-discipline.md`; full ML runtime/model registry is not scaffolded yet.
 - Git history contains the workspace initialization, API vertical slice, collaboration workflow, local environment, monorepo, CI, PRD, user roles, core user-flow, feature-specification, and information-architecture documentation commits.
@@ -135,7 +135,7 @@ Latest completed planning step:
 
 Latest completed implementation step:
 
-- WBS-06.01 Next.js frontend scaffold, TypeScript/Tailwind/ESLint setup, API client helper, responsive home dashboard, and disclaimer banner.
+- WBS-06.01 / WBS-06.03 Next.js frontend scaffold plus API-backed home dashboard consuming `GET /api/games` and `GET /api/games/{code}/stats` for game rules, latest draw state, hot/cold numbers, and frequency summaries.
 - WBS-06.06 / WBS-06.08 MVP member recommendation records page at `/dashboard/recommendations`, including login/register, saved recommendation generation, and current-member record listing.
 - WBS-02.03 initial Alembic / SQLAlchemy persistence slice for `lottery_games`, `lottery_draws`, and `draw_numbers`, plus opt-in DB-backed draw-history and stats repository.
 - WBS-03.01 / WBS-03.02 / WBS-03.03 local official CSV import pipeline baseline.
@@ -147,6 +147,6 @@ Latest completed implementation step:
 Start with a narrow vertical slice:
 
 1. Persist recommendation result checks and expose an owner-scoped result-checking API.
-2. Implement first data-driven frontend game/history/stats pages using the existing API contracts, and add frontend/E2E tests for the member recommendation records page.
+2. Implement dedicated data-driven game detail, draw-history, and trend-analysis pages using the existing API contracts, and add frontend/E2E tests for the homepage and member recommendation records page.
 3. Extend the official import baseline with import job persistence, row-level audit logs, checksum/provenance capture, and admin review UI.
 4. Harden auth: email verification, rate limits, refresh/logout revocation, password reset, account deletion/export, and consent history.

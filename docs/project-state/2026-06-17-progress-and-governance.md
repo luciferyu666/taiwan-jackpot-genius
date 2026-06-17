@@ -30,7 +30,7 @@ Primary sources:
 
 Note: this snapshot file is created after the source commit above, so the final commit containing this snapshot is recorded in Git history and should be referenced by downstream Notion or GitHub issue updates after commit.
 
-Update note: this snapshot was later amended on 2026-06-17 to record WBS-00.31 StraTA-inspired Strategy-First Agent methodology adoption, WBS-02.03 initial Alembic / SQLAlchemy persistence progress, WBS-07 / WBS-11 auth plus recommendation record progress, and the first WBS-06 member recommendation records frontend page.
+Update note: this snapshot was later amended on 2026-06-17 to record WBS-00.31 StraTA-inspired Strategy-First Agent methodology adoption, WBS-02.03 initial Alembic / SQLAlchemy persistence progress, WBS-07 / WBS-11 auth plus recommendation record progress, the first WBS-06 member recommendation records frontend page, and the WBS-06.01 / WBS-06.03 homepage Games/Stats API dashboard.
 
 ## 3. Completed WBS
 
@@ -46,7 +46,8 @@ Update note: this snapshot was later amended on 2026-06-17 to record WBS-00.31 S
 | Master `WBS-02.03` | Partial | Initial Alembic migration system, SQLAlchemy models, game seed, draw persistence, and opt-in DB-backed draw/stat repository |
 | WBS-07.01 / WBS-07.02 / WBS-07.04 | Partial | Register, login, bearer auth, current-user profile, and member recommendation record save/list |
 | WBS-11.01 / WBS-11.02 | Partial | Authenticated recommendation generation persists member records; current member can list records |
-| WBS-06.01 | Done | Initial Next.js frontend scaffold, home dashboard, API client helper, loading/error states, disclaimer banner |
+| WBS-06.01 | Done | Initial Next.js frontend scaffold, API client helper, loading/error states, disclaimer banner |
+| WBS-06.03 | Partial | Homepage dashboard consumes Games and Stats APIs for game rules, latest draw state, hot/cold numbers, frequency summaries, fallback states, and responsive visualization |
 | WBS-06.06 / WBS-06.08 | Partial | `/dashboard/recommendations` member recommendation records page with login/register, saved recommendation generation, and current-member record listing |
 | WBS-14 / WBS-16 verification governance | Partial / active | Traceable verification evidence schema and local baseline record |
 
@@ -65,7 +66,7 @@ Canonical WBS numbering rule:
 | WBS-03 Data Import Pipeline | Partial | Fixture importer and reviewed local official CSV dry-run/persist importer exist; remote download, scheduled sync, import jobs, and full audit trail remain pending |
 | WBS-04 Backend Core API | Partial | Games, draws, stats, recommendation, auth, current-user, recommendation-record endpoints, and result-checking domain service exist; result-checking API pending |
 | WBS-05 API Contract & Integration | Partial | First contracts exist; must stay synchronized with shared TypeScript schemas |
-| WBS-06 Frontend System | Partial | Scaffold and member recommendation records page exist; data-driven game/history/stats pages and E2E coverage are pending |
+| WBS-06 Frontend System | Partial | Scaffold, API-backed homepage stats dashboard, and member recommendation records page exist; dedicated game/history/trend pages and E2E coverage are pending |
 | WBS-08 Security / Privacy | Partial | Security checklist, scans, MVP bearer auth/RBAC/member-data boundary exist; production hardening pending |
 | WBS-09 AI / ML | Partial | Deterministic rule-based recommendation and walk-forward backtesting baseline with uniform-random comparison exist; full ML runtime/model registry remains pending |
 | WBS-11 Recommendation Records / Result Checking | Partial | Authenticated save/list and result-checking domain service exist; result persistence, API, batch checking, and notification flows not implemented |
@@ -75,7 +76,7 @@ Canonical WBS numbering rule:
 
 ## 5. Deferred Work
 
-- Build data-driven frontend game/history/stats pages beyond the scaffold and member records page.
+- Build dedicated frontend game detail, draw-history, and trend-analysis pages beyond the API-backed homepage and member records page.
 - Extend DB migrations beyond lottery game/draw/user/recommendation-record schema to result checks, import jobs, model versions, and audit logs.
 - Extend local official CSV import into production-grade import jobs, row-level audit logs, source checksums, remote download review, and scheduled sync.
 - Add result-checking persistence/API/batch job after the domain service.
@@ -95,6 +96,7 @@ Source evidence:
 - Latest persistence slice: `docs/verification/2026-06-17-persistence-alembic.md`
 - Latest auth/member slice: `docs/verification/2026-06-17-auth-recommendation-records.md`
 - Latest member frontend slice: `docs/verification/2026-06-17-member-recommendations-frontend.md`
+- Latest homepage frontend slice: `docs/verification/2026-06-17-homepage-games-stats.md`
 
 | Field | Status |
 | --- | --- |
@@ -106,6 +108,7 @@ Source evidence:
 | Unit tests | 66 passed |
 | Coverage summary | Total 86%; 1,435 statements, 161 missed, 282 branches, 65 partial branches |
 | Migration check | Passed locally through Alembic revision `20260617_0002_auth_recommendation_records` |
+| Browser verification | Homepage desktop/mobile content, responsive width, non-guarantee copy, and console checks passed through Chrome DevTools Protocol |
 | CI status | Not available; local-only verification |
 
 Coverage gaps are currently reporting-only. No minimum threshold is enforced yet.
@@ -164,7 +167,7 @@ Proposed loops include CI failure triage, lottery data import quality, docs drif
 Recommended narrow implementation sequence:
 
 1. WBS-11.03 / WBS-04.05 / WBS-02.03：persist result checks and expose owner-scoped recommendation result-checking API.
-2. WBS-06.04 / WBS-06.05 / WBS-06.07：first data-driven frontend game/history/stats pages using existing API contracts.
+2. WBS-06.04 / WBS-06.05 / WBS-06.07：dedicated data-driven game detail, draw-history, and trend-analysis pages using existing API contracts.
 3. WBS-03.03 / WBS-03.06 / WBS-12.02：import job persistence, row-level audit logs, checksum/provenance capture, and admin import review UI.
 4. WBS-07.02 / WBS-08.02：auth hardening, rate limits, refresh/logout revocation, password reset, and email verification.
 5. WBS-02.01 / WBS-02.03：extend migrations to result checks, import jobs, model versions, and audit logs as those slices start.

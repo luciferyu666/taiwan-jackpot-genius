@@ -2228,6 +2228,75 @@ security scan: passed
 dependency vulnerability scan: passed at high threshold; npm audit reports 2 moderate advisories in Next/PostCSS and recommends a breaking downgrade, so this remains a tracked residual risk
 ```
 
+### WBS-06.01 / WBS-06.03 建立首頁 Games + Stats API 可視化切片
+
+Status: Partial
+
+Canonical mapping:
+
+- WBS-06.01：既有 Next.js scaffold、API client、responsive home shell 的延伸。
+- WBS-06.03：首頁開發的第一個 API-backed vertical slice。
+- WBS-05.01 / WBS-05.03：frontend consumes existing Games and Stats API contracts。
+- WBS-10.01 / WBS-10.02：首頁呈現熱門號、冷門號、頻率與資料覆蓋狀態。
+- WBS-13.01 / WBS-13.02：保留非保證、不代購、不代表官方與 18+ 負責任提醒。
+- WBS-14.03 / WBS-14.04：frontend unit/E2E tests remain pending。
+
+已完成項目：
+
+- 將首頁改為 server-rendered API-backed dashboard：
+  - `GET /api/games`
+  - `GET /api/games/{code}/stats?limit=30&top=6`
+- 為三款 MVP 遊戲顯示：
+  - 遊戲名稱與 code。
+  - 開獎頻率提示。
+  - 資料期數。
+  - 最新期別與日期。
+  - 主號範圍與選號數。
+  - 熱門號、冷門號、頻率排行。
+  - 威力彩第二區等 secondary pool 熱門號。
+- 新增 API unavailable fallback：
+  - API 無回應時使用 shared game config 保留遊戲規則展示。
+  - 不顯示過期統計資料。
+  - card-level stats failure shows empty/error state。
+- 更新首頁資料視覺化樣式：
+  - API status panel。
+  - stats strip。
+  - hot/cold number rank。
+  - frequency bars。
+  - secondary pool display。
+  - desktop/mobile responsive layout。
+- 收斂首頁文案：
+  - 不把歷史統計描述為預測。
+  - 不使用保證中獎、投資報酬、官方背書或代購語氣。
+  - 保留非保證、不販售、不代購、18+ 與量力而為提醒。
+- 更新 README、Project State、Master WBS、memory and verification evidence。
+
+未包含項目：
+
+- 尚未建立 dedicated game detail page。
+- 尚未建立 dedicated draw history query page。
+- 尚未建立 dedicated trend analytics page。
+- 尚未建立 chart library integration、query cache、frontend unit tests or E2E tests。
+
+驗證指令：
+
+```powershell
+npm run typecheck -w @taiwan-jackpot-genius/web
+npm run lint -w @taiwan-jackpot-genius/web
+npm run build -w @taiwan-jackpot-genius/web
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+目前結果：
+
+```text
+frontend TypeScript type check: passed
+frontend lint: passed
+frontend Next.js build: passed
+Browser verification: desktop/mobile homepage content, responsive width, non-guarantee copy, and console checks passed through Chrome DevTools Protocol
+Full Codex check: passed; 66 backend tests, 86% total coverage, Alembic migration dry-run passed
+```
+
 ### WBS-06.06 / WBS-06.08 建立會員推薦紀錄 Frontend Vertical Slice
 
 Status: Partial
