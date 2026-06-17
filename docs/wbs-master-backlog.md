@@ -39,16 +39,16 @@ Canonical split:
 | --- | --- | --- | --- |
 | WBS-00 | 專案初始化與工程工作區建置 | Done + extended | `docs/10-wbs.md` WBS-00.01 到 WBS-00.31 |
 | WBS-01 | 產品需求、規格文件與資訊架構 | Done | PRD、roles、core flows、feature specs、information architecture done |
-| WBS-02 | 資料庫設計與建置任務 | Partial | Initial Alembic / SQLAlchemy persistence slice exists for lottery games, draws, and draw numbers |
+| WBS-02 | 資料庫設計與建置任務 | Partial | Initial Alembic / SQLAlchemy persistence exists for lottery games, draws, users, and recommendation records |
 | WBS-03 | 彩券歷史資料蒐集、匯入與處理任務 | Partial | fixture-backed importer and tests exist；official import pipeline planned |
 | WBS-04 | 後端系統開發任務 | Partial | FastAPI skeleton, games, draws, stats, recommendations done |
 | WBS-05 | API 設計與串接任務 | Partial | API contract and first endpoints done；auth/admin/backtest APIs planned |
 | WBS-06 | 前端系統開發任務 | Partial | `apps/web` Next.js scaffold done；data-driven pages planned |
-| WBS-07 | 會員系統開發任務 | Planned | roles and flows documented；auth implementation not started |
-| WBS-08 | 安全、權限與隱私保護任務 | Partial | security checklist, scans, governance docs done；auth/RBAC controls planned |
+| WBS-07 | 會員系統開發任務 | Partial | MVP register/login/me and member recommendation record save/list implemented |
+| WBS-08 | 安全、權限與隱私保護任務 | Partial | security checklist, scans, MVP auth/RBAC boundary done；production hardening planned |
 | WBS-09 | AI／機器學習模型開發任務 | Partial | deterministic rule-based recommendation exists；ML runtime/backtesting planned |
 | WBS-10 | 數據分析與圖表功能任務 | Partial | hot/cold/frequency/missing-period stats API done；advanced charts planned |
-| WBS-11 | 推薦紀錄、對獎與通知任務 | Planned | recommendation generation exists；save/check/notify planned |
+| WBS-11 | 推薦紀錄、對獎與通知任務 | Partial | authenticated recommendation save/list exists；check/notify planned |
 | WBS-12 | 管理後台任務 | Planned | admin roles documented；implementation not started |
 | WBS-13 | 理性投注、合規文案與內容頁任務 | Partial | compliance docs and disclaimers exist；pages/components planned |
 | WBS-14 | 測試與品質保證任務 | Partial | API unit tests and codex checks exist；E2E/frontend/ML tests planned |
@@ -147,10 +147,10 @@ Repo extension:
 
 | ID | Scope | Current Status |
 | --- | --- | --- |
-| WBS-07.01 | 會員註冊、Email 驗證、條款/隱私/年齡同意。 | Planned |
-| WBS-07.02 | 會員登入、OAuth、rate limit、session、refresh token、logout。 | Planned |
+| WBS-07.01 | 會員註冊、Email 驗證、條款/隱私/年齡同意。 | Partial |
+| WBS-07.02 | 會員登入、OAuth、rate limit、session、refresh token、logout。 | Partial |
 | WBS-07.03 | 密碼管理。 | Planned |
-| WBS-07.04 | 會員推薦紀錄。 | Planned |
+| WBS-07.04 | 會員推薦紀錄。 | Partial |
 | WBS-07.05 | 會員通知設定。 | Planned |
 | WBS-07.06 | 會員資料權利：查看、修改、下載、刪除、同意紀錄、隱私偏好。 | Planned |
 
@@ -159,8 +159,8 @@ Repo extension:
 | ID | Scope | Current Status |
 | --- | --- | --- |
 | WBS-08.01 | 建立安全基準：OWASP Top 10、ASVS、secure coding、review checklists、dependency review。 | Partial |
-| WBS-08.02 | 身分驗證安全。 | Planned |
-| WBS-08.03 | 權限控管與 RBAC。 | Planned |
+| WBS-08.02 | 身分驗證安全。 | Partial |
+| WBS-08.03 | 權限控管與 RBAC。 | Partial |
 | WBS-08.04 | 輸入驗證與輸出防護。 | Partial |
 | WBS-08.05 | 隱私保護、資料分類、最小化、遮罩、保留、刪除、匯出。 | Planned |
 | WBS-08.06 | 稽核與監控。 | Planned |
@@ -195,8 +195,8 @@ Repo extension:
 
 | ID | Scope | Current Status |
 | --- | --- | --- |
-| WBS-11.01 | 推薦紀錄保存。 | Planned |
-| WBS-11.02 | 推薦紀錄管理。 | Planned |
+| WBS-11.01 | 推薦紀錄保存。 | Partial |
+| WBS-11.02 | 推薦紀錄管理。 | Partial |
 | WBS-11.03 | 自動對獎。 | Planned |
 | WBS-11.04 | 通知系統。 | Planned |
 
@@ -280,11 +280,11 @@ Detailed epic backlog lives in `docs/wbs-epics.md`.
 
 Given the current repo state, the next narrow implementation slices should be selected from:
 
-1. WBS-03.02 + WBS-03.03：official import format and DB-ready importer using the new persistence boundary.
-2. WBS-11.03 / WBS-04.05：推薦對獎服務 vertical slice。
-3. WBS-11.01：recommendation save boundary after auth decision.
-4. WBS-06.04：first API-backed frontend game/history/stats/recommendation page.
-5. WBS-02.01 / WBS-02.03：extend migrations to users, recommendations, results, import jobs, model versions, and audit logs when those vertical slices start.
+1. WBS-11.03 / WBS-04.05：推薦對獎服務 vertical slice。
+2. WBS-06.04 / WBS-06.06 / WBS-06.08：first API-backed frontend game/recommendation/member-record pages.
+3. WBS-03.02 + WBS-03.03：official import format and DB-ready importer using the persistence boundary.
+4. WBS-07.02 / WBS-08.02：auth hardening, rate limits, refresh/logout behavior, password reset, and email verification.
+5. WBS-02.01 / WBS-02.03：extend migrations to recommendation results, import jobs, model versions, and audit logs when those slices start.
 
 ## 23. Source
 

@@ -2,6 +2,41 @@
 from pydantic import BaseModel, ConfigDict, Field
 
 
+class UserProfileSchema(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    id: str
+    email: str
+    display_name: str | None = Field(default=None, alias="displayName")
+    role: str
+    is_email_verified: bool = Field(alias="isEmailVerified")
+    created_at: str = Field(alias="createdAt")
+
+
+class AuthRegisterRequest(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    email: str
+    password: str = Field(min_length=8)
+    display_name: str | None = Field(default=None, alias="displayName")
+    age_confirmed: bool = Field(alias="ageConfirmed")
+    terms_accepted: bool = Field(alias="termsAccepted")
+
+
+class AuthLoginRequest(BaseModel):
+    email: str
+    password: str = Field(min_length=1)
+
+
+class AuthTokenResponse(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    access_token: str = Field(alias="accessToken")
+    token_type: str = Field(alias="tokenType")
+    expires_in: int = Field(alias="expiresIn")
+    user: UserProfileSchema
+
+
 class NumberPoolSchema(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
@@ -98,6 +133,23 @@ class RecommendationResponse(BaseModel):
     target_draw_no: str | None = Field(default=None, alias="targetDrawNo")
     recommendations: list[RecommendationItemSchema]
     disclaimer: str
+
+
+class RecommendationRecordSchema(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    id: str
+    game_code: str = Field(alias="gameCode")
+    strategy: str
+    model_version: str = Field(alias="modelVersion")
+    target_draw_no: str | None = Field(default=None, alias="targetDrawNo")
+    main_numbers: list[int] = Field(alias="mainNumbers")
+    special_numbers: list[int] | None = Field(default=None, alias="specialNumbers")
+    score: float
+    explanation: list[str]
+    disclaimer: str
+    disclaimer_accepted: bool = Field(alias="disclaimerAccepted")
+    created_at: str = Field(alias="createdAt")
 
 
 class SelectionValidationRequest(BaseModel):

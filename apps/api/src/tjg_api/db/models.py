@@ -4,15 +4,19 @@ from datetime import UTC, date, datetime
 from uuid import UUID, uuid4
 
 from sqlalchemy import (
+    JSON,
     BigInteger,
     Boolean,
     Date,
     DateTime,
+    Float,
     ForeignKey,
     Index,
     Integer,
     String,
     UniqueConstraint,
+    false,
+    text,
     true,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
@@ -56,6 +60,66 @@ class LotteryGameModel(Base):
 
     draws: Mapped[list[LotteryDrawModel]] = relationship(
         back_populates="game",
+        cascade="all, delete-orphan",
+    )
+    recommendations: Mapped[list[RecommendationRecordModel]] = relationship(
+        back_populates="game",
+        cascade="all, delete-orphan",
+    )
+
+
+class UserModel(Base):
+    __tablename__ = "users"
+    __table_args__ = (
+        Index("ix_users_role", "role"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid4)
+    email: Mapped[str] = mapped_column(String(320), nullable=False, unique=True)
+    password_hash: Mapped[str] = mapped_column(String(512), nullable=False)
+    display_name: Mapped[str | None] = mapped_column(String(128))
+    role: Mapped[str] = mapped_column(
+        String(32),
+        nullable=False,
+        default="member",
+        server_default=text("'member'"),
+    )
+    is_email_verified: Mapped[bool] = mapped_column(
+        Boolean,
+        nullable=False,
+        default=False,
+        server_default=false(),
+    )
+    is_active: Mapped[bool] = mapped_column(
+        Boolean,
+        nullable=False,
+        default=True,
+        server_default=true(),
+    )
+    age_confirmed_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=_utc_now,
+    )
+    terms_accepted_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=_utc_now,
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=_utc_now,
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=_utc_now,
+        onupdate=_utc_now,
+    )
+
+    recommendations: Mapped[list[RecommendationRecordModel]] = relationship(
+        back_populates="user",
         cascade="all, delete-orphan",
     )
 
@@ -115,3 +179,44 @@ class DrawNumberModel(Base):
     display_order: Mapped[int] = mapped_column(Integer, nullable=False)
 
     draw: Mapped[LotteryDrawModel] = relationship(back_populates="numbers")
+
+
+class RecommendationRecordModel(Base):
+    __tablename__ = "recommendations"
+    __table_args__ = (
+        Index("ix_recommendations_user_created_at", "user_id", "created_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("users.id"),
+        nullable=False,
+    )
+    game_id: Mapped[UUID] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("lottery_games.id"),
+        nullable=False,
+    )
+    target_draw_no: Mapped[str | None] = mapped_column(String(64))
+    strategy: Mapped[str] = mapped_column(String(64), nullable=False)
+    model_version: Mapped[str] = mapped_column(String(64), nullable=False)
+    numbers: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False)
+    explanation: Mapped[list[str]] = mapped_column(JSON, nullable=False)
+    score: Mapped[float] = mapped_column(Float, nullable=False)
+    feature_snapshot: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False)
+    disclaimer: Mapped[str] = mapped_column(String(512), nullable=False)
+    disclaimer_accepted: Mapped[bool] = mapped_column(
+        Boolean,
+        nullable=False,
+        default=True,
+        server_default=true(),
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=_utc_now,
+    )
+
+    user: Mapped[UserModel] = relationship(back_populates="recommendations")
+    game: Mapped[LotteryGameModel] = relationship(back_populates="recommendations")

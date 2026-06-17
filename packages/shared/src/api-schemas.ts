@@ -14,6 +14,37 @@ export interface ApiErrorResponse {
 
 export type ApiResponse<T> = T | ApiErrorResponse;
 
+export type UserRole = "member" | "admin" | "operator" | "content_reviewer";
+
+export interface UserProfileResponse {
+  readonly id: string;
+  readonly email: string;
+  readonly displayName: string | null;
+  readonly role: UserRole;
+  readonly isEmailVerified: boolean;
+  readonly createdAt: string;
+}
+
+export interface AuthRegisterRequest {
+  readonly email: string;
+  readonly password: string;
+  readonly displayName?: string | null;
+  readonly ageConfirmed: boolean;
+  readonly termsAccepted: boolean;
+}
+
+export interface AuthLoginRequest {
+  readonly email: string;
+  readonly password: string;
+}
+
+export interface AuthTokenResponse {
+  readonly accessToken: string;
+  readonly tokenType: "bearer";
+  readonly expiresIn: number;
+  readonly user: UserProfileResponse;
+}
+
 export interface NumberPoolSchema
   extends Pick<
     NumberPoolConfig,
@@ -107,6 +138,21 @@ export interface RecommendationResponse {
   readonly targetDrawNo: string | null;
   readonly recommendations: readonly RecommendationItemResponse[];
   readonly disclaimer: string;
+}
+
+export interface RecommendationRecordResponse {
+  readonly id: string;
+  readonly gameCode: LotteryGameCode;
+  readonly strategy: RecommendationStrategy;
+  readonly modelVersion: string;
+  readonly targetDrawNo: string | null;
+  readonly mainNumbers: readonly number[];
+  readonly specialNumbers: readonly number[] | null;
+  readonly score: number;
+  readonly explanation: readonly string[];
+  readonly disclaimer: string;
+  readonly disclaimerAccepted: boolean;
+  readonly createdAt: string;
 }
 
 export interface SelectionValidationRequest {

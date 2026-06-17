@@ -17,6 +17,71 @@ Initial API paths are planned under `/api`.
 | `GET` | `/api/me` | Get current user profile. |
 | `DELETE` | `/api/me` | Delete account and personal data. |
 
+## Auth
+
+`POST /api/auth/register`
+
+Rules:
+
+- `email` is normalized to lowercase.
+- `password` must be at least 8 characters.
+- `ageConfirmed` must be `true`.
+- `termsAccepted` must be `true`.
+- Current default role is `member`.
+
+```json
+{
+  "email": "member@example.com",
+  "password": "correct-horse-battery",
+  "displayName": "TJ 情報員",
+  "ageConfirmed": true,
+  "termsAccepted": true
+}
+```
+
+Response:
+
+```json
+{
+  "accessToken": "signed-bearer-token",
+  "tokenType": "bearer",
+  "expiresIn": 3600,
+  "user": {
+    "id": "uuid",
+    "email": "member@example.com",
+    "displayName": "TJ 情報員",
+    "role": "member",
+    "isEmailVerified": false,
+    "createdAt": "2026-06-17T00:00:00+00:00"
+  }
+}
+```
+
+`POST /api/auth/login`
+
+```json
+{
+  "email": "member@example.com",
+  "password": "correct-horse-battery"
+}
+```
+
+The login response uses the same shape as registration.
+
+`GET /api/me`
+
+Requires:
+
+```text
+Authorization: Bearer <accessToken>
+```
+
+Current implementation note:
+
+```text
+MVP auth uses PBKDF2-HMAC password hashes and signed bearer tokens. OAuth, email verification, refresh tokens, logout token revocation, password reset, account deletion/export, production rate limiting, and full consent history remain future work.
+```
+
 ## Draw History Query
 
 `GET /api/games/{code}/draws`
@@ -162,7 +227,46 @@ Rules:
 Current implementation note:
 
 ```text
-Recommendations are rule-based and deterministic. The balanced strategy mixes high-frequency and low-frequency numbers from the fixture-backed statistics endpoint, validates the final result through game-rule validation, and does not save guest results.
+Recommendations are rule-based and deterministic. The balanced strategy mixes high-frequency and low-frequency numbers from the fixture-backed statistics endpoint and validates the final result through game-rule validation. Guest requests are not saved. Requests with a valid bearer token save one recommendation record per generated recommendation item.
+```
+
+## My Recommendation Records
+
+`GET /api/recommendations/me`
+
+Requires:
+
+```text
+Authorization: Bearer <accessToken>
+```
+
+Query parameters:
+
+| Parameter | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `limit` | number | No | Defaults to 20. Allowed range is 1-100. |
+
+Response:
+
+```json
+[
+  {
+    "id": "uuid",
+    "gameCode": "lotto649",
+    "strategy": "balanced",
+    "modelVersion": "rules-v0.1.0",
+    "targetDrawNo": "113000003",
+    "mainNumbers": [1, 2, 4, 5, 6, 18],
+    "specialNumbers": null,
+    "score": 0.25,
+    "explanation": [
+      "balanced 策略混合近期高頻與低頻號碼，資料基礎為 2 期開獎。"
+    ],
+    "disclaimer": "推薦號碼僅供娛樂與資料分析參考，不保證中獎。彩券開獎具有隨機性，請量力而為。",
+    "disclaimerAccepted": true,
+    "createdAt": "2026-06-17T00:00:00+00:00"
+  }
+]
 ```
 
 ## API Rules
@@ -170,4 +274,5 @@ Recommendations are rule-based and deterministic. The balanced strategy mixes hi
 - API responses must include game rule metadata when it helps clients render number ranges safely.
 - Recommendation endpoints must reject requests without accepted disclaimer.
 - Authenticated recommendation saves must include user id, game id, strategy, model version, numbers, explanation, feature snapshot, and created time.
+- Recommendation record APIs must require bearer auth and must not expose password hashes, token secrets, or other members' records.
 - Result checking must be deterministic and covered by tests for all supported games.

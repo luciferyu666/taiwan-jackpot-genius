@@ -21,11 +21,15 @@ py -3.12 -m venv .venv
 The initial endpoints are:
 
 - `GET /health`
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `GET /api/me`
 - `GET /api/games`
 - `GET /api/games/{code}`
 - `GET /api/games/{code}/draws`
 - `GET /api/games/{code}/stats`
 - `POST /api/recommendations`
+- `GET /api/recommendations/me`
 - `POST /api/games/{code}/validate-selection`
 
 `GET /api/games/{code}/draws` and `GET /api/games/{code}/stats` are currently
@@ -48,6 +52,16 @@ official-source import pipeline remains future work.
 `POST /api/recommendations` currently supports the deterministic `balanced`
 strategy with model version `rules-v0.1.0` and requires
 `disclaimerAccepted: true`.
+
+Guest recommendation requests are not saved. If the request includes a valid
+`Authorization: Bearer <token>` header from the auth endpoints, the API saves
+one recommendation record per generated recommendation item and exposes those
+records through `GET /api/recommendations/me`.
+
+MVP auth uses PBKDF2-HMAC password hashes and signed bearer tokens. It is enough
+for the first local vertical slice, but OAuth, email verification, refresh-token
+rotation, password reset, logout revocation, production rate limiting, account
+deletion/export, and full consent history remain future work.
 
 ## Run Tests
 

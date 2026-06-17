@@ -67,6 +67,7 @@ Last updated: 2026-06-17
 - Rule-based recommendation API has been scaffolded at `POST /api/recommendations`.
 - Initial Alembic / SQLAlchemy persistence slice exists for lottery games, draw history, and draw numbers.
 - Draw-history and draw-statistics APIs can use the database-backed repository when `TJG_DRAW_HISTORY_BACKEND=database`; fixture-backed mode remains the default.
+- MVP auth/RBAC backend slice exists with register, login, current-user profile, bearer-token member boundary, and authenticated recommendation record save/list.
 - `apps/web` Next.js frontend scaffold has been created with TypeScript, Tailwind CSS, ESLint, API client helpers, loading/error states, a responsive home dashboard, and disclaimer copy.
 - Docker Compose local PostgreSQL and Redis services are configured and currently used for development checks.
 - ML runtime has not been scaffolded yet.
@@ -106,17 +107,25 @@ Last updated: 2026-06-17
 - Tech radar baseline: external Agent infrastructure and tooling ideas are captured as methodology input under `docs/tech-radar/`, not adopted automatically as tools or dependencies; Headroom is tracked as a context compression / token-cost PoC candidate.
 - WBS-00 closure baseline: project initialization, local environment, monorepo structure, CI, Codex workflow, Agent governance, repo-local skills, release checks, CodeGraph Codex workflow priority-trial documentation, Agent operable tool layer candidate governance, Agent tool adoption priority matrix, Headroom context compression governance, Memory Layer repo-local project/task memory, Loop Engineering orchestration governance, Loop Engineering formal adoption ADR, and StraTA-inspired Strategy-First Agent methodology are complete; frontend scaffold and initial DB persistence have since started under later WBS items. Official import, auth, backtesting, deployment, CodeGraph tooling activation, Headroom tooling activation, managed Dreaming / external memory store activation, active loop runner / heartbeat automation, CLI-Anything tooling activation, OpenHuman team adoption, and secrets-scan hardening remain under later WBS items.
 - WBS-01 closure baseline: PRD, user roles, core flows, feature specifications, information architecture, and UX sitemap are complete for the current planning baseline; implementation remains under later WBS vertical slices.
-- WBS-02 persistence baseline: Alembic scaffold, SQLAlchemy models, lottery game seed, draw-history persistence, and DB-backed draw reads are implemented for the first narrow slice. This does not yet include users, recommendation records, result checking tables, import jobs, model versions, audit logs, official data ingestion, rollback runbooks, or production migration policy.
+- WBS-02 persistence baseline: Alembic scaffold, SQLAlchemy models, lottery game seed, draw-history persistence, users, recommendation records, and DB-backed draw reads are implemented for the first narrow slices. This does not yet include result checking tables, import jobs, model versions, audit logs, official data ingestion, rollback runbooks, or production migration policy.
+- WBS-07 / WBS-11 auth and recommendation record baseline: registration requires age and terms consent, passwords are stored as PBKDF2-HMAC hashes, bearer tokens are HMAC signed with expiration, `GET /api/me` returns current member profile, authenticated recommendation requests save records, and guests remain unsaved. OAuth, email verification, refresh/logout revocation, password reset, rate limiting, account deletion/export, retention policy, frontend member pages, and full consent history remain deferred.
 
 ## Completed Implementation Step
 
-FastAPI game-rule vertical slice:
+FastAPI backend vertical slices:
 
 - `GET /health`
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `GET /api/me`
 - `GET /api/games`
 - `GET /api/games/{code}`
 - `POST /api/games/{code}/validate-selection`
-- Domain validation, draw-history importer, draw-statistics, recommendation, and API tests currently pass with 43 tests; release-quality evidence must include commit hash, CI/local status, command, runtime versions, dependency hashes, coverage summary, and residual-risk notes per `docs/verification/README.md`.
+- `GET /api/games/{code}/draws`
+- `GET /api/games/{code}/stats`
+- `POST /api/recommendations`
+- `GET /api/recommendations/me`
+- Domain validation, draw-history importer, draw-statistics, recommendation, auth, member recommendation persistence, and API tests currently pass with 56 tests; release-quality evidence must include commit hash, CI/local status, command, runtime versions, dependency hashes, coverage summary, and residual-risk notes per `docs/verification/README.md`.
 
 Latest completed planning step:
 
@@ -126,12 +135,13 @@ Latest completed implementation step:
 
 - WBS-06.01 Next.js frontend scaffold, TypeScript/Tailwind/ESLint setup, API client helper, responsive home dashboard, and disclaimer banner.
 - WBS-02.03 initial Alembic / SQLAlchemy persistence slice for `lottery_games`, `lottery_draws`, and `draw_numbers`, plus opt-in DB-backed draw-history and stats repository.
+- WBS-07.01 / WBS-07.02 / WBS-07.04 MVP auth/RBAC and member recommendation record save/list backend slice.
 
 ## Suggested Next Implementation Step
 
 Start with a narrow vertical slice:
 
-1. Define the official import file format and wire the importer to the new DB persistence boundary.
-2. Add recommendation result checking against draw results.
-3. Implement the first data-driven frontend game/history/stats/recommendation page using the existing API contracts.
-4. Add database-ready recommendation save boundaries after authentication decisions are defined.
+1. Add recommendation result checking against draw results.
+2. Implement first data-driven frontend game/history/stats/recommendation/member-record pages using the existing API contracts.
+3. Define the official import file format and wire the importer to the DB persistence boundary.
+4. Harden auth: email verification, rate limits, refresh/logout revocation, password reset, account deletion/export, and consent history.

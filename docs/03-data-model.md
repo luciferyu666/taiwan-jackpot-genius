@@ -2,8 +2,10 @@
 
 This schema is the planning baseline. The first implemented persistence slice is
 captured by Alembic revision `20260617_0001_initial_persistence` for
-`lottery_games`, `lottery_draws`, and `draw_numbers`. User, recommendation,
-result, auth, audit, and ML/backtesting tables remain future migrations.
+`lottery_games`, `lottery_draws`, and `draw_numbers`, and by revision
+`20260617_0002_auth_recommendation_records` for `users` and
+`recommendations`. Result checking, import jobs, audit logs, model versions, and
+ML/backtesting tables remain future migrations.
 
 ## `users`
 
@@ -11,14 +13,26 @@ result, auth, audit, and ML/backtesting tables remain future migrations.
 CREATE TABLE users (
   id UUID PRIMARY KEY,
   email TEXT UNIQUE NOT NULL,
-  password_hash TEXT,
+  password_hash TEXT NOT NULL,
   display_name TEXT,
-  role TEXT NOT NULL DEFAULT 'user',
+  role TEXT NOT NULL DEFAULT 'member',
   is_email_verified BOOLEAN NOT NULL DEFAULT FALSE,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  age_confirmed_at TIMESTAMPTZ NOT NULL,
+  terms_accepted_at TIMESTAMPTZ NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 ```
+
+Implemented auth notes:
+
+- Passwords are stored as PBKDF2-HMAC hashes with per-user salts.
+- Registration requires `ageConfirmed: true` and `termsAccepted: true`.
+- Current MVP roles start with `member`, `admin`, `operator`, and
+  `content_reviewer`.
+- Email verification, password reset, refresh tokens, account deletion,
+  export, retention policy, and full consent history remain future work.
 
 ## `lottery_games`
 
@@ -97,13 +111,25 @@ CREATE TABLE recommendations (
   strategy TEXT NOT NULL,
   model_version TEXT NOT NULL,
   numbers JSONB NOT NULL,
-  explanation JSONB,
-  score NUMERIC,
-  feature_snapshot JSONB,
-  disclaimer_accepted BOOLEAN NOT NULL DEFAULT FALSE,
+  explanation JSONB NOT NULL,
+  score FLOAT NOT NULL,
+  feature_snapshot JSONB NOT NULL,
+  disclaimer TEXT NOT NULL,
+  disclaimer_accepted BOOLEAN NOT NULL DEFAULT TRUE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 ```
+
+Implemented recommendation persistence notes:
+
+- Guest recommendation generation remains one-time and is not persisted.
+- Authenticated recommendation generation stores one row per generated
+  recommendation item.
+- Persisted records preserve `strategy`, `model_version`, `numbers`, `score`,
+  `explanation`, `feature_snapshot`, `disclaimer`, and `disclaimer_accepted`.
+- Current migration uses portable SQLAlchemy JSON for local/test compatibility;
+  PostgreSQL JSONB hardening can be revisited before production migration
+  policy is finalized.
 
 ## `recommendation_results`
 

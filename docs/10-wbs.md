@@ -1725,6 +1725,95 @@ Full Codex check: passed; 49 Python tests, Alembic migration dry-run passed
 Verification evidence: docs/verification/2026-06-17-persistence-alembic.md
 ```
 
+## WBS-07：會員系統開發任務
+
+### WBS-07.01 / WBS-07.02 / WBS-07.04 建立 Auth/RBAC 與會員推薦紀錄 Vertical Slice
+
+Status: Partial
+
+Canonical mapping:
+
+- WBS-02.01：users / recommendations data model。
+- WBS-02.03：auth and recommendation record migration。
+- WBS-04.02：users、auth、recommendations domain services。
+- WBS-05.04：recommendation API save/list。
+- WBS-05.06：會員 API。
+- WBS-07.01：會員註冊與年齡/條款同意。
+- WBS-07.02：會員登入與 bearer token。
+- WBS-07.04：會員推薦紀錄。
+- WBS-08.02 / WBS-08.03：authentication and RBAC boundary。
+- WBS-11.01 / WBS-11.02：recommendation save/list。
+- WBS-14.01 / WBS-14.07：auth/member data tests and security scan。
+
+已完成項目：
+
+- 新增 auth domain：
+  - PBKDF2-HMAC password hashing。
+  - HMAC signed bearer token with expiration。
+  - email normalization。
+  - role validation。
+- 新增 SQLAlchemy models：
+  - `users`
+  - `recommendations`
+- 新增 Alembic migration：
+  - `apps/api/alembic/versions/20260617_0002_auth_recommendation_records.py`
+- 新增 member persistence repository：
+  - register member。
+  - authenticate member。
+  - load current user by token subject。
+  - save recommendation batch for authenticated member。
+  - list current member recommendation records。
+- 新增 API endpoints：
+  - `POST /api/auth/register`
+  - `POST /api/auth/login`
+  - `GET /api/me`
+  - `GET /api/recommendations/me`
+- 更新 `POST /api/recommendations`：
+  - guest requests remain one-time and unsaved。
+  - requests with a valid bearer token save one record per generated recommendation item。
+  - invalid bearer token returns 401 and is not silently downgraded to guest。
+- 保存推薦紀錄時保留：
+  - `strategy`
+  - `modelVersion`
+  - `targetDrawNo`
+  - `mainNumbers`
+  - `specialNumbers`
+  - `score`
+  - `explanation`
+  - `disclaimer`
+  - `disclaimerAccepted`
+  - `feature_snapshot`
+- 更新 shared TypeScript API contracts：
+  - auth request/response。
+  - user profile。
+  - recommendation record response。
+
+未包含項目：
+
+- 尚未實作 OAuth / SSO。
+- 尚未實作 email verification delivery。
+- 尚未實作 refresh token、logout token revocation、password reset。
+- 尚未實作 production rate limiting / abuse controls。
+- 尚未實作 account deletion、data export、retention policy、full consent history。
+- 尚未實作 admin UI 或 managed RBAC screens。
+- 尚未實作 frontend member login/dashboard pages。
+
+驗證指令：
+
+```powershell
+.\.venv\Scripts\python -m pytest apps/api/tests/test_auth_recommendations.py -q
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+目前結果：
+
+```text
+Targeted auth/recommendation tests: 7 passed
+Backend tests: 56 passed
+Alembic migration dry-run: passed through 20260617_0002
+Verification evidence: docs/verification/2026-06-17-auth-recommendation-records.md
+```
+
 ## Legacy Execution WBS-02: Backend API Vertical Slice
 
 Status: Historical execution log only
