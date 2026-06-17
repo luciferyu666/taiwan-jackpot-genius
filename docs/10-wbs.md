@@ -1657,6 +1657,74 @@ Status: Done
 WBS-01 已完成目前階段的產品需求、功能規格與資訊架構驗收；後續 implementation work 應依 `docs/wbs-numbering-policy.md` 使用 canonical Master WBS，例如 WBS-02 Database & Persistence、WBS-03 Data Import Pipeline、WBS-04 Backend Core API、WBS-05 API Contract、WBS-06 Frontend System、WBS-07 Membership、WBS-08 Security/Privacy、WBS-09 AI/ML、WBS-11 Recommendation Records/Result Checking 或 WBS-13 Compliance Content 的 narrow vertical slice 接續。
 ```
 
+## WBS-02: 資料庫設計與建置任務
+
+### WBS-02.03 建立 Alembic Migration 與開獎資料持久化 Vertical Slice
+
+Status: Partial
+
+Canonical mapping:
+
+- WBS-02.01：資料模型。
+- WBS-02.02：遊戲設定 seed data。
+- WBS-02.03：migration 系統與初始 schema。
+- WBS-02.05：資料完整性約束。
+- WBS-04.03：歷史開獎服務。
+- WBS-05.02 / WBS-05.03：開獎與統計 API。
+
+已完成項目：
+
+- 新增 SQLAlchemy 2.x persistence layer：
+  - `apps/api/src/tjg_api/db/models.py`
+  - `apps/api/src/tjg_api/db/session.py`
+  - `apps/api/src/tjg_api/persistence/draw_repository.py`
+- 新增 Alembic scaffold：
+  - `apps/api/alembic.ini`
+  - `apps/api/alembic/env.py`
+  - `apps/api/alembic/script.py.mako`
+  - `apps/api/alembic/versions/20260617_0001_initial_persistence.py`
+- 建立初始 persistence schema：
+  - `lottery_games`
+  - `lottery_draws`
+  - `draw_numbers`
+- 建立資料完整性約束：
+  - `lottery_games.code` unique。
+  - `lottery_draws (game_id, draw_no)` unique。
+  - `draw_numbers (draw_id, number_type, number_value)` unique。
+  - `lottery_draws (game_id, draw_date)` index。
+- 建立 idempotent seed / import boundary：
+  - shared game rules seed。
+  - development draw history fixture persist。
+  - repeated import 不重複新增期別或號碼。
+- 將 `GET /api/games/{code}/draws` 與 `GET /api/games/{code}/stats` 接上可注入 repository seam。
+- 新增 opt-in backend switch：
+  - `TJG_DRAW_HISTORY_BACKEND=fixture` by default。
+  - `TJG_DRAW_HISTORY_BACKEND=database` 使用 DB-backed repository。
+- 更新 migration dry-run：
+  - `scripts/migration-dry-run.ps1` 現在會執行 Alembic SQL generation。
+
+未包含項目：
+
+- 尚未建立 users、recommendations、recommendation_results、import_jobs、model_versions、audit_logs 等後續 tables。
+- 尚未建立官方資料下載或 scheduled sync。
+- 尚未建立 auth / RBAC / member recommendation persistence。
+- 尚未建立 production migration rollback runbook。
+
+驗證指令：
+
+```powershell
+.\.venv\Scripts\python -m pytest apps/api/tests/test_persistence.py apps/api/tests/test_api.py -q
+.\scripts\codex-check.ps1
+```
+
+目前結果：
+
+```text
+Targeted persistence/API tests: 24 passed
+Full Codex check: passed; 49 Python tests, Alembic migration dry-run passed
+Verification evidence: docs/verification/2026-06-17-persistence-alembic.md
+```
+
 ## Legacy Execution WBS-02: Backend API Vertical Slice
 
 Status: Historical execution log only

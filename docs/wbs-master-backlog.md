@@ -39,7 +39,7 @@ Canonical split:
 | --- | --- | --- | --- |
 | WBS-00 | 專案初始化與工程工作區建置 | Done + extended | `docs/10-wbs.md` WBS-00.01 到 WBS-00.31 |
 | WBS-01 | 產品需求、規格文件與資訊架構 | Done | PRD、roles、core flows、feature specs、information architecture done |
-| WBS-02 | 資料庫設計與建置任務 | Partial | `docs/03-data-model.md` exists；migration / DB-backed implementation planned |
+| WBS-02 | 資料庫設計與建置任務 | Partial | Initial Alembic / SQLAlchemy persistence slice exists for lottery games, draws, and draw numbers |
 | WBS-03 | 彩券歷史資料蒐集、匯入與處理任務 | Partial | fixture-backed importer and tests exist；official import pipeline planned |
 | WBS-04 | 後端系統開發任務 | Partial | FastAPI skeleton, games, draws, stats, recommendations done |
 | WBS-05 | API 設計與串接任務 | Partial | API contract and first endpoints done；auth/admin/backtest APIs planned |
@@ -85,7 +85,7 @@ Repo extension:
 | --- | --- | --- |
 | WBS-02.01 | 建立資料模型：users, profiles, lottery games/draws/numbers, recommendations/results, model versions, strategies, backtests, audit logs, import jobs, notifications, consents, responsible gaming settings。 | Partial |
 | WBS-02.02 | 建立遊戲設定資料與 seed data。 | Partial |
-| WBS-02.03 | 建立 migration 系統、初始 schema、seed migration、rollback、migration tests、DB versioning。 | Planned |
+| WBS-02.03 | 建立 migration 系統、初始 schema、seed migration、rollback、migration tests、DB versioning。 | Partial |
 | WBS-02.04 | 建立索引與查詢效能設計。 | Planned |
 | WBS-02.05 | 建立資料完整性約束：期別唯一、號碼唯一/range/count、模型版本、正式開獎綁定。 | Partial |
 | WBS-02.06 | 建立資料備份與還原策略。 | Planned |
@@ -280,11 +280,11 @@ Detailed epic backlog lives in `docs/wbs-epics.md`.
 
 Given the current repo state, the next narrow implementation slices should be selected from:
 
-1. WBS-11.03 / WBS-04.05：推薦對獎服務 vertical slice。
-2. WBS-11.01：推薦紀錄保存 boundary, after auth decision.
-3. WBS-06.01 + WBS-06.04：first frontend game/history/stats/recommendation page.
-4. WBS-03.02 + WBS-03.03：official import format and DB-ready importer.
-5. WBS-02.03：migration system once DB-backed persistence starts.
+1. WBS-03.02 + WBS-03.03：official import format and DB-ready importer using the new persistence boundary.
+2. WBS-11.03 / WBS-04.05：推薦對獎服務 vertical slice。
+3. WBS-11.01：recommendation save boundary after auth decision.
+4. WBS-06.04：first API-backed frontend game/history/stats/recommendation page.
+5. WBS-02.01 / WBS-02.03：extend migrations to users, recommendations, results, import jobs, model versions, and audit logs when those vertical slices start.
 
 ## 23. Source
 

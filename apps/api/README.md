@@ -30,7 +30,20 @@ The initial endpoints are:
 
 `GET /api/games/{code}/draws` and `GET /api/games/{code}/stats` are currently
 backed by the checked-in development fixture at
-`apps/api/src/tjg_api/fixtures/draw-history.json`.
+`apps/api/src/tjg_api/fixtures/draw-history.json` by default.
+
+To use the database-backed draw repository locally:
+
+```powershell
+$env:TJG_DRAW_HISTORY_BACKEND = "database"
+$env:DATABASE_URL = "postgresql+psycopg://postgres:postgres@localhost:15432/taiwan_jackpot_genius"
+.\.venv\Scripts\python -m alembic -c apps/api/alembic.ini upgrade head
+```
+
+The current DB vertical slice includes SQLAlchemy models, an Alembic initial
+migration, idempotent game seeding, idempotent draw-history persistence, and
+database-backed reads for the draw-history and draw-statistics API paths. The
+official-source import pipeline remains future work.
 
 `POST /api/recommendations` currently supports the deterministic `balanced`
 strategy with model version `rules-v0.1.0` and requires
@@ -41,3 +54,12 @@ strategy with model version `rules-v0.1.0` and requires
 ```powershell
 .\.venv\Scripts\python -m pytest apps/api
 ```
+
+## Migration Dry Run
+
+```powershell
+.\scripts\migration-dry-run.ps1
+```
+
+This runs Alembic SQL generation against `apps/api/alembic.ini` without applying
+changes to a live database.

@@ -1,6 +1,16 @@
 from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+from sqlalchemy.pool import StaticPool
 
+from tjg_api.db.models import Base
+from tjg_api.domain.draw_history import DRAW_HISTORY
 from tjg_api.main import create_app
+from tjg_api.persistence.draw_repository import (
+    DatabaseDrawHistoryRepository,
+    persist_draw_history,
+    seed_lottery_games,
+)
 
 client = TestClient(create_app())
 
@@ -74,6 +84,17 @@ def test_get_game_draws_filters_by_draw_no_date_range_and_limit():
     assert [draw["drawNo"] for draw in response.json()] == ["113000001"]
 
 
+def test_get_game_draws_can_use_database_repository():
+    db_client = TestClient(create_app(draw_history_repository=_database_repository()))
+
+    response = db_client.get("/api/games/lotto649/draws")
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert [draw["drawNo"] for draw in payload] == ["113000002", "113000001"]
+    assert payload[0]["source"] == "development-fixture"
+
+
 def test_get_game_draws_returns_404_for_unknown_game():
     response = client.get("/api/games/unknown/draws")
 
@@ -117,6 +138,18 @@ def test_get_game_stats_returns_frequency_hot_cold_and_missing_periods():
     special_pool = payload["pools"][1]
     assert special_pool["numberType"] == "special"
     assert special_pool["hotNumbers"][0]["number"] == 12
+
+
+def test_get_game_stats_can_use_database_repository():
+    db_client = TestClient(create_app(draw_history_repository=_database_repository()))
+
+    response = db_client.get("/api/games/lotto649/stats", params={"top": 3})
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["drawCount"] == 2
+    assert payload["latestDrawNo"] == "113000002"
+    assert [item["number"] for item in payload["pools"][0]["hotNumbers"]] == [1, 6, 18]
 
 
 def test_get_game_stats_returns_404_for_unknown_game():
@@ -246,3 +279,20 @@ def test_validate_selection_requires_super_lotto_second_area():
 
     assert response.status_code == 422
     assert "requires 第二區" in response.json()["detail"]
+
+
+def _database_repository() -> DatabaseDrawHistoryRepository:
+    engine = create_engine(
+        "sqlite+pysqlite:///:memory:",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
+    Base.metadata.create_all(engine)
+    session_factory = sessionmaker(bind=engine)
+
+    with session_factory() as session:
+        seed_lottery_games(session)
+        persist_draw_history(session, DRAW_HISTORY)
+        session.commit()
+
+    return DatabaseDrawHistoryRepository(session_factory)

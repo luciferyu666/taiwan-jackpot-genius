@@ -30,7 +30,7 @@ Primary sources:
 
 Note: this snapshot file is created after the source commit above, so the final commit containing this snapshot is recorded in Git history and should be referenced by downstream Notion or GitHub issue updates after commit.
 
-Update note: this snapshot was later amended on 2026-06-17 to record WBS-00.31 StraTA-inspired Strategy-First Agent methodology adoption.
+Update note: this snapshot was later amended on 2026-06-17 to record WBS-00.31 StraTA-inspired Strategy-First Agent methodology adoption and WBS-02.03 initial Alembic / SQLAlchemy persistence progress.
 
 ## 3. Completed WBS
 
@@ -43,6 +43,7 @@ Update note: this snapshot was later amended on 2026-06-17 to record WBS-00.31 S
 | Legacy execution `WBS-02.02` | Done | Fixture-backed draw history importer and `GET /api/games/{code}/draws`; canonical mapping: WBS-03, WBS-04, WBS-05, WBS-14 |
 | Legacy execution `WBS-02.03` | Done | Draw statistics endpoint `GET /api/games/{code}/stats`; canonical mapping: WBS-04, WBS-05, WBS-10, WBS-14 |
 | Legacy execution `WBS-02.04` | Done | Rule-based recommendation endpoint `POST /api/recommendations`; canonical mapping: WBS-04, WBS-05, WBS-09, WBS-13, WBS-14 |
+| Master `WBS-02.03` | Partial | Initial Alembic migration system, SQLAlchemy models, game seed, draw persistence, and opt-in DB-backed draw/stat repository |
 | WBS-06.01 | Done | Initial Next.js frontend scaffold, home dashboard, API client helper, loading/error states, disclaimer banner |
 | WBS-14 / WBS-16 verification governance | Partial / active | Traceable verification evidence schema and local baseline record |
 
@@ -57,9 +58,9 @@ Canonical WBS numbering rule:
 
 | WBS | Current Status | Notes |
 | --- | --- | --- |
-| WBS-02 Database & Persistence | Partial / planned implementation | Data model exists; migration system and DB-backed repositories not started |
-| WBS-03 Data Import Pipeline | Partial | Fixture importer exists; official source terms, format handling, DB-ready importer are pending |
-| WBS-04 Backend Core API | Partial | Games, draws, stats, recommendation endpoints exist; result checking, auth-aware save boundaries, DB-backed services pending |
+| WBS-02 Database & Persistence | Partial | Initial Alembic / SQLAlchemy persistence exists for lottery games, draws, and draw numbers; users/recommendations/results/import jobs/model versions/audit logs remain pending |
+| WBS-03 Data Import Pipeline | Partial | Fixture importer exists and can be persisted to DB; official source terms, format handling, DB-ready official importer, and import reporting are pending |
+| WBS-04 Backend Core API | Partial | Games, draws, stats, recommendation endpoints exist; result checking and auth-aware save boundaries pending |
 | WBS-05 API Contract & Integration | Partial | First contracts exist; must stay synchronized with shared TypeScript schemas |
 | WBS-06 Frontend System | Partial | Scaffold exists; data-driven game/history/stats/recommendation pages are pending |
 | WBS-08 Security / Privacy | Partial | Security checklist and scans exist; auth/RBAC/member-data controls pending |
@@ -72,8 +73,8 @@ Canonical WBS numbering rule:
 ## 5. Deferred Work
 
 - Build data-driven frontend pages beyond the initial scaffold.
-- Implement DB migrations and persistence repositories.
-- Replace fixture-backed draw history with official-source import flow after source terms and failure handling are documented.
+- Extend DB migrations beyond the initial lottery game/draw schema to users, recommendation records, result checks, import jobs, model versions, and audit logs.
+- Replace development fixture persistence with an official-source import flow after source terms and failure handling are documented.
 - Add recommendation save boundaries after auth decisions are defined.
 - Add recommendation result checking against draw results.
 - Implement auth, RBAC, member profile, consent, privacy controls, and account deletion flows.
@@ -86,18 +87,21 @@ Canonical WBS numbering rule:
 
 ## 6. Test Status
 
-Source evidence: `docs/verification/2026-06-17-local-baseline.md`
+Source evidence:
+
+- Previous baseline: `docs/verification/2026-06-17-local-baseline.md`
+- Latest persistence slice: `docs/verification/2026-06-17-persistence-alembic.md`
 
 | Field | Status |
 | --- | --- |
-| Verification command | `.\scripts\codex-check.ps1 -SkipInstall` |
+| Verification command | `.\scripts\codex-check.ps1` |
 | Backend lint | Passed |
 | Frontend lint | Passed |
 | Backend type check | Passed |
 | TypeScript type check | Passed |
-| Unit tests | 43 passed |
-| Coverage summary | Total 92%; 545 statements, 24 missed, 122 branches, 27 partial branches |
-| Migration check | Passed for current stage; no migration directory exists yet |
+| Unit tests | 49 passed |
+| Coverage summary | Total 92%; 721 statements, 33 missed, 152 branches, 31 partial branches |
+| Migration check | Passed: Alembic migration dry-run generated SQL for revision `20260617_0001_initial_persistence` |
 | CI status | Not available; local-only verification |
 
 Coverage gaps are currently reporting-only. No minimum threshold is enforced yet.
@@ -154,11 +158,11 @@ Proposed loops include CI failure triage, lottery data import quality, docs drif
 
 Recommended narrow implementation sequence:
 
-1. WBS-11.03 / WBS-04.05：recommendation result-checking API vertical slice.
-2. WBS-11.01：recommendation save boundary after auth decision is clarified.
-3. WBS-06.04：first data-driven frontend game/history/stats/recommendation page using existing API contracts.
-4. WBS-03.02 + WBS-03.03：official import format review and DB-ready importer.
-5. WBS-02.03：migration system once DB-backed persistence starts.
+1. WBS-03.02 + WBS-03.03：official import format review and DB-ready importer using the new persistence boundary.
+2. WBS-11.03 / WBS-04.05：recommendation result-checking API vertical slice.
+3. WBS-11.01：recommendation save boundary after auth decision is clarified.
+4. WBS-06.04：first data-driven frontend game/history/stats/recommendation page using existing API contracts.
+5. WBS-02.01 / WBS-02.03：extend migrations to users, recommendations, result checks, import jobs, model versions, and audit logs as those slices start.
 
 Recommended governance / quality tasks:
 
@@ -174,7 +178,7 @@ Recommended governance / quality tasks:
 | Risk | Severity | Current Mitigation |
 | --- | --- | --- |
 | CI URL unavailable because local repo has no Git remote | Medium | Local verification evidence exists; add remote/CI URL once GitHub repo is connected |
-| Backend still fixture-backed, not DB-backed | High | Keep WBS-02/WBS-03 as active next streams |
+| Default backend remains fixture-backed unless `TJG_DRAW_HISTORY_BACKEND=database` is enabled | Medium | Initial DB repository exists; official import and production data policy remain under WBS-03 |
 | Official lottery source terms and import failure handling not documented | High | Do not introduce scraping or automated download until terms are reviewed |
 | Auth/RBAC/member privacy not implemented | High | Do not persist member recommendation records until auth/privacy boundaries are defined |
 | ML/backtesting runtime not implemented | High | Current recommendation remains deterministic rule-based and must not be marketed as predictive certainty |

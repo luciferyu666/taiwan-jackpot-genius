@@ -1,6 +1,9 @@
 # Data Model
 
-This schema is the initial planning target. Exact column types and constraints should be finalized in migrations.
+This schema is the planning baseline. The first implemented persistence slice is
+captured by Alembic revision `20260617_0001_initial_persistence` for
+`lottery_games`, `lottery_draws`, and `draw_numbers`. User, recommendation,
+result, auth, audit, and ML/backtesting tables remain future migrations.
 
 ## `users`
 
@@ -24,12 +27,19 @@ CREATE TABLE lottery_games (
   id UUID PRIMARY KEY,
   code TEXT UNIQUE NOT NULL,
   name TEXT NOT NULL,
+  main_number_type TEXT NOT NULL,
+  main_name TEXT NOT NULL,
   main_min INT NOT NULL,
   main_max INT NOT NULL,
   main_pick_count INT NOT NULL,
+  special_number_type TEXT,
+  special_name TEXT,
   special_min INT,
   special_max INT,
   special_pick_count INT,
+  special_is_player_selected BOOLEAN,
+  special_allow_overlap_with_main BOOLEAN,
+  jackpot_combinations INT NOT NULL,
   ticket_price INT,
   is_active BOOLEAN NOT NULL DEFAULT TRUE
 );
@@ -66,6 +76,15 @@ CREATE TABLE draw_numbers (
 ```
 
 `number_type` values should start with `main`, `special`, and `second_area`.
+
+Implemented persistence notes:
+
+- `lottery_games.code` is unique and seeded idempotently from shared game rules.
+- `lottery_draws` has a unique `(game_id, draw_no)` constraint and an index on
+  `(game_id, draw_date)`.
+- `draw_numbers` has a unique `(draw_id, number_type, number_value)` constraint.
+- Draw-history persistence validates rows with the same domain game-rule logic
+  used by API selection and fixture import tests.
 
 ## `recommendations`
 
@@ -108,4 +127,3 @@ Initial seed data must include:
 - `lotto649`: main range 1-49, main pick count 6, special number supported.
 - `super-lotto638`: main range 1-38, main pick count 6, second-area range 1-8, second-area pick count 1.
 - `daily-cash`: main range 1-39, main pick count 5.
-

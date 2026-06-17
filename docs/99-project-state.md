@@ -65,6 +65,8 @@ Last updated: 2026-06-17
 - Fixture-backed draw history API has been scaffolded at `GET /api/games/{code}/draws`.
 - Fixture-backed draw statistics API has been scaffolded at `GET /api/games/{code}/stats`.
 - Rule-based recommendation API has been scaffolded at `POST /api/recommendations`.
+- Initial Alembic / SQLAlchemy persistence slice exists for lottery games, draw history, and draw numbers.
+- Draw-history and draw-statistics APIs can use the database-backed repository when `TJG_DRAW_HISTORY_BACKEND=database`; fixture-backed mode remains the default.
 - `apps/web` Next.js frontend scaffold has been created with TypeScript, Tailwind CSS, ESLint, API client helpers, loading/error states, a responsive home dashboard, and disclaimer copy.
 - Docker Compose local PostgreSQL and Redis services are configured and currently used for development checks.
 - ML runtime has not been scaffolded yet.
@@ -102,8 +104,9 @@ Last updated: 2026-06-17
 - Development plan baseline: Notion v1.0 plan is captured as a source snapshot; canonical implementation details remain in PRD, WBS, roadmap, architecture, data model, API contract, and compliance docs.
 - Agent operating system baseline: skills are treated as project workflow gates, not a quantity goal; TJG gates enforce lottery randomness, data correctness, TDD/API contract sync, frontend design quality, ML backtesting discipline, security/privacy review, and release verification.
 - Tech radar baseline: external Agent infrastructure and tooling ideas are captured as methodology input under `docs/tech-radar/`, not adopted automatically as tools or dependencies; Headroom is tracked as a context compression / token-cost PoC candidate.
-- WBS-00 closure baseline: project initialization, local environment, monorepo structure, CI, Codex workflow, Agent governance, repo-local skills, release checks, CodeGraph Codex workflow priority-trial documentation, Agent operable tool layer candidate governance, Agent tool adoption priority matrix, Headroom context compression governance, Memory Layer repo-local project/task memory, Loop Engineering orchestration governance, Loop Engineering formal adoption ADR, and StraTA-inspired Strategy-First Agent methodology are complete; frontend scaffold, DB migrations, official import, auth, backtesting, deployment, CodeGraph tooling activation, Headroom tooling activation, managed Dreaming / external memory store activation, active loop runner / heartbeat automation, CLI-Anything tooling activation, OpenHuman team adoption, and secrets-scan hardening remain under later WBS items.
+- WBS-00 closure baseline: project initialization, local environment, monorepo structure, CI, Codex workflow, Agent governance, repo-local skills, release checks, CodeGraph Codex workflow priority-trial documentation, Agent operable tool layer candidate governance, Agent tool adoption priority matrix, Headroom context compression governance, Memory Layer repo-local project/task memory, Loop Engineering orchestration governance, Loop Engineering formal adoption ADR, and StraTA-inspired Strategy-First Agent methodology are complete; frontend scaffold and initial DB persistence have since started under later WBS items. Official import, auth, backtesting, deployment, CodeGraph tooling activation, Headroom tooling activation, managed Dreaming / external memory store activation, active loop runner / heartbeat automation, CLI-Anything tooling activation, OpenHuman team adoption, and secrets-scan hardening remain under later WBS items.
 - WBS-01 closure baseline: PRD, user roles, core flows, feature specifications, information architecture, and UX sitemap are complete for the current planning baseline; implementation remains under later WBS vertical slices.
+- WBS-02 persistence baseline: Alembic scaffold, SQLAlchemy models, lottery game seed, draw-history persistence, and DB-backed draw reads are implemented for the first narrow slice. This does not yet include users, recommendation records, result checking tables, import jobs, model versions, audit logs, official data ingestion, rollback runbooks, or production migration policy.
 
 ## Completed Implementation Step
 
@@ -122,12 +125,13 @@ Latest completed planning step:
 Latest completed implementation step:
 
 - WBS-06.01 Next.js frontend scaffold, TypeScript/Tailwind/ESLint setup, API client helper, responsive home dashboard, and disclaimer banner.
+- WBS-02.03 initial Alembic / SQLAlchemy persistence slice for `lottery_games`, `lottery_draws`, and `draw_numbers`, plus opt-in DB-backed draw-history and stats repository.
 
 ## Suggested Next Implementation Step
 
 Start with a narrow vertical slice:
 
-1. Add in-memory or database-ready recommendation save boundaries after authentication decisions are defined.
+1. Define the official import file format and wire the importer to the new DB persistence boundary.
 2. Add recommendation result checking against draw results.
 3. Implement the first data-driven frontend game/history/stats/recommendation page using the existing API contracts.
-4. Replace fixture-backed draw history with database-backed import once official source terms and import strategy are confirmed.
+4. Add database-ready recommendation save boundaries after authentication decisions are defined.

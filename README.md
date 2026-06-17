@@ -400,6 +400,17 @@ Run the frontend build:
 npm run build -w @taiwan-jackpot-genius/web
 ```
 
+Apply backend database migrations:
+
+```powershell
+.\.venv\Scripts\python -m alembic -c apps/api/alembic.ini upgrade head
+```
+
+By default, draw history APIs still use the development fixture. Set
+`TJG_DRAW_HISTORY_BACKEND=database` with `DATABASE_URL` to route
+`GET /api/games/{code}/draws` and `GET /api/games/{code}/stats` through the
+database-backed repository.
+
 ## Project Checks
 
 Run the Codex-required check flow:
@@ -441,7 +452,7 @@ CI runs:
 - Backend type check with mypy.
 - Python tests with pytest and coverage summary.
 - TypeScript workspace type check.
-- Migration dry-run.
+- Alembic migration dry-run.
 - Backend static security scan with Bandit.
 - Dependency vulnerability scan with `npm audit` and `pip-audit`.
 
@@ -449,7 +460,7 @@ Python dependency scan exceptions are documented in `docs/security/dependency-sc
 
 ## Current Status
 
-This repository currently contains the project workspace foundation, planning documents extracted from the local `Taiwan Jackpot Genius 開發計畫 v1.0.pdf` plan, the Notion v1.0 development plan snapshot, WBS-01 product requirements / feature specifications / information architecture baseline, Memory-first Codex Agent governance, Loop Engineering methodology governance, the first FastAPI vertical slice for game rules and selection validation, fixture-backed draw history and statistics endpoints, a deterministic rule-based recommendation endpoint, and the initial Next.js frontend scaffold.
+This repository currently contains the project workspace foundation, planning documents extracted from the local `Taiwan Jackpot Genius 開發計畫 v1.0.pdf` plan, the Notion v1.0 development plan snapshot, WBS-01 product requirements / feature specifications / information architecture baseline, Memory-first Codex Agent governance, Loop Engineering methodology governance, the first FastAPI vertical slice for game rules and selection validation, fixture-backed draw history and statistics endpoints, a deterministic rule-based recommendation endpoint, an initial Alembic / SQLAlchemy persistence slice for lottery games, draws, and draw numbers, and the initial Next.js frontend scaffold.
 
 Run the API tests:
 

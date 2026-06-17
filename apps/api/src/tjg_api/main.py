@@ -1,6 +1,5 @@
-
 from datetime import date
-from typing import Annotated
+from typing import Annotated, Protocol
 
 from fastapi import FastAPI, HTTPException, Query, status
 
@@ -30,6 +29,7 @@ from tjg_api.domain.recommendations import (
     RecommendationValidationError,
     generate_recommendations,
 )
+from tjg_api.persistence.draw_repository import build_draw_history_repository_from_env
 from tjg_api.schemas import (
     GameRuleSchema,
     GameStatsSchema,
@@ -45,7 +45,20 @@ from tjg_api.schemas import (
 )
 
 
-def create_app() -> FastAPI:
+class DrawHistoryRepository(Protocol):
+    def list_draws(
+        self,
+        game_code: str,
+        *,
+        draw_no: str | None = None,
+        date_from: date | None = None,
+        date_to: date | None = None,
+        limit: int = 20,
+    ) -> list[LotteryDraw]: ...
+
+
+def create_app(draw_history_repository: DrawHistoryRepository | None = None) -> FastAPI:
+    repository = draw_history_repository or build_draw_history_repository_from_env()
     app = FastAPI(
         title="Taiwan Jackpot Genius API",
         version="0.1.0",
@@ -76,6 +89,17 @@ def create_app() -> FastAPI:
         limit: Annotated[int, Query(ge=1, le=100)] = 20,
     ) -> list[LotteryDrawSchema]:
         try:
+            if repository is not None:
+                return [
+                    _lottery_draw_to_schema(draw)
+                    for draw in repository.list_draws(
+                        code,
+                        draw_no=draw_no,
+                        date_from=date_from,
+                        date_to=date_to,
+                        limit=limit,
+                    )
+                ]
             return [
                 _lottery_draw_to_schema(draw)
                 for draw in list_draws(
@@ -103,6 +127,16 @@ def create_app() -> FastAPI:
         top: Annotated[int, Query(ge=1, le=20)] = 10,
     ) -> GameStatsSchema:
         try:
+            draw_history = (
+                repository.list_draws(
+                    code,
+                    date_from=date_from,
+                    date_to=date_to,
+                    limit=limit,
+                )
+                if repository is not None
+                else None
+            )
             return _game_stats_to_schema(
                 get_draw_stats(
                     code,
@@ -110,6 +144,7 @@ def create_app() -> FastAPI:
                     date_to=date_to,
                     limit=limit,
                     top_count=top,
+                    draw_history=draw_history,
                 )
             )
         except GameRuleValidationError as exc:

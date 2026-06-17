@@ -16,4 +16,21 @@ if ($existing.Count -eq 0) {
   exit 0
 }
 
-throw "Migration directory exists but migration dry-run is not configured yet: $($existing -join ', ')"
+$alembicConfig = "apps/api/alembic.ini"
+if (-not (Test-Path -LiteralPath $alembicConfig)) {
+  throw "Migration directory exists but Alembic config is missing: $($existing -join ', ')"
+}
+
+$venvPython = Join-Path $repoRoot ".venv\Scripts\python.exe"
+if (Test-Path -LiteralPath $venvPython) {
+  $python = $venvPython
+} else {
+  $python = "python"
+}
+
+& $python -m alembic -c $alembicConfig upgrade head --sql | Out-Null
+if ($LASTEXITCODE -ne 0) {
+  throw "Alembic migration dry-run failed with exit code $LASTEXITCODE."
+}
+
+Write-Host "Alembic migration dry-run passed."

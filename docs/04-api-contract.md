@@ -48,8 +48,9 @@ Response:
 Current implementation note:
 
 ```text
-The first vertical slice is fixture-backed and uses apps/api/src/tjg_api/fixtures/draw-history.json.
-Production official data import, source licensing review, database persistence, and scheduled sync remain future work.
+The default vertical slice is fixture-backed and uses apps/api/src/tjg_api/fixtures/draw-history.json.
+An opt-in database-backed repository exists behind TJG_DRAW_HISTORY_BACKEND=database and uses the Alembic-backed lottery_games, lottery_draws, and draw_numbers schema.
+Production official data import, source licensing review, scheduled sync, and admin import monitoring remain future work.
 ```
 
 ## Draw Statistics Query
@@ -111,7 +112,7 @@ Response:
 }
 ```
 
-Statistics currently use the same checked-in development fixture as the draw-history endpoint. `hotNumbers` and `coldNumbers` are deterministic rankings derived from the selected draw set; they are not predictions.
+Statistics currently use the same checked-in development fixture as the draw-history endpoint by default. When `TJG_DRAW_HISTORY_BACKEND=database` is enabled, statistics use the database-backed draw repository. `hotNumbers` and `coldNumbers` are deterministic rankings derived from the selected draw set; they are not predictions.
 
 ## Recommendation Request
 
