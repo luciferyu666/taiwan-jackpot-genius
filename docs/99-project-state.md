@@ -42,7 +42,7 @@ Last updated: 2026-06-17
 - Codex AI Agent Frontend Design Foundation documented in `docs/frontend-design-foundation.md`.
 - Codex AI Agent Content Creation Foundation documented in `docs/content-creation-foundation.md`.
 - Project check script created at `scripts/codex-check.ps1`.
-- Traceable verification evidence schema documented in `docs/verification/README.md`; local evidence skeleton generator created at `scripts/verification-evidence.ps1`.
+- Traceable verification evidence schema documented in `docs/verification/README.md`; local evidence skeleton generator created at `scripts/verification-evidence.ps1`; first local baseline evidence recorded in `docs/verification/2026-06-17-local-baseline.md`.
 - Development environment configured with Node/Python version files, `.env.example`, Docker Compose, PostgreSQL, Redis, and local startup scripts.
 - MVP architecture decision: monorepo.
 - Shared TypeScript package created at `packages/shared`.

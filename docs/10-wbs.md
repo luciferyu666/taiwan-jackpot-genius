@@ -1295,6 +1295,8 @@ Canonical mapping:
 
 - 建立 traceable verification evidence policy：
   - `docs/verification/README.md`
+- 建立第一份 local baseline evidence：
+  - `docs/verification/2026-06-17-local-baseline.md`
 - 建立 local evidence skeleton generator：
   - `scripts/verification-evidence.ps1`
 - 將 `codex-check` 的 Python test step 升級為 pytest-cov coverage summary：
