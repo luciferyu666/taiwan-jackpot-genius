@@ -31,6 +31,7 @@
 | Agent operable tools | `docs/agent-operable-tool-layer.md` | Candidate layer for CLI-Anything-style reviewed CLI operation of GUI / desktop / document tools。 |
 | First batch tasks | `docs/agent-first-batch-tasks.md` | Initial Agent infrastructure implementation checklist。 |
 | Verification | `scripts/codex-check.ps1`, `scripts/verification-evidence.ps1`, `docs/verification/README.md` | lint、type check、unit test、coverage summary、migration check、security/dependency scan、traceable evidence skeleton。 |
+| Project state | `docs/project-state/2026-06-17-progress-and-governance.md`, `docs/99-project-state.md` | Dated cross-tool state snapshot plus rolling detailed project state。 |
 | Product source | `docs/development-plan-v1.0.md`, `docs/prd.md`, `docs/user-roles.md`, `docs/core-user-flows.md`, `docs/feature-specifications.md`, `docs/information-architecture.md` | Development plan, product scope, roles, user flows, feature specs, and IA。 |
 | WBS source | `docs/wbs-numbering-policy.md`, `docs/wbs-master-backlog.md`, `docs/wbs-00-completion-report.md`, `docs/wbs-01-completion-report.md`, `docs/wbs-epics.md`, `docs/10-wbs.md` | Numbering policy, Master backlog, WBS closure reports, epic backlog, and execution log。 |
 | Architecture source | `docs/02-architecture.md`, `docs/03-data-model.md`, `docs/04-api-contract.md` | Architecture, data model, and API contract。 |

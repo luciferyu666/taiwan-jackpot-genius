@@ -8,6 +8,7 @@ Last updated: 2026-06-17
 - Git repository initialized.
 - Source plan copied to `docs/source/plan-v1.0.pdf`.
 - Notion v1.0 development plan snapshot documented in `docs/development-plan-v1.0.md`.
+- Project progress and governance snapshot documented in `docs/project-state/2026-06-17-progress-and-governance.md`.
 - Planning documents created from the v1.0 PDF.
 - Codex workflow documented in `AGENTS.md` and `docs/codex-workflow.md`.
 - AGENTS.md mandatory workflow rules strengthened from the Notion AGENTS.md core-rules source.
@@ -113,7 +114,7 @@ FastAPI game-rule vertical slice:
 
 Latest completed planning step:
 
-- WBS-00.28 Loop Engineering formal adoption conclusion is complete in `docs/adr/ADR-Agent-001-loop-engineering-governance.md`; `ADR-Agent-001` is Accepted, all loops remain `proposed`, and no unattended loop runner is active.
+- WBS-00.30 Project State Snapshot is complete in `docs/project-state/2026-06-17-progress-and-governance.md`; it consolidates current commit, completed/active WBS, deferred work, test/security status, Agent governance, loop runner status, next tasks, and known risks.
 
 Latest completed implementation step:
 

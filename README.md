@@ -76,6 +76,12 @@ Information architecture and UX sitemap:
 docs/information-architecture.md
 ```
 
+Project state snapshot:
+
+```text
+docs/project-state/2026-06-17-progress-and-governance.md
+```
+
 Master WBS backlog:
 
 ```text

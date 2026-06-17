@@ -1334,6 +1334,44 @@ Canonical mapping:
 .\scripts\codex-check.ps1
 ```
 
+### WBS-00.30 建立 Project State Snapshot
+
+Status: Done
+
+Canonical mapping:
+
+- WBS-16.02：release / handoff 狀態文件。
+- WBS-16.03：Issue / milestone / Codex task 狀態對齊。
+- WBS-16.04：驗收與治理狀態快照。
+
+已完成項目：
+
+- 建立 dated project state snapshot：
+  - `docs/project-state/2026-06-17-progress-and-governance.md`
+- Snapshot 內容包含：
+  - current commit。
+  - completed WBS。
+  - active WBS。
+  - deferred work。
+  - test status。
+  - security status。
+  - agent governance status。
+  - loop runner status。
+  - next recommended tasks。
+  - known risks。
+- 同步更新：
+  - `README.md`
+  - `docs/agent-productivity-stack.md`
+  - `docs/99-project-state.md`
+  - `.agents/memory/project.md`
+  - `docs/wbs-master-backlog.md`
+
+驗證方式：
+
+```powershell
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD

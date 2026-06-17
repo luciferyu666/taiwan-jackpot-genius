@@ -37,7 +37,7 @@ Canonical split:
 
 | Master WBS | Title | Current Status | Repo Mapping |
 | --- | --- | --- | --- |
-| WBS-00 | 專案初始化與工程工作區建置 | Done + extended | `docs/10-wbs.md` WBS-00.01 到 WBS-00.29 |
+| WBS-00 | 專案初始化與工程工作區建置 | Done + extended | `docs/10-wbs.md` WBS-00.01 到 WBS-00.30 |
 | WBS-01 | 產品需求、規格文件與資訊架構 | Done | PRD、roles、core flows、feature specs、information architecture done |
 | WBS-02 | 資料庫設計與建置任務 | Partial | `docs/03-data-model.md` exists；migration / DB-backed implementation planned |
 | WBS-03 | 彩券歷史資料蒐集、匯入與處理任務 | Partial | fixture-backed importer and tests exist；official import pipeline planned |
@@ -67,7 +67,7 @@ Canonical split:
 
 Repo extension:
 
-- WBS-00.06 到 WBS-00.29 已補充 Agent Foundation、Core Skills、Frontend Design、Content Creation、Global / Project Skills、four-layer routing、repo-local skills、AGENTS mandatory workflow、AI Agent development workflow、productivity stack、skill registry、安全 checklist、Master WBS backlog、WBS Epic overlay、第一批 Agent implementation checklist、Notion v1.0 development plan snapshot、Taiwan Jackpot Genius Agent Operating System、WBS-00 completion report、CodeGraph Codex workflow priority trial、Agent 可操作工具層候選治理、Agent 工具導入優先級矩陣、Headroom context compression / token-cost governance、Memory Layer / Dreaming-style repo-local project memory、Loop Engineering orchestration governance、Loop Engineering formal adoption ADR、traceable verification evidence governance。
+- WBS-00.06 到 WBS-00.30 已補充 Agent Foundation、Core Skills、Frontend Design、Content Creation、Global / Project Skills、four-layer routing、repo-local skills、AGENTS mandatory workflow、AI Agent development workflow、productivity stack、skill registry、安全 checklist、Master WBS backlog、WBS Epic overlay、第一批 Agent implementation checklist、Notion v1.0 development plan snapshot、Taiwan Jackpot Genius Agent Operating System、WBS-00 completion report、CodeGraph Codex workflow priority trial、Agent 可操作工具層候選治理、Agent 工具導入優先級矩陣、Headroom context compression / token-cost governance、Memory Layer / Dreaming-style repo-local project memory、Loop Engineering orchestration governance、Loop Engineering formal adoption ADR、traceable verification evidence governance、dated Project State Snapshot。
 
 ## 5. WBS-01：產品需求、規格文件與資訊架構
 
