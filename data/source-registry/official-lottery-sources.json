@@ -6,6 +6,7 @@
     "url": "https://www.taiwanlottery.com/lotto/history/result_download/",
     "status": "manual-download-approved-for-local-dry-run",
     "automationStatus": "remote-download-not-enabled",
+    "formatVersion": "taiwan-lottery-official-draws-v1",
     "observedFields": [
       "game name",
       "draw number",
@@ -19,6 +20,7 @@
     "updateNotes": "The official page says annual history files are updated monthly on the 5th to the previous month.",
     "allowedUse": [
       "manual CSV/XLSX download by operator",
+      "format-v1 cleaning and standardization",
       "local dry-run normalization",
       "local persistence after rejected-row review"
     ],
@@ -37,6 +39,7 @@
     "url": "https://data.gov.tw/dataset/72921",
     "status": "candidate-source",
     "automationStatus": "download-gated",
+    "formatVersion": "taiwan-lottery-official-draws-v1",
     "license": "Government Open Data License v1",
     "observedFields": [
       "year",

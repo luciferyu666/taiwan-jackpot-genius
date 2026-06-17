@@ -7,6 +7,7 @@ from sqlalchemy.pool import StaticPool
 
 from tjg_api.db.models import Base, LotteryDrawModel
 from tjg_api.domain.official_import import (
+    OFFICIAL_DRAW_FORMAT,
     import_official_draw_csv_text,
 )
 from tjg_api.persistence.draw_repository import list_persisted_draws, persist_draw_history
@@ -49,6 +50,56 @@ def test_import_official_csv_reports_duplicate_game_draw_without_silent_drop():
     assert report.rejected_count == 1
     assert report.rejected_rows[0].row_number == 3
     assert "duplicate game/drawNo" in report.rejected_rows[0].reason
+
+
+def test_import_official_csv_cleans_full_width_headers_values_and_official_metadata():
+    csv_text = "\n".join(
+        [
+            "\ufeff 遊戲 名稱 , 第 期別 , 開獎 日期 , 銷售總額 , 銷售注數 , 總獎金 , "
+            "獎 號１,獎號２,獎號３,獎號４,獎號５,獎號６,特別號",
+            " 大樂透 , 第１１３０００００５期 , 民國１１３年１月１２日 , "
+            '"1,234,567","89,000","12,345,678",０３,０８,１４,２２,３１,４４,０７',
+        ]
+    )
+
+    report = import_official_draw_csv_text(csv_text, source_id="  taiwanlottery-result-download  ")
+
+    assert report.source_id == "taiwanlottery-result-download"
+    assert report.accepted_count == 1
+    assert report.rejected_count == 0
+    draw = report.accepted_draws[0]
+    assert draw.game_code == "lotto649"
+    assert draw.draw_no == "113000005"
+    assert draw.draw_date == date(2024, 1, 12)
+    assert draw.main_numbers == (3, 8, 14, 22, 31, 44)
+    assert draw.special_numbers == (7,)
+
+
+def test_official_draw_format_documents_standard_columns_and_ignored_metadata():
+    required_canonical_names = {
+        column.canonical_name
+        for column in OFFICIAL_DRAW_FORMAT.columns
+        if column.required
+    }
+    ignored_aliases = {
+        alias
+        for column in OFFICIAL_DRAW_FORMAT.columns
+        if column.canonical_name.startswith("ignored_")
+        for alias in column.aliases
+    }
+
+    assert OFFICIAL_DRAW_FORMAT.format_version == "taiwan-lottery-official-draws-v1"
+    assert {
+        "game_name",
+        "draw_no",
+        "draw_date",
+        "main_number_1",
+        "main_number_2",
+        "main_number_3",
+        "main_number_4",
+        "main_number_5",
+    }.issubset(required_canonical_names)
+    assert {"銷售總額", "銷售注數", "總獎金"}.issubset(ignored_aliases)
 
 
 def test_imported_official_draws_can_persist_idempotently():

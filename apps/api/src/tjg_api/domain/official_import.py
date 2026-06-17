@@ -3,6 +3,7 @@ from __future__ import annotations
 import csv
 import io
 import re
+import unicodedata
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date
@@ -38,23 +39,51 @@ class OfficialDrawImportReport:
         return len(self.rejected_rows)
 
 
+@dataclass(frozen=True)
+class OfficialColumnDefinition:
+    canonical_name: str
+    aliases: tuple[str, ...]
+    required: bool
+    description: str
+    required_for_game_codes: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class OfficialDrawFormatDefinition:
+    format_version: str
+    source_ids: tuple[str, ...]
+    encoding: str
+    delimiter: str
+    columns: tuple[OfficialColumnDefinition, ...]
+    cleaning_rules: tuple[str, ...]
+
+
 _GAME_ALIASES = {
     "大樂透": "lotto649",
     "大樂透649": "lotto649",
+    "lotto6/49": "lotto649",
     "lotto649": "lotto649",
     "威力彩": "super-lotto638",
+    "威力彩638": "super-lotto638",
+    "superlotto6/38": "super-lotto638",
     "superlotto638": "super-lotto638",
     "super-lotto638": "super-lotto638",
     "今彩539": "daily-cash",
+    "今彩5/39": "daily-cash",
     "dailycash": "daily-cash",
     "daily-cash": "daily-cash",
 }
 
 _GAME_NAME_ALIASES = ("遊戲名稱", "彩券名稱", "遊戲", "game", "gameName")
-_DRAW_NO_ALIASES = ("期別", "期號", "期數", "drawNo", "draw_no")
+_DRAW_NO_ALIASES = ("期別", "第期別", "期號", "第期號", "期數", "drawNo", "draw_no")
 _DRAW_DATE_ALIASES = ("開獎日期", "日期", "drawDate", "draw_date")
 _SPECIAL_ALIASES = ("特別號", "特別號碼", "special", "specialNumber", "special_number")
 _SECOND_AREA_ALIASES = ("第二區", "第二區號碼", "第二區獎號", "secondArea", "second_area")
+_IGNORED_OFFICIAL_METADATA_ALIASES = (
+    ("ignored_sales_amount", ("銷售總額", "銷售金額", "salesAmount", "sales_amount")),
+    ("ignored_sales_count", ("銷售注數", "salesCount", "sales_count")),
+    ("ignored_total_prize", ("總獎金", "獎金總額", "totalPrize", "total_prize")),
+)
 
 
 def import_official_draw_csv_text(
@@ -63,7 +92,7 @@ def import_official_draw_csv_text(
     source_id: str,
 ) -> OfficialDrawImportReport:
     normalized_source_id = _normalize_required_text(source_id, "source_id")
-    reader = csv.DictReader(io.StringIO(csv_text))
+    reader = csv.DictReader(io.StringIO(csv_text), skipinitialspace=True)
     if reader.fieldnames is None:
         raise OfficialDrawImportValidationError("Official draw CSV must include a header row.")
 
@@ -149,7 +178,7 @@ def _normalize_row(row: Mapping[str, str | None]) -> dict[str, str]:
     for key, value in row.items():
         if key is None:
             continue
-        normalized[_normalize_header(key)] = "" if value is None else value.strip()
+        normalized[_normalize_header(key)] = "" if value is None else _normalize_cell(value)
     return normalized
 
 
@@ -166,7 +195,7 @@ def _game_code_from_row(row: Mapping[str, str]) -> str:
 
 def _draw_no_from_row(row: Mapping[str, str]) -> str:
     raw_draw_no = _cell(row, _DRAW_NO_ALIASES)
-    draw_no = raw_draw_no.replace("第", "").replace("期", "").replace(" ", "").strip()
+    draw_no = re.sub(r"\s+", "", raw_draw_no.replace("第", "").replace("期", ""))
     if not draw_no:
         raise OfficialDrawImportValidationError("drawNo cannot be empty.")
     return draw_no
@@ -174,7 +203,13 @@ def _draw_no_from_row(row: Mapping[str, str]) -> str:
 
 def _draw_date_from_row(row: Mapping[str, str]) -> date:
     raw_value = _cell(row, _DRAW_DATE_ALIASES)
-    normalized = raw_value.strip()
+    normalized = (
+        raw_value.strip()
+        .replace("中華民國", "")
+        .replace("民國", "")
+        .replace("西元", "")
+        .strip()
+    )
 
     if re.fullmatch(r"\d{4}-\d{1,2}-\d{1,2}", normalized):
         return date.fromisoformat(normalized)
@@ -223,6 +258,76 @@ def _main_number_aliases(index: int) -> tuple[str, ...]:
     )
 
 
+OFFICIAL_DRAW_FORMAT = OfficialDrawFormatDefinition(
+    format_version="taiwan-lottery-official-draws-v1",
+    source_ids=("taiwanlottery-result-download", "data-gov-tw-dataset-72921"),
+    encoding="utf-8-sig",
+    delimiter=",",
+    columns=(
+        OfficialColumnDefinition(
+            canonical_name="game_name",
+            aliases=_GAME_NAME_ALIASES,
+            required=True,
+            description="Official lottery game name mapped to the project game code.",
+        ),
+        OfficialColumnDefinition(
+            canonical_name="draw_no",
+            aliases=_DRAW_NO_ALIASES,
+            required=True,
+            description="Draw period number normalized without 第/期 wrappers.",
+        ),
+        OfficialColumnDefinition(
+            canonical_name="draw_date",
+            aliases=_DRAW_DATE_ALIASES,
+            required=True,
+            description="Draw date normalized to Gregorian ISO date.",
+        ),
+        *(
+            OfficialColumnDefinition(
+                canonical_name=f"main_number_{index}",
+                aliases=_main_number_aliases(index),
+                required=index <= 5,
+                required_for_game_codes=(
+                    ("lotto649", "super-lotto638") if index == 6 else ()
+                ),
+                description=f"Main draw number {index}.",
+            )
+            for index in range(1, 7)
+        ),
+        OfficialColumnDefinition(
+            canonical_name="special_number",
+            aliases=_SPECIAL_ALIASES,
+            required=False,
+            required_for_game_codes=("lotto649",),
+            description="Lotto 6/49 special number.",
+        ),
+        OfficialColumnDefinition(
+            canonical_name="second_area_number",
+            aliases=_SECOND_AREA_ALIASES,
+            required=False,
+            required_for_game_codes=("super-lotto638",),
+            description="Super Lotto 6/38 second-area number.",
+        ),
+        *(
+            OfficialColumnDefinition(
+                canonical_name=canonical_name,
+                aliases=aliases,
+                required=False,
+                description="Official metadata accepted but ignored by draw-history import.",
+            )
+            for canonical_name, aliases in _IGNORED_OFFICIAL_METADATA_ALIASES
+        ),
+    ),
+    cleaning_rules=(
+        "Strip UTF-8 BOM, leading/trailing whitespace, and repeated inner whitespace.",
+        "Normalize Unicode with NFKC so full-width digits and punctuation become ASCII.",
+        "Normalize draw numbers by removing 第 and 期 wrappers.",
+        "Normalize ROC dates by converting year + 1911 and storing Gregorian dates.",
+        "Validate all draw numbers through game-specific lottery rules before accepting rows.",
+    ),
+)
+
+
 def _int_cell(row: Mapping[str, str], aliases: Sequence[str]) -> int:
     raw_value = _cell(row, aliases)
     normalized = raw_value.replace(",", "").strip()
@@ -241,15 +346,22 @@ def _cell(row: Mapping[str, str], aliases: Sequence[str]) -> str:
 
 
 def _normalize_header(value: str) -> str:
-    return value.strip().replace("\ufeff", "").replace(" ", "").lower()
+    normalized = _normalize_cell(value).replace("\ufeff", "")
+    return re.sub(r"\s+", "", normalized).lower()
 
 
 def _normalize_game_name(value: str) -> str:
-    return value.strip().replace(" ", "").lower()
+    normalized = _normalize_cell(value)
+    return re.sub(r"\s+", "", normalized).lower()
 
 
 def _normalize_required_text(value: str, field_name: str) -> str:
-    normalized = value.strip()
+    normalized = _normalize_cell(value)
     if not normalized:
         raise OfficialDrawImportValidationError(f"{field_name} cannot be empty.")
     return normalized
+
+
+def _normalize_cell(value: str) -> str:
+    normalized = unicodedata.normalize("NFKC", value).replace("\ufeff", "")
+    return re.sub(r"\s+", " ", normalized).strip()

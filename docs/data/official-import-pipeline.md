@@ -9,6 +9,8 @@ Status: first executable local-file slice
 ## 目前支援
 
 - 來源 registry：`data/source-registry/official-lottery-sources.json`
+- 格式規格：`docs/data/official-draw-format-v1.md`
+- Runtime format definition：`OFFICIAL_DRAW_FORMAT` in `apps/api/src/tjg_api/domain/official_import.py`
 - Domain importer：`apps/api/src/tjg_api/domain/official_import.py`
 - 本機 CLI：`scripts/import-official-draws.ps1`
 - 支援遊戲：
@@ -25,6 +27,18 @@ Status: first executable local-file slice
   - `獎號1` 到 `獎號6`
   - `特別號`
   - `第二區`
+- 支援清洗規則：
+  - UTF-8 BOM。
+  - delimiter 後空白。
+  - 全形數字與全形標點。
+  - header 內多餘空白。
+  - `第...期` 期別 wrapper。
+  - `民國...年...月...日` 日期前綴。
+  - 數字千分位。
+- 接受但忽略的官方 metadata 欄位：
+  - `銷售總額`
+  - `銷售注數`
+  - `總獎金`
 
 ## 執行方式
 
@@ -59,6 +73,7 @@ Dry-run：
 - 每列資料都必須通過既有彩券遊戲規則驗證。
 - 重複的 `gameCode + drawNo` 會列入 `rejectedRows`，不得 silent drop。
 - 寫入資料庫前應先檢查 dry-run JSON。
+- 格式版本目前為 `taiwan-lottery-official-draws-v1`；後續如果官方欄位改版，需新增格式版本或更新 alias coverage，不能 silent change。
 
 ## 官方來源狀態
 
@@ -69,5 +84,6 @@ Dry-run：
 
 - 定義正式 import job table、job status、row-level audit log。
 - 建立 XLSX parser 與欄位版本偵測。
+- 建立 missing period / future date / yearly completeness data-quality report。
 - 建立管理後台 data import UI。
 - 建立官方來源遠端下載 PoC，但必須先完成 source terms、rate limit、retry、checksum、rollback 與失敗通知 review。

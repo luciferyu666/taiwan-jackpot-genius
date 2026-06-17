@@ -1749,6 +1749,13 @@ Canonical mapping:
   - `data/source-registry/official-lottery-sources.json`
 - 建立官方資料導入 runbook：
   - `docs/data/official-import-pipeline.md`
+- 建立官方開獎資料格式 v1：
+  - `docs/data/official-draw-format-v1.md`
+  - `taiwan-lottery-official-draws-v1`
+- 建立 runtime format definition：
+  - `OFFICIAL_DRAW_FORMAT`
+  - `OfficialDrawFormatDefinition`
+  - `OfficialColumnDefinition`
 - 建立 local CSV importer：
   - `apps/api/src/tjg_api/domain/official_import.py`
 - 支援三款 MVP 遊戲 mapping：
@@ -1757,7 +1764,19 @@ Canonical mapping:
   - 今彩 539：`daily-cash`
 - 支援日期格式：
   - 民國年：`113/01/09`、`113年1月9日`
+  - 民國前綴：`民國113年1月9日`
   - 西元 ISO：`2024-01-09`
+- 支援資料清洗：
+  - UTF-8 BOM。
+  - delimiter 後空白。
+  - header 內空白。
+  - 全形數字與全形標點。
+  - `第...期` 期別 wrapper。
+  - 數字千分位。
+- 接受但忽略官方 metadata：
+  - `銷售總額`
+  - `銷售注數`
+  - `總獎金`
 - 建立 rejected-row report：
   - invalid range。
   - missing required column。
@@ -1792,6 +1811,7 @@ Canonical mapping:
 - 尚未啟用遠端官方下載。
 - 尚未啟用排程同步。
 - 尚未建立 import jobs、row-level audit logs、source checksums。
+- 尚未建立 missing period / future-date / yearly completeness data-quality report。
 - 尚未建立 admin data import UI。
 - 尚未建立 model version table 或 persisted backtest run table。
 - 尚未建立完整 ML feature engineering / training pipeline。
@@ -1808,11 +1828,11 @@ Canonical mapping:
 目前結果：
 
 ```text
-Targeted official import/backtesting tests: 5 passed
+Targeted official import/backtesting tests: 7 passed
 Import CLI smoke: 3 accepted rows, 1 rejected row, persisted=false
 Backtest CLI smoke: uniform-random baseline and trainingDrawNos returned
-Full Codex check: passed; 61 Python tests, 85% total coverage, Alembic migration dry-run passed
-Verification evidence: docs/verification/2026-06-17-official-import-backtesting.md
+Full Codex check: passed; 68 Python tests, 86% total coverage, Alembic migration dry-run passed
+Verification evidence: docs/verification/2026-06-17-official-format-normalization.md
 ```
 
 ## WBS-07：會員系統開發任務

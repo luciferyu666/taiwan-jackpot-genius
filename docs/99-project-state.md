@@ -108,7 +108,7 @@ Last updated: 2026-06-17
 - WBS-00 closure baseline: project initialization, local environment, monorepo structure, CI, Codex workflow, Agent governance, repo-local skills, release checks, CodeGraph Codex workflow priority-trial documentation, Agent operable tool layer candidate governance, Agent tool adoption priority matrix, Headroom context compression governance, Memory Layer repo-local project/task memory, Loop Engineering orchestration governance, Loop Engineering formal adoption ADR, and StraTA-inspired Strategy-First Agent methodology are complete; frontend scaffold and initial DB persistence have since started under later WBS items. Official import, auth, backtesting, deployment, CodeGraph tooling activation, Headroom tooling activation, managed Dreaming / external memory store activation, active loop runner / heartbeat automation, CLI-Anything tooling activation, OpenHuman team adoption, and secrets-scan hardening remain under later WBS items.
 - WBS-01 closure baseline: PRD, user roles, core flows, feature specifications, information architecture, and UX sitemap are complete for the current planning baseline; implementation remains under later WBS vertical slices.
 - WBS-02 persistence baseline: Alembic scaffold, SQLAlchemy models, lottery game seed, draw-history persistence, users, recommendation records, and DB-backed draw reads are implemented for the first narrow slices. This does not yet include result checking tables, import jobs, model versions, audit logs, rollback runbooks, or production migration policy.
-- WBS-03 official import baseline: source registry, local CSV normalization, ROC date conversion, three-game mapping, rejected-row reporting, duplicate detection, and optional local DB persistence are implemented. Remote download, scheduled sync, import jobs, row-level audit logs, source checksums, and admin review UI remain deferred.
+- WBS-03 official import baseline: source registry, official draw format v1, local CSV normalization, Unicode/full-width cleanup, ROC date conversion, three-game mapping, rejected-row reporting, duplicate detection, and optional local DB persistence are implemented. Remote download, scheduled sync, import jobs, row-level audit logs, source checksums, missing-period quality reports, and admin review UI remain deferred.
 - WBS-09 backtesting baseline: walk-forward evaluation with `uniform-random` baseline comparison exists for the current `balanced` strategy. Full feature engineering, model training, model registry, persisted backtest runs, and admin model review remain deferred.
 - WBS-07 / WBS-11 auth and recommendation record baseline: registration requires age and terms consent, passwords are stored as PBKDF2-HMAC hashes, bearer tokens are HMAC signed with expiration, `GET /api/me` returns current member profile, authenticated recommendation requests save records, guests remain unsaved, `/dashboard/recommendations` provides the first member-facing save/list UI, and result-checking domain logic exists. OAuth, email verification, refresh/logout revocation, password reset, rate limiting, result-checking persistence/API, account deletion/export, retention policy, production browser auth hardening, and full consent history remain deferred.
 
@@ -127,7 +127,7 @@ FastAPI backend vertical slices:
 - `GET /api/games/{code}/stats`
 - `POST /api/recommendations`
 - `GET /api/recommendations/me`
-- Domain validation, draw-history importer, official CSV importer, draw-statistics, recommendation, auth, member recommendation persistence, result checking, walk-forward backtesting, and API tests currently pass with 66 tests; release-quality evidence must include commit hash, CI/local status, command, runtime versions, dependency hashes, coverage summary, and residual-risk notes per `docs/verification/README.md`.
+- Domain validation, draw-history importer, official CSV importer, draw-statistics, recommendation, auth, member recommendation persistence, result checking, walk-forward backtesting, and API tests currently pass with 68 tests; release-quality evidence must include commit hash, CI/local status, command, runtime versions, dependency hashes, coverage summary, and residual-risk notes per `docs/verification/README.md`.
 
 Latest completed planning step:
 
@@ -138,7 +138,7 @@ Latest completed implementation step:
 - WBS-06.01 / WBS-06.03 Next.js frontend scaffold plus API-backed home dashboard consuming `GET /api/games` and `GET /api/games/{code}/stats` for game rules, latest draw state, hot/cold numbers, and frequency summaries.
 - WBS-06.06 / WBS-06.08 MVP member recommendation records page at `/dashboard/recommendations`, including login/register, saved recommendation generation, and current-member record listing.
 - WBS-02.03 initial Alembic / SQLAlchemy persistence slice for `lottery_games`, `lottery_draws`, and `draw_numbers`, plus opt-in DB-backed draw-history and stats repository.
-- WBS-03.01 / WBS-03.02 / WBS-03.03 local official CSV import pipeline baseline.
+- WBS-03.01 / WBS-03.02 / WBS-03.03 local official CSV import pipeline baseline, including `taiwan-lottery-official-draws-v1` format definition and cleaning rules.
 - WBS-09.02 / WBS-09.05 / WBS-09.07 walk-forward backtesting baseline with uniform-random comparison.
 - WBS-07.01 / WBS-07.02 / WBS-07.04 MVP auth/RBAC and member recommendation record save/list backend slice.
 
@@ -148,5 +148,5 @@ Start with a narrow vertical slice:
 
 1. Persist recommendation result checks and expose an owner-scoped result-checking API.
 2. Implement dedicated data-driven game detail, draw-history, and trend-analysis pages using the existing API contracts, and add frontend/E2E tests for the homepage and member recommendation records page.
-3. Extend the official import baseline with import job persistence, row-level audit logs, checksum/provenance capture, and admin review UI.
+3. Extend the official import baseline with import job persistence, row-level audit logs, checksum/provenance capture, missing-period/future-date quality reports, and admin review UI.
 4. Harden auth: email verification, rate limits, refresh/logout revocation, password reset, account deletion/export, and consent history.
