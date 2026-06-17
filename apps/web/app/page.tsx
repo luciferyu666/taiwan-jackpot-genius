@@ -1,7 +1,9 @@
 import Link from "next/link";
 import type { LotteryGameCode } from "@taiwan-jackpot-genius/shared";
 
-import { apiBaseUrl, appName } from "@/src/lib/env";
+import { apiBaseUrl } from "@/src/lib/env";
+
+import { SiteHeader } from "./components/site-header";
 
 interface GameSummary {
   readonly code: LotteryGameCode;
@@ -67,23 +69,7 @@ const workflowItems = [
 export default function Home() {
   return (
     <main className="shell">
-      <header className="topbar" aria-label="主導覽">
-        <Link className="brand" href="/" aria-label="Taiwan Jackpot Genius 首頁">
-          <span className="brand-mark" aria-hidden="true">
-            TJG
-          </span>
-          <span>
-            <span className="brand-title">{appName}</span>
-            <span className="brand-subtitle">資料分析工作台</span>
-          </span>
-        </Link>
-        <nav className="nav-links" aria-label="主要功能">
-          <Link href="/history">歷史</Link>
-          <Link href="/analytics">分析</Link>
-          <Link href="/recommend">推薦</Link>
-          <Link href="/admin">管理</Link>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <section className="hero-band" aria-labelledby="home-title">
         <div className="hero-copy">

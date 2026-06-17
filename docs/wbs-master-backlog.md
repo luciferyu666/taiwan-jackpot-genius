@@ -43,7 +43,7 @@ Canonical split:
 | WBS-03 | 彩券歷史資料蒐集、匯入與處理任務 | Partial | fixture-backed importer and tests exist；official import pipeline planned |
 | WBS-04 | 後端系統開發任務 | Partial | FastAPI skeleton, games, draws, stats, recommendations done |
 | WBS-05 | API 設計與串接任務 | Partial | API contract and first endpoints done；auth/admin/backtest APIs planned |
-| WBS-06 | 前端系統開發任務 | Partial | `apps/web` Next.js scaffold done；data-driven pages planned |
+| WBS-06 | 前端系統開發任務 | Partial | `apps/web` Next.js scaffold and first member recommendation records page done；other data-driven pages planned |
 | WBS-07 | 會員系統開發任務 | Partial | MVP register/login/me and member recommendation record save/list implemented |
 | WBS-08 | 安全、權限與隱私保護任務 | Partial | security checklist, scans, MVP auth/RBAC boundary done；production hardening planned |
 | WBS-09 | AI／機器學習模型開發任務 | Partial | deterministic rule-based recommendation exists；ML runtime/backtesting planned |
@@ -136,9 +136,9 @@ Repo extension:
 | WBS-06.03 | 首頁開發。 | Partial |
 | WBS-06.04 | 遊戲詳情頁開發。 | Planned |
 | WBS-06.05 | 歷史查詢頁開發。 | Planned |
-| WBS-06.06 | AI 推薦頁開發。 | Planned |
+| WBS-06.06 | AI 推薦頁開發。 | Partial |
 | WBS-06.07 | 趨勢分析頁開發。 | Planned |
-| WBS-06.08 | 會員儀表板開發。 | Planned |
+| WBS-06.08 | 會員儀表板開發。 | Partial |
 | WBS-06.09 | 回測中心頁開發。 | Planned |
 | WBS-06.10 | 會員帳號頁開發。 | Planned |
 | WBS-06.11 | 管理後台前端開發。 | Planned |
@@ -281,7 +281,7 @@ Detailed epic backlog lives in `docs/wbs-epics.md`.
 Given the current repo state, the next narrow implementation slices should be selected from:
 
 1. WBS-11.03 / WBS-04.05：推薦對獎服務 vertical slice。
-2. WBS-06.04 / WBS-06.06 / WBS-06.08：first API-backed frontend game/recommendation/member-record pages.
+2. WBS-06.04 / WBS-06.05 / WBS-06.07：first API-backed frontend game/history/stats pages, plus frontend/E2E tests for the member records page.
 3. WBS-03.02 + WBS-03.03：official import format and DB-ready importer using the persistence boundary.
 4. WBS-07.02 / WBS-08.02：auth hardening, rate limits, refresh/logout behavior, password reset, and email verification.
 5. WBS-02.01 / WBS-02.03：extend migrations to recommendation results, import jobs, model versions, and audit logs when those slices start.

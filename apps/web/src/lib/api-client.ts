@@ -24,6 +24,13 @@ export async function apiGet<T>(
   path: string,
   init: RequestInit = {},
 ): Promise<ApiResponse<T>> {
+  return apiGetJson<T>(path, init);
+}
+
+export async function apiGetJson<T>(
+  path: string,
+  init: RequestInit = {},
+): Promise<T> {
   const response = await fetch(buildApiUrl(path), {
     ...init,
     method: "GET",
@@ -33,6 +40,29 @@ export async function apiGet<T>(
     },
   });
 
+  return parseJsonResponse<T>(response);
+}
+
+export async function apiPostJson<TResponse, TBody extends object>(
+  path: string,
+  body: TBody,
+  init: RequestInit = {},
+): Promise<TResponse> {
+  const response = await fetch(buildApiUrl(path), {
+    ...init,
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      ...init.headers,
+    },
+    body: JSON.stringify(body),
+  });
+
+  return parseJsonResponse<TResponse>(response);
+}
+
+async function parseJsonResponse<T>(response: Response): Promise<T> {
   const payload = (await response.json()) as ApiResponse<T>;
 
   if (!response.ok) {
@@ -43,5 +73,5 @@ export async function apiGet<T>(
     throw new ApiClientError(response.status, errorPayload);
   }
 
-  return payload;
+  return payload as T;
 }

@@ -394,6 +394,12 @@ Default frontend URL:
 http://127.0.0.1:13000
 ```
 
+Member recommendation records page:
+
+```text
+http://127.0.0.1:13000/dashboard/recommendations
+```
+
 Run the frontend build:
 
 ```powershell
@@ -460,7 +466,7 @@ Python dependency scan exceptions are documented in `docs/security/dependency-sc
 
 ## Current Status
 
-This repository currently contains the project workspace foundation, planning documents extracted from the local `Taiwan Jackpot Genius 開發計畫 v1.0.pdf` plan, the Notion v1.0 development plan snapshot, WBS-01 product requirements / feature specifications / information architecture baseline, Memory-first Codex Agent governance, Loop Engineering methodology governance, the first FastAPI vertical slice for game rules and selection validation, fixture-backed draw history and statistics endpoints, a deterministic rule-based recommendation endpoint, initial Alembic / SQLAlchemy persistence for lottery games, draws, users, and recommendation records, MVP auth/RBAC APIs with personalized recommendation record save/list behavior, and the initial Next.js frontend scaffold.
+This repository currently contains the project workspace foundation, planning documents extracted from the local `Taiwan Jackpot Genius 開發計畫 v1.0.pdf` plan, the Notion v1.0 development plan snapshot, WBS-01 product requirements / feature specifications / information architecture baseline, Memory-first Codex Agent governance, Loop Engineering methodology governance, the first FastAPI vertical slice for game rules and selection validation, fixture-backed draw history and statistics endpoints, a deterministic rule-based recommendation endpoint, initial Alembic / SQLAlchemy persistence for lottery games, draws, users, and recommendation records, MVP auth/RBAC APIs with personalized recommendation record save/list behavior, the initial Next.js frontend scaffold, and the first member recommendation records frontend page at `/dashboard/recommendations`.
 
 Run the API tests:
 

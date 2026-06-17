@@ -45,7 +45,7 @@ Last updated: 2026-06-17
 - Codex AI Agent Frontend Design Foundation documented in `docs/frontend-design-foundation.md`.
 - Codex AI Agent Content Creation Foundation documented in `docs/content-creation-foundation.md`.
 - Project check script created at `scripts/codex-check.ps1`.
-- Traceable verification evidence schema documented in `docs/verification/README.md`; local evidence skeleton generator created at `scripts/verification-evidence.ps1`; first local baseline evidence recorded in `docs/verification/2026-06-17-local-baseline.md`; StraTA methodology governance verification recorded in `docs/verification/2026-06-17-strata-methodology.md`.
+- Traceable verification evidence schema documented in `docs/verification/README.md`; local evidence skeleton generator created at `scripts/verification-evidence.ps1`; first local baseline evidence recorded in `docs/verification/2026-06-17-local-baseline.md`; StraTA methodology governance verification recorded in `docs/verification/2026-06-17-strata-methodology.md`; member recommendation frontend verification recorded in `docs/verification/2026-06-17-member-recommendations-frontend.md`.
 - Development environment configured with Node/Python version files, `.env.example`, Docker Compose, PostgreSQL, Redis, and local startup scripts.
 - MVP architecture decision: monorepo.
 - Shared TypeScript package created at `packages/shared`.
@@ -68,7 +68,7 @@ Last updated: 2026-06-17
 - Initial Alembic / SQLAlchemy persistence slice exists for lottery games, draw history, and draw numbers.
 - Draw-history and draw-statistics APIs can use the database-backed repository when `TJG_DRAW_HISTORY_BACKEND=database`; fixture-backed mode remains the default.
 - MVP auth/RBAC backend slice exists with register, login, current-user profile, bearer-token member boundary, and authenticated recommendation record save/list.
-- `apps/web` Next.js frontend scaffold has been created with TypeScript, Tailwind CSS, ESLint, API client helpers, loading/error states, a responsive home dashboard, and disclaimer copy.
+- `apps/web` Next.js frontend scaffold has been created with TypeScript, Tailwind CSS, ESLint, API client helpers, loading/error states, a responsive home dashboard, disclaimer copy, and the first member recommendation records page at `/dashboard/recommendations`.
 - Docker Compose local PostgreSQL and Redis services are configured and currently used for development checks.
 - ML runtime has not been scaffolded yet.
 - Git history contains the workspace initialization, API vertical slice, collaboration workflow, local environment, monorepo, CI, PRD, user roles, core user-flow, feature-specification, and information-architecture documentation commits.
@@ -108,7 +108,7 @@ Last updated: 2026-06-17
 - WBS-00 closure baseline: project initialization, local environment, monorepo structure, CI, Codex workflow, Agent governance, repo-local skills, release checks, CodeGraph Codex workflow priority-trial documentation, Agent operable tool layer candidate governance, Agent tool adoption priority matrix, Headroom context compression governance, Memory Layer repo-local project/task memory, Loop Engineering orchestration governance, Loop Engineering formal adoption ADR, and StraTA-inspired Strategy-First Agent methodology are complete; frontend scaffold and initial DB persistence have since started under later WBS items. Official import, auth, backtesting, deployment, CodeGraph tooling activation, Headroom tooling activation, managed Dreaming / external memory store activation, active loop runner / heartbeat automation, CLI-Anything tooling activation, OpenHuman team adoption, and secrets-scan hardening remain under later WBS items.
 - WBS-01 closure baseline: PRD, user roles, core flows, feature specifications, information architecture, and UX sitemap are complete for the current planning baseline; implementation remains under later WBS vertical slices.
 - WBS-02 persistence baseline: Alembic scaffold, SQLAlchemy models, lottery game seed, draw-history persistence, users, recommendation records, and DB-backed draw reads are implemented for the first narrow slices. This does not yet include result checking tables, import jobs, model versions, audit logs, official data ingestion, rollback runbooks, or production migration policy.
-- WBS-07 / WBS-11 auth and recommendation record baseline: registration requires age and terms consent, passwords are stored as PBKDF2-HMAC hashes, bearer tokens are HMAC signed with expiration, `GET /api/me` returns current member profile, authenticated recommendation requests save records, and guests remain unsaved. OAuth, email verification, refresh/logout revocation, password reset, rate limiting, account deletion/export, retention policy, frontend member pages, and full consent history remain deferred.
+- WBS-07 / WBS-11 auth and recommendation record baseline: registration requires age and terms consent, passwords are stored as PBKDF2-HMAC hashes, bearer tokens are HMAC signed with expiration, `GET /api/me` returns current member profile, authenticated recommendation requests save records, guests remain unsaved, and `/dashboard/recommendations` provides the first member-facing save/list UI. OAuth, email verification, refresh/logout revocation, password reset, rate limiting, account deletion/export, retention policy, production browser auth hardening, and full consent history remain deferred.
 
 ## Completed Implementation Step
 
@@ -134,6 +134,7 @@ Latest completed planning step:
 Latest completed implementation step:
 
 - WBS-06.01 Next.js frontend scaffold, TypeScript/Tailwind/ESLint setup, API client helper, responsive home dashboard, and disclaimer banner.
+- WBS-06.06 / WBS-06.08 MVP member recommendation records page at `/dashboard/recommendations`, including login/register, saved recommendation generation, and current-member record listing.
 - WBS-02.03 initial Alembic / SQLAlchemy persistence slice for `lottery_games`, `lottery_draws`, and `draw_numbers`, plus opt-in DB-backed draw-history and stats repository.
 - WBS-07.01 / WBS-07.02 / WBS-07.04 MVP auth/RBAC and member recommendation record save/list backend slice.
 
@@ -142,6 +143,6 @@ Latest completed implementation step:
 Start with a narrow vertical slice:
 
 1. Add recommendation result checking against draw results.
-2. Implement first data-driven frontend game/history/stats/recommendation/member-record pages using the existing API contracts.
+2. Implement first data-driven frontend game/history/stats pages using the existing API contracts, and add frontend/E2E tests for the member recommendation records page.
 3. Define the official import file format and wire the importer to the DB persistence boundary.
 4. Harden auth: email verification, rate limits, refresh/logout revocation, password reset, account deletion/export, and consent history.

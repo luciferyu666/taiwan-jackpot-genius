@@ -2071,3 +2071,82 @@ migration dry-run: passed for current stage
 security scan: passed
 dependency vulnerability scan: passed at high threshold; npm audit reports 2 moderate advisories in Next/PostCSS and recommends a breaking downgrade, so this remains a tracked residual risk
 ```
+
+### WBS-06.06 / WBS-06.08 建立會員推薦紀錄 Frontend Vertical Slice
+
+Status: Partial
+
+Canonical mapping:
+
+- WBS-05.04：recommendation API integration。
+- WBS-05.06：member API integration。
+- WBS-06.02：design system components for forms, number balls, tickets, banners, and states。
+- WBS-06.06：AI recommendation page behavior。
+- WBS-06.08：member dashboard / recommendation records page。
+- WBS-07.01 / WBS-07.02：registration and login UI。
+- WBS-07.04：member recommendation records UI。
+- WBS-08.02 / WBS-08.05：browser auth and privacy residual-risk review。
+- WBS-11.01 / WBS-11.02：saved recommendation records workflow。
+- WBS-14.03 / WBS-14.04：frontend and E2E tests remain pending。
+
+已完成項目：
+
+- 新增 canonical member recommendation records route：
+  - `apps/web/app/dashboard/recommendations/page.tsx`
+  - `apps/web/app/dashboard/recommendations/member-recommendations-client.tsx`
+- 新增 compatibility redirect：
+  - `apps/web/next.config.ts` 將 `/member/recommendations` redirects to `/dashboard/recommendations`。
+- 更新首頁導覽：
+  - 新增「會員」入口並指向 `/dashboard/recommendations`。
+- 建立前端會員流程：
+  - login。
+  - registration with age and terms / non-guarantee acknowledgement。
+  - local MVP session restore from browser `sessionStorage`。
+  - logout from browser session state。
+  - generate authenticated rule-based recommendation。
+  - save authenticated recommendation records through existing backend API。
+  - list current member recommendation records。
+  - handle empty, loading, error, unauthorized, and expired-token states。
+- 更新 frontend API client helper：
+  - typed JSON GET helper。
+  - typed JSON POST helper。
+- 更新 CSS：
+  - member page layout。
+  - form controls。
+  - segmented control。
+  - number ticket display。
+  - record rows。
+  - loading skeleton。
+  - responsive mobile layout。
+- 更新 security review：
+  - documented that browser bearer-token storage is MVP-only。
+  - documented production auth, CSRF, XSS, CSP, and E2E follow-up risks。
+- 更新 README、Project State、Master WBS、memory and verification evidence。
+
+未包含項目：
+
+- 尚未實作 production auth hardening。
+- 尚未實作 refresh token、logout token revocation、password reset、email verification。
+- 尚未實作 account deletion/export、consent-history UI、privacy preferences。
+- 尚未實作 result checking UI。
+- 尚未建立 frontend unit tests or E2E tests。
+- 尚未建立 HttpOnly-cookie session、CSRF strategy, CSP hardening, or auth proxy route。
+
+驗證指令：
+
+```powershell
+npm run typecheck -w @taiwan-jackpot-genius/web
+npm run lint -w @taiwan-jackpot-genius/web
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+目前結果：
+
+```text
+frontend TypeScript type check: passed
+frontend lint: passed
+frontend Next.js build: passed
+Full Codex check: passed; 56 backend tests, 91% total coverage, Alembic migration dry-run passed
+Browser verification: desktop/mobile layout passed, /member/recommendations returns 308 redirect to /dashboard/recommendations
+Full browser register/save/list E2E: not run because Docker Desktop engine was unavailable locally
+```

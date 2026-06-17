@@ -30,7 +30,7 @@ Primary sources:
 
 Note: this snapshot file is created after the source commit above, so the final commit containing this snapshot is recorded in Git history and should be referenced by downstream Notion or GitHub issue updates after commit.
 
-Update note: this snapshot was later amended on 2026-06-17 to record WBS-00.31 StraTA-inspired Strategy-First Agent methodology adoption, WBS-02.03 initial Alembic / SQLAlchemy persistence progress, and WBS-07 / WBS-11 auth plus recommendation record progress.
+Update note: this snapshot was later amended on 2026-06-17 to record WBS-00.31 StraTA-inspired Strategy-First Agent methodology adoption, WBS-02.03 initial Alembic / SQLAlchemy persistence progress, WBS-07 / WBS-11 auth plus recommendation record progress, and the first WBS-06 member recommendation records frontend page.
 
 ## 3. Completed WBS
 
@@ -47,6 +47,7 @@ Update note: this snapshot was later amended on 2026-06-17 to record WBS-00.31 S
 | WBS-07.01 / WBS-07.02 / WBS-07.04 | Partial | Register, login, bearer auth, current-user profile, and member recommendation record save/list |
 | WBS-11.01 / WBS-11.02 | Partial | Authenticated recommendation generation persists member records; current member can list records |
 | WBS-06.01 | Done | Initial Next.js frontend scaffold, home dashboard, API client helper, loading/error states, disclaimer banner |
+| WBS-06.06 / WBS-06.08 | Partial | `/dashboard/recommendations` member recommendation records page with login/register, saved recommendation generation, and current-member record listing |
 | WBS-14 / WBS-16 verification governance | Partial / active | Traceable verification evidence schema and local baseline record |
 
 Canonical WBS numbering rule:
@@ -64,23 +65,23 @@ Canonical WBS numbering rule:
 | WBS-03 Data Import Pipeline | Partial | Fixture importer exists and can be persisted to DB; official source terms, format handling, DB-ready official importer, and import reporting are pending |
 | WBS-04 Backend Core API | Partial | Games, draws, stats, recommendation, auth, current-user, and recommendation-record endpoints exist; result checking pending |
 | WBS-05 API Contract & Integration | Partial | First contracts exist; must stay synchronized with shared TypeScript schemas |
-| WBS-06 Frontend System | Partial | Scaffold exists; data-driven game/history/stats/recommendation pages are pending |
+| WBS-06 Frontend System | Partial | Scaffold and member recommendation records page exist; data-driven game/history/stats pages and E2E coverage are pending |
 | WBS-08 Security / Privacy | Partial | Security checklist, scans, MVP bearer auth/RBAC/member-data boundary exist; production hardening pending |
 | WBS-09 AI / ML | Partial | Deterministic rule-based recommendation exists; ML runtime and backtesting are pending |
 | WBS-11 Recommendation Records / Result Checking | Partial | Authenticated save/list exists; result checking and notification flows not implemented |
-| WBS-14 Test & QA | Partial | 56 backend tests and coverage reporting exist; frontend/E2E/ML tests pending |
+| WBS-14 Test & QA | Partial | 56 backend tests, coverage reporting, frontend lint/typecheck, and browser layout verification exist; frontend unit/E2E/ML tests pending |
 | WBS-15 Deployment / DevOps | Partial | Local Docker Compose and CI exist; staging/production deployment not configured |
 | WBS-16 Documentation / Delivery | Partial | Core docs exist; release, runbook, acceptance, and issue/milestone templates remain incomplete |
 
 ## 5. Deferred Work
 
-- Build data-driven frontend pages beyond the initial scaffold.
+- Build data-driven frontend game/history/stats pages beyond the scaffold and member records page.
 - Extend DB migrations beyond lottery game/draw/user/recommendation-record schema to result checks, import jobs, model versions, and audit logs.
 - Replace development fixture persistence with an official-source import flow after source terms and failure handling are documented.
 - Add recommendation result checking against draw results.
 - Harden auth/RBAC: email verification, refresh/logout revocation, password reset, production rate limiting, consent history, privacy controls, and account deletion/export flows.
 - Implement ML/backtesting runtime, random baseline comparison, leakage checks, and model-version tracking beyond current rule-based endpoint.
-- Add frontend tests, E2E tests, ML tests, and minimum coverage thresholds.
+- Add frontend unit tests, E2E tests, ML tests, and minimum coverage thresholds.
 - Add staging/production deployment, monitoring, logging, backup, and rollback runbooks.
 - Harden EPIC-021 security governance: explicit third-party skill allowlist/denylist, version lock enforcement, dedicated secrets scan, structured Agent operation log.
 - Review npm moderate advisories before production release.
@@ -93,6 +94,7 @@ Source evidence:
 - Previous baseline: `docs/verification/2026-06-17-local-baseline.md`
 - Latest persistence slice: `docs/verification/2026-06-17-persistence-alembic.md`
 - Latest auth/member slice: `docs/verification/2026-06-17-auth-recommendation-records.md`
+- Latest member frontend slice: `docs/verification/2026-06-17-member-recommendations-frontend.md`
 
 | Field | Status |
 | --- | --- |
@@ -116,7 +118,7 @@ Coverage gaps are currently reporting-only. No minimum threshold is enforced yet
 | Python dependency scan | No known vulnerabilities reported in current baseline |
 | Node dependency scan | Current high-severity gate passed; npm audit reports 2 moderate Next/PostCSS advisories |
 | Secrets | No committed secrets identified in current workflow; dedicated secrets scan hardening remains deferred |
-| Auth/RBAC/member data | MVP register/login/current-user and recommendation records implemented; production hardening remains deferred |
+| Auth/RBAC/member data | MVP register/login/current-user, backend recommendation records, and browser member records page implemented; production hardening remains deferred |
 | External Agent tools | Candidate/trial only; no CodeGraph, Headroom, CLI-Anything, OpenHuman team tooling is active |
 
 Security residual risks:
@@ -162,7 +164,7 @@ Proposed loops include CI failure triage, lottery data import quality, docs drif
 Recommended narrow implementation sequence:
 
 1. WBS-11.03 / WBS-04.05：recommendation result-checking API vertical slice.
-2. WBS-06.04 / WBS-06.06 / WBS-06.08：first data-driven frontend game/recommendation/member-record pages using existing API contracts.
+2. WBS-06.04 / WBS-06.05 / WBS-06.07：first data-driven frontend game/history/stats pages using existing API contracts.
 3. WBS-03.02 + WBS-03.03：official import format review and DB-ready importer using the persistence boundary.
 4. WBS-07.02 / WBS-08.02：auth hardening, rate limits, refresh/logout revocation, password reset, and email verification.
 5. WBS-02.01 / WBS-02.03：extend migrations to result checks, import jobs, model versions, and audit logs as those slices start.
@@ -183,7 +185,7 @@ Recommended governance / quality tasks:
 | CI URL unavailable because local repo has no Git remote | Medium | Local verification evidence exists; add remote/CI URL once GitHub repo is connected |
 | Default backend remains fixture-backed unless `TJG_DRAW_HISTORY_BACKEND=database` is enabled | Medium | Initial DB repository exists; official import and production data policy remain under WBS-03 |
 | Official lottery source terms and import failure handling not documented | High | Do not introduce scraping or automated download until terms are reviewed |
-| Auth/RBAC/member privacy is MVP-only | High | Restrict current slice to bearer auth and own-record access; harden email verification, refresh/logout, rate limits, deletion/export, and consent history before production |
+| Auth/RBAC/member privacy is MVP-only | High | Restrict current slice to bearer auth, browser sessionStorage, and own-record access; harden email verification, refresh/logout, rate limits, deletion/export, consent history, cookie/CSRF strategy, CSP, and frontend E2E before production |
 | ML/backtesting runtime not implemented | High | Current recommendation remains deterministic rule-based and must not be marketed as predictive certainty |
 | npm moderate advisory remains | Medium | Track as dependency review before production release |
 | Python dependency lockfile missing | Medium | Use `apps/api/pyproject.toml` hash until reproducible Python locking is added |

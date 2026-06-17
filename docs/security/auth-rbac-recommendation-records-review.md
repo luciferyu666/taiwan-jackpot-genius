@@ -48,8 +48,9 @@ management endpoint is implemented in this slice.
 - No production rate limiting or abuse throttling.
 - No account deletion, data export, retention policy, or full consent history.
 - No dedicated secrets scan beyond current repository checks.
-- No frontend member UX or CSRF strategy yet, because this slice is API-only and
-  uses bearer tokens.
+- Frontend member UX is now MVP-only and stores bearer tokens in browser
+  `sessionStorage`; no production cookie/CSRF strategy, token revocation, CSP
+  hardening, or frontend E2E security coverage exists yet.
 
 ## Required Follow-Up Before Production
 
@@ -59,4 +60,5 @@ management endpoint is implemented in this slice.
 - Add email verification and password reset.
 - Add account deletion/export and retention rules.
 - Add audit logging for admin/member-sensitive actions.
-- Add frontend auth storage and CSRF/XSS review before browser release.
+- Replace or harden frontend auth storage and complete CSRF/XSS review before
+  browser release.
