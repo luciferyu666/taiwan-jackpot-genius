@@ -22,6 +22,7 @@ This memory records the transition from accepted Engineering Roadmap baseline in
 ## Source
 
 - Notion source: `https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
+- Notion confirmation: `https://app.notion.com/p/382baa9ca5ec808a8228e3c8c1feee6b`
 - Roadmap baseline: `docs/roadmap/tjg-engineering-development-blueprint.md`
 - Goal template: `docs/agent/goal-prompt-template.md`
 

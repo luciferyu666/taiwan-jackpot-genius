@@ -3,12 +3,15 @@
 Status: Active
 Last updated: 2026-06-18
 Source: `https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
+Confirmation: `https://app.notion.com/p/382baa9ca5ec808a8228e3c8c1feee6b`
 
 ## Purpose
 
 This directory converts the accepted TJG Engineering Roadmap baseline into the first executable Goal Contracts.
 
 The roadmap remains the planning baseline. Goal Contracts define the bounded execution unit that a Codex session can pick up with clear outcome, non-goals, source of truth, required skills, acceptance criteria, verification, rubric, iteration policy, stop conditions, and human approval gates.
+
+The Notion confirmation page verifies that commit `3a749aa docs(goals): add first executable goal contracts` added execution contracts only. It did not implement API, UI, DB changes, production-impacting automation, remote official data downloads, or external tool execution.
 
 ## Contract Index
 

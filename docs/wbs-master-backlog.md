@@ -335,6 +335,7 @@ The first four slices are now captured as executable Goal Contracts under `docs/
 - Notion source：Taiwan Jackpot Genius 工程開發藍圖，`https://app.notion.com/p/382baa9ca5ec80dc8547d767f6af82b5`
 - Notion confirmation：已確認兩個 Notion 頁面，`https://app.notion.com/p/382baa9ca5ec8065a481e66342567589`
 - Notion source：下一步，`https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
+- Notion confirmation：Goal Contracts 已正式落成到 repo，`https://app.notion.com/p/382baa9ca5ec808a8228e3c8c1feee6b`
 - Reference：StraTA arXiv preprint，`https://arxiv.org/abs/2605.06642`
 - OpenAI Codex reference：Follow a goal，`https://developers.openai.com/codex/use-cases/follow-goals`
 - Notion source：AI Agent 頂級生產力簡報，`https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df`

@@ -2499,11 +2499,13 @@ Canonical mapping:
   - stop conditions。
   - human approval gates。
 - 同步 Project State、Engineering Roadmap、Master WBS、Task Memory 與 verification evidence。
+- Notion confirmation page confirms commit `3a749aa docs(goals): add first executable goal contracts` and preserves the boundary that this is execution-contract work only.
 
 未包含項目：
 
 - 尚未執行 Goal-001 到 Goal-004 的實作。
 - 尚未啟用遠端官方資料下載、scheduled sync、active loop runner、production deployment 或外部工具。
+- Notion confirmation：`https://app.notion.com/p/382baa9ca5ec808a8228e3c8c1feee6b`
 
 驗證指令：
 
