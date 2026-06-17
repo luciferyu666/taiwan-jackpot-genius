@@ -30,11 +30,14 @@ Primary sources:
 
 Note: this snapshot file is created after the source commit above, so the final commit containing this snapshot is recorded in Git history and should be referenced by downstream Notion or GitHub issue updates after commit.
 
+Update note: this snapshot was later amended on 2026-06-17 to record WBS-00.31 StraTA-inspired Strategy-First Agent methodology adoption.
+
 ## 3. Completed WBS
 
 | WBS / Slice | Status | Evidence |
 | --- | --- | --- |
 | WBS-00 | Done + extended | Project workspace, local environment, monorepo, CI, Codex workflow, Agent governance, Memory Layer, Loop Engineering, traceable verification governance |
+| WBS-00.31 | Done | StraTA-inspired Strategy-First Agent methodology, Strategy Brief / Self-Review templates, strategy skills, ADR-Agent-003 |
 | WBS-01 | Done | PRD, roles, core user flows, feature specs, information architecture, UX sitemap |
 | Legacy execution `WBS-02.01` | Done | FastAPI game rules and validation vertical slice; canonical mapping: WBS-04, WBS-05, WBS-14 |
 | Legacy execution `WBS-02.02` | Done | Fixture-backed draw history importer and `GET /api/games/{code}/draws`; canonical mapping: WBS-03, WBS-04, WBS-05, WBS-14 |
@@ -125,8 +128,9 @@ Security residual risks:
 | Tools Layer | Candidate governance only for CodeGraph, Headroom, CLI-Anything, OpenHuman |
 | Agents Layer | Jstack / Review / QA / Ship protocols documented; no autonomous production agents active |
 | Projects Layer | Taiwan Jackpot Genius uses monorepo and WBS-driven delivery |
+| Strategy-First Methodology | Active as governance only; Strategy Brief and Strategy Self-Review required for non-trivial work |
 | Global Skills | Lightweight protocols only |
-| Project Skills | Lottery domain, API TDD, data import, ML/backtesting, security, frontend design, release check, content writing, context budgeting |
+| Project Skills | Strategy planning/review, lottery domain, API TDD, data import, ML/backtesting, security, frontend design, release check, content writing, context budgeting |
 | Skill supply chain | External skills/tools require source, version, license, purpose, safety review, and registry updates before use |
 
 ## 9. Loop Runner Status
@@ -158,11 +162,12 @@ Recommended narrow implementation sequence:
 
 Recommended governance / quality tasks:
 
-1. WBS-08 / EPIC-021：dedicated secrets scan and third-party skill/tool allowlist/denylist.
-2. WBS-14：minimum coverage threshold decision after frontend/E2E/ML test scope expands.
-3. WBS-15：deployment/runbook baseline before staging.
-4. WBS-16：GitHub issue / milestone templates aligned to `docs/wbs-numbering-policy.md`.
-5. Dependency review：assess Next/PostCSS moderate advisory path without forced breaking downgrade.
+1. EPIC-040：run one manual Strategy-First Loop PoC after selecting a low-risk loop candidate.
+2. WBS-08 / EPIC-021：dedicated secrets scan and third-party skill/tool allowlist/denylist.
+3. WBS-14：minimum coverage threshold decision after frontend/E2E/ML test scope expands.
+4. WBS-15：deployment/runbook baseline before staging.
+5. WBS-16：GitHub issue / milestone templates aligned to `docs/wbs-numbering-policy.md`.
+6. Dependency review：assess Next/PostCSS moderate advisory path without forced breaking downgrade.
 
 ## 11. Known Risks
 
@@ -178,6 +183,7 @@ Recommended governance / quality tasks:
 | Coverage threshold not enforced | Medium | Coverage summary exists; threshold decision deferred under WBS-14 |
 | External Agent tools could increase supply-chain risk | Medium | Keep CodeGraph/Headroom/CLI-Anything/OpenHuman candidate-only until review gates pass |
 | Loop Engineering could be mistaken for automation permission | High | All loops remain `proposed`; no active unattended runner |
+| Strategy-first process could become too heavy for small tasks | Low | Keep Strategy Brief implicit for trivial edits; require it for non-trivial or risk-bearing work |
 
 ## 12. Handoff Rule
 

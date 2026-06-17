@@ -30,6 +30,7 @@ Project Skills 不是全域常駐技能；新專案需要依自身產品、產�
 | `headroom-evaluation-workflow` | Headroom evaluation workflow | Project | `docs/agent/headroom-context-compression-layer.md`, `.agents/skills/tjg-headroom-evaluation/SKILL.md` | active | 管理 Headroom source review、PoC gate、Windows 測試、cache/telemetry、benchmark 與 adoption decision。 |
 | `token-cost-benchmark-workflow` | Token cost benchmark workflow | Project | `docs/engineering/token-cost-benchmark.md`, `.agents/skills/tjg-token-cost-benchmark/SKILL.md` | active | 管理 token、latency、quality、retrieval、protected-field preservation 與 false omission evidence。 |
 | `loop-engineering-workflow` | Loop Engineering workflow | Project | `docs/adr/ADR-Agent-001-loop-engineering-governance.md`, `docs/agent/loop-engineering-orchestration-layer.md`, `.agents/skills/tjg-loop-engineering/SKILL.md` | active | 管理 recurring Agent loop 的 trigger、scope、stop conditions、verification、human approval、audit 與 rollback。 |
+| `strategy-first-workflow` | Strategy-first Agent workflow | Project | `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md`, `docs/agent/strategy-first-agent-pattern.md`, `.agents/skills/tjg-strategy-planner/SKILL.md`, `.agents/skills/tjg-strategy-self-review/SKILL.md` | active | 管理 non-trivial work 的 Strategy Brief、Strategy Revision Gate、Strategy Self-Review 與 loop strategy。 |
 
 實體 repo-local Skill implementations 位於 `.agents/skills`，目前 active 清單見第 13 節。
 
@@ -48,6 +49,7 @@ Project Skills 不是全域常駐技能；新專案需要依自身產品、產�
 
 | Gate | Primary Skill | Why it exists |
 | --- | --- | --- |
+| Strategy-first decisions | `tjg-strategy-planner`, `tjg-strategy-self-review` | 讓 non-trivial work 先定義任務策略、範圍、驗證與停止條件，再檢討實際執行。 |
 | Lottery randomness | `tjg-lottery-domain` | 避免推薦、統計與文案暗示可破解或保證中獎。 |
 | Data correctness | `tjg-data-import-pipeline` | 確保開獎資料來源、期別、日期、號碼與匯入結果可驗證。 |
 | TDD / API contract | `tjg-api-tdd` | 讓 API、schema、shared types、tests 與 docs 同步。 |
@@ -173,6 +175,8 @@ Taiwan Jackpot Genius 所有推薦號碼皆根據歷史資料、統計特徵與�
 | Skill | Layer | Status | Source | Purpose |
 | --- | --- | --- | --- | --- |
 | `tjg-project-planner` | Layer 1 / 2 | active | `.agents/skills/tjg-project-planner/SKILL.md` | 需求、PRD、WBS、Epic、Issue、milestone、風險與驗收標準。 |
+| `tjg-strategy-planner` | Layer 1 / 2 | active | `.agents/skills/tjg-strategy-planner/SKILL.md` | Strategy Brief、non-goals、allowed scope、validation plan、stop conditions 與 strategy revision gate。 |
+| `tjg-strategy-self-review` | Layer 1 / 2 | active | `.agents/skills/tjg-strategy-self-review/SKILL.md` | Strategy Self-Review、偏差檢討、驗證證據、風險與後續策略建議。 |
 | `tjg-lottery-domain` | Layer 1 / 2 | active | `.agents/skills/tjg-lottery-domain/SKILL.md` | 彩券規則、號碼驗證、對獎、推薦文案與免責邊界。 |
 | `tjg-data-import-pipeline` | Layer 1 / 2 | active | `.agents/skills/tjg-data-import-pipeline/SKILL.md` | 歷史資料匯入、CSV/Excel 正規化、民國/西元日期與資料品質。 |
 | `tjg-api-tdd` | Layer 2 | active | `.agents/skills/tjg-api-tdd/SKILL.md` | FastAPI endpoint、API schema、shared TypeScript contract 與 TDD。 |
@@ -200,4 +204,7 @@ Taiwan Jackpot Genius 所有推薦號碼皆根據歷史資料、統計特徵與�
 - Notion Headroom Source：`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
 - Notion Loop Engineering Formal Adoption Conclusion：`https://app.notion.com/p/382baa9ca5ec8013a108c23882f0fc49`
 - Notion Loop Engineering Source：`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
+- Notion StraTA Agent methodology：`https://app.notion.com/p/382baa9ca5ec800ea829d9c938f6a8bc`
+- Notion StraTA Taiwan Jackpot Genius adoption note：`https://app.notion.com/p/382baa9ca5ec80c79451f9c7ca0fa16a`
+- Reference：StraTA arXiv preprint，`https://arxiv.org/abs/2605.06642`
 - OpenAI Codex Agent Skills reference：`https://developers.openai.com/codex/skills`

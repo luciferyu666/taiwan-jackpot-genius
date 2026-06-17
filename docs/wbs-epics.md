@@ -39,6 +39,9 @@ WBS 保存完整工作分解；Epic 保存可交付的主題型成果。後續�
 | EPIC-035 | Loop Engineering Orchestration Layer | Done | WBS-00.27, WBS-00.28, WBS-14.07, WBS-16.02, WBS-16.03 | `docs/adr/ADR-Agent-001-loop-engineering-governance.md`, `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-registry.md`, `.agents/skills/tjg-loop-engineering` |
 | EPIC-036 | Safe Agent Loop PoC | Planned | WBS-14.07, WBS-16.02, WBS-16.03 | `docs/agent/loop-registry.md`, `docs/agent/loop-runbook.md` |
 | EPIC-037 | Loop Safety & Audit System | Planned | WBS-08.01, WBS-14.07, WBS-16.02, WBS-16.03 | `docs/agent/loop-safety-policy.md`, future audit tables |
+| EPIC-038 | Strategic Trajectory Abstraction for Agent Decisions | Done | WBS-00.31, WBS-14.07, WBS-16.02, WBS-16.03 | `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md`, `docs/agent/strategic-trajectory-abstraction.md`, `docs/agent/strategy-first-agent-pattern.md` |
+| EPIC-039 | StraTA-Inspired Project Skills | Done | WBS-00.31, WBS-16.01, WBS-16.03 | `.agents/skills/tjg-strategy-planner`, `.agents/skills/tjg-strategy-self-review`, `docs/skill-registry.md` |
+| EPIC-040 | Strategy-First Loop PoC | Planned | WBS-14.07, WBS-16.02, WBS-16.03 | `docs/agent/loop-runbook.md`, `docs/agent/loop-registry.md`, future run reports |
 
 ## 4. EPIC-019：AI Agent Productivity Stack
 
@@ -414,7 +417,63 @@ Acceptance criteria:
 - Active loops cannot exist without run/event/audit records and disable path.
 - High-risk loop attempts are blocked until security review and human approval are complete.
 
-## 17. First Batch Implementation Checklist
+## 17. EPIC-038：Strategic Trajectory Abstraction for Agent Decisions
+
+Goal:
+
+- 將 StraTA 的 strategy-first 決策模式納入 Taiwan Jackpot Genius Agent 方法論，讓 non-trivial work 先定義 Strategy Brief，再執行 tactical phases，最後做 Strategy Self-Review。
+
+Scope:
+
+- 建立 formal ADR。
+- 建立 Strategic Trajectory Abstraction 方法論文件。
+- 建立 Strategy-First Agent Pattern。
+- 建立 Strategy Brief 與 Strategy Self-Review templates。
+- 建立 tech radar entry。
+- 明確排除 full RL training、runtime dependency、lottery prediction usage 與 unattended strategy optimizer。
+
+Acceptance criteria:
+
+- Strategy-first methodology documented and linked from AGENTS, productivity stack, workflow, operating system, Skill Registry, WBS, project state, and memory.
+- Strategy rules do not override lottery randomness, responsible gaming, security, privacy, TDD, API contract, loop safety, or release verification gates.
+
+## 18. EPIC-039：StraTA-Inspired Project Skills
+
+Goal:
+
+- 建立 repo-local strategy skills，讓 Strategy Brief 與 Strategy Self-Review 變成可重複執行的 Taiwan Jackpot Genius workflow gates。
+
+Scope:
+
+- `tjg-strategy-planner`
+- `tjg-strategy-self-review`
+- Project Skills Profile sync
+- Skill Registry sync
+
+Acceptance criteria:
+
+- Skills are text protocol only and contain no executable scripts.
+- Skills define trigger conditions, process, prohibited behavior, and validation.
+- Skills are registered as active project skills.
+
+## 19. EPIC-040：Strategy-First Loop PoC
+
+Goal:
+
+- 在第一個 manual loop PoC 中驗證 Strategy Brief + Loop Contract + Strategy Self-Review 是否降低重複工作風險。
+
+Planned candidates:
+
+- CI failure triage.
+- Docs drift detection.
+- Agent tool governance review.
+
+Acceptance criteria:
+
+- PoC run report includes Strategy Brief, Strategy Self-Review, verification evidence, stop reason, human approval notes, and keep/amend/reject decision.
+- No unattended runner, auto-merge, auto-deploy, production write, public publishing, external notification, or member-data access is enabled.
+
+## 20. First Batch Implementation Checklist
 
 Detailed first batch task tracking lives in `docs/agent-first-batch-tasks.md`.
 
@@ -433,7 +492,7 @@ Remaining follow-up tasks stay under EPIC-021:
 - dedicated secrets scan。
 - structured Agent operation log。
 
-## 18. Source
+## 21. Source
 
 - Notion source：建議新增到 WBS 的 Epics，`https://app.notion.com/p/37dbaa9ca5ec80128160fb311d1b7974`
 - Notion source：CodeGraph：高度建議納入 Codex 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec802da4d4fa8bfaa30eca`
@@ -445,4 +504,7 @@ Remaining follow-up tasks stay under EPIC-021:
 - Reference：Anthropic Dreams documentation，`https://platform.claude.com/docs/en/managed-agents/dreams`
 - Notion source：Loop Engineering Agent methodology，`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
 - Notion source：Loop Engineering formal adoption conclusion，`https://app.notion.com/p/382baa9ca5ec8013a108c23882f0fc49`
+- Notion source：StraTA Agent methodology，`https://app.notion.com/p/382baa9ca5ec800ea829d9c938f6a8bc`
+- Notion source：StraTA Taiwan Jackpot Genius adoption note，`https://app.notion.com/p/382baa9ca5ec80c79451f9c7ca0fa16a`
+- Reference：StraTA arXiv preprint，`https://arxiv.org/abs/2605.06642`
 - Fetched through Notion connector on 2026-06-14 and 2026-06-17 Asia/Taipei.

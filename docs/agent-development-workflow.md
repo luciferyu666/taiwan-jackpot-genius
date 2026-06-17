@@ -14,10 +14,10 @@
 
 | Phase | 名稱 | 主要 Skills / Protocol | 主要產出 |
 | --- | --- | --- | --- |
-| 0 | 專案啟動 | Memory Layer, Global Skills, Project Skills, Skill Creator, Find Skills, Agent tool priority, CodeGraph trial gate, Headroom PoC gate, Loop Engineering gate | `AGENTS.md`, `.agents/memory`, `.agents/skills`, workflow docs, registry, security checklist |
+| 0 | 專案啟動 | Memory Layer, Strategy-First Agent pattern, Global Skills, Project Skills, Skill Creator, Find Skills, Agent tool priority, CodeGraph trial gate, Headroom PoC gate, Loop Engineering gate | `AGENTS.md`, `.agents/memory`, `.agents/skills`, workflow docs, registry, security checklist, Strategy Brief / Self-Review templates |
 | 1 | 需求階段 | `tjg-project-planner`, Office Hours, CEO Review | PRD, WBS, Epic, acceptance criteria, non-goals, risk list |
 | 2 | 架構階段 | `tjg-project-planner`, `tjg-security-privacy-review`, engineering review | architecture, data model, API contract, ML pipeline, security notes |
-| 3 | 開發階段 | Superpowers-style TDD, `tjg-api-tdd`, `tjg-data-import-pipeline`, `tjg-lottery-domain`, `tjg-context-budget` | tests, minimum implementation, refactor, API docs, migrations, fixtures, context budget notes |
+| 3 | 開發階段 | Strategy Brief, Superpowers-style TDD, `tjg-api-tdd`, `tjg-data-import-pipeline`, `tjg-lottery-domain`, `tjg-context-budget` | tests, minimum implementation, refactor, API docs, migrations, fixtures, context budget notes |
 | 4 | 前端階段 | `tjg-frontend-design-system`, Frontend Design, UIUX Pro Max | design system, page components, chart components, responsive UI, accessibility, screenshot QA |
 | 5 | AI / ML 階段 | `tjg-ml-backtesting`, `tjg-lottery-domain`, `tjg-token-cost-benchmark` | baseline strategy, rule-based strategy, ML ranker, backtest report, model version, explanation, token/cost evidence when compression is evaluated |
 | 6 | QA 階段 | QA role, `tjg-release-check`, `tjg-security-privacy-review` | E2E tests, API tests, permission tests, security checks, mobile checks, release readiness |
@@ -31,6 +31,11 @@ Required artifacts:
 
 - `AGENTS.md`
 - `docs/agent/memory-layer.md`
+- `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md`
+- `docs/agent/strategic-trajectory-abstraction.md`
+- `docs/agent/strategy-first-agent-pattern.md`
+- `docs/agent/strategy-brief-template.md`
+- `docs/agent/strategy-self-review-template.md`
 - `.agents/memory/README.md`
 - `.agents/memory/project.md`
 - `.agents/memory/tasks/`
@@ -63,12 +68,19 @@ Done criteria:
 - CodeGraph or any repo indexing tool has source, license, version, telemetry, local-only, ignore, evaluation, and rollback gates before use.
 - Agent-operable tools have source, license, version, script review, sandbox, filesystem/network scope, artifact review, and rollback gates before use.
 - Agent loops have registry, stop conditions, safety limits, verification, human approval gates, audit log, disable path, and explicit `proposed` / `approved-for-poc` / `active` status before use.
+- Strategy-first methodology is documented as governance only: no StraTA RL training, no runtime dependency, no lottery prediction usage, and no unattended strategy optimizer.
 
 Memory gate:
 
 - Before moving from Phase 0 to implementation, read `.agents/memory/project.md` and relevant task memory.
 - When a phase completes, update task memory only with reusable decisions, pitfalls, state, and next-step handoff.
 - Promote memory to Global Memory only after sanitization and cross-project validation.
+
+Strategy gate:
+
+- Before non-trivial work, use `tjg-strategy-planner` and produce a Strategy Brief.
+- After non-trivial execution, use `tjg-strategy-self-review`.
+- Revise strategy before continuing when assumptions, tests, risk, or scope change.
 
 ## 4. Phase 1：需求階段
 
@@ -120,6 +132,7 @@ Gate:
 
 Use:
 
+- `tjg-strategy-planner` for non-trivial implementation strategy.
 - Superpowers-style TDD.
 - CodeGraph-style repository intelligence after trial approval.
 - `tjg-context-budget` for large logs, JSON, CSV reports, MCP outputs, or long command output.
@@ -130,6 +143,7 @@ Use:
 Required outputs:
 
 - Failing test first when practical.
+- Strategy Brief for non-trivial implementation.
 - Minimum implementation.
 - Refactor under passing tests.
 - API docs updates.
@@ -145,6 +159,7 @@ Gate:
 - CodeGraph output must be verified against source files before editing and must not replace tests or release checks.
 - Headroom or other context compression output must not replace original source files, exact test failure lines, API contracts, security findings, legal/compliance text, or raw lottery data.
 - Code-changing Agent loops must use `tjg-loop-engineering`, stay within registered scope, prefer worktrees, and stop on repeated failure or limit breach.
+- Strategy Revision Gate must stop work before auth, RBAC, privacy, deployment, migration, compliance, external write, or official raw-data scope is added unexpectedly.
 
 ## 7. Phase 4：前端階段
 
@@ -204,6 +219,7 @@ Use:
 Required outputs:
 
 - Memory update or explicit no-update note when the task changes durable project knowledge.
+- Strategy Self-Review or explicit trivial-task no-review note.
 - E2E tests where available.
 - API tests.
 - Permission tests.
@@ -219,6 +235,7 @@ Gate:
 - Dreaming-style memory consolidation must be reviewable and must not auto-overwrite project or global memory.
 - Headroom or context compression trials need source, version, telemetry/cache, protected-field, no-compression-zone, benchmark, and rollback notes.
 - Loop Engineering PoCs need registry status, safety review, run report, stop reason, verification evidence, and rollback/disable notes.
+- Strategy-first work needs Strategy Self-Review evidence before release handoff when changes were non-trivial.
 
 ## 10. Phase 7：內容與發布階段
 
@@ -255,4 +272,7 @@ Gate:
 - User request：Memory Layer / Dreaming-style Codex architecture upgrade, 2026-06-15。
 - Notion source：Loop Engineering formal adoption conclusion，`https://app.notion.com/p/382baa9ca5ec8013a108c23882f0fc49`
 - Notion source：Loop Engineering Agent methodology，`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
+- Notion source：StraTA Agent methodology，`https://app.notion.com/p/382baa9ca5ec800ea829d9c938f6a8bc`
+- Notion source：StraTA Taiwan Jackpot Genius adoption note，`https://app.notion.com/p/382baa9ca5ec80c79451f9c7ca0fa16a`
+- Reference：StraTA arXiv preprint，`https://arxiv.org/abs/2605.06642`
 - Fetched through Notion connector on 2026-06-14 and 2026-06-17 Asia/Taipei.

@@ -29,6 +29,7 @@ Skills are not collected for quantity. Skills are project workflow gates.
 | Layer | Role | Canonical Artifacts |
 | --- | --- | --- |
 | Memory Layer | 跨任務決策、教訓、phase state 與 Dreaming-style consolidation | `docs/agent/memory-layer.md`, `.agents/memory/` |
+| Strategic Trajectory Control | 非 trivial 任務先定義 strategy，再執行 tactical phases 與 self-review | `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md`, `docs/agent/strategy-first-agent-pattern.md`, `tjg-strategy-planner`, `tjg-strategy-self-review` |
 | Operating Rules | 每次任務的最高層行為規則 | `AGENTS.md` |
 | Project Skills | 專案特有 workflow gates | `.agents/skills`, `docs/project-skills-profile.md` |
 | TDD Workflow | Red -> Green -> Refactor 與 contract sync | `tjg-api-tdd`, `docs/core-skills-foundation.md` |
@@ -81,6 +82,8 @@ Select the smallest useful set of skills:
 | Task Signal | Required Skill Gate |
 | --- | --- |
 | WBS, PRD, scope, risk, acceptance criteria | `tjg-project-planner` |
+| Non-trivial implementation, governance, loop, tool, release, or risk-bearing work | `tjg-strategy-planner` |
+| Post-task review for non-trivial work | `tjg-strategy-self-review` |
 | Lottery rules, draw numbers, result checking, recommendation copy | `tjg-lottery-domain` |
 | Official history, CSV/Excel, ROC dates, data quality | `tjg-data-import-pipeline` |
 | FastAPI endpoint, Pydantic schema, TypeScript API contract | `tjg-api-tdd` |
@@ -96,7 +99,23 @@ Select the smallest useful set of skills:
 
 Do not load unrelated skills just because they sound useful. A skill is a gate, not background decoration. If the task only needs a remembered decision or pitfall, update Memory instead of adding a Skill.
 
-### 4.1 Loop Engineering Rule
+### 4.1 Strategy-First Rule
+
+StraTA is adopted as strategy-first Agent methodology, not as runtime tooling, RL training, or lottery prediction.
+
+For non-trivial work:
+
+1. Retrieve memory.
+2. Produce a Strategy Brief.
+3. Select the smallest useful skill gates.
+4. Execute tactical phases inside the allowed scope.
+5. Stop and revise the strategy when the Strategy Revision Gate triggers.
+6. Run validation.
+7. Perform Strategy Self-Review before final handoff.
+
+The Strategy Brief must not override lottery randomness, privacy, security, compliance, TDD, API contract, loop safety, or release verification gates.
+
+### 4.2 Loop Engineering Rule
 
 Loop Engineering is allowed only for recurring, scoped, verifiable, reversible, and auditable work. New loops start as `proposed` in `docs/agent/loop-registry.md`.
 
@@ -215,6 +234,8 @@ Only create or install new skills when an existing workflow is repeated, stable,
 - Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
 - Notion source：Loop Engineering formal adoption conclusion，`https://app.notion.com/p/382baa9ca5ec8013a108c23882f0fc49`
 - Notion source：Loop Engineering Agent methodology，`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
+- Notion source：StraTA Taiwan Jackpot Genius adoption note，`https://app.notion.com/p/382baa9ca5ec80c79451f9c7ca0fa16a`
+- Reference：StraTA arXiv preprint，`https://arxiv.org/abs/2605.06642`
 - Related project docs：`AGENTS.md`, `docs/project-skills-profile.md`, `docs/core-skills-foundation.md`, `docs/agent-productivity-stack.md`
 - Fetched through Notion connector on 2026-06-14 Asia/Taipei.
 
@@ -226,6 +247,7 @@ Current radar notes:
 
 - `docs/tech-radar/2026-week115-agent-infra.md`
 - `docs/tech-radar/2026-loop-engineering-agent-methodology.md`
+- `docs/tech-radar/2026-strata-strategic-trajectory-abstraction.md`
 
 Rules:
 

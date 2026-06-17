@@ -37,7 +37,7 @@ Canonical split:
 
 | Master WBS | Title | Current Status | Repo Mapping |
 | --- | --- | --- | --- |
-| WBS-00 | 專案初始化與工程工作區建置 | Done + extended | `docs/10-wbs.md` WBS-00.01 到 WBS-00.30 |
+| WBS-00 | 專案初始化與工程工作區建置 | Done + extended | `docs/10-wbs.md` WBS-00.01 到 WBS-00.31 |
 | WBS-01 | 產品需求、規格文件與資訊架構 | Done | PRD、roles、core flows、feature specs、information architecture done |
 | WBS-02 | 資料庫設計與建置任務 | Partial | `docs/03-data-model.md` exists；migration / DB-backed implementation planned |
 | WBS-03 | 彩券歷史資料蒐集、匯入與處理任務 | Partial | fixture-backed importer and tests exist；official import pipeline planned |
@@ -67,7 +67,7 @@ Canonical split:
 
 Repo extension:
 
-- WBS-00.06 到 WBS-00.30 已補充 Agent Foundation、Core Skills、Frontend Design、Content Creation、Global / Project Skills、four-layer routing、repo-local skills、AGENTS mandatory workflow、AI Agent development workflow、productivity stack、skill registry、安全 checklist、Master WBS backlog、WBS Epic overlay、第一批 Agent implementation checklist、Notion v1.0 development plan snapshot、Taiwan Jackpot Genius Agent Operating System、WBS-00 completion report、CodeGraph Codex workflow priority trial、Agent 可操作工具層候選治理、Agent 工具導入優先級矩陣、Headroom context compression / token-cost governance、Memory Layer / Dreaming-style repo-local project memory、Loop Engineering orchestration governance、Loop Engineering formal adoption ADR、traceable verification evidence governance、dated Project State Snapshot。
+- WBS-00.06 到 WBS-00.31 已補充 Agent Foundation、Core Skills、Frontend Design、Content Creation、Global / Project Skills、four-layer routing、repo-local skills、AGENTS mandatory workflow、AI Agent development workflow、productivity stack、skill registry、安全 checklist、Master WBS backlog、WBS Epic overlay、第一批 Agent implementation checklist、Notion v1.0 development plan snapshot、Taiwan Jackpot Genius Agent Operating System、WBS-00 completion report、CodeGraph Codex workflow priority trial、Agent 可操作工具層候選治理、Agent 工具導入優先級矩陣、Headroom context compression / token-cost governance、Memory Layer / Dreaming-style repo-local project memory、Loop Engineering orchestration governance、Loop Engineering formal adoption ADR、traceable verification evidence governance、dated Project State Snapshot、StraTA-inspired Strategy-First Agent methodology。
 
 ## 5. WBS-01：產品需求、規格文件與資訊架構
 
@@ -272,6 +272,9 @@ Detailed epic backlog lives in `docs/wbs-epics.md`.
 | EPIC-035 | Loop Engineering Orchestration Layer | Done | WBS-00.27, WBS-00.28, WBS-14.07, WBS-16.02, WBS-16.03 |
 | EPIC-036 | Safe Agent Loop PoC | Planned | WBS-14.07, WBS-16.02, WBS-16.03 |
 | EPIC-037 | Loop Safety & Audit System | Planned | WBS-08.01, WBS-14.07, WBS-16.02, WBS-16.03 |
+| EPIC-038 | Strategic Trajectory Abstraction for Agent Decisions | Done | WBS-00.31, WBS-14.07, WBS-16.02, WBS-16.03 |
+| EPIC-039 | StraTA-Inspired Project Skills | Done | WBS-00.31, WBS-16.01, WBS-16.03 |
+| EPIC-040 | Strategy-First Loop PoC | Planned | WBS-14.07, WBS-16.02, WBS-16.03 |
 
 ## 22. Suggested Next Master WBS Work
 
@@ -288,6 +291,9 @@ Given the current repo state, the next narrow implementation slices should be se
 - Notion source：Taiwan Jackpot Genius WBS，`https://app.notion.com/p/37dbaa9ca5ec8043bb8ed002d63feedd`
 - Notion source：建議新增到 WBS 的 Epics，`https://app.notion.com/p/37dbaa9ca5ec80128160fb311d1b7974`
 - Notion source：Taiwan Jackpot Genius 開發計畫 v1.0，`https://app.notion.com/p/37dbaa9ca5ec80999164d12599604724`
+- Notion source：StraTA Agent methodology，`https://app.notion.com/p/382baa9ca5ec800ea829d9c938f6a8bc`
+- Notion source：StraTA Taiwan Jackpot Genius adoption note，`https://app.notion.com/p/382baa9ca5ec80c79451f9c7ca0fa16a`
+- Reference：StraTA arXiv preprint，`https://arxiv.org/abs/2605.06642`
 - Notion source：AI Agent 頂級生產力簡報，`https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df`
 - Notion source：CodeGraph：高度建議納入 Codex 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec802da4d4fa8bfaa30eca`
 - Notion source：CLI-Anything：適合列為「Agent 可操作工具層」候選，`https://app.notion.com/p/37dbaa9ca5ec80bfae5bd1e7e470bd3f`

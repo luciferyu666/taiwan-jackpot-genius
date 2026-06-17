@@ -171,6 +171,16 @@ docs/agent/loop-runbook.md
 docs/agent/loop-safety-policy.md
 ```
 
+StraTA-inspired strategy-first Agent methodology:
+
+```text
+docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md
+docs/agent/strategic-trajectory-abstraction.md
+docs/agent/strategy-first-agent-pattern.md
+docs/agent/strategy-brief-template.md
+docs/agent/strategy-self-review-template.md
+```
+
 Token cost benchmark:
 
 ```text
@@ -194,6 +204,7 @@ Agent infrastructure tech radar:
 ```text
 docs/tech-radar/2026-week115-agent-infra.md
 docs/tech-radar/2026-loop-engineering-agent-methodology.md
+docs/tech-radar/2026-strata-strategic-trajectory-abstraction.md
 ```
 
 Codex AI Agent skills and tools routing architecture:
@@ -253,6 +264,8 @@ Repo-local Codex project skills:
 Current repo-local skills:
 
 - `tjg-project-planner`
+- `tjg-strategy-planner`
+- `tjg-strategy-self-review`
 - `tjg-lottery-domain`
 - `tjg-data-import-pipeline`
 - `tjg-api-tdd`

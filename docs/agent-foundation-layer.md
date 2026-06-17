@@ -15,6 +15,7 @@
 | 模組 | 架構定位 | 專案用途 | 當前狀態 |
 | --- | --- | --- | --- |
 | Memory Layer | Layer 1 / Dreaming-style Memory | 定義 Global / Project / Task Memory、repo-local memory、consolidation、promotion 與 privacy gates。 | Active governance |
+| Strategy-First Control | Agent Decision Governance | 定義 StraTA-inspired Strategy Brief、Strategy Revision Gate、Strategy Self-Review。 | Active methodology |
 | Global Skills Profile | Global Foundation Layer | 定義所有專案預設繼承的精簡治理技能。 | Active global profile |
 | Project Skills Profile | Project Layer | 定義 Taiwan Jackpot Genius 專案級設計、合規、技術棧、API contract 與 domain workflow 技能。 | Active project profile |
 | Agent Development Workflow | Delivery Workflow | 定義 0-7 階段 AI Agent 開發流程。 | Active workflow |
@@ -31,6 +32,7 @@
 | Context Compression & Cost Optimization | Agent Context Infrastructure | 定義 Headroom PoC、context budget、token-cost benchmark、protected fields 與 no-compression zones。 | Priority PoC candidate governance |
 | Loop Engineering & Agent Orchestration | Agent Orchestration Governance | 定義 recurring Agent loops、heartbeat、worktree、stop conditions、human approval、audit log 與 rollback policy。 | Active governance; no active unattended loops |
 | ADR-Agent-001 | Agent Methodology Decision Record | 正式接受 Loop Engineering as governance-first Agent orchestration layer。 | Accepted |
+| ADR-Agent-003 | Agent Methodology Decision Record | 正式接受 StraTA-inspired Strategy-First Agent methodology。 | Accepted |
 | Skill Library | Skill Knowledge Base | 保存本專案採用、候選、淘汰與自製 Skills 的索引與版本資訊。 | Planned |
 | Skill Evaluation | Quality Gate | 驗證 skill 觸發、輸出品質、成本、時間與安全邊界。 | Planned |
 
@@ -103,6 +105,10 @@ Find Skills 是本專案搜尋與採用外部技能的治理流程。它不是�
 | `repo-local-project-memory` | Repo-local Project Memory | project | `.agents/memory/project.md` | active | v0.1 memory | Taiwan Jackpot Genius decisions, constraints, pitfalls, and retrieval notes | Adopted as current project memory |
 | `repo-local-task-memory` | Repo-local Task Memory | project | `.agents/memory/tasks/` | active | v0.1 memory | Phase and vertical-slice handoff records | Adopted for phase-level continuity |
 | `adr-agent-001-loop-engineering-governance` | ADR-Agent-001 Loop Engineering Governance | project | `docs/adr/ADR-Agent-001-loop-engineering-governance.md` | active | v0.1 ADR | Formal accepted decision record for Loop Engineering governance-first adoption | Runner disabled; all loops proposed |
+| `adr-agent-003-strategic-trajectory-abstraction` | ADR-Agent-003 Strategic Trajectory Abstraction | project | `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md` | active | v0.1 ADR | Formal accepted decision record for StraTA-inspired Strategy-First methodology | Methodology only; no RL training, runtime dependency, or lottery prediction use |
+| `strategic-trajectory-abstraction` | Strategic Trajectory Abstraction | project | `docs/agent/strategic-trajectory-abstraction.md` | active | v0.1 strategy | Strategy Brief, Strategy Revision Gate, Strategy Self-Review governance | Adopted as non-trivial work control |
+| `tjg-strategy-planner` | TJG Strategy Planner | project | `.agents/skills/tjg-strategy-planner/SKILL.md` | active | v0.1 repo | Strategy Brief before non-trivial work | Text protocol only; no scripts |
+| `tjg-strategy-self-review` | TJG Strategy Self-Review | project | `.agents/skills/tjg-strategy-self-review/SKILL.md` | active | v0.1 repo | Strategy Self-Review after non-trivial work | Text protocol only; no scripts |
 | `loop-engineering-orchestration-layer` | Loop Engineering Orchestration Layer | project | `docs/agent/loop-engineering-orchestration-layer.md` | active | v0.1 loop | Recurring Agent loop governance, stop conditions, approvals, audit, rollback | Adopted as methodology; no active unattended loops |
 | `loop-registry` | Agent Loop Registry | project | `docs/agent/loop-registry.md` | active | v0.2 loop | `proposed` / `approved-for-poc` / `active` / `paused` / `disabled` / `rejected` loop status and contract registry | Canonical loop inventory |
 | `tjg-loop-engineering` | TJG Loop Engineering | project | `.agents/skills/tjg-loop-engineering/SKILL.md` | active | v0.1 repo | Loop design, safety limits, stop conditions, approval gates, audit log, rollback | Text protocol only; no scripts |
@@ -175,6 +181,7 @@ The top-level Codex Agent architecture is now:
 | Layer | Purpose | Canonical Source |
 | --- | --- | --- |
 | Layer 1：Memory Layer | Global / Project / Task Memory and Dreaming-style consolidation. | `docs/agent/memory-layer.md` |
+| Strategy-First Control | Strategy Brief, Strategy Revision Gate, and Strategy Self-Review for non-trivial work. | `docs/agent/strategic-trajectory-abstraction.md`, `docs/agent/strategy-first-agent-pattern.md` |
 | Layer 2：Skills Layer | Reusable governance and project workflow gates. | `docs/agent-four-layer-skills.md`, `.agents/skills` |
 | Layer 3：Tools Layer | Reviewed local tools, MCP, CLI, connectors, automation. | `docs/agent-tool-adoption-priority.md` |
 | Layer 4：Agents Layer | Role-based review and sub-agent collaboration discipline. | `docs/core-skills-foundation.md` |
@@ -185,6 +192,7 @@ Capability routing for the Skills / Tools layers remains defined in `docs/agent-
 | Layer | Purpose |
 | --- | --- |
 | Layer 1：原能力擴展層 | Skill Creator、Find Skills、外部技能治理與 project-owned skill extraction。 |
+| Strategy-First Control | StraTA-inspired Strategy Brief、Strategy Revision Gate 與 Strategy Self-Review。 |
 | Layer 2：工程化開發層 | TDD、multi-role review、QA、release、需求釐清、優先級與架構改善。 |
 | Layer 3：前端設計層 | Frontend Design、UIUX Pro Max、design system、dashboard 與產品級 UI/UX。 |
 | Layer 4：內容創作層 | Cover image、infographic、Markdown2HTML、翻譯、本地化與 draft-only publishing package。 |
@@ -207,25 +215,26 @@ Memory Scope 決定哪些經驗可跨任務或跨專案被記住；Skill Scope �
 ## 11. 與 Taiwan Jackpot Genius 的優先落地順序
 
 1. Adopt memory layer：完成 `docs/agent/memory-layer.md`、`.agents/memory/project.md`、`.agents/memory/tasks/`，建立 Memory-first read order。
-2. Adopt global profile：完成 `docs/global-skills-profile.md`，將全域常駐治理能力壓縮為短規則。
-3. Adopt project profile：完成 `docs/project-skills-profile.md`，將 Frontend Design、UIUX Pro Max、品牌、Design System、合規文案、技術棧、API sync 與彩券 domain workflow 登錄為 Project Skills。
-4. Adopt four-layer capability routing：完成 `docs/agent-four-layer-skills.md`，將原能力擴展、工程化開發、前端設計與內容創作四層能力路由寫入 repo。
-5. Adopt repo-local project skills：完成 `.agents/skills` 的 active Project Skills。
-6. Adopt development workflow and productivity stack：完成 `docs/agent-development-workflow.md`、`docs/agent-productivity-stack.md`、`docs/skill-registry.md`、`docs/security-review-checklist.md`。
-7. Adopt foundation governance：完成本文件、AGENTS、Codex workflow、WBS 與 project state 的連結。
-8. Adopt engineering protocol：完成 `docs/core-skills-foundation.md`，將 Superpowers、Jstack 與 Frontend Expert M 納入工程技能底座。
-9. Adopt frontend intelligence protocol：完成 `docs/frontend-design-foundation.md`，將 Frontend Design 與 UIUX Pro Max 納入前端設計底座。
-10. Adopt content intelligence protocol：完成 `docs/content-creation-foundation.md`，將內容創作、視覺化、翻譯與發布包納入內容智慧層。
-11. Identify next project-specific skill candidates：
+2. Adopt strategy-first control：完成 `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md`、strategy docs、templates、`tjg-strategy-planner` 與 `tjg-strategy-self-review`。
+3. Adopt global profile：完成 `docs/global-skills-profile.md`，將全域常駐治理能力壓縮為短規則。
+4. Adopt project profile：完成 `docs/project-skills-profile.md`，將 Frontend Design、UIUX Pro Max、品牌、Design System、合規文案、技術棧、API sync 與彩券 domain workflow 登錄為 Project Skills。
+5. Adopt four-layer capability routing：完成 `docs/agent-four-layer-skills.md`，將原能力擴展、工程化開發、前端設計與內容創作四層能力路由寫入 repo。
+6. Adopt repo-local project skills：完成 `.agents/skills` 的 active Project Skills。
+7. Adopt development workflow and productivity stack：完成 `docs/agent-development-workflow.md`、`docs/agent-productivity-stack.md`、`docs/skill-registry.md`、`docs/security-review-checklist.md`。
+8. Adopt foundation governance：完成本文件、AGENTS、Codex workflow、WBS 與 project state 的連結。
+9. Adopt engineering protocol：完成 `docs/core-skills-foundation.md`，將 Superpowers、Jstack 與 Frontend Expert M 納入工程技能底座。
+10. Adopt frontend intelligence protocol：完成 `docs/frontend-design-foundation.md`，將 Frontend Design 與 UIUX Pro Max 納入前端設計底座。
+11. Adopt content intelligence protocol：完成 `docs/content-creation-foundation.md`，將內容創作、視覺化、翻譯與發布包納入內容智慧層。
+12. Identify next project-specific skill candidates：
    - FastAPI vertical slice builder。
    - Lottery game rule validation workflow。
    - API contract + shared TypeScript schema synchronization workflow。
    - Frontend design direction workflow。
    - Content-to-publishing package workflow。
-12. For each candidate, wait until workflow has repeated enough times before creating or expanding a Skill.
-13. Add context compression governance：完成 Headroom PoC governance、context budget skills、token benchmark schema、no-compression zones 與 protected fields。
-14. Add loop engineering governance：完成 `docs/adr/ADR-Agent-001-loop-engineering-governance.md`、`docs/agent/loop-engineering-orchestration-layer.md`、`docs/agent/loop-registry.md`、`docs/agent/loop-runbook.md`、`docs/agent/loop-safety-policy.md` 與 `tjg-loop-engineering`。
-15. Add evaluation records when memory, skills, tools, and loops start influencing real implementation tasks.
+13. For each candidate, wait until workflow has repeated enough times before creating or expanding a Skill.
+14. Add context compression governance：完成 Headroom PoC governance、context budget skills、token benchmark schema、no-compression zones 與 protected fields。
+15. Add loop engineering governance：完成 `docs/adr/ADR-Agent-001-loop-engineering-governance.md`、`docs/agent/loop-engineering-orchestration-layer.md`、`docs/agent/loop-registry.md`、`docs/agent/loop-runbook.md`、`docs/agent/loop-safety-policy.md` 與 `tjg-loop-engineering`。
+16. Add evaluation records when memory, skills, tools, and loops start influencing real implementation tasks.
 
 ## 12. Sources
 
@@ -241,3 +250,6 @@ Memory Scope 決定哪些經驗可跨任務或跨專案被記住；Skill Scope �
 - User request：Memory Layer / Dreaming-style Codex architecture upgrade, 2026-06-15。
 - Taiwan Jackpot Genius Notion Loop Engineering formal adoption conclusion: https://app.notion.com/p/382baa9ca5ec8013a108c23882f0fc49
 - Taiwan Jackpot Genius Notion Loop Engineering source: https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09
+- Taiwan Jackpot Genius Notion StraTA Agent methodology: https://app.notion.com/p/382baa9ca5ec800ea829d9c938f6a8bc
+- Taiwan Jackpot Genius Notion StraTA adoption note: https://app.notion.com/p/382baa9ca5ec80c79451f9c7ca0fa16a
+- StraTA arXiv preprint: https://arxiv.org/abs/2605.06642

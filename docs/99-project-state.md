@@ -28,10 +28,12 @@ Last updated: 2026-06-17
 - Loop Engineering formal adoption decision documented in `docs/adr/ADR-Agent-001-loop-engineering-governance.md`.
 - Loop Engineering orchestration governance documented in `docs/agent/loop-engineering-orchestration-layer.md`.
 - Agent loop registry, runbook, and safety policy documented in `docs/agent/loop-registry.md`, `docs/agent/loop-runbook.md`, and `docs/agent/loop-safety-policy.md`.
+- StraTA-inspired Strategy-First Agent methodology documented in `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md`, `docs/agent/strategic-trajectory-abstraction.md`, `docs/agent/strategy-first-agent-pattern.md`, `docs/agent/strategy-brief-template.md`, and `docs/agent/strategy-self-review-template.md`.
 - Codex AI Agent Productivity Stack documented in `docs/agent-productivity-stack.md`.
 - Taiwan Jackpot Genius Agent Operating System documented in `docs/tjg-agent-operating-system.md`.
 - Tech radar intake started under `docs/tech-radar`, beginning with `docs/tech-radar/2026-week115-agent-infra.md`.
 - Loop Engineering methodology radar documented in `docs/tech-radar/2026-loop-engineering-agent-methodology.md`.
+- StraTA Strategic Trajectory Abstraction radar documented in `docs/tech-radar/2026-strata-strategic-trajectory-abstraction.md`.
 - Codex AI Agent Skill Registry documented in `docs/skill-registry.md`.
 - Security Review Checklist documented in `docs/security-review-checklist.md`.
 - Codex AI Agent Global Skills Profile documented in `docs/global-skills-profile.md`.
@@ -43,7 +45,7 @@ Last updated: 2026-06-17
 - Codex AI Agent Frontend Design Foundation documented in `docs/frontend-design-foundation.md`.
 - Codex AI Agent Content Creation Foundation documented in `docs/content-creation-foundation.md`.
 - Project check script created at `scripts/codex-check.ps1`.
-- Traceable verification evidence schema documented in `docs/verification/README.md`; local evidence skeleton generator created at `scripts/verification-evidence.ps1`; first local baseline evidence recorded in `docs/verification/2026-06-17-local-baseline.md`.
+- Traceable verification evidence schema documented in `docs/verification/README.md`; local evidence skeleton generator created at `scripts/verification-evidence.ps1`; first local baseline evidence recorded in `docs/verification/2026-06-17-local-baseline.md`; StraTA methodology governance verification recorded in `docs/verification/2026-06-17-strata-methodology.md`.
 - Development environment configured with Node/Python version files, `.env.example`, Docker Compose, PostgreSQL, Redis, and local startup scripts.
 - MVP architecture decision: monorepo.
 - Shared TypeScript package created at `packages/shared`.
@@ -80,7 +82,7 @@ Last updated: 2026-06-17
 - Global skills baseline: Skill Creator, Find Skills, Superpowers / TDD, Jstack, Review / QA / Ship, security review, testing, versioning, and Skill Registry are configured as concise always-on global protocols.
 - Project skills baseline: Frontend Design, UIUX Pro Max, brand design rules, Design System, compliance copy, tech-stack conventions, API contract sync, and lottery domain workflows are configured as Taiwan Jackpot Genius project protocols.
 - Skills routing baseline: original capability expansion, engineering delivery, frontend design, content creation, integration automation, and context compression / cost optimization are configured as Agent capability routing layers.
-- Repo-local skills baseline: 13 active project skills are checked into `.agents/skills` without executable scripts.
+- Repo-local skills baseline: 15 active project skills are checked into `.agents/skills` without executable scripts.
 - AGENTS.md mandatory workflow baseline: requirement clarification, affected-module identification, relevant skill checks, TDD preference, API contract sync, lottery/recommendation safeguards, security review triggers, and traceable verification evidence are required.
 - Agent development workflow baseline: 0-7 phases from project startup through requirements, architecture, development, frontend, AI/ML, QA, and content/release are documented.
 - Agent foundation baseline: Skill Creator and Find Skills are adopted as governed foundation capabilities for skill creation, discovery, management, evaluation, and knowledge-base growth.
@@ -95,11 +97,12 @@ Last updated: 2026-06-17
 - Memory layer baseline: Codex Agent architecture is Layer 1 Memory, Layer 2 Skills, Layer 3 Tools, Layer 4 Agents, Layer 5 Projects. Project memory lives in `.agents/memory/project.md`; task memory lives in `.agents/memory/tasks/`; Global Memory remains outside the repo and is not committed.
 - Dreaming-style memory baseline: consolidation produces reviewable output and must not automatically overwrite or delete source memory. Managed Dreaming / external memory stores remain candidate only; no external memory API or memory store is enabled.
 - Loop engineering baseline: `ADR-Agent-001` is Accepted. Loop Engineering is adopted as a governance-first Agent orchestration methodology with proposed loops only. No unattended loop runner, heartbeat automation, auto-fix, auto-merge, auto-deploy, production DB write, external notification, or public publishing loop is active. Registry status values are `proposed`, `approved-for-poc`, `active`, `paused`, `disabled`, and `rejected`.
+- StraTA strategy-first baseline: `ADR-Agent-003` is Accepted. StraTA is adopted only as Strategy Brief, Strategy Revision Gate, and Strategy Self-Review methodology for non-trivial Codex work. Full RL training, Qwen/GRPO pipelines, GPU rollout infrastructure, unattended strategy optimizers, and lottery prediction usage are not adopted.
 - Agent first batch baseline: AGENT-001 through AGENT-009, SECURITY-001, DOCS-001, and TEST-001 are tracked as done in `docs/agent-first-batch-tasks.md`.
 - Development plan baseline: Notion v1.0 plan is captured as a source snapshot; canonical implementation details remain in PRD, WBS, roadmap, architecture, data model, API contract, and compliance docs.
 - Agent operating system baseline: skills are treated as project workflow gates, not a quantity goal; TJG gates enforce lottery randomness, data correctness, TDD/API contract sync, frontend design quality, ML backtesting discipline, security/privacy review, and release verification.
 - Tech radar baseline: external Agent infrastructure and tooling ideas are captured as methodology input under `docs/tech-radar/`, not adopted automatically as tools or dependencies; Headroom is tracked as a context compression / token-cost PoC candidate.
-- WBS-00 closure baseline: project initialization, local environment, monorepo structure, CI, Codex workflow, Agent governance, repo-local skills, release checks, CodeGraph Codex workflow priority-trial documentation, Agent operable tool layer candidate governance, Agent tool adoption priority matrix, Headroom context compression governance, Memory Layer repo-local project/task memory, Loop Engineering orchestration governance, and Loop Engineering formal adoption ADR are complete; frontend scaffold, DB migrations, official import, auth, backtesting, deployment, CodeGraph tooling activation, Headroom tooling activation, managed Dreaming / external memory store activation, active loop runner / heartbeat automation, CLI-Anything tooling activation, OpenHuman team adoption, and secrets-scan hardening remain under later WBS items.
+- WBS-00 closure baseline: project initialization, local environment, monorepo structure, CI, Codex workflow, Agent governance, repo-local skills, release checks, CodeGraph Codex workflow priority-trial documentation, Agent operable tool layer candidate governance, Agent tool adoption priority matrix, Headroom context compression governance, Memory Layer repo-local project/task memory, Loop Engineering orchestration governance, Loop Engineering formal adoption ADR, and StraTA-inspired Strategy-First Agent methodology are complete; frontend scaffold, DB migrations, official import, auth, backtesting, deployment, CodeGraph tooling activation, Headroom tooling activation, managed Dreaming / external memory store activation, active loop runner / heartbeat automation, CLI-Anything tooling activation, OpenHuman team adoption, and secrets-scan hardening remain under later WBS items.
 - WBS-01 closure baseline: PRD, user roles, core flows, feature specifications, information architecture, and UX sitemap are complete for the current planning baseline; implementation remains under later WBS vertical slices.
 
 ## Completed Implementation Step
@@ -114,7 +117,7 @@ FastAPI game-rule vertical slice:
 
 Latest completed planning step:
 
-- WBS-00.30 Project State Snapshot is complete in `docs/project-state/2026-06-17-progress-and-governance.md`; it consolidates current commit, completed/active WBS, deferred work, test/security status, Agent governance, loop runner status, next tasks, and known risks.
+- WBS-00.31 StraTA-Inspired Strategy-First Agent Methodology is complete; it adds formal ADR, methodology docs, strategy templates, tech radar, `tjg-strategy-planner`, `tjg-strategy-self-review`, WBS/registry/state/memory sync, and explicit non-adoption of full StraTA RL or lottery prediction use.
 
 Latest completed implementation step:
 

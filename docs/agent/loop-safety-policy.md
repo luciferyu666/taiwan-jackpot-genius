@@ -20,6 +20,8 @@
 | code-changing workspace | separate worktree preferred |
 | external write action | human approval required |
 | production access | forbidden by default |
+| strategy brief | required before PoC |
+| strategy self-review | required after PoC |
 
 ## 3. Forbidden Defaults
 
@@ -57,6 +59,7 @@ Require explicit approval before:
 Every PoC or active loop run must record:
 
 - loop key,
+- strategy brief reference or summary,
 - trigger,
 - inputs,
 - worktree or branch,
@@ -64,6 +67,8 @@ Every PoC or active loop run must record:
 - files changed,
 - tests/checks run,
 - stop reason,
+- strategy deviations,
+- strategy revision gate result,
 - human approvals requested,
 - risk flags,
 - runtime/token estimate when available,
@@ -82,8 +87,22 @@ Disable or pause a loop immediately when:
 - it creates unreviewable output,
 - the registry entry is stale or missing.
 
-## 7. Sources
+## 7. Strategy Revision Gate
+
+Stop the loop and revise the Strategy Brief before continuing when:
+
+- a core assumption is wrong,
+- test or verification evidence refutes the approach,
+- scope expands beyond the registry contract,
+- auth, RBAC, member data, privacy, deployment, migration, official raw data, external write, or compliance policy scope appears,
+- the loop needs secrets, credentials, browser cookies, authenticated sessions, or production access,
+- runtime, token use, iterations, diff size, or tool behavior exceeds the Strategy Brief,
+- the same failure repeats without a new hypothesis.
+
+## 8. Sources
 
 - `docs/security-review-checklist.md`
 - `docs/agent/loop-engineering-orchestration-layer.md`
 - `docs/adr/ADR-Agent-001-loop-engineering-governance.md`
+- `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md`
+- `docs/agent/strategy-first-agent-pattern.md`

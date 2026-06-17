@@ -14,6 +14,7 @@
 | --- | --- | --- |
 | Memory layer | `docs/agent/memory-layer.md`, `.agents/memory/` | Layer 1 project / task memory governance, Dreaming-style consolidation, and reusable lessons before skill selection。 |
 | Operating rules | `AGENTS.md` | Agent 每次工作前的最高層 repo guidance。 |
+| Strategy-first decisions | `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md`, `docs/agent/strategic-trajectory-abstraction.md`, `docs/agent/strategy-first-agent-pattern.md`, `docs/agent/strategy-brief-template.md`, `docs/agent/strategy-self-review-template.md` | StraTA-inspired Strategy Brief, Strategy Revision Gate, and Strategy Self-Review before and after non-trivial work。 |
 | Development operating system | `docs/tjg-agent-operating-system.md` | 將 skills 轉成 Taiwan Jackpot Genius 的任務 gates。 |
 | Development workflow | `docs/agent-development-workflow.md` | 0 到 7 階段開發流程。 |
 | CodeGraph workflow | `docs/codegraph-codex-workflow.md` | Priority-trial repo intelligence workflow for Codex exploration and impact analysis。 |
@@ -43,21 +44,24 @@
 3. Check `git status --short --branch`.
 4. Apply `docs/tjg-agent-operating-system.md` to select the smallest useful skill gates.
 5. Identify the workflow phase in `docs/agent-development-workflow.md`.
-6. Check `docs/agent-tool-adoption-priority.md` before any external Agent tool is promoted, installed, or trialed.
-7. If large logs, JSON, CSV reports, MCP outputs, or context compression are involved, apply `docs/agent/headroom-context-compression-layer.md` and `tjg-context-budget`.
-8. If recurring automation, heartbeat checks, or repeated Agent loops are involved, apply `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-safety-policy.md`, and `tjg-loop-engineering`.
-9. If CodeGraph is installed and approved, use `docs/codegraph-codex-workflow.md` for cross-file impact analysis.
-10. If external CLI / GUI tooling is involved, apply `docs/agent-operable-tool-layer.md`.
-11. Select relevant repo-local skills from `.agents/skills`.
-12. Read the smallest relevant WBS, product, architecture, or domain docs.
-13. Implement the narrowest useful slice.
-14. Run required checks.
-15. Update memory, docs, WBS, and project state when behavior, workflow, or phase state changes.
-16. Commit coherent changes.
+6. For non-trivial work, use `tjg-strategy-planner` and create a Strategy Brief before selecting tools or editing files.
+7. Check `docs/agent-tool-adoption-priority.md` before any external Agent tool is promoted, installed, or trialed.
+8. If large logs, JSON, CSV reports, MCP outputs, or context compression are involved, apply `docs/agent/headroom-context-compression-layer.md` and `tjg-context-budget`.
+9. If recurring automation, heartbeat checks, or repeated Agent loops are involved, apply `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-safety-policy.md`, and `tjg-loop-engineering`.
+10. If CodeGraph is installed and approved, use `docs/codegraph-codex-workflow.md` for cross-file impact analysis.
+11. If external CLI / GUI tooling is involved, apply `docs/agent-operable-tool-layer.md`.
+12. Select relevant repo-local skills from `.agents/skills`.
+13. Read the smallest relevant WBS, product, architecture, or domain docs.
+14. Implement the narrowest useful slice.
+15. Run required checks.
+16. For non-trivial work, run Strategy Self-Review.
+17. Update memory, docs, WBS, and project state when behavior, workflow, or phase state changes.
+18. Commit coherent changes.
 
 ## 4. Escalation Rules
 
 - Ambiguous product scope：use `tjg-project-planner`.
+- Non-trivial implementation, governance, loop, tool, ML, security, release, WBS, or cross-module work：use `tjg-strategy-planner` before execution and `tjg-strategy-self-review` after execution.
 - Lottery rules or recommendation copy：use `tjg-lottery-domain`.
 - API behavior：use `tjg-api-tdd`.
 - Data import：use `tjg-data-import-pipeline`.
@@ -84,6 +88,7 @@
 - Keep `docs/agent-tool-adoption-priority.md` synchronized with tool status, trial timing, allowed use cases, prohibited use cases, and Skill Registry entries.
 - Keep `docs/agent/headroom-context-compression-layer.md` synchronized with Headroom source, package version, Windows issue status, cache/telemetry policy, and PoC evidence.
 - Keep `docs/engineering/token-cost-benchmark.md` synchronized with benchmark fields before promoting context compression workflows.
+- Keep `docs/agent/strategic-trajectory-abstraction.md`, `docs/agent/strategy-first-agent-pattern.md`, and `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md` synchronized when strategy-first rules, templates, or repo-local strategy skills change.
 - Keep `docs/agent/loop-registry.md`, `docs/agent/loop-runbook.md`, and `docs/agent/loop-safety-policy.md` synchronized when loops move from `proposed` to `approved-for-poc`, `active`, `paused`, `disabled`, or `rejected`.
 - Keep `docs/codegraph-codex-workflow.md` synchronized with CodeGraph trial status, telemetry policy, version pinning, and evaluation results.
 - Keep `docs/agent-operable-tool-layer.md` synchronized with CLI-Anything / CLI-Hub candidate status, allowed use cases, denied use cases, and trial evidence.
@@ -99,3 +104,6 @@
 - Reference：Anthropic Dreams documentation, `https://platform.claude.com/docs/en/managed-agents/dreams`
 - Notion source：Loop Engineering formal adoption conclusion，`https://app.notion.com/p/382baa9ca5ec8013a108c23882f0fc49`
 - Notion source：Loop Engineering Agent methodology，`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
+- Notion source：StraTA Agent methodology，`https://app.notion.com/p/382baa9ca5ec800ea829d9c938f6a8bc`
+- Notion source：StraTA Taiwan Jackpot Genius adoption note，`https://app.notion.com/p/382baa9ca5ec80c79451f9c7ca0fa16a`
+- Reference：StraTA arXiv preprint，`https://arxiv.org/abs/2605.06642`

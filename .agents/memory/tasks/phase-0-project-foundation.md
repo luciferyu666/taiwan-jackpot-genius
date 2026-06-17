@@ -13,6 +13,7 @@ This memory covers the initial Taiwan Jackpot Genius project foundation:
 - Agent governance, tool governance, and memory-layer upgrade.
 - Loop Engineering governance and proposed-loop registry.
 - Loop Engineering formal adoption ADR.
+- StraTA-inspired Strategy-First Agent methodology.
 
 ## What Worked
 
@@ -25,6 +26,7 @@ This memory covers the initial Taiwan Jackpot Genius project foundation:
 | `phase0-tooling-001` | External tools should be documented as candidate/trial first; do not install CodeGraph, Headroom, CLI-Anything, or memory tooling just because they are useful. | `docs/agent-tool-adoption-priority.md`, `docs/security-review-checklist.md` |
 | `phase0-loop-engineering-001` | Loop Engineering should start as registry/runbook/safety governance with proposed loops only; do not create an active loop runner before manual PoC evidence exists. | `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-registry.md` |
 | `phase0-loop-engineering-002` | `ADR-Agent-001` formally accepts Loop Engineering as governance-first orchestration, not runtime automation. Use `approved-for-poc` for reviewed manual PoCs and keep all current loops `proposed`. | `docs/adr/ADR-Agent-001-loop-engineering-governance.md`, `docs/agent/loop-registry.md` |
+| `phase0-strata-001` | Strategy-first governance is useful when new Agent methods are introduced: define Strategy Brief, forbidden scope, validation, stop conditions, and self-review before adding tools or automation. | `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md`, `docs/agent/strategy-first-agent-pattern.md` |
 
 ## Known Pitfalls
 
@@ -36,11 +38,13 @@ This memory covers the initial Taiwan Jackpot Genius project foundation:
 | `phase0-pitfall-004` | Memory can accidentally become another skill registry. | Keep memory as facts, decisions, pitfalls, and retrieval notes; keep workflows in skills/docs. |
 | `phase0-pitfall-005` | Loop Engineering can accidentally become unattended automation permission. | Keep all loops proposed until safety review, PoC run report, verification, and disable path exist. |
 | `phase0-pitfall-006` | WBS numbering can drift because early execution logs used `WBS-02.x` for Backend API while the canonical Master WBS uses `WBS-02` for Database & Persistence. | Use `docs/wbs-numbering-policy.md`; new backend work uses Master `WBS-04.x`, API contract work uses `WBS-05.x`, and DB/persistence work uses `WBS-02.x`. |
+| `phase0-pitfall-007` | Strategy methods can become heavy process or be confused with ML prediction capability. | Keep Strategy Brief concise for non-trivial work only; explicitly forbid StraTA lottery prediction and full RL training adoption. |
 
 ## Task Exit State
 
 - WBS-00 completed and extended to Memory Layer governance.
 - WBS-00 extended to Loop Engineering governance and formal adoption ADR with no active unattended loops.
+- WBS-00 extended to StraTA-inspired Strategy-First Agent methodology with `ADR-Agent-003`, two strategy templates, and two repo-local strategy skills.
 - WBS-01 completed for PRD, roles, flows, specs, and information architecture.
 - Backend API has 43 passing tests.
 - Frontend Next.js scaffold exists under `apps/web`; data-driven feature pages are not implemented yet.

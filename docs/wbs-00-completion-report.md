@@ -16,7 +16,7 @@
 | Non-goals | 不實作新產品功能、不 scaffold frontend app、不建立 DB migrations、不實作 auth/admin/ML runtime。 |
 | Affected modules | repo root, docs, scripts, CI, Docker Compose, shared package, Agent skills, project state。 |
 | Required skill gates | `tjg-project-planner`, `tjg-release-check`, `docs/tjg-agent-operating-system.md`。 |
-| Acceptance criteria | WBS-00.01 到 WBS-00.20 有可追蹤 artifacts；本機檢查通過；Docker Compose 可解析；PostgreSQL / Redis health check 可用；deferred work 有明確後續 WBS。 |
+| Acceptance criteria | WBS-00.01 到 WBS-00.31 有可追蹤 artifacts；本機檢查通過；Docker Compose 可解析；PostgreSQL / Redis health check 可用；deferred work 有明確後續 WBS。 |
 | Verification | `docker compose -f compose.yaml config --quiet`, `docker ps`, `.\scripts\codex-check.ps1 -SkipInstall`。 |
 
 ## 3. WBS-00 Acceptance Matrix
@@ -51,6 +51,9 @@
 | WBS-00.26 | Codex Agent Memory Layer。 | Done | `docs/agent/memory-layer.md`, `.agents/memory/` |
 | WBS-00.27 | Loop Engineering orchestration governance。 | Done | `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-registry.md`, `.agents/skills/tjg-loop-engineering` |
 | WBS-00.28 | Loop Engineering formal adoption conclusion。 | Done | `docs/adr/ADR-Agent-001-loop-engineering-governance.md`, `docs/agent/loop-registry.md` |
+| WBS-00.29 | Traceable verification evidence governance。 | Done | `docs/verification/README.md`, `scripts/verification-evidence.ps1`, `docs/verification/2026-06-17-local-baseline.md` |
+| WBS-00.30 | Project State Snapshot。 | Done | `docs/project-state/2026-06-17-progress-and-governance.md` |
+| WBS-00.31 | StraTA-inspired Strategy-First Agent methodology。 | Done | `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md`, `docs/agent/strategy-first-agent-pattern.md`, `.agents/skills/tjg-strategy-planner`, `.agents/skills/tjg-strategy-self-review` |
 
 ## 4. Engineering Baseline
 
@@ -60,7 +63,7 @@ Workspace:
 - Git：initialized and clean after this report is committed.
 - Architecture：monorepo.
 - Backend：FastAPI under `apps/api`.
-- Frontend placeholder：`apps/web`, scaffold deferred to WBS-06.
+- Frontend：Next.js scaffold under `apps/web`; data-driven pages remain under WBS-06.
 - Shared package：`packages/shared`.
 - Local infra：PostgreSQL and Redis via Docker Compose.
 
@@ -92,13 +95,13 @@ Verified on 2026-06-17 Asia/Taipei:
 | PostgreSQL container | `tjg-postgres` healthy on `15432` |
 | Redis container | `tjg-redis` healthy on `16379` |
 | Ruff lint | Passed |
-| Frontend lint | Skipped by script because `apps/web` is not scaffolded yet |
+| Frontend lint | Passed |
 | mypy | Passed |
 | TypeScript type check | Passed |
-| pytest | 43 passed, 1 Starlette TestClient deprecation warning |
+| pytest | 43 passed with total coverage summary recorded in `docs/verification/2026-06-17-local-baseline.md` |
 | migration dry-run | Passed for current stage; no migration directory yet |
 | Bandit security scan | Passed |
-| npm audit | 0 vulnerabilities |
+| npm audit | Current high-severity gate passed; 2 moderate advisories remain for production review |
 | pip-audit | Passed; no known vulnerabilities and no active ignored exceptions |
 
 Canonical command:
@@ -113,7 +116,7 @@ These items are intentionally not part of WBS-00 completion:
 
 | Deferred Work | Target WBS |
 | --- | --- |
-| Frontend Next.js scaffold and pages | WBS-06 |
+| Data-driven frontend pages beyond the initial Next.js scaffold | WBS-06 |
 | DB migration system and persistent schema | WBS-02.03 |
 | Official data import policy and DB-backed importer | WBS-03.02 / WBS-03.03 |
 | Recommendation persistence, result checking, notifications | WBS-11 |
@@ -126,7 +129,7 @@ These items are intentionally not part of WBS-00 completion:
 
 ## 7. Closure Decision
 
-WBS-00 is complete for current project stage, including the 2026-06-17 extensions through WBS-00.28.
+WBS-00 is complete for current project stage, including the 2026-06-17 extensions through WBS-00.31: traceable verification governance, dated project-state snapshot, and StraTA-inspired Strategy-First Agent methodology.
 
 The repo is ready for feature vertical slices under the master WBS. The recommended next implementation line remains:
 

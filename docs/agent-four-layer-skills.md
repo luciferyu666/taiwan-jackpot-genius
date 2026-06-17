@@ -24,6 +24,7 @@
 
 2026-06-14 起，本文件保留原四層作為核心基線，並新增 extension layers 來承接外部工具治理、context compression 與 Loop Engineering：
 
+- Strategy-First Control：Memory 與 Skills 之間的 non-trivial task strategy gate。
 - Layer 5：Integration & Automation。
 - Layer 6：Context Compression & Cost Optimization。
 - Layer 7：Loop Engineering & Agent Orchestration。
@@ -33,6 +34,7 @@
 | Capability Layer | 主要問題 | 對應 Scope |
 | --- | --- | --- |
 | Layer 1：原能力擴展層 | Codex 如何建立、尋找、審查與登錄 Skills？ | Global + Project registry |
+| Strategy-First Control | Codex 如何在 non-trivial work 前定義 strategy、scope、validation 與 stop conditions？ | Project Skills |
 | Layer 2：工程化開發層 | Codex 如何依需求釐清、TDD、review、QA、release 工作？ | Global concise protocol + Project engineering protocol |
 | Layer 3：前端設計層 | Codex 如何產出符合產品定位的 UI/UX？ | Project Skills |
 | Layer 4：內容創作層 | Codex 如何產出文件、圖解、翻譯與發布草稿？ | Project Skills + Task Skills |
@@ -89,6 +91,25 @@
 ## 4. Layer 2：工程化開發層
 
 目標：讓 Codex 不只會寫 code，而是按照需求釐清、設計、TDD、review、QA、release 的工程流程工作。
+
+### StraTA-inspired Strategy-First Workflow
+
+用途：
+
+- 在 non-trivial work 前建立 Strategy Brief。
+- 將 mission、non-goals、allowed scope、forbidden scope、validation plan、stop conditions 與 strategy revision gate 明確化。
+- 在完成後使用 Strategy Self-Review 檢查偏差、風險與驗證證據。
+
+適用 Taiwan Jackpot Genius 任務：
+
+- WBS / PRD / governance 更新。
+- API、資料匯入、推薦、ML/backtesting、security、release、frontend workflow。
+- Agent tool / external skill / loop PoC 評估。
+
+禁止事項：
+
+- 不把 StraTA 當成彩券預測方法。
+- 不導入 full RL training、runtime dependency 或 unattended strategy optimizer。
 
 ### Superpowers-style TDD Workflow
 
@@ -326,6 +347,8 @@ Default decision:
 | id | Layer | Scope | Status | Source |
 | --- | --- | --- | --- | --- |
 | `tjg-project-planner` | Layer 1 / 2 | project | active | `.agents/skills/tjg-project-planner/SKILL.md` |
+| `tjg-strategy-planner` | Layer 1 / 2 | project | active | `.agents/skills/tjg-strategy-planner/SKILL.md` |
+| `tjg-strategy-self-review` | Layer 1 / 2 | project | active | `.agents/skills/tjg-strategy-self-review/SKILL.md` |
 | `tjg-lottery-domain` | Layer 1 / 2 | project | active | `.agents/skills/tjg-lottery-domain/SKILL.md` |
 | `tjg-data-import-pipeline` | Layer 1 / 2 | project | active | `.agents/skills/tjg-data-import-pipeline/SKILL.md` |
 | `tjg-api-tdd` | Layer 2 | project | active | `.agents/skills/tjg-api-tdd/SKILL.md` |
@@ -356,5 +379,8 @@ Earlier candidate names are consolidated into the active repo-local skills above
 - Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
 - Notion source：Loop Engineering formal adoption conclusion，`https://app.notion.com/p/382baa9ca5ec8013a108c23882f0fc49`
 - Notion source：Loop Engineering Agent methodology，`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
+- Notion source：StraTA Agent methodology，`https://app.notion.com/p/382baa9ca5ec800ea829d9c938f6a8bc`
+- Notion source：StraTA Taiwan Jackpot Genius adoption note，`https://app.notion.com/p/382baa9ca5ec80c79451f9c7ca0fa16a`
+- Reference：StraTA arXiv preprint，`https://arxiv.org/abs/2605.06642`
 - OpenAI Codex Agent Skills reference：`https://developers.openai.com/codex/skills`
 - Fetched through Notion connector on 2026-06-14 Asia/Taipei.

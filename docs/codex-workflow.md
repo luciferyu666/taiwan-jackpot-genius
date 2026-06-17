@@ -13,12 +13,14 @@ This document defines how Codex should work inside the Taiwan Jackpot Genius rep
 - Clarify requirements and identify affected modules before implementation.
 - Use `docs/agent-development-workflow.md` to identify the current 0-7 development phase.
 - Use `docs/agent/memory-layer.md` as the Layer 1 Memory governance document before selecting skills or tools.
+- Use `docs/agent/strategy-first-agent-pattern.md`, `tjg-strategy-planner`, and `tjg-strategy-self-review` for non-trivial work.
 - Use `docs/agent-productivity-stack.md` as the operating index when selecting guidance, skills, source docs, and checks.
 - Use `docs/agent-four-layer-skills.md` to select the relevant capability layer before loading detailed skill context.
 - Use `docs/agent-tool-adoption-priority.md` before promoting, installing, or trialing external Agent tools.
 - Use `docs/agent/headroom-context-compression-layer.md` and `tjg-context-budget` before evaluating context compression, large output handling, or token-cost optimization.
 - Use `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-registry.md`, `docs/agent/loop-runbook.md`, `docs/agent/loop-safety-policy.md`, and `tjg-loop-engineering` before designing or evaluating recurring Agent loops, heartbeat-style checks, or looped automations.
 - Use `docs/adr/ADR-Agent-001-loop-engineering-governance.md` as the accepted decision record for Loop Engineering adoption.
+- Use `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md` as the accepted decision record for StraTA-inspired Strategy-First Agent methodology.
 - Apply `docs/global-skills-profile.md` as the concise always-on Global Skills profile.
 - Apply `docs/project-skills-profile.md` for Taiwan Jackpot Genius project-specific design, compliance, tech-stack, API contract, and domain workflows.
 - Load the matching `.agents/skills/*/SKILL.md` when a repo-local Project Skill directly matches the task.
@@ -74,8 +76,23 @@ The project treats Memory as Layer 1 and Skill Creator / Find Skills as the gove
 - External Agent tools must also follow `docs/agent-tool-adoption-priority.md`: CodeGraph and Headroom are A-level priority PoC/trial candidates, CLI-Anything is B-level sandbox candidate, and OpenHuman is personal-assess only unless a future WBS item changes that status after review.
 - External managed memory stores, Dreaming-style tools, Headroom, and context compression workflows must preserve privacy boundaries, no-compression zones, protected fields, original retrieval, benchmark evidence, cache/store boundaries, and rollback plans before promotion.
 - Loop Engineering workflows must preserve registry status, stop conditions, iteration/runtime/diff limits, human approval gates, audit logs, and disable/rollback paths before any `approved-for-poc` or active loop.
+- Strategy-first workflows must preserve mission, non-goals, allowed scope, forbidden scope, validation plan, stop conditions, human approval gates, strategy revision gate, and post-task self-review for non-trivial work.
 
 Global Memory is outside this repo. Project Memory and Task Memory stay sanitized and repo-local. Global Skills stay concise and always-on. Project Skills provide this product's context. Task Skills are loaded only when the current task needs their detail.
+
+## Strategy-First Workflow
+
+Use the StraTA-inspired Strategy-First pattern for non-trivial work:
+
+1. Retrieve memory and current project state.
+2. Create a Strategy Brief with mission, non-goals, context, constraints, allowed scope, forbidden scope, tactical phases, validation, stop conditions, human approval gates, and strategy revision gate.
+3. Select the smallest relevant project skills and tools after the strategy is clear.
+4. Execute inside the allowed scope.
+5. Stop and revise the strategy before continuing if assumptions, tests, scope, risk, or approvals change.
+6. Run validation.
+7. Produce Strategy Self-Review before final handoff.
+
+StraTA is methodology only. Do not use it as lottery prediction, runtime dependency, RL training, unattended optimization, or evidence of improved winning odds.
 
 ## Core Skills Workflow
 
@@ -192,6 +209,7 @@ Use this template for new user-visible or API behavior.
 Task type: feature
 WBS id:
 Goal:
+Strategy brief:
 User-visible behavior:
 Design direction or UIUX impact:
 Files likely affected:
@@ -395,6 +413,7 @@ WBS id:
 Loop key:
 Goal:
 Non-goals:
+Strategy brief:
 Trigger / cadence:
 Inputs:
 Allowed tools:
@@ -406,8 +425,10 @@ Max runtime:
 Max diff:
 Verification:
 Stop conditions:
+Strategy revision gate:
 Human approval gates:
 Audit log fields:
+Strategy self-review:
 Rollback / disable plan:
 Registry status:
 Security review notes:

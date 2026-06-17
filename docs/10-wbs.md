@@ -1372,6 +1372,67 @@ Canonical mapping:
 .\scripts\codex-check.ps1 -SkipInstall
 ```
 
+### WBS-00.31 建立 StraTA-Inspired Strategy-First Agent Methodology
+
+Status: Done
+
+Canonical mapping:
+
+- WBS-14.07：Agent workflow / loop PoC verification。
+- WBS-16.02：開發流程、review checklist、release handoff。
+- WBS-16.03：Epic、Issue、Codex task 拆解與驗收。
+
+已完成項目：
+
+- 建立 formal ADR：
+  - `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md`
+- 建立 Strategy-First 方法論文件：
+  - `docs/agent/strategic-trajectory-abstraction.md`
+  - `docs/agent/strategy-first-agent-pattern.md`
+  - `docs/agent/strategy-brief-template.md`
+  - `docs/agent/strategy-self-review-template.md`
+- 建立 tech radar：
+  - `docs/tech-radar/2026-strata-strategic-trajectory-abstraction.md`
+- 建立 repo-local Project Skills：
+  - `.agents/skills/tjg-strategy-planner/SKILL.md`
+  - `.agents/skills/tjg-strategy-self-review/SKILL.md`
+- 同步更新：
+  - `AGENTS.md`
+  - `README.md`
+  - `docs/tjg-agent-operating-system.md`
+  - `docs/agent-development-workflow.md`
+  - `docs/agent-productivity-stack.md`
+  - `docs/project-skills-profile.md`
+  - `docs/skill-registry.md`
+  - `docs/agent/loop-engineering-orchestration-layer.md`
+  - `docs/agent/loop-registry.md`
+  - `docs/agent/loop-runbook.md`
+  - `docs/agent/loop-safety-policy.md`
+  - `docs/wbs-master-backlog.md`
+  - `docs/wbs-epics.md`
+  - `docs/99-project-state.md`
+  - `docs/project-state/2026-06-17-progress-and-governance.md`
+  - `.agents/memory/project.md`
+  - `.agents/memory/tasks/phase-0-project-foundation.md`
+
+明確不採用：
+
+- 不導入 full StraTA RL training。
+- 不導入 Qwen / GRPO training pipeline。
+- 不新增 GPU rollout infrastructure。
+- 不啟用 unattended strategy optimizer。
+- 不把 StraTA 用於彩券號碼預測或中獎機率宣稱。
+
+驗證方式：
+
+```powershell
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+驗證證據：
+
+- `docs/verification/2026-06-17-strata-methodology.md`
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD

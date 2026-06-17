@@ -23,11 +23,13 @@ This file stores project-level memory for Taiwan Jackpot Genius. It should help 
 | `tjg-memory-001` | project | active | 2026-06-15 memory upgrade | Memory Layer is now Layer 1 in the Codex Agent architecture. Skills, tools, agents, and projects come after memory retrieval. | `docs/agent/memory-layer.md`, `.agents/memory/README.md` | Global memory must not be committed into this repo. |
 | `tjg-loop-engineering-001` | project | active | WBS-00.27 / WBS-00.28 / ADR-Agent-001 | Loop Engineering is adopted as governance-first Agent orchestration methodology; `ADR-Agent-001` is Accepted, all initial loops remain proposed, and no unattended runner is active. | `docs/adr/ADR-Agent-001-loop-engineering-governance.md`, `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-registry.md` | Do not infer permission to run auto-fix, auto-merge, auto-deploy, production DB write, external notification, or public publishing loops. |
 | `tjg-loop-status-001` | project | active | formal adoption conclusion | Loop status vocabulary is `proposed`, `approved-for-poc`, `active`, `paused`, `disabled`, and `rejected`; avoid older `poc` / `blocked` wording for loop registry transitions. | `docs/adr/ADR-Agent-001-loop-engineering-governance.md`, `docs/agent/loop-registry.md` | Do not apply this status vocabulary to unrelated skill registry status fields. |
+| `tjg-strata-001` | project | active | WBS-00.31 / ADR-Agent-003 | StraTA is adopted only as Strategy-First Agent methodology: use Strategy Brief before non-trivial work, Strategy Revision Gate when evidence changes, and Strategy Self-Review after execution. | `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md`, `docs/agent/strategy-first-agent-pattern.md`, `.agents/skills/tjg-strategy-planner/SKILL.md`, `.agents/skills/tjg-strategy-self-review/SKILL.md` | Do not use StraTA as lottery prediction, full RL training, runtime dependency, unattended strategy optimizer, or evidence for improved winning odds. |
 
 ## Retrieval Notes
 
 - Read this file before selecting skills for broad planning, architecture, tooling, or release tasks.
 - Use `docs/project-state/2026-06-17-progress-and-governance.md` for the latest dated cross-tool project state checkpoint until a newer snapshot exists.
+- Use `docs/agent/strategy-first-agent-pattern.md` and the strategy skills for non-trivial work before selecting tools or editing files.
 - Use `docs/99-project-state.md` for current state if this memory seems stale.
 - Use `docs/wbs-master-backlog.md` and `docs/wbs-numbering-policy.md` for WBS numbering; use `docs/10-wbs.md` only for execution history.
 - Use Git log and tests for verified implementation state.
@@ -37,6 +39,7 @@ This file stores project-level memory for Taiwan Jackpot Genius. It should help 
 - After completing a major WBS item.
 - After adding a new external Agent tool candidate.
 - After promoting any loop from `proposed` to `approved-for-poc` or `active`.
+- After changing Strategy Brief, Strategy Self-Review, or Strategy Revision Gate rules.
 - After implementing frontend scaffold.
 - After introducing DB persistence, auth, member data, or ML backtesting runtime.
 - After changing product boundary or compliance wording.

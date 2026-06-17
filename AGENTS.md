@@ -37,6 +37,9 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - Treat `docs/agent-tool-adoption-priority.md` as the canonical priority matrix for CodeGraph, CLI-Anything, OpenHuman, and future Agent tooling adoption.
 - Treat `docs/agent/headroom-context-compression-layer.md` as the candidate governance document for Headroom context compression and token-cost optimization.
 - Treat `docs/adr/ADR-Agent-001-loop-engineering-governance.md` as the formal accepted decision record for Loop Engineering adoption.
+- Treat `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md` as the formal accepted decision record for StraTA-inspired Strategy-First Agent methodology.
+- Treat `docs/agent/strategic-trajectory-abstraction.md` and `docs/agent/strategy-first-agent-pattern.md` as the governance documents for strategy-first Agent decisions.
+- Treat `docs/agent/strategy-brief-template.md` and `docs/agent/strategy-self-review-template.md` as the canonical templates for Strategy Brief and Strategy Self-Review.
 - Treat `docs/agent/loop-engineering-orchestration-layer.md` as the governance document for Loop Engineering and Agent orchestration.
 - Treat `docs/agent/loop-registry.md`, `docs/agent/loop-runbook.md`, and `docs/agent/loop-safety-policy.md` as the canonical registry, runbook, and safety policy for recurring Agent loops.
 - Treat `docs/agent-productivity-stack.md` as the operating index for Agent guidance, skills, checks, and source documents.
@@ -84,6 +87,15 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - Loop Engineering is a governance method, not permission to run unattended automation. New loops must start as `proposed`, be registered, include stop conditions, and pass safety review before moving to `approved-for-poc`.
 - Loop status values are `proposed`, `approved-for-poc`, `active`, `paused`, `disabled`, and `rejected`; no loop may become `active` without PoC evidence, verification evidence, cost/runtime notes, rollback path, and human approval.
 
+## Strategy-First Agent Decision Policy
+
+- StraTA is adopted as a strategy-first Agent methodology only. Do not adopt full RL training, Qwen/GRPO pipelines, GPU rollout infrastructure, unattended production optimization, or lottery prediction usage from StraTA.
+- For non-trivial work, create a concise Strategy Brief before tactical edits. Include mission, non-goals, context, constraints, allowed scope, forbidden scope, tactical phases, validation plan, stop conditions, human approval gates, and strategy revision gate.
+- Use `tjg-strategy-planner` before broad implementation, governance updates, Agent tool evaluation, loop design, ML/backtesting, security-sensitive work, release preparation, or WBS changes.
+- Use `tjg-strategy-self-review` after non-trivial execution to compare intended strategy against actual changes, validation evidence, deviations, risks, and next recommendation.
+- Stop and revise the strategy before continuing if assumptions are wrong, tests refute the approach, scope expands, security/privacy/deployment/migration/compliance risks appear, or tool behavior exceeds planned limits.
+- Strategy rules must never override lottery randomness, responsible-gaming, security, privacy, testing, release, or Skill Registry requirements.
+
 ## Loop Engineering Policy
 
 - Use Loop Engineering only for recurring, scoped, verifiable, reversible, and auditable work.
@@ -101,6 +113,7 @@ Before implementation:
 
 - Clarify the requirement and identify affected modules.
 - Read `.agents/memory/project.md` and relevant `.agents/memory/tasks/*.md` before choosing skills for non-trivial work.
+- Create a Strategy Brief for non-trivial work before selecting tools or editing files.
 - Check relevant `.agents/skills` and project documents before editing.
 - When CodeGraph is installed and approved, use it for cross-file impact analysis before broad exploratory reads, then verify against source files with `rg` and direct reads.
 - When evaluating CLI-Anything-style tooling, restrict it to non-sensitive local development support tasks and inspect generated artifacts before use.
@@ -112,6 +125,7 @@ For coding tasks:
 
 - Prefer TDD and keep the first implementation as small as possible.
 - Run lint, type check, tests, migration check, and security/dependency scans through the project check script.
+- Run Strategy Self-Review after non-trivial changes and update memory/docs/WBS when the strategy creates durable project knowledge.
 - Do not claim completion without concrete verification evidence.
 
 For lottery-related logic:

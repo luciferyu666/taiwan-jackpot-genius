@@ -10,6 +10,8 @@
 
 Loop Engineering 不是新工具、不是自動執行授權，也不是取代 Memory / Skills / Tools / Agents / Projects 的新總架構。它是外層 orchestration discipline：把重複工作設計成有觸發條件、可驗證、可停止、可審計、可回滾、需要時可人工核准的小循環。
 
+StraTA-inspired Strategy-First pattern 是 Loop Engineering 的上層決策約束：每個 loop PoC 先有 Strategy Brief，跑完有 Strategy Self-Review。
+
 本專案目前只採用方法論與 proposed registry；沒有任何 loop 被設為 active，也沒有啟用 unattended automation。
 
 ## 2. 正式採納決策
@@ -58,6 +60,7 @@ not as an uncontrolled automation runtime.
 | Layer | Role |
 | --- | --- |
 | Layer 1：Memory Layer | 保存跨任務與專案經驗。 |
+| Strategy-First Control | 在 non-trivial work 與 loop PoC 前先定義 strategy。 |
 | Layer 2：Skills Layer | 提供可重複 workflow gates。 |
 | Layer 3：Tools Layer | 使用經審查的 CLI、MCP、connector、automation。 |
 | Layer 4：Agents Layer | Builder、Reviewer、QA、Security、Ship 等角色分工。 |
@@ -66,6 +69,7 @@ not as an uncontrolled automation runtime.
 Loop Engineering 橫跨 Layer 2 到 Layer 4：
 
 - Memory 提供上一輪的狀態與失敗教訓。
+- Strategy Brief 定義 loop 的使命、範圍、驗證、停止與修正條件。
 - Skills 提供每輪必須遵守的 project gates。
 - Tools 執行受限操作。
 - Agents 分離建置、審查、測試與發版判斷。
@@ -107,6 +111,7 @@ Layer 7: Loop Engineering & Agent Orchestration
 | `status` | `proposed`, `approved-for-poc`, `active`, `paused`, `disabled`, `rejected`. |
 | `goal` | 可觀測 outcome。 |
 | `non_goals` | 明確不做事項。 |
+| `strategy_brief` | loop 的 strategy summary 或文件連結。 |
 | `trigger` | 事件、cadence 或手動觸發條件。 |
 | `inputs` | 允許讀取的來源。 |
 | `allowed_tools` | 可用工具。 |
@@ -118,9 +123,11 @@ Layer 7: Loop Engineering & Agent Orchestration
 | `max_diff_lines` | 最大 diff。 |
 | `verification` | 必須跑的測試或檢查。 |
 | `stop_conditions` | 停止條件。 |
+| `strategy_revision_gate` | strategy 必須被修正後才能繼續的條件。 |
 | `human_approval_gates` | 人工核准點。 |
 | `rollback_plan` | 回滾或停用方式。 |
 | `audit_log` | 必須記錄的 run fields。 |
+| `strategy_self_review` | PoC 後的 strategy follow-up 與偏差檢討。 |
 
 ## 6. Safety Defaults
 
@@ -137,11 +144,11 @@ Layer 7: Loop Engineering & Agent Orchestration
 
 | Loop | Registry Key | Status | Primary Skill Gates |
 | --- | --- | --- | --- |
-| CI Failure Triage | `ci-failure-triage` | proposed | `tjg-loop-engineering`, `tjg-release-check` |
-| Lottery Data Import Quality | `lottery-data-import-quality` | proposed | `tjg-loop-engineering`, `tjg-data-import-pipeline`, `tjg-lottery-domain` |
-| Docs Drift Detection | `docs-drift-detection` | proposed | `tjg-loop-engineering`, `tjg-project-planner` |
-| Agent Tool Governance | `agent-tool-governance-review` | proposed | `tjg-loop-engineering`, `tjg-security-privacy-review` |
-| Recommendation Backtest | `recommendation-backtest-report` | proposed | `tjg-loop-engineering`, `tjg-ml-backtesting`, `tjg-token-cost-benchmark` |
+| CI Failure Triage | `ci-failure-triage` | proposed | `tjg-strategy-planner`, `tjg-loop-engineering`, `tjg-release-check`, `tjg-strategy-self-review` |
+| Lottery Data Import Quality | `lottery-data-import-quality` | proposed | `tjg-strategy-planner`, `tjg-loop-engineering`, `tjg-data-import-pipeline`, `tjg-lottery-domain`, `tjg-strategy-self-review` |
+| Docs Drift Detection | `docs-drift-detection` | proposed | `tjg-strategy-planner`, `tjg-loop-engineering`, `tjg-project-planner`, `tjg-strategy-self-review` |
+| Agent Tool Governance | `agent-tool-governance-review` | proposed | `tjg-strategy-planner`, `tjg-loop-engineering`, `tjg-security-privacy-review`, `tjg-strategy-self-review` |
+| Recommendation Backtest | `recommendation-backtest-report` | proposed | `tjg-strategy-planner`, `tjg-loop-engineering`, `tjg-ml-backtesting`, `tjg-token-cost-benchmark`, `tjg-strategy-self-review` |
 
 ## 8. Required Artifacts
 
@@ -152,9 +159,15 @@ Layer 7: Loop Engineering & Agent Orchestration
 | `docs/agent/loop-safety-policy.md` | Safety limits, forbidden loops, approvals, audit rules. |
 | `.agents/skills/tjg-loop-engineering/SKILL.md` | Repo-local skill for loop design/review tasks. |
 | `docs/adr/ADR-Agent-001-loop-engineering-governance.md` | Formal accepted methodology decision record. |
+| `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md` | Formal strategy-first methodology decision record. |
+| `docs/agent/strategy-first-agent-pattern.md` | Strategy Brief, execution, revision, and self-review protocol. |
+| `.agents/skills/tjg-strategy-planner/SKILL.md` | Repo-local skill for loop strategy planning. |
+| `.agents/skills/tjg-strategy-self-review/SKILL.md` | Repo-local skill for loop PoC review. |
 
 ## 9. Sources
 
 - Notion formal adoption conclusion：`https://app.notion.com/p/382baa9ca5ec8013a108c23882f0fc49`
 - Notion source：`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
+- Notion StraTA adoption note：`https://app.notion.com/p/382baa9ca5ec80c79451f9c7ca0fa16a`
+- Reference：StraTA arXiv preprint，`https://arxiv.org/abs/2605.06642`
 - Fetched through Notion connector on 2026-06-17 Asia/Taipei.
