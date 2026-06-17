@@ -276,3 +276,9 @@ Response:
 - Authenticated recommendation saves must include user id, game id, strategy, model version, numbers, explanation, feature snapshot, and created time.
 - Recommendation record APIs must require bearer auth and must not expose password hashes, token secrets, or other members' records.
 - Result checking must be deterministic and covered by tests for all supported games.
+
+Current implementation note:
+
+```text
+The result-checking domain service exists and covers 大樂透, 威力彩, and 今彩 539 prize-tier matching. The public POST /api/recommendations/{id}/check endpoint, recommendation_results persistence, batch checking, and notification workflow remain future work.
+```

@@ -1904,6 +1904,72 @@ Alembic migration dry-run: passed through 20260617_0002
 Verification evidence: docs/verification/2026-06-17-auth-recommendation-records.md
 ```
 
+## WBS-11：推薦紀錄、對獎與通知任務
+
+### WBS-11.03 / WBS-04.05 建立推薦結果核對 Domain Service Vertical Slice
+
+Status: Partial
+
+Canonical mapping:
+
+- WBS-04.02：result checking domain service。
+- WBS-04.05：對獎服務。
+- WBS-11.03：自動對獎 domain baseline。
+- WBS-14.01 / WBS-14.07：domain tests and release checks。
+
+已完成項目：
+
+- 新增 deterministic result-checking domain：
+  - `apps/api/src/tjg_api/domain/result_checking.py`
+- 建立獎等資料結構：
+  - `PrizeTier`
+  - `ResultCheck`
+- 支援三款 MVP 遊戲對獎：
+  - 大樂透：頭獎、貳獎、參獎、肆獎、伍獎、陸獎、柒獎、普獎。
+  - 威力彩：頭獎、貳獎、參獎、肆獎、伍獎、陸獎、柒獎、捌獎、玖獎、普獎。
+  - 今彩 539：頭獎、貳獎、參獎、肆獎。
+- 大樂透特別號依玩家 6 個選號是否包含當期特別號計算。
+- 威力彩第二區依玩家第二區選號與開獎第二區比對。
+- 今彩 539 依主號命中數給固定獎等。
+- 對獎前先走既有 game rule validation：
+  - 選號數量。
+  - 號碼範圍。
+  - 不可重複。
+  - 特別號 / 第二區規則。
+  - draw game mismatch。
+- 回傳非保證與官方公告優先聲明。
+- 新增 result-checking 文件：
+  - `docs/domain-result-checking.md`
+- 新增 task memory：
+  - `.agents/memory/tasks/phase-1-result-checking.md`
+- 新增 verification evidence：
+  - `docs/verification/2026-06-17-result-checking-domain.md`
+- 新增測試：
+  - `apps/api/tests/test_result_checking.py`
+
+未包含項目：
+
+- 尚未新增 public API endpoint。
+- 尚未新增 `recommendation_results` migration / persistence。
+- 尚未批次掃描會員推薦紀錄。
+- 尚未建立通知流程。
+- 尚未處理促銷加碼獎、樂合彩、稅務、實際獎金分配或兌獎流程。
+
+驗證指令：
+
+```powershell
+.\.venv\Scripts\python -m pytest apps/api/tests/test_result_checking.py -q
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+目前結果：
+
+```text
+Targeted result-checking tests: 5 passed
+Full Codex check: passed; 66 Python tests, 86% total coverage, Alembic migration dry-run passed
+Verification evidence: docs/verification/2026-06-17-result-checking-domain.md
+```
+
 ## Legacy Execution WBS-02: Backend API Vertical Slice
 
 Status: Historical execution log only

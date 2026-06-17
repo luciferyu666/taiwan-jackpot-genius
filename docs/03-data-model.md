@@ -5,7 +5,8 @@ captured by Alembic revision `20260617_0001_initial_persistence` for
 `lottery_games`, `lottery_draws`, and `draw_numbers`, and by revision
 `20260617_0002_auth_recommendation_records` for `users` and
 `recommendations`. Result checking, import jobs, audit logs, model versions, and
-ML/backtesting tables remain future migrations.
+ML/backtesting tables remain future migrations. A first result-checking domain
+service exists, but it does not persist `recommendation_results` yet.
 
 ## `users`
 
@@ -145,6 +146,12 @@ CREATE TABLE recommendation_results (
   UNIQUE (recommendation_id, draw_id)
 );
 ```
+
+Current implementation note:
+
+- Prize-tier matching exists in `apps/api/src/tjg_api/domain/result_checking.py`.
+- `recommendation_results` persistence, unique result storage, batch checking,
+  and API exposure remain future WBS work.
 
 ## Seed Data Requirements
 

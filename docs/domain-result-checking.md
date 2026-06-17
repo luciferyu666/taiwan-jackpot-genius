@@ -1,0 +1,86 @@
+# 對獎網域服務
+
+Status: first executable domain slice
+
+## 目標
+
+建立 Taiwan Jackpot Genius 的 deterministic result-checking domain service，用於比對使用者選號或推薦號碼與已匯入開獎資料，計算：
+
+- 主號命中數。
+- 特別號或第二區命中數。
+- 中獎等級。
+- 固定獎金欄位。
+- 非保證與官方公告優先聲明。
+
+## 目前支援範圍
+
+程式位置：
+
+```text
+apps/api/src/tjg_api/domain/result_checking.py
+```
+
+測試位置：
+
+```text
+apps/api/tests/test_result_checking.py
+```
+
+支援遊戲：
+
+- 大樂透：`lotto649`
+- 威力彩：`super-lotto638`
+- 今彩 539：`daily-cash`
+
+## 大樂透獎等
+
+| Code | 獎等 | 條件 | 固定獎金 |
+| --- | --- | --- | --- |
+| `lotto649-1` | 頭獎 | 主號 6 個 | 依官方當期分配 |
+| `lotto649-2` | 貳獎 | 主號 5 個 + 特別號 | 依官方當期分配 |
+| `lotto649-3` | 參獎 | 主號 5 個 | 依官方當期分配 |
+| `lotto649-4` | 肆獎 | 主號 4 個 + 特別號 | 依官方當期分配 |
+| `lotto649-5` | 伍獎 | 主號 4 個 | 2,000 |
+| `lotto649-6` | 陸獎 | 主號 3 個 + 特別號 | 1,000 |
+| `lotto649-7` | 柒獎 | 主號 2 個 + 特別號 | 400 |
+| `lotto649-general` | 普獎 | 主號 3 個 | 400 |
+
+大樂透的特別號不是玩家獨立選號；對獎時以玩家 6 個選號是否包含當期特別號計算 `special_hit_count`。
+
+## 威力彩獎等
+
+| Code | 獎等 | 條件 | 固定獎金 |
+| --- | --- | --- | --- |
+| `super-lotto638-1` | 頭獎 | 第一區 6 個 + 第二區 1 個 | 依官方當期分配 |
+| `super-lotto638-2` | 貳獎 | 第一區 6 個 | 依官方當期分配 |
+| `super-lotto638-3` | 參獎 | 第一區 5 個 + 第二區 1 個 | 150,000 |
+| `super-lotto638-4` | 肆獎 | 第一區 5 個 | 20,000 |
+| `super-lotto638-5` | 伍獎 | 第一區 4 個 + 第二區 1 個 | 4,000 |
+| `super-lotto638-6` | 陸獎 | 第一區 4 個 | 800 |
+| `super-lotto638-7` | 柒獎 | 第一區 3 個 + 第二區 1 個 | 400 |
+| `super-lotto638-8` | 捌獎 | 第一區 2 個 + 第二區 1 個 | 200 |
+| `super-lotto638-9` | 玖獎 | 第一區 3 個 | 100 |
+| `super-lotto638-general` | 普獎 | 第一區 1 個 + 第二區 1 個 | 100 |
+
+## 今彩 539 獎等
+
+| Code | 獎等 | 條件 | 固定獎金 |
+| --- | --- | --- | --- |
+| `daily-cash-1` | 頭獎 | 主號 5 個 | 8,000,000 |
+| `daily-cash-2` | 貳獎 | 主號 4 個 | 20,000 |
+| `daily-cash-3` | 參獎 | 主號 3 個 | 300 |
+| `daily-cash-4` | 肆獎 | 主號 2 個 | 50 |
+
+## 邊界
+
+- 目前沒有 API endpoint。
+- 目前沒有寫入 `recommendation_results`。
+- 目前沒有批次掃描會員推薦紀錄。
+- 目前沒有通知系統。
+- 目前不處理大樂透加碼獎、樂合彩、實際獎金分配、稅務、兌獎期限或兌獎地點。
+- 實際中獎與兌獎仍以官方公告為準。
+
+## 來源
+
+- Taiwan Lottery / CTBC 獎號與獎金分配頁：`https://lotto.ctbcbank.com/result_all.htm`
+- Taiwan Lottery 遊戲介紹頁：`https://www.taiwanlottery.com/lotto/info/`

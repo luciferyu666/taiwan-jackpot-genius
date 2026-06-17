@@ -48,7 +48,7 @@ Canonical split:
 | WBS-08 | 安全、權限與隱私保護任務 | Partial | security checklist, scans, MVP auth/RBAC boundary done；production hardening planned |
 | WBS-09 | AI／機器學習模型開發任務 | Partial | deterministic rule-based recommendation and walk-forward backtesting baseline with uniform-random comparison exist；full ML runtime/model registry planned |
 | WBS-10 | 數據分析與圖表功能任務 | Partial | hot/cold/frequency/missing-period stats API done；advanced charts planned |
-| WBS-11 | 推薦紀錄、對獎與通知任務 | Partial | authenticated recommendation save/list exists；check/notify planned |
+| WBS-11 | 推薦紀錄、對獎與通知任務 | Partial | authenticated recommendation save/list and result-checking domain service exist；check API/persist/notify planned |
 | WBS-12 | 管理後台任務 | Planned | admin roles documented；implementation not started |
 | WBS-13 | 理性投注、合規文案與內容頁任務 | Partial | compliance docs and disclaimers exist；pages/components planned |
 | WBS-14 | 測試與品質保證任務 | Partial | API unit tests and codex checks exist；E2E/frontend/ML tests planned |
@@ -110,7 +110,7 @@ Repo extension:
 | WBS-04.02 | 建立核心 domain services：games, draws, stats, recommendations, backtesting, result checking, users, auth, notification, admin。 | Partial |
 | WBS-04.03 | 建立歷史開獎服務。 | Partial |
 | WBS-04.04 | 建立推薦服務。 | Partial |
-| WBS-04.05 | 建立對獎服務。 | Planned |
+| WBS-04.05 | 建立對獎服務。 | Partial |
 | WBS-04.06 | 建立回測服務。 | Planned |
 | WBS-04.07 | 建立快取與效能優化。 | Planned |
 
@@ -197,7 +197,7 @@ Repo extension:
 | --- | --- | --- |
 | WBS-11.01 | 推薦紀錄保存。 | Partial |
 | WBS-11.02 | 推薦紀錄管理。 | Partial |
-| WBS-11.03 | 自動對獎。 | Planned |
+| WBS-11.03 | 自動對獎。 | Partial |
 | WBS-11.04 | 通知系統。 | Planned |
 
 ## 16. WBS-12：管理後台任務

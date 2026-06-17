@@ -63,13 +63,13 @@ Canonical WBS numbering rule:
 | --- | --- | --- |
 | WBS-02 Database & Persistence | Partial | Initial Alembic / SQLAlchemy persistence exists for lottery games, draws, users, and recommendation records; results/import jobs/model versions/audit logs remain pending |
 | WBS-03 Data Import Pipeline | Partial | Fixture importer and reviewed local official CSV dry-run/persist importer exist; remote download, scheduled sync, import jobs, and full audit trail remain pending |
-| WBS-04 Backend Core API | Partial | Games, draws, stats, recommendation, auth, current-user, and recommendation-record endpoints exist; result checking pending |
+| WBS-04 Backend Core API | Partial | Games, draws, stats, recommendation, auth, current-user, recommendation-record endpoints, and result-checking domain service exist; result-checking API pending |
 | WBS-05 API Contract & Integration | Partial | First contracts exist; must stay synchronized with shared TypeScript schemas |
 | WBS-06 Frontend System | Partial | Scaffold and member recommendation records page exist; data-driven game/history/stats pages and E2E coverage are pending |
 | WBS-08 Security / Privacy | Partial | Security checklist, scans, MVP bearer auth/RBAC/member-data boundary exist; production hardening pending |
 | WBS-09 AI / ML | Partial | Deterministic rule-based recommendation and walk-forward backtesting baseline with uniform-random comparison exist; full ML runtime/model registry remains pending |
-| WBS-11 Recommendation Records / Result Checking | Partial | Authenticated save/list exists; result checking and notification flows not implemented |
-| WBS-14 Test & QA | Partial | 61 backend tests, 85% total coverage, frontend lint/typecheck, and browser layout verification exist; frontend unit/E2E and broader ML tests pending |
+| WBS-11 Recommendation Records / Result Checking | Partial | Authenticated save/list and result-checking domain service exist; result persistence, API, batch checking, and notification flows not implemented |
+| WBS-14 Test & QA | Partial | 66 backend tests, 86% total coverage, frontend lint/typecheck, and browser layout verification exist; frontend unit/E2E and broader ML tests pending |
 | WBS-15 Deployment / DevOps | Partial | Local Docker Compose and CI exist; staging/production deployment not configured |
 | WBS-16 Documentation / Delivery | Partial | Core docs exist; release, runbook, acceptance, and issue/milestone templates remain incomplete |
 
@@ -78,7 +78,7 @@ Canonical WBS numbering rule:
 - Build data-driven frontend game/history/stats pages beyond the scaffold and member records page.
 - Extend DB migrations beyond lottery game/draw/user/recommendation-record schema to result checks, import jobs, model versions, and audit logs.
 - Extend local official CSV import into production-grade import jobs, row-level audit logs, source checksums, remote download review, and scheduled sync.
-- Add recommendation result checking against draw results.
+- Add result-checking persistence/API/batch job after the domain service.
 - Harden auth/RBAC: email verification, refresh/logout revocation, password reset, production rate limiting, consent history, privacy controls, and account deletion/export flows.
 - Extend ML/backtesting beyond the first walk-forward baseline into dataset versioning, multi-seed summaries, persisted model versions, and admin review artifacts.
 - Add frontend unit tests, E2E tests, ML tests, and minimum coverage thresholds.
@@ -103,8 +103,8 @@ Source evidence:
 | Frontend lint | Passed |
 | Backend type check | Passed |
 | TypeScript type check | Passed |
-| Unit tests | 61 passed |
-| Coverage summary | Total 85%; 1,377 statements, 158 missed, 270 branches, 64 partial branches |
+| Unit tests | 66 passed |
+| Coverage summary | Total 86%; 1,435 statements, 161 missed, 282 branches, 65 partial branches |
 | Migration check | Passed locally through Alembic revision `20260617_0002_auth_recommendation_records` |
 | CI status | Not available; local-only verification |
 
@@ -163,7 +163,7 @@ Proposed loops include CI failure triage, lottery data import quality, docs drif
 
 Recommended narrow implementation sequence:
 
-1. WBS-11.03 / WBS-04.05：recommendation result-checking API vertical slice.
+1. WBS-11.03 / WBS-04.05 / WBS-02.03：persist result checks and expose owner-scoped recommendation result-checking API.
 2. WBS-06.04 / WBS-06.05 / WBS-06.07：first data-driven frontend game/history/stats pages using existing API contracts.
 3. WBS-03.03 / WBS-03.06 / WBS-12.02：import job persistence, row-level audit logs, checksum/provenance capture, and admin import review UI.
 4. WBS-07.02 / WBS-08.02：auth hardening, rate limits, refresh/logout revocation, password reset, and email verification.

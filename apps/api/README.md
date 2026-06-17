@@ -62,6 +62,11 @@ Run a walk-forward backtest with the uniform-random baseline:
 .\scripts\run-backtest.ps1 -GameCode lotto649
 ```
 
+The first result-checking domain service is implemented in
+`tjg_api.domain.result_checking`. It supports deterministic prize-tier matching
+for 大樂透, 威力彩, and 今彩 539, but the public result-checking API endpoint and
+`recommendation_results` persistence remain future work.
+
 `POST /api/recommendations` currently supports the deterministic `balanced`
 strategy with model version `rules-v0.1.0` and requires
 `disclaimerAccepted: true`.
