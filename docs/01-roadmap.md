@@ -1,5 +1,11 @@
 # Roadmap
 
+Status: Active summary
+Canonical baseline: `docs/roadmap/tjg-engineering-development-blueprint.md`
+Owning ADR: `docs/adr/ADR-Plan-001-tjg-engineering-development-blueprint.md`
+
+This file is the concise roadmap summary. The accepted Engineering Roadmap / WBS schedule baseline is `TJG Engineering Development Blueprint v0.1`.
+
 ## Phase 0: Product and Data Validation
 
 - Confirm supported games: 威力彩, 大樂透, 今彩 539.
@@ -63,4 +69,3 @@
 | Security | Password hashing, rate limiting, and basic OWASP checks exist. |
 | Compliance | Privacy policy, terms, age notice, and responsible gaming reminders exist. |
 | UX | Mobile recommendation flow can be completed within three main steps. |
-

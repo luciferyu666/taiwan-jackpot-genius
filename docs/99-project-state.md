@@ -1,6 +1,6 @@
 # Project State
 
-Last updated: 2026-06-17
+Last updated: 2026-06-18
 
 ## Current Repository State
 
@@ -31,6 +31,7 @@ Last updated: 2026-06-17
 - StraTA-inspired Strategy-First Agent methodology documented in `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md`, `docs/agent/strategic-trajectory-abstraction.md`, `docs/agent/strategy-first-agent-pattern.md`, `docs/agent/strategy-brief-template.md`, and `docs/agent/strategy-self-review-template.md`.
 - Goal-Oriented Agent Management documented in `docs/adr/ADR-Agent-004-goal-oriented-agent-management.md`, `docs/agent/goal-oriented-agent-management-layer.md`, `docs/agent/goal-prompt-template.md`, and `docs/agent/rubrics/`.
 - TJG System Design Specification v0.1 documented as a proposed baseline in `docs/architecture/tjg-system-design-spec.md`, with adoption decision tracked in `docs/adr/ADR-System-001-tjg-system-design-specification.md`.
+- TJG Engineering Development Blueprint v0.1 documented as the accepted Engineering Roadmap / WBS schedule baseline in `docs/roadmap/tjg-engineering-development-blueprint.md`, with adoption decision tracked in `docs/adr/ADR-Plan-001-tjg-engineering-development-blueprint.md`.
 - Codex AI Agent Productivity Stack documented in `docs/agent-productivity-stack.md`.
 - Taiwan Jackpot Genius Agent Operating System documented in `docs/tjg-agent-operating-system.md`.
 - Tech radar intake started under `docs/tech-radar`, beginning with `docs/tech-radar/2026-week115-agent-infra.md`.
@@ -48,7 +49,7 @@ Last updated: 2026-06-17
 - Codex AI Agent Frontend Design Foundation documented in `docs/frontend-design-foundation.md`.
 - Codex AI Agent Content Creation Foundation documented in `docs/content-creation-foundation.md`.
 - Project check script created at `scripts/codex-check.ps1`.
-- Traceable verification evidence schema documented in `docs/verification/README.md`; local evidence skeleton generator created at `scripts/verification-evidence.ps1`; first local baseline evidence recorded in `docs/verification/2026-06-17-local-baseline.md`; StraTA methodology governance verification recorded in `docs/verification/2026-06-17-strata-methodology.md`; Goal-Oriented Agent Management verification recorded in `docs/verification/2026-06-17-goal-oriented-agent-management.md`; member recommendation frontend verification recorded in `docs/verification/2026-06-17-member-recommendations-frontend.md`; homepage Games/Stats API frontend verification recorded in `docs/verification/2026-06-17-homepage-games-stats.md`.
+- Traceable verification evidence schema documented in `docs/verification/README.md`; local evidence skeleton generator created at `scripts/verification-evidence.ps1`; first local baseline evidence recorded in `docs/verification/2026-06-17-local-baseline.md`; StraTA methodology governance verification recorded in `docs/verification/2026-06-17-strata-methodology.md`; Goal-Oriented Agent Management verification recorded in `docs/verification/2026-06-17-goal-oriented-agent-management.md`; member recommendation frontend verification recorded in `docs/verification/2026-06-17-member-recommendations-frontend.md`; homepage Games/Stats API frontend verification recorded in `docs/verification/2026-06-17-homepage-games-stats.md`; engineering roadmap baseline verification recorded in `docs/verification/2026-06-18-engineering-development-blueprint.md`.
 - Development environment configured with Node/Python version files, `.env.example`, Docker Compose, PostgreSQL, Redis, and local startup scripts.
 - MVP architecture decision: monorepo.
 - Shared TypeScript package created at `packages/shared`.
@@ -106,6 +107,7 @@ Last updated: 2026-06-17
 - StraTA strategy-first baseline: `ADR-Agent-003` is Accepted. StraTA is adopted only as Strategy Brief, Strategy Revision Gate, and Strategy Self-Review methodology for non-trivial Codex work. Full RL training, Qwen/GRPO pipelines, GPU rollout infrastructure, unattended strategy optimizers, and lottery prediction usage are not adopted.
 - Goal-oriented management baseline: `ADR-Agent-004` is Accepted. Goal-Oriented Agent Management is adopted only as Goal Prompt, rubric, iteration policy, stop conditions, human approval gates, and evidence-based judge methodology for durable Codex work. Codex `/goal` is an optional bounded execution surface, not permission for unattended production automation, active loops, deploys, external writes, member-data access, or compliance policy edits.
 - System design baseline: `ADR-System-001` is Proposed. `docs/architecture/tjg-system-design-spec.md` is the proposed architecture-level baseline for product boundary, probability baseline, official data governance, recommendation integrity, backtesting discipline, Agent governance, external action-provider boundaries, security/privacy, and verification expectations. It is not Accepted until probability display corrections, official downloadable-data wording, Headroom PoC-only positioning, and Composio-class no-production-write/no-PII gates are confirmed.
+- Engineering roadmap baseline: `ADR-Plan-001` is Accepted. `docs/roadmap/tjg-engineering-development-blueprint.md` is the accepted Engineering Roadmap / WBS schedule baseline, defining WBS-00 through WBS-16 module sequencing, P1-P5 MVP priority order, and M1-M7 milestone schedule. It is a planning baseline only and does not claim runtime implementation, remote automation, deployment, external tool activation, or production readiness.
 - Agent first batch baseline: AGENT-001 through AGENT-009, SECURITY-001, DOCS-001, and TEST-001 are tracked as done in `docs/agent-first-batch-tasks.md`.
 - Development plan baseline: Notion v1.0 plan is captured as a source snapshot; canonical implementation details remain in PRD, WBS, roadmap, architecture, data model, API contract, and compliance docs.
 - Agent operating system baseline: skills are treated as project workflow gates, not a quantity goal; TJG gates enforce lottery randomness, data correctness, TDD/API contract sync, frontend design quality, ML backtesting discipline, security/privacy review, and release verification.

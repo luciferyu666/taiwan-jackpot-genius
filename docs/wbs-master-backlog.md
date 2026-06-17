@@ -2,11 +2,13 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-17
+最後更新：2026-06-18
 
 ## 1. 目的
 
 本文件將 Notion「Taiwan Jackpot Genius WBS」整理為 repo 內的 canonical master backlog。它用來保存完整產品與工程範圍，並作為後續拆 Epic、Issue、milestone、依賴與驗收標準的唯一 Master WBS 編號來源。
+
+Engineering Roadmap / WBS schedule baseline 另存於 `docs/roadmap/tjg-engineering-development-blueprint.md`，並由 `docs/adr/ADR-Plan-001-tjg-engineering-development-blueprint.md` 接受。Master WBS 保存範圍與編號；Engineering Blueprint 保存優先順序與里程碑排程。
 
 Epic overlay 另存於 `docs/wbs-epics.md`。WBS 保存完整工作分解；Epic 保存跨 WBS 的可交付主題成果。
 
@@ -253,6 +255,28 @@ Repo extension:
 | WBS-16.03 | 專案管理任務拆票：Epic、Issue、priority、dependency、milestone、owner、estimate、acceptance criteria。 | Partial |
 | WBS-16.04 | 驗收標準文件：MVP、v1.0、data correctness、security、UX、API、ML、deployment。 | Planned |
 
+## 20.1 Engineering Roadmap / WBS Schedule Baseline
+
+`docs/roadmap/tjg-engineering-development-blueprint.md` is the accepted roadmap schedule baseline.
+
+Priority order:
+
+1. P1 Data and Display Foundation.
+2. P2 Statistics and Baseline Recommendation.
+3. P3 Member and Result Checking.
+4. P4 Advanced AI, Backtesting, and Admin.
+5. P5 v1.0 Production Readiness.
+
+Milestone sequence:
+
+1. M1 Project Foundation.
+2. M2 Lottery Data Core.
+3. M3 Analytics Dashboard.
+4. M4 Recommendation MVP.
+5. M5 Member System.
+6. M6 Backtesting & Model Versioning.
+7. M7 Admin, Security, Production Readiness.
+
 ## 21. Epic Overlay
 
 Detailed epic backlog lives in `docs/wbs-epics.md`.
@@ -298,6 +322,8 @@ Given the current repo state, the next narrow implementation slices should be se
 - Notion source：StraTA Taiwan Jackpot Genius adoption note，`https://app.notion.com/p/382baa9ca5ec80c79451f9c7ca0fa16a`
 - Notion source：AI Agent 自動化與「目標模式」實務指南，`https://app.notion.com/p/382baa9ca5ec80fda813f89e565ccaf1`
 - Notion source：TJG System Design Specification v0.1，`https://app.notion.com/p/382baa9ca5ec801cb6efe87c27f5c89d`
+- Notion source：Taiwan Jackpot Genius 工程開發藍圖，`https://app.notion.com/p/382baa9ca5ec80dc8547d767f6af82b5`
+- Notion source：TJG Engineering Roadmap / WBS baseline placeholder，`https://app.notion.com/p/382baa9ca5ec80409830cc05ce0f2c0b`
 - Reference：StraTA arXiv preprint，`https://arxiv.org/abs/2605.06642`
 - OpenAI Codex reference：Follow a goal，`https://developers.openai.com/codex/use-cases/follow-goals`
 - Notion source：AI Agent 頂級生產力簡報，`https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df`
