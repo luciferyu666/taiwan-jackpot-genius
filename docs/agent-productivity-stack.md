@@ -32,7 +32,7 @@
 | First batch tasks | `docs/agent-first-batch-tasks.md` | Initial Agent infrastructure implementation checklist。 |
 | Verification | `scripts/codex-check.ps1` | lint、type check、unit test、migration check、security/dependency scan。 |
 | Product source | `docs/development-plan-v1.0.md`, `docs/prd.md`, `docs/user-roles.md`, `docs/core-user-flows.md`, `docs/feature-specifications.md`, `docs/information-architecture.md` | Development plan, product scope, roles, user flows, feature specs, and IA。 |
-| WBS source | `docs/wbs-master-backlog.md`, `docs/wbs-00-completion-report.md`, `docs/wbs-01-completion-report.md`, `docs/wbs-epics.md`, `docs/10-wbs.md` | Master backlog, WBS closure reports, epic backlog, and execution log。 |
+| WBS source | `docs/wbs-numbering-policy.md`, `docs/wbs-master-backlog.md`, `docs/wbs-00-completion-report.md`, `docs/wbs-01-completion-report.md`, `docs/wbs-epics.md`, `docs/10-wbs.md` | Numbering policy, Master backlog, WBS closure reports, epic backlog, and execution log。 |
 | Architecture source | `docs/02-architecture.md`, `docs/03-data-model.md`, `docs/04-api-contract.md` | Architecture, data model, and API contract。 |
 
 ## 3. Default Agent Sequence

@@ -81,7 +81,7 @@ Use:
 Required outputs:
 
 - PRD or PRD delta.
-- Master WBS item from `docs/wbs-master-backlog.md` plus execution WBS or implementation slice from `docs/10-wbs.md`.
+- Master WBS item from `docs/wbs-master-backlog.md` and `docs/wbs-numbering-policy.md`, plus an implementation slice description. Do not reuse legacy `docs/10-wbs.md` Backend API `WBS-02.x` IDs for new work.
 - Epic / issue breakdown when needed.
 - Acceptance criteria.
 - Non-goals.

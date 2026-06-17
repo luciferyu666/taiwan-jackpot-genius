@@ -13,6 +13,7 @@ Last updated: 2026-06-17
 - AGENTS.md mandatory workflow rules strengthened from the Notion AGENTS.md core-rules source.
 - WBS-00 completion report documented in `docs/wbs-00-completion-report.md`.
 - Master WBS backlog documented in `docs/wbs-master-backlog.md`.
+- WBS numbering policy documented in `docs/wbs-numbering-policy.md`.
 - WBS Epic backlog documented in `docs/wbs-epics.md`.
 - Agent first batch implementation tasks documented in `docs/agent-first-batch-tasks.md`.
 - Codex AI Agent Development Workflow documented in `docs/agent-development-workflow.md`.
@@ -71,7 +72,7 @@ Last updated: 2026-06-17
 - Product name: Taiwan Jackpot Genius
 - MVP games: 大樂透, 威力彩, 今彩 539
 - Preferred architecture: Next.js frontend, FastAPI backend, PostgreSQL, Redis, Python ML/data layer.
-- WBS management baseline: `docs/wbs-master-backlog.md` stores the Notion master backlog, `docs/wbs-epics.md` stores cross-WBS epics, and `docs/10-wbs.md` remains the repo execution log.
+- WBS management baseline: `docs/wbs-master-backlog.md` is the canonical Master WBS source, `docs/wbs-numbering-policy.md` defines numbering rules and legacy mapping, `docs/wbs-epics.md` stores cross-WBS epics, and `docs/10-wbs.md` remains the repo execution log. Master `WBS-02` means Database & Persistence; early Backend API `WBS-02.x` entries in `docs/10-wbs.md` are legacy execution IDs only.
 - Recommendation positioning: explainable statistical recommendation, not guaranteed prediction.
 - Compliance baseline: age 18+ notice, non-guarantee disclaimer, responsible gaming prompts, privacy controls, account deletion.
 - Global skills baseline: Skill Creator, Find Skills, Superpowers / TDD, Jstack, Review / QA / Ship, security review, testing, versioning, and Skill Registry are configured as concise always-on global protocols.

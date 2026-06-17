@@ -6,15 +6,24 @@
 
 ## 1. 目的
 
-本文件將 Notion「Taiwan Jackpot Genius WBS」整理為 repo 內的 master backlog。它用來保存完整產品與工程範圍，並作為後續拆 Epic、Issue、milestone、依賴與驗收標準的來源。
+本文件將 Notion「Taiwan Jackpot Genius WBS」整理為 repo 內的 canonical master backlog。它用來保存完整產品與工程範圍，並作為後續拆 Epic、Issue、milestone、依賴與驗收標準的唯一 Master WBS 編號來源。
 
 Epic overlay 另存於 `docs/wbs-epics.md`。WBS 保存完整工作分解；Epic 保存跨 WBS 的可交付主題成果。
 
-`docs/10-wbs.md` 是目前 repo 的 execution log，記錄已實際完成的 WBS 與 implementation slices。由於 repo 早期已將 `WBS-02` 用於 Backend API Vertical Slice，而 Notion master WBS 的 `WBS-02` 是資料庫設計，兩者編號不同。為避免破壞已完成紀錄：
+WBS 編號政策另存於 `docs/wbs-numbering-policy.md`。後續新工作、GitHub Issues、Notion 條目、milestones、PR 標題與 Codex task handoff 必須使用本文件的 Master WBS ID。
+
+`docs/10-wbs.md` 是目前 repo 的 execution log，記錄已實際完成的 WBS 與 implementation slices。由於 repo 早期已將 `WBS-02` 用於 Backend API Vertical Slice，而 canonical Master `WBS-02` 是 Database & Persistence，兩者編號不同。為避免破壞已完成紀錄：
 
 - `docs/wbs-master-backlog.md` 保存 Notion master WBS。
 - `docs/10-wbs.md` 保持 execution log。
-- 後續新工作應在任務描述中同時標註 master WBS ID 與 execution WBS / implementation slice ID。
+- 早期 `docs/10-wbs.md` 的 Backend API `WBS-02.x` 僅視為 legacy execution ID。
+- 後續新工作應在任務描述中標註 Master WBS ID、Epic ID（若適用）、implementation slice 與 verification。
+
+Canonical split:
+
+- Master `WBS-02` = Database & Persistence。
+- Master `WBS-04` = Backend Core API / backend vertical slices。
+- Master `WBS-05` = API Contract & Integration。
 
 ## 2. Status Legend
 

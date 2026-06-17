@@ -1,5 +1,7 @@
 # Taiwan Jackpot Genius WBS
 
+> Numbering policy: `docs/wbs-master-backlog.md` is the canonical Master WBS source, and `docs/wbs-numbering-policy.md` defines the numbering rules. This file is an execution log. Early Backend API entries under `WBS-02.x` are legacy execution IDs only; new backend vertical slices must use Master `WBS-04.x`, API contract work must use `WBS-05.x`, and DB/persistence work must use `WBS-02.x`.
+
 ## WBS-00: 專案初始化與工程工作區建置
 
 ### WBS-00.01 建立本地專案工作區
@@ -611,10 +613,10 @@ Status: Done
 - 從 Notion「Taiwan Jackpot Genius WBS」建立 repo 版 master backlog：
   - `docs/wbs-master-backlog.md`
 - 保留現有 `docs/10-wbs.md` 作為 execution log。
-- 明確標註 master WBS 與 execution WBS 的關係：
+- 明確標註 master WBS 與 implementation slice 的關係：
   - Notion master WBS 保存完整產品與工程範圍。
   - `docs/10-wbs.md` 保存 repo 已實際完成與正在執行的 implementation slices。
-  - 後續任務需同時標註 master WBS ID 與 execution WBS / implementation slice ID。
+  - 後續任務需依 `docs/wbs-numbering-policy.md` 標註 canonical Master WBS ID、Epic ID（若適用）與 implementation slice。
 - 將 Notion master WBS 整理為 WBS-00 到 WBS-16：
   - 專案初始化。
   - 產品需求與資訊架構。
@@ -720,7 +722,7 @@ Status: Done
   - EPIC-019
   - EPIC-020
   - EPIC-021
-  - Master WBS / execution WBS
+  - Master WBS / implementation slice
   - repo artifacts
 - 標註第一批任務目前全部 Done。
 - 保留 EPIC-021 後續 hardening tasks：
@@ -898,7 +900,7 @@ Status: Done
 驗證方式：
 
 ```text
-WBS-00 已完成目前階段的工程初始化驗收；後續工程工作應從 WBS-02+、WBS-03、WBS-06、WBS-07、WBS-08、WBS-09、WBS-11 或 WBS-15 的 vertical slice 接續。
+WBS-00 已完成目前階段的工程初始化驗收；後續工程工作應依 `docs/wbs-numbering-policy.md` 使用 canonical Master WBS，例如 WBS-02 Database & Persistence、WBS-03 Data Import Pipeline、WBS-04 Backend Core API、WBS-06 Frontend System、WBS-07 Membership、WBS-08 Security/Privacy、WBS-09 AI/ML、WBS-11 Recommendation Records/Result Checking 或 WBS-15 Deployment/Operations 的 vertical slice 接續。
 ```
 
 ### WBS-00.22 建立 CodeGraph Codex Workflow Priority Trial
@@ -1500,10 +1502,19 @@ Status: Done
 驗證方式：
 
 ```text
-WBS-01 已完成目前階段的產品需求、功能規格與資訊架構驗收；後續 implementation work 應從 WBS-02+、WBS-03、WBS-06、WBS-07、WBS-08、WBS-09、WBS-11、WBS-12 或 WBS-13 的 narrow vertical slice 接續。
+WBS-01 已完成目前階段的產品需求、功能規格與資訊架構驗收；後續 implementation work 應依 `docs/wbs-numbering-policy.md` 使用 canonical Master WBS，例如 WBS-02 Database & Persistence、WBS-03 Data Import Pipeline、WBS-04 Backend Core API、WBS-05 API Contract、WBS-06 Frontend System、WBS-07 Membership、WBS-08 Security/Privacy、WBS-09 AI/ML、WBS-11 Recommendation Records/Result Checking 或 WBS-13 Compliance Content 的 narrow vertical slice 接續。
 ```
 
-## WBS-02: Backend API Vertical Slice
+## Legacy Execution WBS-02: Backend API Vertical Slice
+
+Status: Historical execution log only
+
+Numbering note:
+
+- 本節的 `WBS-02.x` 是早期 repo execution ID，不是 canonical Master WBS。
+- Canonical Master `WBS-02` 現在固定表示 Database & Persistence。
+- 新的 Backend API vertical slices 應使用 Master `WBS-04.x`，若涉及 API contract 則同時標註 `WBS-05.x`。
+- Legacy mapping 見 `docs/wbs-numbering-policy.md`。
 
 ### WBS-02.01 建立 FastAPI 遊戲規則 Vertical Slice
 

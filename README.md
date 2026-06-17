@@ -82,6 +82,12 @@ Master WBS backlog:
 docs/wbs-master-backlog.md
 ```
 
+WBS numbering policy:
+
+```text
+docs/wbs-numbering-policy.md
+```
+
 WBS-00 completion report:
 
 ```text

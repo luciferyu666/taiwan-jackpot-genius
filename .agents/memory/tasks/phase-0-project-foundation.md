@@ -35,6 +35,7 @@ This memory covers the initial Taiwan Jackpot Genius project foundation:
 | `phase0-pitfall-003` | Docs can drift when WBS, README, Project State, Skill Registry, and AGENTS are not updated together. | Use release checklist and cross-file `rg` scans. |
 | `phase0-pitfall-004` | Memory can accidentally become another skill registry. | Keep memory as facts, decisions, pitfalls, and retrieval notes; keep workflows in skills/docs. |
 | `phase0-pitfall-005` | Loop Engineering can accidentally become unattended automation permission. | Keep all loops proposed until safety review, PoC run report, verification, and disable path exist. |
+| `phase0-pitfall-006` | WBS numbering can drift because early execution logs used `WBS-02.x` for Backend API while the canonical Master WBS uses `WBS-02` for Database & Persistence. | Use `docs/wbs-numbering-policy.md`; new backend work uses Master `WBS-04.x`, API contract work uses `WBS-05.x`, and DB/persistence work uses `WBS-02.x`. |
 
 ## Task Exit State
 

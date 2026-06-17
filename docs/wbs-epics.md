@@ -12,7 +12,7 @@ WBS 保存完整工作分解；Epic 保存可交付的主題型成果。後續�
 
 - Master WBS ID，例如 `WBS-16.03`。
 - Epic ID，例如 `EPIC-021`。
-- 若已進入實作，補上 execution WBS 或 implementation slice。
+- 若已進入實作，補上 implementation slice。Master WBS ID 必須遵守 `docs/wbs-numbering-policy.md`；不得把 legacy Backend API `WBS-02.x` 當作新 Epic mapping。
 
 ## 2. Status Legend
 

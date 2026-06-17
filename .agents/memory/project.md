@@ -13,6 +13,7 @@ This file stores project-level memory for Taiwan Jackpot Genius. It should help 
 | --- | --- | --- | --- | --- | --- | --- |
 | `tjg-product-boundary-001` | project | active | PRD, AGENTS, user instructions | Taiwan Jackpot Genius must not sell tickets, buy tickets for users, redeem prizes, guarantee winnings, promise investment return, claim precise prediction, or imply Taiwan Lottery affiliation. | `AGENTS.md`, `docs/prd.md`, `docs/05-compliance-and-responsible-gaming.md` | Do not apply lottery-specific compliance wording to non-lottery projects without review. |
 | `tjg-architecture-001` | project | active | WBS-00.04 | MVP architecture is a monorepo with `apps/web`, `apps/api`, `packages/shared`, `packages/config`, `ml`, `data`, `infra`, `docs`, `scripts`, and `tests`. | `README.md`, `docs/monorepo-architecture.md` | Do not force monorepo on unrelated projects. |
+| `tjg-wbs-numbering-001` | project | active | WBS numbering review | `docs/wbs-master-backlog.md` is the canonical Master WBS source. Master `WBS-02` means Database & Persistence, Master `WBS-04` means Backend Core API, and early `docs/10-wbs.md` Backend API `WBS-02.x` entries are legacy execution IDs only. | `docs/wbs-numbering-policy.md`, `docs/wbs-master-backlog.md`, `docs/10-wbs.md` | Do not reuse legacy Backend API `WBS-02.x` for new issues, milestones, Notion tasks, or Codex handoffs. |
 | `tjg-backend-001` | project | active | API vertical slices | FastAPI backend currently has game rules, draw history, draw stats, and deterministic rule-based recommendation endpoints. | `docs/10-wbs.md`, `docs/99-project-state.md`, API tests | Do not assume DB-backed persistence exists yet. |
 | `tjg-frontend-001` | project | active | WBS-06.01 | `apps/web` is a Next.js 16 / React 19 / TypeScript / Tailwind CSS scaffold with App Router, home dashboard, API client helper, loading/error states, and required non-guarantee disclaimer copy. | `apps/web`, `README.md`, `docs/10-wbs.md` | Do not assume game detail, history, analytics, recommendation, auth, or admin pages are implemented yet. |
 | `tjg-checks-001` | project | active | WBS-00.05 | Required verification command is `.\scripts\codex-check.ps1 -SkipInstall` for repeat checks after dependencies are installed. Current baseline has 43 Python tests and frontend lint now runs for `apps/web`. | `scripts/codex-check.ps1`, `docs/99-project-state.md` | Do not assume frontend E2E tests exist yet. |
@@ -26,7 +27,7 @@ This file stores project-level memory for Taiwan Jackpot Genius. It should help 
 
 - Read this file before selecting skills for broad planning, architecture, tooling, or release tasks.
 - Use `docs/99-project-state.md` for current state if this memory seems stale.
-- Use `docs/10-wbs.md` for execution history.
+- Use `docs/wbs-master-backlog.md` and `docs/wbs-numbering-policy.md` for WBS numbering; use `docs/10-wbs.md` only for execution history.
 - Use Git log and tests for verified implementation state.
 
 ## Review Triggers
