@@ -1,0 +1,81 @@
+from datetime import date
+from pathlib import Path
+
+from sqlalchemy import create_engine, func, select
+from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.pool import StaticPool
+
+from tjg_api.db.models import Base, LotteryDrawModel
+from tjg_api.domain.official_import import (
+    import_official_draw_csv_text,
+)
+from tjg_api.persistence.draw_repository import list_persisted_draws, persist_draw_history
+
+FIXTURE_PATH = Path(__file__).parent / "fixtures" / "official-lottery-sample.csv"
+
+
+def test_import_official_csv_normalizes_supported_games_and_roc_dates():
+    report = import_official_draw_csv_text(
+        FIXTURE_PATH.read_text(encoding="utf-8"),
+        source_id="taiwanlottery-result-download",
+    )
+
+    assert report.source_id == "taiwanlottery-result-download"
+    assert report.accepted_count == 3
+    assert report.rejected_count == 1
+    assert report.rejected_rows[0].row_number == 5
+    assert "outside 1-39" in report.rejected_rows[0].reason
+
+    draws_by_game = {draw.game_code: draw for draw in report.accepted_draws}
+    assert draws_by_game["lotto649"].draw_date == date(2024, 1, 9)
+    assert draws_by_game["lotto649"].main_numbers == (3, 8, 14, 22, 31, 44)
+    assert draws_by_game["lotto649"].special_numbers == (7,)
+    assert draws_by_game["super-lotto638"].special_numbers == (6,)
+    assert draws_by_game["daily-cash"].draw_date == date(2024, 1, 6)
+
+
+def test_import_official_csv_reports_duplicate_game_draw_without_silent_drop():
+    csv_text = "\n".join(
+        [
+            "遊戲名稱,期別,開獎日期,獎號1,獎號2,獎號3,獎號4,獎號5,獎號6,特別號,第二區",
+            "大樂透,113000003,113/01/09,3,8,14,22,31,44,7,",
+            "大樂透,113000003,113/01/12,4,9,15,23,32,45,8,",
+        ]
+    )
+
+    report = import_official_draw_csv_text(csv_text, source_id="test-source")
+
+    assert report.accepted_count == 1
+    assert report.rejected_count == 1
+    assert report.rejected_rows[0].row_number == 3
+    assert "duplicate game/drawNo" in report.rejected_rows[0].reason
+
+
+def test_imported_official_draws_can_persist_idempotently():
+    report = import_official_draw_csv_text(
+        FIXTURE_PATH.read_text(encoding="utf-8"),
+        source_id="taiwanlottery-result-download",
+    )
+    session_factory = _session_factory()
+
+    with session_factory() as session:
+        persist_draw_history(session, report.accepted_draws)
+        persist_draw_history(session, report.accepted_draws)
+        session.commit()
+
+        draw_count = session.scalar(select(func.count()).select_from(LotteryDrawModel))
+        lotto_draws = list_persisted_draws(session, "lotto649")
+
+    assert draw_count == 3
+    assert [draw.draw_no for draw in lotto_draws] == ["113000003"]
+    assert lotto_draws[0].source == "taiwanlottery-result-download"
+
+
+def _session_factory() -> sessionmaker[Session]:
+    engine = create_engine(
+        "sqlite+pysqlite:///:memory:",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
+    Base.metadata.create_all(engine)
+    return sessionmaker(bind=engine)

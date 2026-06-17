@@ -1725,6 +1725,96 @@ Full Codex check: passed; 49 Python tests, Alembic migration dry-run passed
 Verification evidence: docs/verification/2026-06-17-persistence-alembic.md
 ```
 
+## WBS-03 / WBS-09：官方資料導入與 ML 回測 Automation Baseline
+
+### WBS-03.01 / WBS-03.02 / WBS-03.03 / WBS-03.06 + WBS-09.02 / WBS-09.05 / WBS-09.07 建立 Local Official Import 與 Backtesting Vertical Slice
+
+Status: Partial
+
+Canonical mapping:
+
+- WBS-03.01：官方資料來源盤點。
+- WBS-03.02：資料匯入格式、欄位 mapping、民國年轉西元年。
+- WBS-03.03：single-file import、dry-run、報告、錯誤列、idempotent import。
+- WBS-03.06：資料品質報告 baseline。
+- WBS-04.02：backtesting domain service。
+- WBS-09.02：walk-forward split baseline。
+- WBS-09.05：uniform random baseline。
+- WBS-09.07：模型評估 baseline。
+- WBS-14.02 / WBS-14.07：資料匯入與安全測試。
+
+已完成項目：
+
+- 建立官方來源 registry：
+  - `data/source-registry/official-lottery-sources.json`
+- 建立官方資料導入 runbook：
+  - `docs/data/official-import-pipeline.md`
+- 建立 local CSV importer：
+  - `apps/api/src/tjg_api/domain/official_import.py`
+- 支援三款 MVP 遊戲 mapping：
+  - 大樂透：`lotto649`
+  - 威力彩：`super-lotto638`
+  - 今彩 539：`daily-cash`
+- 支援日期格式：
+  - 民國年：`113/01/09`、`113年1月9日`
+  - 西元 ISO：`2024-01-09`
+- 建立 rejected-row report：
+  - invalid range。
+  - missing required column。
+  - unsupported game。
+  - duplicate `gameCode + drawNo`。
+- 接上既有 DB persistence boundary：
+  - `persist_draw_history`
+  - 重複匯入不重複新增。
+- 建立 local import CLI：
+  - `scripts/import-official-draws.ps1`
+- 建立 walk-forward backtesting domain：
+  - `apps/api/src/tjg_api/domain/backtesting.py`
+- 建立 backtesting discipline 文件：
+  - `docs/ml/backtesting-discipline.md`
+- 建立 ML backtesting workspace placeholder：
+  - `ml/backtesting/README.md`
+- 建立 backtest CLI：
+  - `scripts/run-backtest.ps1`
+- 回測輸出固定包含：
+  - `modelVersion`
+  - `uniform-random` baseline。
+  - 每期 target draw 的 `trainingDrawNos`。
+  - strategy 與 baseline 命中數。
+  - 不保證中獎 / 非投資報酬聲明。
+- 新增測試：
+  - `apps/api/tests/test_official_import.py`
+  - `apps/api/tests/test_backtesting.py`
+  - `apps/api/tests/fixtures/official-lottery-sample.csv`
+
+未包含項目：
+
+- 尚未啟用遠端官方下載。
+- 尚未啟用排程同步。
+- 尚未建立 import jobs、row-level audit logs、source checksums。
+- 尚未建立 admin data import UI。
+- 尚未建立 model version table 或 persisted backtest run table。
+- 尚未建立完整 ML feature engineering / training pipeline。
+
+驗證指令：
+
+```powershell
+.\.venv\Scripts\python -m pytest apps/api/tests/test_official_import.py apps/api/tests/test_backtesting.py -q
+.\scripts\import-official-draws.ps1 -Path apps\api\tests\fixtures\official-lottery-sample.csv
+.\scripts\run-backtest.ps1 -GameCode lotto649
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+目前結果：
+
+```text
+Targeted official import/backtesting tests: 5 passed
+Import CLI smoke: 3 accepted rows, 1 rejected row, persisted=false
+Backtest CLI smoke: uniform-random baseline and trainingDrawNos returned
+Full Codex check: passed; 61 Python tests, 85% total coverage, Alembic migration dry-run passed
+Verification evidence: docs/verification/2026-06-17-official-import-backtesting.md
+```
+
 ## WBS-07：會員系統開發任務
 
 ### WBS-07.01 / WBS-07.02 / WBS-07.04 建立 Auth/RBAC 與會員推薦紀錄 Vertical Slice

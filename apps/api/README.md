@@ -47,7 +47,20 @@ $env:DATABASE_URL = "postgresql+psycopg://postgres:postgres@localhost:15432/taiw
 The current DB vertical slice includes SQLAlchemy models, an Alembic initial
 migration, idempotent game seeding, idempotent draw-history persistence, and
 database-backed reads for the draw-history and draw-statistics API paths. The
-official-source import pipeline remains future work.
+official-source import pipeline now supports a reviewed local CSV dry-run and
+optional local DB persist path; remote automatic download remains future work.
+
+Run a local official CSV dry-run:
+
+```powershell
+.\scripts\import-official-draws.ps1 -Path C:\path\to\official.csv
+```
+
+Run a walk-forward backtest with the uniform-random baseline:
+
+```powershell
+.\scripts\run-backtest.ps1 -GameCode lotto649
+```
 
 `POST /api/recommendations` currently supports the deterministic `balanced`
 strategy with model version `rules-v0.1.0` and requires

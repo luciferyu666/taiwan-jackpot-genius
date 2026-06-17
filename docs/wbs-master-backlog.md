@@ -40,13 +40,13 @@ Canonical split:
 | WBS-00 | 專案初始化與工程工作區建置 | Done + extended | `docs/10-wbs.md` WBS-00.01 到 WBS-00.31 |
 | WBS-01 | 產品需求、規格文件與資訊架構 | Done | PRD、roles、core flows、feature specs、information architecture done |
 | WBS-02 | 資料庫設計與建置任務 | Partial | Initial Alembic / SQLAlchemy persistence exists for lottery games, draws, users, and recommendation records |
-| WBS-03 | 彩券歷史資料蒐集、匯入與處理任務 | Partial | fixture-backed importer and tests exist；official import pipeline planned |
+| WBS-03 | 彩券歷史資料蒐集、匯入與處理任務 | Partial | fixture-backed importer, official source registry, local CSV dry-run/persist importer, and tests exist；remote download/scheduled sync planned |
 | WBS-04 | 後端系統開發任務 | Partial | FastAPI skeleton, games, draws, stats, recommendations done |
 | WBS-05 | API 設計與串接任務 | Partial | API contract and first endpoints done；auth/admin/backtest APIs planned |
 | WBS-06 | 前端系統開發任務 | Partial | `apps/web` Next.js scaffold and first member recommendation records page done；other data-driven pages planned |
 | WBS-07 | 會員系統開發任務 | Partial | MVP register/login/me and member recommendation record save/list implemented |
 | WBS-08 | 安全、權限與隱私保護任務 | Partial | security checklist, scans, MVP auth/RBAC boundary done；production hardening planned |
-| WBS-09 | AI／機器學習模型開發任務 | Partial | deterministic rule-based recommendation exists；ML runtime/backtesting planned |
+| WBS-09 | AI／機器學習模型開發任務 | Partial | deterministic rule-based recommendation and walk-forward backtesting baseline with uniform-random comparison exist；full ML runtime/model registry planned |
 | WBS-10 | 數據分析與圖表功能任務 | Partial | hot/cold/frequency/missing-period stats API done；advanced charts planned |
 | WBS-11 | 推薦紀錄、對獎與通知任務 | Partial | authenticated recommendation save/list exists；check/notify planned |
 | WBS-12 | 管理後台任務 | Planned | admin roles documented；implementation not started |
@@ -94,12 +94,12 @@ Repo extension:
 
 | ID | Scope | Current Status |
 | --- | --- | --- |
-| WBS-03.01 | 盤點台灣彩券官方資料、歷史查詢、政府開放資料、手動備援匯入。 | Planned |
-| WBS-03.02 | 建立資料匯入格式規格、標準化欄位、民國年轉西元年、不同遊戲欄位 mapping、缺漏值規則。 | Planned |
+| WBS-03.01 | 盤點台灣彩券官方資料、歷史查詢、政府開放資料、手動備援匯入。 | Partial |
+| WBS-03.02 | 建立資料匯入格式規格、標準化欄位、民國年轉西元年、不同遊戲欄位 mapping、缺漏值規則。 | Partial |
 | WBS-03.03 | 建立資料下載／匯入工具、source config、批次匯入、single-file import、dry-run、報告、錯誤列、idempotent import。 | Partial |
 | WBS-03.04 | 建立資料清理流程：空白、千分位、日期、遊戲名稱、號碼格式、主號/特別號/第二區拆分、原始資料保留。 | Partial |
 | WBS-03.05 | 建立資料驗證規則：數量、範圍、不可重複、不可未來日期、期別唯一、連續性與年度缺漏。 | Partial |
-| WBS-03.06 | 建立資料品質報告。 | Planned |
+| WBS-03.06 | 建立資料品質報告。 | Partial |
 | WBS-03.07 | 建立定期資料更新排程、匯入後統計重建、對獎、管理員通知、失敗告警。 | Planned |
 
 ## 8. WBS-04：後端系統開發任務
@@ -170,13 +170,13 @@ Repo extension:
 
 | ID | Scope | Current Status |
 | --- | --- | --- |
-| WBS-09.01 | 建立 ML project structure。 | Planned |
-| WBS-09.02 | 建立 dataset generation、splits、walk-forward、dataset version。 | Planned |
+| WBS-09.01 | 建立 ML project structure。 | Partial |
+| WBS-09.02 | 建立 dataset generation、splits、walk-forward、dataset version。 | Partial |
 | WBS-09.03 | 建立 feature engineering。 | Planned |
 | WBS-09.04 | 建立推薦策略。 | Partial |
-| WBS-09.05 | 建立基準模型。 | Planned |
+| WBS-09.05 | 建立基準模型。 | Partial |
 | WBS-09.06 | 建立模型訓練流程。 | Planned |
-| WBS-09.07 | 建立模型評估。 | Planned |
+| WBS-09.07 | 建立模型評估。 | Partial |
 | WBS-09.08 | 建立模型服務化。 | Planned |
 | WBS-09.09 | 建立模型解釋功能。 | Partial |
 | WBS-09.10 | 建立 AI 安全與產品限制。 | Partial |

@@ -1,0 +1,60 @@
+[
+  {
+    "id": "taiwanlottery-result-download",
+    "name": "Taiwan Lottery official history result download",
+    "provider": "Taiwan Lottery",
+    "url": "https://www.taiwanlottery.com/lotto/history/result_download/",
+    "status": "manual-download-approved-for-local-dry-run",
+    "automationStatus": "remote-download-not-enabled",
+    "observedFields": [
+      "game name",
+      "draw number",
+      "draw date",
+      "sales amount",
+      "sales count",
+      "total prize",
+      "draw numbers",
+      "special number or second area"
+    ],
+    "updateNotes": "The official page says annual history files are updated monthly on the 5th to the previous month.",
+    "allowedUse": [
+      "manual CSV/XLSX download by operator",
+      "local dry-run normalization",
+      "local persistence after rejected-row review"
+    ],
+    "blockedUse": [
+      "unreviewed scraping",
+      "unattended scheduled download",
+      "production database write without operator review"
+    ],
+    "reviewedAt": "2026-06-17",
+    "notes": "Source terms and remote format stability still need a dedicated automation review before scheduled sync."
+  },
+  {
+    "id": "data-gov-tw-dataset-72921",
+    "name": "政府資料開放平台 dataset 72921",
+    "provider": "Ministry of Finance National Treasury Administration",
+    "url": "https://data.gov.tw/dataset/72921",
+    "status": "candidate-source",
+    "automationStatus": "download-gated",
+    "license": "Government Open Data License v1",
+    "observedFields": [
+      "year",
+      "file name",
+      "download link",
+      "issuance period",
+      "issuing institution"
+    ],
+    "allowedUse": [
+      "source review",
+      "metadata registry",
+      "future connector PoC after request failure and terms review are resolved"
+    ],
+    "blockedUse": [
+      "default remote fetch",
+      "production ingestion without source availability check"
+    ],
+    "reviewedAt": "2026-06-17",
+    "notes": "Direct CSV resource verification returned a request rejection in this environment, so no automated downloader is enabled."
+  }
+]

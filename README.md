@@ -82,6 +82,19 @@ Project state snapshot:
 docs/project-state/2026-06-17-progress-and-governance.md
 ```
 
+Official data import pipeline:
+
+```text
+docs/data/official-import-pipeline.md
+data/source-registry/official-lottery-sources.json
+```
+
+ML backtesting discipline:
+
+```text
+docs/ml/backtesting-discipline.md
+```
+
 Master WBS backlog:
 
 ```text
@@ -417,6 +430,19 @@ By default, draw history APIs still use the development fixture. Set
 `GET /api/games/{code}/draws` and `GET /api/games/{code}/stats` through the
 database-backed repository.
 
+Run an official CSV import dry-run:
+
+```powershell
+.\scripts\import-official-draws.ps1 -Path C:\path\to\official.csv
+```
+
+Run a walk-forward backtest with the current rule-based strategy and
+uniform-random baseline:
+
+```powershell
+.\scripts\run-backtest.ps1 -GameCode lotto649
+```
+
 ## Project Checks
 
 Run the Codex-required check flow:
@@ -466,7 +492,7 @@ Python dependency scan exceptions are documented in `docs/security/dependency-sc
 
 ## Current Status
 
-This repository currently contains the project workspace foundation, planning documents extracted from the local `Taiwan Jackpot Genius 開發計畫 v1.0.pdf` plan, the Notion v1.0 development plan snapshot, WBS-01 product requirements / feature specifications / information architecture baseline, Memory-first Codex Agent governance, Loop Engineering methodology governance, the first FastAPI vertical slice for game rules and selection validation, fixture-backed draw history and statistics endpoints, a deterministic rule-based recommendation endpoint, initial Alembic / SQLAlchemy persistence for lottery games, draws, users, and recommendation records, MVP auth/RBAC APIs with personalized recommendation record save/list behavior, the initial Next.js frontend scaffold, and the first member recommendation records frontend page at `/dashboard/recommendations`.
+This repository currently contains the project workspace foundation, planning documents extracted from the local `Taiwan Jackpot Genius 開發計畫 v1.0.pdf` plan, the Notion v1.0 development plan snapshot, WBS-01 product requirements / feature specifications / information architecture baseline, Memory-first Codex Agent governance, Loop Engineering methodology governance, the first FastAPI vertical slice for game rules and selection validation, fixture-backed draw history and statistics endpoints, a deterministic rule-based recommendation endpoint, initial Alembic / SQLAlchemy persistence for lottery games, draws, users, and recommendation records, a local official CSV import dry-run/persist boundary, a walk-forward backtesting baseline with uniform-random comparison, MVP auth/RBAC APIs with personalized recommendation record save/list behavior, the initial Next.js frontend scaffold, and the first member recommendation records frontend page at `/dashboard/recommendations`.
 
 Run the API tests:
 

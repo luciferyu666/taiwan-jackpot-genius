@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 
+from tjg_api.domain.draw_history import LotteryDraw
 from tjg_api.domain.draw_stats import GameStats, NumberPoolStats, get_draw_stats
 from tjg_api.domain.game_rules import GameRule, NumberPool, get_game_rule
 
@@ -43,6 +45,7 @@ def generate_recommendations(
     count: int,
     disclaimer_accepted: bool,
     target_draw_no: str | None = None,
+    draw_history: Sequence[LotteryDraw] | None = None,
 ) -> RecommendationBatch:
     if not disclaimer_accepted:
         raise RecommendationValidationError("disclaimerAccepted must be true.")
@@ -58,7 +61,11 @@ def generate_recommendations(
 
     normalized_target_draw_no = _normalize_optional_text(target_draw_no, "targetDrawNo")
     game = get_game_rule(game_code)
-    stats = get_draw_stats(game.code, top_count=_max_pool_width(game))
+    stats = get_draw_stats(
+        game.code,
+        top_count=_max_pool_width(game),
+        draw_history=draw_history,
+    )
     if stats.draw_count == 0:
         raise RecommendationValidationError(
             f"{game.name} requires at least one draw before generating recommendations."
