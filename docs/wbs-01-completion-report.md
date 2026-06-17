@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Done
-最後更新：2026-06-13
+最後更新：2026-06-17
 
 ## 1. Scope
 
@@ -104,7 +104,7 @@ TypeScript type check: passed
 Python tests: 43 passed
 migration dry-run: passed for current stage
 security scan: passed
-dependency vulnerability scan: passed with documented Starlette exception ignored
+dependency vulnerability scan: passed; no known vulnerabilities as of 2026-06-17
 ```
 
 ## 7. Handoff

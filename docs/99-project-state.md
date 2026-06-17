@@ -1,6 +1,6 @@
 # Project State
 
-Last updated: 2026-06-15
+Last updated: 2026-06-17
 
 ## Current Repository State
 
@@ -23,9 +23,12 @@ Last updated: 2026-06-15
 - Token cost benchmark schema documented in `docs/engineering/token-cost-benchmark.md`.
 - Codex Agent Memory Layer governance documented in `docs/agent/memory-layer.md`.
 - Repo-local Project / Task Memory created under `.agents/memory`.
+- Loop Engineering orchestration governance documented in `docs/agent/loop-engineering-orchestration-layer.md`.
+- Agent loop registry, runbook, and safety policy documented in `docs/agent/loop-registry.md`, `docs/agent/loop-runbook.md`, and `docs/agent/loop-safety-policy.md`.
 - Codex AI Agent Productivity Stack documented in `docs/agent-productivity-stack.md`.
 - Taiwan Jackpot Genius Agent Operating System documented in `docs/tjg-agent-operating-system.md`.
 - Tech radar intake started under `docs/tech-radar`, beginning with `docs/tech-radar/2026-week115-agent-infra.md`.
+- Loop Engineering methodology radar documented in `docs/tech-radar/2026-loop-engineering-agent-methodology.md`.
 - Codex AI Agent Skill Registry documented in `docs/skill-registry.md`.
 - Security Review Checklist documented in `docs/security-review-checklist.md`.
 - Codex AI Agent Global Skills Profile documented in `docs/global-skills-profile.md`.
@@ -43,6 +46,7 @@ Last updated: 2026-06-15
 - Shared lottery game configuration lives at `packages/shared/config/lottery-games.json`.
 - Basic GitHub Actions CI created at `.github/workflows/ci.yml`.
 - Python baseline is `3.12.10`.
+- API dependency baseline includes `fastapi==0.137.1` and `starlette==1.3.1`; dependency scan currently has no active ignored exceptions.
 - WBS-00 project initialization and engineering workspace setup are complete for current stage.
 - Product requirements document created at `docs/prd.md`.
 - Development plan v1.0 source snapshot created at `docs/development-plan-v1.0.md`.
@@ -85,11 +89,12 @@ Last updated: 2026-06-15
 - Context compression baseline: Headroom is governed as a candidate local context compression layer only; no Codex, MCP, SDK, proxy, LLM, memory, or learn routing is active until source/version/telemetry/cache/Windows/protected-field/benchmark/security/rollback gates pass.
 - Memory layer baseline: Codex Agent architecture is Layer 1 Memory, Layer 2 Skills, Layer 3 Tools, Layer 4 Agents, Layer 5 Projects. Project memory lives in `.agents/memory/project.md`; task memory lives in `.agents/memory/tasks/`; Global Memory remains outside the repo and is not committed.
 - Dreaming-style memory baseline: consolidation produces reviewable output and must not automatically overwrite or delete source memory. Managed Dreaming / external memory stores remain candidate only; no external memory API or memory store is enabled.
+- Loop engineering baseline: Loop Engineering is adopted as Agent orchestration methodology with proposed loops only. No unattended loop runner, heartbeat automation, auto-fix, auto-merge, auto-deploy, production DB write, external notification, or public publishing loop is active.
 - Agent first batch baseline: AGENT-001 through AGENT-009, SECURITY-001, DOCS-001, and TEST-001 are tracked as done in `docs/agent-first-batch-tasks.md`.
 - Development plan baseline: Notion v1.0 plan is captured as a source snapshot; canonical implementation details remain in PRD, WBS, roadmap, architecture, data model, API contract, and compliance docs.
 - Agent operating system baseline: skills are treated as project workflow gates, not a quantity goal; TJG gates enforce lottery randomness, data correctness, TDD/API contract sync, frontend design quality, ML backtesting discipline, security/privacy review, and release verification.
 - Tech radar baseline: external Agent infrastructure and tooling ideas are captured as methodology input under `docs/tech-radar/`, not adopted automatically as tools or dependencies; Headroom is tracked as a context compression / token-cost PoC candidate.
-- WBS-00 closure baseline: project initialization, local environment, monorepo structure, CI, Codex workflow, Agent governance, repo-local skills, release checks, CodeGraph Codex workflow priority-trial documentation, Agent operable tool layer candidate governance, Agent tool adoption priority matrix, Headroom context compression governance, and Memory Layer repo-local project/task memory are complete; frontend scaffold, DB migrations, official import, auth, backtesting, deployment, CodeGraph tooling activation, Headroom tooling activation, managed Dreaming / external memory store activation, CLI-Anything tooling activation, OpenHuman team adoption, and secrets-scan hardening remain under later WBS items.
+- WBS-00 closure baseline: project initialization, local environment, monorepo structure, CI, Codex workflow, Agent governance, repo-local skills, release checks, CodeGraph Codex workflow priority-trial documentation, Agent operable tool layer candidate governance, Agent tool adoption priority matrix, Headroom context compression governance, Memory Layer repo-local project/task memory, and Loop Engineering orchestration governance are complete; frontend scaffold, DB migrations, official import, auth, backtesting, deployment, CodeGraph tooling activation, Headroom tooling activation, managed Dreaming / external memory store activation, active loop runner / heartbeat automation, CLI-Anything tooling activation, OpenHuman team adoption, and secrets-scan hardening remain under later WBS items.
 - WBS-01 closure baseline: PRD, user roles, core flows, feature specifications, information architecture, and UX sitemap are complete for the current planning baseline; implementation remains under later WBS vertical slices.
 
 ## Completed Implementation Step
@@ -104,7 +109,7 @@ FastAPI game-rule vertical slice:
 
 Latest completed planning step:
 
-- WBS-00.26 Codex Agent Memory Layer is complete in `docs/agent/memory-layer.md`, `.agents/memory/README.md`, `.agents/memory/project.md`, and `.agents/memory/tasks/phase-0-project-foundation.md`.
+- WBS-00.27 Loop Engineering orchestration governance is complete in `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-registry.md`, `docs/agent/loop-runbook.md`, `docs/agent/loop-safety-policy.md`, and `.agents/skills/tjg-loop-engineering/SKILL.md`.
 
 Latest completed implementation step:
 

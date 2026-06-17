@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Draft
-最後更新：2026-06-15
+最後更新：2026-06-17
 
 ## 1. 目的
 
@@ -29,6 +29,7 @@
 | Frontend Design Foundation | Frontend Intelligence Layer | 定義視覺設計、UI/UX、Design System、可用性與設計 QA protocol。 | Adopted as project protocol |
 | Content Creation Foundation | Content Intelligence Layer | 定義內容創作、視覺包裝、資訊圖、翻譯、本地化與發布包 protocol。 | Adopted as project protocol |
 | Context Compression & Cost Optimization | Agent Context Infrastructure | 定義 Headroom PoC、context budget、token-cost benchmark、protected fields 與 no-compression zones。 | Priority PoC candidate governance |
+| Loop Engineering & Agent Orchestration | Agent Orchestration Governance | 定義 recurring Agent loops、heartbeat、worktree、stop conditions、human approval、audit log 與 rollback policy。 | Active governance; no active unattended loops |
 | Skill Library | Skill Knowledge Base | 保存本專案採用、候選、淘汰與自製 Skills 的索引與版本資訊。 | Planned |
 | Skill Evaluation | Quality Gate | 驗證 skill 觸發、輸出品質、成本、時間與安全邊界。 | Planned |
 
@@ -100,6 +101,9 @@ Find Skills 是本專案搜尋與採用外部技能的治理流程。它不是�
 | `agent-memory-layer` | Agent Memory Layer | project | `docs/agent/memory-layer.md` | active | v0.1 memory | Global / Project / Task Memory governance, Dreaming-style consolidation, promotion rules | Adopted as Layer 1 above Skills |
 | `repo-local-project-memory` | Repo-local Project Memory | project | `.agents/memory/project.md` | active | v0.1 memory | Taiwan Jackpot Genius decisions, constraints, pitfalls, and retrieval notes | Adopted as current project memory |
 | `repo-local-task-memory` | Repo-local Task Memory | project | `.agents/memory/tasks/` | active | v0.1 memory | Phase and vertical-slice handoff records | Adopted for phase-level continuity |
+| `loop-engineering-orchestration-layer` | Loop Engineering Orchestration Layer | project | `docs/agent/loop-engineering-orchestration-layer.md` | active | v0.1 loop | Recurring Agent loop governance, stop conditions, approvals, audit, rollback | Adopted as methodology; no active unattended loops |
+| `loop-registry` | Agent Loop Registry | project | `docs/agent/loop-registry.md` | active | v0.1 loop | Proposed/PoC/active/paused/disabled/blocked loop status and contract registry | Canonical loop inventory |
+| `tjg-loop-engineering` | TJG Loop Engineering | project | `.agents/skills/tjg-loop-engineering/SKILL.md` | active | v0.1 repo | Loop design, safety limits, stop conditions, approval gates, audit log, rollback | Text protocol only; no scripts |
 | `global-skills-profile` | Global Skills Profile | global | `docs/global-skills-profile.md` | active | v0.1 global | Cross-project governance, TDD, review, QA, ship, security, testing, registry | Adopted as concise always-on profile |
 | `project-skills-profile` | Project Skills Profile | project | `docs/project-skills-profile.md` | active | v0.1 project | Frontend Design, UIUX Pro Max, brand/design system, compliance copy, tech stack, API sync, lottery domain workflows | Adopted as Taiwan Jackpot Genius project skill profile |
 | `tjg-agent-operating-system` | Taiwan Jackpot Genius Agent Operating System | project | `docs/tjg-agent-operating-system.md` | active | v0.1 operating-system | Project-specific skill gates for lottery randomness, data correctness, TDD, ML backtesting, frontend design, security/privacy, and release verification | Adopted from Taiwan Jackpot Genius AI Agent productivity source |
@@ -217,7 +221,8 @@ Memory Scope 決定哪些經驗可跨任務或跨專案被記住；Skill Scope �
    - Content-to-publishing package workflow。
 12. For each candidate, wait until workflow has repeated enough times before creating or expanding a Skill.
 13. Add context compression governance：完成 Headroom PoC governance、context budget skills、token benchmark schema、no-compression zones 與 protected fields。
-14. Add evaluation records when memory, skills, and tools start influencing real implementation tasks.
+14. Add loop engineering governance：完成 `docs/agent/loop-engineering-orchestration-layer.md`、`docs/agent/loop-registry.md`、`docs/agent/loop-runbook.md`、`docs/agent/loop-safety-policy.md` 與 `tjg-loop-engineering`。
+15. Add evaluation records when memory, skills, tools, and loops start influencing real implementation tasks.
 
 ## 12. Sources
 
@@ -231,3 +236,4 @@ Memory Scope 決定哪些經驗可跨任務或跨專案被記住；Skill Scope �
 - Taiwan Jackpot Genius Notion Headroom source: https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31
 - Anthropic Dreams documentation: https://platform.claude.com/docs/en/managed-agents/dreams
 - User request：Memory Layer / Dreaming-style Codex architecture upgrade, 2026-06-15。
+- Taiwan Jackpot Genius Notion Loop Engineering source: https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09

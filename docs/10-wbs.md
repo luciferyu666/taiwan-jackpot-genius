@@ -515,7 +515,7 @@ https://app.notion.com/p/359baa9ca5ec80b49188e2d9ee9488ca
 驗證方式：
 
 ```text
-Repo-local Project Skills 已建立在 .agents/skills；技能目前只有文字 protocol，後續若要加入 scripts、references 或 assets，需先通過來源、安全、測試與 evaluation review。
+Repo-local Project Skills 已建立在 .agents/skills；技能不包含 executable scripts。後續若要加入 scripts、references 或 assets，需先通過來源、安全、測試與 evaluation review。
 ```
 
 ### WBS-00.14 強化 AGENTS.md 核心規則
@@ -1155,6 +1155,59 @@ Anthropic Dreams documentation: https://platform.claude.com/docs/en/managed-agen
 Memory Layer 已建立為 Taiwan Jackpot Genius Codex Agent 的 Layer 1。Project / Task Memory 採 repo-local Markdown；Global Memory 保持 repo 外；managed Dreaming / external memory store 僅列為 candidate，尚未安裝、啟用或串接。後續 session 應先讀 AGENTS.md、.agents/memory/project.md 與相關 task memory，再選擇 skills 與 tools。
 ```
 
+### WBS-00.27 建立 Loop Engineering Orchestration Governance
+
+Status: Done
+
+已完成項目：
+
+- 將 Notion「循環工程（Loop Engineering）」正式納入 Taiwan Jackpot Genius Agent methodology。
+- 建立 Loop Engineering governance：
+  - `docs/agent/loop-engineering-orchestration-layer.md`
+- 建立 loop registry、runbook 與 safety policy：
+  - `docs/agent/loop-registry.md`
+  - `docs/agent/loop-runbook.md`
+  - `docs/agent/loop-safety-policy.md`
+- 建立 repo-local Project Skill：
+  - `.agents/skills/tjg-loop-engineering/SKILL.md`
+- 建立 tech radar note：
+  - `docs/tech-radar/2026-loop-engineering-agent-methodology.md`
+- 將 Loop Engineering 接入：
+  - `AGENTS.md`
+  - `README.md`
+  - `docs/codex-workflow.md`
+  - `docs/agent-development-workflow.md`
+  - `docs/agent-productivity-stack.md`
+  - `docs/tjg-agent-operating-system.md`
+  - `docs/agent-foundation-layer.md`
+  - `docs/agent-four-layer-skills.md`
+  - `docs/project-skills-profile.md`
+  - `docs/skill-registry.md`
+  - `docs/security-review-checklist.md`
+  - `docs/agent-tool-adoption-priority.md`
+  - `docs/wbs-epics.md`
+  - `docs/wbs-master-backlog.md`
+  - `docs/99-project-state.md`
+- 建立 EPIC-035、EPIC-036、EPIC-037，分別追蹤 orchestration governance、safe loop PoC、loop safety/audit system。
+- 修正 dependency scan gate：
+  - 將 `fastapi` 升級至 `0.137.1`。
+  - 將 `starlette` 直接 pin 至 `1.3.1`。
+  - 移除 `pip-audit` Starlette ignore rule。
+  - 更新 `docs/security/dependency-scan-exceptions.md`，目前無 active exceptions。
+
+來源：
+
+```text
+https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09
+```
+
+驗證方式：
+
+```text
+Loop Engineering 已納入方法論與治理文件；目前所有 loop 皆為 proposed，尚未啟用 unattended loop runner、heartbeat automation、auto-fix、auto-merge、auto-deploy、production DB write、external notification 或 public publishing loop。
+`.\scripts\codex-check.ps1` 已通過；pytest 43 passed，dependency scan 回報 no known vulnerabilities。
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD
@@ -1462,7 +1515,7 @@ TypeScript type check: passed
 Python tests: 25 passed
 migration dry-run: passed for current stage
 security scan: passed
-dependency vulnerability scan: passed with documented Starlette exception ignored
+dependency vulnerability scan: passed; no known vulnerabilities as of 2026-06-17
 ```
 
 ### WBS-02.03 建立開獎統計查詢 Vertical Slice
@@ -1513,7 +1566,7 @@ TypeScript type check: passed
 Python tests: 34 passed
 migration dry-run: passed for current stage
 security scan: passed
-dependency vulnerability scan: passed with documented Starlette exception ignored
+dependency vulnerability scan: passed; no known vulnerabilities as of 2026-06-17
 ```
 
 ### WBS-02.04 建立最小推薦產生 Vertical Slice
@@ -1563,5 +1616,5 @@ TypeScript type check: passed
 Python tests: 43 passed
 migration dry-run: passed for current stage
 security scan: passed
-dependency vulnerability scan: passed with documented Starlette exception ignored
+dependency vulnerability scan: passed; no known vulnerabilities as of 2026-06-17
 ```

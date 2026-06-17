@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-15
+最後更新：2026-06-17
 
 ## 1. 目的
 
@@ -33,6 +33,7 @@
 | CodeGraph | A | Priority Trial workflow active; concrete tooling candidate | After Milestone 1 Project Foundation; current next step is gated POC | Monorepo repo intelligence, API/service/test impact analysis, route tracing, shared schema discovery | Unreviewed installer, unknown telemetry, unpinned MCP config, indexing secrets/member/production data, replacing source reads/tests | `docs/codegraph-codex-workflow.md`, `docs/tech-radar/2026-week115-agent-infra.md`, `docs/skill-registry.md` | WBS-00, WBS-04, WBS-06, WBS-14, WBS-16; EPIC-022 |
 | Headroom | A | Priority PoC candidate; concrete tooling not installed | After governance docs and before any default context-compression workflow | Local context compression for large logs, tool outputs, JSON/API responses, data-quality reports, ML/backtest reports, token-cost benchmarks | Compressing legal/privacy/security text, raw lottery source data, secrets, member data, production runtime, unreviewed remote installers, uncontrolled cache/store, governance-file rewrites | `docs/agent/headroom-context-compression-layer.md`, `docs/engineering/token-cost-benchmark.md`, `docs/skill-registry.md` | WBS-00, WBS-08, WBS-14, WBS-16; EPIC-031, EPIC-032, EPIC-033 |
 | Managed Dreaming / Memory Store | Hold | Concept adopted as repo-local Markdown memory; external service not installed | Only after repo-local memory proves insufficient and privacy/cost/retention review passes | Optional future memory-store consolidation, reviewed session-to-memory output, cross-session retrieval | Secrets, member data, raw official data, private client commercial data, automatic overwrite/delete, unreviewed retention, unbounded cross-project sharing | `docs/agent/memory-layer.md`, `.agents/memory/`, `docs/security-review-checklist.md`, `docs/skill-registry.md` | WBS-00.26, WBS-16; EPIC-034 |
+| Loop Runner / Heartbeat Automation | Hold | Methodology adopted; concrete loop runner not installed or active | Only after manual loop PoCs prove safety, verification, cost, and disable path | Future CI triage, docs drift, staging data-quality checks | Unattended full-access runs, auto-merge, auto-deploy, production DB writes, member data access, external publishing/notifications | `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-registry.md`, `docs/agent/loop-safety-policy.md` | WBS-00.27, WBS-14, WBS-16; EPIC-035, EPIC-036, EPIC-037 |
 | CLI-Anything | B | Candidate governance active; concrete tooling candidate | v1.0 後或 frontend/report workflows 穩定後 | Report generation, PDF export, chart screenshot/export, release-note formatting, reviewed agent-native internal tooling | Direct production data access, member/admin data, secrets, autonomous external publishing, unknown CLI-Hub installs, browser protection bypass | `docs/agent-operable-tool-layer.md`, `docs/tech-radar/2026-week115-agent-infra.md`, `docs/skill-registry.md` | WBS-14, WBS-16; EPIC-023 |
 | OpenHuman | Personal Assess | Personal-only candidate; not a team standard | 個人環境可試，不列入 project dependency | Personal knowledge base, developer context assistant, technical article/document organization | Official data, secrets, member data, production context, team-required workflow, automatic repo or browser-session ingestion | `docs/tech-radar/2026-week115-agent-infra.md`, `docs/skill-registry.md` | WBS-16 only if future personal-assess note is needed |
 
@@ -129,6 +130,20 @@ Next gated task:
 - Use sanitized session summaries only; never include secrets, member data, raw official draw data, production data, or private client commercial terms.
 - Require reviewable output before promotion to Project or Global Memory.
 
+### 5.6 Loop Runner / Heartbeat Automation
+
+Decision:
+
+- Hold for concrete automation tooling; methodology adopted through Loop Engineering governance.
+- Current implementation is documentation, registry, safety policy, and one text-only Project Skill.
+- No unattended loop runner, recurring automation, auto-fix loop, auto-merge, or auto-deploy is active.
+
+Next gated task:
+
+- Complete manual PoC design for CI failure triage, data import quality, docs drift, or agent tool governance.
+- Record run report, stop reason, verification, token/runtime, human approvals, and disable path.
+- Promote only a narrow loop from `proposed` to `poc` after safety review.
+
 ## 6. Security / Privacy Boundaries
 
 All priority levels inherit these boundaries:
@@ -145,7 +160,7 @@ All priority levels inherit these boundaries:
 
 - Update this file whenever a tool moves between Priority, Status, Adoption Time, or Allowed Uses.
 - Keep `docs/skill-registry.md` synchronized with the active/candidate status.
-- Keep `docs/tech-radar/2026-week115-agent-infra.md` synchronized with radar ring and priority overlay.
+- Keep `docs/tech-radar/2026-week115-agent-infra.md` and `docs/tech-radar/2026-loop-engineering-agent-methodology.md` synchronized with radar ring and priority overlay.
 - If a trial runs, record evidence in the owning workflow doc before promoting any tooling.
 - If a tool adds executable scripts, generated harnesses, MCP servers, browser automation, desktop control, or repo indexing, rerun the security review before use.
 
@@ -154,8 +169,10 @@ All priority levels inherit these boundaries:
 - Notion source：對 Taiwan Jackpot Genius 的導入優先級，`https://app.notion.com/p/Taiwan-Jackpot-Genius-37ebaa9ca5ec80a2b6ddfac6c1887309`
 - Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
 - Reference：Anthropic Dreams documentation，`https://platform.claude.com/docs/en/managed-agents/dreams`
+- Notion source：Loop Engineering Agent methodology，`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
 - Related doc：`docs/codegraph-codex-workflow.md`
 - Related doc：`docs/agent-operable-tool-layer.md`
 - Related doc：`docs/agent/headroom-context-compression-layer.md`
 - Related doc：`docs/tech-radar/2026-week115-agent-infra.md`
-- Fetched through Notion connector on 2026-06-14 Asia/Taipei.
+- Related doc：`docs/tech-radar/2026-loop-engineering-agent-methodology.md`
+- Fetched through Notion connector on 2026-06-14 and 2026-06-17 Asia/Taipei.

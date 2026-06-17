@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-15
+最後更新：2026-06-17
 
 ## 1. 目的
 
@@ -27,6 +27,7 @@
 | Tech radar | `docs/tech-radar/` | External Agent infrastructure, tooling, and methodology intake。 |
 | Tool adoption priority | `docs/agent-tool-adoption-priority.md` | CodeGraph、CLI-Anything、OpenHuman 與 future Agent tools 的 A/B/Personal Assess priority matrix。 |
 | Context compression | `docs/agent/headroom-context-compression-layer.md`, `docs/engineering/token-cost-benchmark.md` | Headroom PoC governance, context budget policy, token-cost benchmark schema。 |
+| Loop engineering | `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-registry.md`, `docs/agent/loop-runbook.md`, `docs/agent/loop-safety-policy.md` | Recurring Agent loop design, registry, runbook, stop conditions, safety limits, and audit policy。 |
 | Agent operable tools | `docs/agent-operable-tool-layer.md` | Candidate layer for CLI-Anything-style reviewed CLI operation of GUI / desktop / document tools。 |
 | First batch tasks | `docs/agent-first-batch-tasks.md` | Initial Agent infrastructure implementation checklist。 |
 | Verification | `scripts/codex-check.ps1` | lint、type check、unit test、migration check、security/dependency scan。 |
@@ -43,14 +44,15 @@
 5. Identify the workflow phase in `docs/agent-development-workflow.md`.
 6. Check `docs/agent-tool-adoption-priority.md` before any external Agent tool is promoted, installed, or trialed.
 7. If large logs, JSON, CSV reports, MCP outputs, or context compression are involved, apply `docs/agent/headroom-context-compression-layer.md` and `tjg-context-budget`.
-8. If CodeGraph is installed and approved, use `docs/codegraph-codex-workflow.md` for cross-file impact analysis.
-9. If external CLI / GUI tooling is involved, apply `docs/agent-operable-tool-layer.md`.
-10. Select relevant repo-local skills from `.agents/skills`.
-11. Read the smallest relevant WBS, product, architecture, or domain docs.
-12. Implement the narrowest useful slice.
-13. Run required checks.
-14. Update memory, docs, WBS, and project state when behavior, workflow, or phase state changes.
-15. Commit coherent changes.
+8. If recurring automation, heartbeat checks, or repeated Agent loops are involved, apply `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-safety-policy.md`, and `tjg-loop-engineering`.
+9. If CodeGraph is installed and approved, use `docs/codegraph-codex-workflow.md` for cross-file impact analysis.
+10. If external CLI / GUI tooling is involved, apply `docs/agent-operable-tool-layer.md`.
+11. Select relevant repo-local skills from `.agents/skills`.
+12. Read the smallest relevant WBS, product, architecture, or domain docs.
+13. Implement the narrowest useful slice.
+14. Run required checks.
+15. Update memory, docs, WBS, and project state when behavior, workflow, or phase state changes.
+16. Commit coherent changes.
 
 ## 4. Escalation Rules
 
@@ -64,6 +66,7 @@
 - Large logs/JSON/CSV/MCP outputs/context pressure：use `tjg-context-budget`.
 - Headroom evaluation：use `tjg-headroom-evaluation`.
 - Token or cost claims：use `tjg-token-cost-benchmark`.
+- Loop design, heartbeat automation, recurring Agent workflow, or stop-condition review：use `tjg-loop-engineering`.
 - Release/merge/deploy：use `tjg-release-check`.
 - Product copy/content/release notes：use `tjg-content-writer`.
 
@@ -80,6 +83,7 @@
 - Keep `docs/agent-tool-adoption-priority.md` synchronized with tool status, trial timing, allowed use cases, prohibited use cases, and Skill Registry entries.
 - Keep `docs/agent/headroom-context-compression-layer.md` synchronized with Headroom source, package version, Windows issue status, cache/telemetry policy, and PoC evidence.
 - Keep `docs/engineering/token-cost-benchmark.md` synchronized with benchmark fields before promoting context compression workflows.
+- Keep `docs/agent/loop-registry.md`, `docs/agent/loop-runbook.md`, and `docs/agent/loop-safety-policy.md` synchronized when loops move from proposed to PoC, active, paused, disabled, or blocked.
 - Keep `docs/codegraph-codex-workflow.md` synchronized with CodeGraph trial status, telemetry policy, version pinning, and evaluation results.
 - Keep `docs/agent-operable-tool-layer.md` synchronized with CLI-Anything / CLI-Hub candidate status, allowed use cases, denied use cases, and trial evidence.
 
@@ -92,3 +96,4 @@
 - Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
 - User request：Memory Layer / Dreaming-style Codex architecture upgrade, 2026-06-15。
 - Reference：Anthropic Dreams documentation, `https://platform.claude.com/docs/en/managed-agents/dreams`
+- Notion source：Loop Engineering Agent methodology，`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`

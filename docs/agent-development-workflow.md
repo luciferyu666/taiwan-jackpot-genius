@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-15
+最後更新：2026-06-17
 
 ## 1. 目的
 
@@ -14,7 +14,7 @@
 
 | Phase | 名稱 | 主要 Skills / Protocol | 主要產出 |
 | --- | --- | --- | --- |
-| 0 | 專案啟動 | Memory Layer, Global Skills, Project Skills, Skill Creator, Find Skills, Agent tool priority, CodeGraph trial gate, Headroom PoC gate | `AGENTS.md`, `.agents/memory`, `.agents/skills`, workflow docs, registry, security checklist |
+| 0 | 專案啟動 | Memory Layer, Global Skills, Project Skills, Skill Creator, Find Skills, Agent tool priority, CodeGraph trial gate, Headroom PoC gate, Loop Engineering gate | `AGENTS.md`, `.agents/memory`, `.agents/skills`, workflow docs, registry, security checklist |
 | 1 | 需求階段 | `tjg-project-planner`, Office Hours, CEO Review | PRD, WBS, Epic, acceptance criteria, non-goals, risk list |
 | 2 | 架構階段 | `tjg-project-planner`, `tjg-security-privacy-review`, engineering review | architecture, data model, API contract, ML pipeline, security notes |
 | 3 | 開發階段 | Superpowers-style TDD, `tjg-api-tdd`, `tjg-data-import-pipeline`, `tjg-lottery-domain`, `tjg-context-budget` | tests, minimum implementation, refactor, API docs, migrations, fixtures, context budget notes |
@@ -42,6 +42,7 @@ Required artifacts:
 - `docs/tech-radar/` when external Agent infrastructure, tools, or methods influence project workflow
 - `docs/agent-tool-adoption-priority.md` before any external Agent tool is promoted, installed, or trialed
 - `docs/agent/headroom-context-compression-layer.md` when Headroom or context compression is evaluated
+- `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-registry.md`, `docs/agent/loop-runbook.md`, and `docs/agent/loop-safety-policy.md` when recurring Agent loops or heartbeat-style automations are evaluated
 - `docs/engineering/token-cost-benchmark.md` when token savings, compression ratio, latency, or context-cost claims are made
 - `docs/codegraph-codex-workflow.md` when repo intelligence is used to accelerate Codex exploration
 - `docs/agent-operable-tool-layer.md` when CLI-Anything-style tooling may let agents operate GUI, desktop, document, creative, browser, or SaaS tools
@@ -60,6 +61,7 @@ Done criteria:
 - Context compression has no-compression zones, protected fields, benchmark requirements, cache/store policy, and rollback gates before use.
 - CodeGraph or any repo indexing tool has source, license, version, telemetry, local-only, ignore, evaluation, and rollback gates before use.
 - Agent-operable tools have source, license, version, script review, sandbox, filesystem/network scope, artifact review, and rollback gates before use.
+- Agent loops have registry, stop conditions, safety limits, verification, human approval gates, audit log, disable path, and explicit `proposed` / `poc` / `active` status before use.
 
 Memory gate:
 
@@ -141,6 +143,7 @@ Gate:
 - Data import changes require fixture tests and invalid-data coverage.
 - CodeGraph output must be verified against source files before editing and must not replace tests or release checks.
 - Headroom or other context compression output must not replace original source files, exact test failure lines, API contracts, security findings, legal/compliance text, or raw lottery data.
+- Code-changing Agent loops must use `tjg-loop-engineering`, stay within registered scope, prefer worktrees, and stop on repeated failure or limit breach.
 
 ## 7. Phase 4：前端階段
 
@@ -214,6 +217,7 @@ Gate:
 - Security-sensitive changes need review notes or residual-risk notes.
 - Dreaming-style memory consolidation must be reviewable and must not auto-overwrite project or global memory.
 - Headroom or context compression trials need source, version, telemetry/cache, protected-field, no-compression-zone, benchmark, and rollback notes.
+- Loop Engineering PoCs need registry status, safety review, run report, stop reason, verification evidence, and rollback/disable notes.
 
 ## 10. Phase 7：內容與發布階段
 
@@ -248,4 +252,5 @@ Gate:
 - Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
 - Reference：Anthropic Dreams documentation，`https://platform.claude.com/docs/en/managed-agents/dreams`
 - User request：Memory Layer / Dreaming-style Codex architecture upgrade, 2026-06-15。
-- Fetched through Notion connector on 2026-06-14 Asia/Taipei.
+- Notion source：Loop Engineering Agent methodology，`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
+- Fetched through Notion connector on 2026-06-14 and 2026-06-17 Asia/Taipei.

@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-15
+最後更新：2026-06-17
 
 ## 1. 目的
 
@@ -47,6 +47,10 @@
 | `agent-memory-layer` | project | active | `docs/agent/memory-layer.md` | Global / Project / Task Memory governance and Dreaming-style consolidation | none | Layer 1 governance; external managed memory tools remain candidate only. |
 | `repo-local-project-memory` | project | active | `.agents/memory/project.md` | Taiwan Jackpot Genius project decisions, constraints, pitfalls, and retrieval notes | none | Sanitized project memory committed to repo. |
 | `repo-local-task-memory` | project | active | `.agents/memory/tasks/` | Phase and vertical-slice task memory | none | Task handoff files committed only when safe and useful. |
+| `loop-engineering-orchestration-layer` | project | active | `docs/agent/loop-engineering-orchestration-layer.md` | Loop Engineering governance | none | Methodology adopted; no active unattended loops. |
+| `loop-registry` | project | active | `docs/agent/loop-registry.md` | Canonical loop status and contract registry | none | All loops currently proposed. |
+| `loop-runbook` | project | active | `docs/agent/loop-runbook.md` | Manual PoC, run report, stop flow, retrospective | none | Use before any loop PoC. |
+| `loop-safety-policy` | project | active | `docs/agent/loop-safety-policy.md` | Loop limits, forbidden defaults, approvals, audit, kill switch | none | Required for loop promotion. |
 | `headroom-context-compression-layer` | project | active | `docs/agent/headroom-context-compression-layer.md` | Candidate governance for context compression and token-cost optimization | external executable risk if installed | Headroom policy adopted as PoC governance; concrete tooling remains candidate. |
 | `token-cost-benchmark` | project | active | `docs/engineering/token-cost-benchmark.md` | Benchmark schema for token, latency, quality, retrieval, and safety evidence | none | Required before context compression tooling promotion. |
 | `codegraph-codex-workflow` | project | active | `docs/codegraph-codex-workflow.md` | Priority-trial repo intelligence workflow for Codex | external executable risk if installed | Workflow adopted; specific tool install remains gated. |
@@ -72,6 +76,7 @@
 | `tjg-context-budget` | project | active | `.agents/skills/tjg-context-budget/SKILL.md` | Context budget, large output triage, summarization/compression decisions | none | Text protocol only; protects no-compression zones before any Headroom use. |
 | `tjg-headroom-evaluation` | project | active | `.agents/skills/tjg-headroom-evaluation/SKILL.md` | Headroom source review, PoC gate, Windows test matrix, adoption decision | none | Text protocol only; does not authorize installation by itself. |
 | `tjg-token-cost-benchmark` | project | active | `.agents/skills/tjg-token-cost-benchmark/SKILL.md` | Token/cost/latency/quality benchmark for context optimization | none | Text protocol only; required before promoting compression tooling. |
+| `tjg-loop-engineering` | project | active | `.agents/skills/tjg-loop-engineering/SKILL.md` | Loop design, stop conditions, safety limits, human approval gates, audit/rollback planning | none | Text protocol only; does not authorize running unattended loops. |
 
 ## 6. Candidate Skills
 
@@ -86,6 +91,9 @@
 | `managed-dreaming-memory` | project | candidate | `https://platform.claude.com/docs/en/managed-agents/dreams`, `docs/agent/memory-layer.md` | Managed memory-store consolidation inspired by Dreaming | external API / memory store risk if adopted | Not installed or enabled; current implementation is repo-local Markdown memory only. Requires API, retention, privacy, cost, and rollback review before use. |
 | `cli-anything-tooling` | project | candidate | `https://github.com/HKUDS/CLI-Anything`, `docs/agent-operable-tool-layer.md`, `docs/agent-tool-adoption-priority.md` | Agent-native CLI harnesses for GUI / desktop / document / creative tools | yes, external CLI / generated harnesses | B-level sandbox candidate; no autonomous CLI-Hub install, no production/member/admin data, no external publishing, requires script and artifact review. |
 | `openhuman-personal-context-assistant` | task | candidate | Notion priority source, `docs/agent-tool-adoption-priority.md` | Personal knowledge base and developer context assistant | possible external desktop / memory tooling | Personal Assess only; not a team standard, no official data, no secrets, no member data, no production context, no authenticated browser sessions by default. |
+| `tjg-loop-runner` | project | candidate | `docs/agent/loop-runbook.md` | Controlled execution protocol for allowlisted loop PoCs | possible future scripts/connectors | Do not create until at least one manual PoC proves the runbook. |
+| `tjg-loop-safety-review` | project | candidate | `docs/agent/loop-safety-policy.md` | Dedicated safety review for active loop promotion | none | Currently handled by `tjg-loop-engineering` and `tjg-security-privacy-review`. |
+| `tjg-loop-retrospective` | project | candidate | `docs/agent/loop-runbook.md` | Loop run retrospective and improvement decision protocol | none | Promote only after repeated PoC runs. |
 
 ## 7. Adoption Rules
 
@@ -102,4 +110,5 @@
 - Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
 - Reference：Anthropic Dreams documentation，`https://platform.claude.com/docs/en/managed-agents/dreams`
 - User request：Memory Layer / Dreaming-style Codex architecture upgrade, 2026-06-15。
+- Notion source：Loop Engineering Agent methodology，`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
 - Related registry source：`docs/agent-foundation-layer.md`

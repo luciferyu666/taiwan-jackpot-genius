@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-15
+最後更新：2026-06-17
 
 ## 1. 目的
 
@@ -290,7 +290,30 @@ Default decision:
 - It is not installed, not active, and not a default dependency.
 - Legal, privacy, responsible-gaming, security, raw lottery data, secrets, member data, and production data are no-compression zones.
 
-## 9. Repo-local Project Skill Registry
+## 9. Loop Engineering & Agent Orchestration Extension
+
+目標：讓 recurring Agent work 具備 trigger、scope、verification、stop conditions、human approval、audit log 與 rollback，而不是讓 Agent 無限制自動循環。
+
+Loop Engineering 橫跨 Skills、Tools 與 Agents：
+
+- Skills：`tjg-loop-engineering` 設計與審查 loop contract。
+- Tools：heartbeat、worktree、GitHub、CI、Notion、MCP 或 CLI 都必須受 registry 限制。
+- Agents：Builder、Reviewer、QA、Security、Ship 角色不可由同一輪 loop 自我宣布通過。
+
+Canonical docs:
+
+- `docs/agent/loop-engineering-orchestration-layer.md`
+- `docs/agent/loop-registry.md`
+- `docs/agent/loop-runbook.md`
+- `docs/agent/loop-safety-policy.md`
+
+Default decision:
+
+- All loops start as `proposed`.
+- No active unattended loops currently exist.
+- Production deployment, production DB writes, member data export, public publishing, and external notifications are forbidden by default.
+
+## 10. Repo-local Project Skill Registry
 
 | id | Layer | Scope | Status | Source |
 | --- | --- | --- | --- | --- |
@@ -306,10 +329,11 @@ Default decision:
 | `tjg-context-budget` | Layer 2 / 6 | project | active | `.agents/skills/tjg-context-budget/SKILL.md` |
 | `tjg-headroom-evaluation` | Layer 1 / 6 | project | active | `.agents/skills/tjg-headroom-evaluation/SKILL.md` |
 | `tjg-token-cost-benchmark` | Layer 6 | project | active | `.agents/skills/tjg-token-cost-benchmark/SKILL.md` |
+| `tjg-loop-engineering` | Layer 2 / 3 / 4 | project | active | `.agents/skills/tjg-loop-engineering/SKILL.md` |
 
 Earlier candidate names are consolidated into the active repo-local skills above. Future expansions must still follow `docs/agent-foundation-layer.md` Skill Creator, evaluation, and registry rules.
 
-## 10. Governance Rules
+## 11. Governance Rules
 
 - Four-layer architecture 是 routing map，不是常駐長上下文。
 - Layer 1 與 Layer 2 的精簡治理能力可保留在 Global Skills。
@@ -317,10 +341,11 @@ Earlier candidate names are consolidated into the active repo-local skills above
 - 任何外部技能、腳本或發布 connector 都需先做安全與來源審查。
 - 任何技能不得覆寫 `AGENTS.md`、`docs/codex-workflow.md`、合規邊界或 required checks。
 
-## 11. Source
+## 12. Source
 
 - Notion source：Taiwan Jackpot Genius：AI Agent 四層技能配置，`https://app.notion.com/p/59612346acb646929e3b860ed2a6cea0`
 - Notion source：建議建立的專案專屬 Skills，`https://app.notion.com/p/359baa9ca5ec80b49188e2d9ee9488ca`
 - Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
+- Notion source：Loop Engineering Agent methodology，`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
 - OpenAI Codex Agent Skills reference：`https://developers.openai.com/codex/skills`
 - Fetched through Notion connector on 2026-06-14 Asia/Taipei.

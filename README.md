@@ -149,6 +149,15 @@ Headroom context compression layer:
 docs/agent/headroom-context-compression-layer.md
 ```
 
+Loop Engineering orchestration layer:
+
+```text
+docs/agent/loop-engineering-orchestration-layer.md
+docs/agent/loop-registry.md
+docs/agent/loop-runbook.md
+docs/agent/loop-safety-policy.md
+```
+
 Token cost benchmark:
 
 ```text
@@ -171,6 +180,7 @@ Agent infrastructure tech radar:
 
 ```text
 docs/tech-radar/2026-week115-agent-infra.md
+docs/tech-radar/2026-loop-engineering-agent-methodology.md
 ```
 
 Codex AI Agent skills and tools routing architecture:
@@ -398,11 +408,11 @@ CI runs:
 - Backend static security scan with Bandit.
 - Dependency vulnerability scan with `npm audit` and `pip-audit`.
 
-One Python dependency scan exception is documented in `docs/security/dependency-scan-exceptions.md` for a Starlette finding that currently cannot be upgraded because of FastAPI's published dependency range.
+Python dependency scan exceptions are documented in `docs/security/dependency-scan-exceptions.md`; there are currently no active exceptions.
 
 ## Current Status
 
-This repository currently contains the project workspace foundation, planning documents extracted from the local `Taiwan Jackpot Genius 開發計畫 v1.0.pdf` plan, the Notion v1.0 development plan snapshot, WBS-01 product requirements / feature specifications / information architecture baseline, Memory-first Codex Agent governance, the first FastAPI vertical slice for game rules and selection validation, fixture-backed draw history and statistics endpoints, and a deterministic rule-based recommendation endpoint.
+This repository currently contains the project workspace foundation, planning documents extracted from the local `Taiwan Jackpot Genius 開發計畫 v1.0.pdf` plan, the Notion v1.0 development plan snapshot, WBS-01 product requirements / feature specifications / information architecture baseline, Memory-first Codex Agent governance, Loop Engineering methodology governance, the first FastAPI vertical slice for game rules and selection validation, fixture-backed draw history and statistics endpoints, and a deterministic rule-based recommendation endpoint.
 
 Run the API tests:
 

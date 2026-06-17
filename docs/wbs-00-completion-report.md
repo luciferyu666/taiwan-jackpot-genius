@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Done
-最後更新：2026-06-15
+最後更新：2026-06-17
 
 ## 1. 目的
 
@@ -35,7 +35,7 @@
 | WBS-00.10 | Global Skills Profile。 | Done | `docs/global-skills-profile.md` |
 | WBS-00.11 | Project Skills Profile。 | Done | `docs/project-skills-profile.md` |
 | WBS-00.12 | Agent four-layer skill routing。 | Done | `docs/agent-four-layer-skills.md` |
-| WBS-00.13 | Repo-local Project Skills。 | Done | `.agents/skills` with 9 active skills |
+| WBS-00.13 | Repo-local Project Skills。 | Done | `.agents/skills` with active project skills |
 | WBS-00.14 | AGENTS.md core rules hardening。 | Done | `AGENTS.md` mandatory workflow and operating rules |
 | WBS-00.15 | Agent development workflow, productivity stack, skill registry, security checklist。 | Done | `docs/agent-development-workflow.md`, `docs/agent-productivity-stack.md`, `docs/skill-registry.md`, `docs/security-review-checklist.md` |
 | WBS-00.16 | Notion Master WBS backlog。 | Done | `docs/wbs-master-backlog.md` |
@@ -49,6 +49,7 @@
 | WBS-00.24 | Agent 工具導入優先級矩陣。 | Done | `docs/agent-tool-adoption-priority.md` |
 | WBS-00.25 | Headroom context compression 與 token-cost governance。 | Done | `docs/agent/headroom-context-compression-layer.md`, `docs/engineering/token-cost-benchmark.md` |
 | WBS-00.26 | Codex Agent Memory Layer。 | Done | `docs/agent/memory-layer.md`, `.agents/memory/` |
+| WBS-00.27 | Loop Engineering orchestration governance。 | Done | `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-registry.md`, `.agents/skills/tjg-loop-engineering` |
 
 ## 4. Engineering Baseline
 
@@ -82,7 +83,7 @@ Local ports:
 
 ## 5. Verification Snapshot
 
-Verified on 2026-06-13 Asia/Taipei:
+Verified on 2026-06-17 Asia/Taipei:
 
 | Check | Result |
 | --- | --- |
@@ -93,11 +94,11 @@ Verified on 2026-06-13 Asia/Taipei:
 | Frontend lint | Skipped by script because `apps/web` is not scaffolded yet |
 | mypy | Passed |
 | TypeScript type check | Passed |
-| pytest | 43 passed |
+| pytest | 43 passed, 1 Starlette TestClient deprecation warning |
 | migration dry-run | Passed for current stage; no migration directory yet |
 | Bandit security scan | Passed |
 | npm audit | 0 vulnerabilities |
-| pip-audit | Passed with documented ignored Starlette exception |
+| pip-audit | Passed; no known vulnerabilities and no active ignored exceptions |
 
 Canonical command:
 
@@ -120,10 +121,11 @@ These items are intentionally not part of WBS-00 completion:
 | Deployment, monitoring, backups, incident SOP | WBS-15 |
 | Explicit third-party skill allowlist / denylist, version lock, dedicated secrets scan | EPIC-021 |
 | Managed Dreaming / external memory store activation | EPIC-034 future extension |
+| Active loop runner, heartbeat automation, loop audit tables, and loop dashboard | EPIC-036 / EPIC-037 |
 
 ## 7. Closure Decision
 
-WBS-00 is complete for current project stage, including the 2026-06-15 extensions through WBS-00.26.
+WBS-00 is complete for current project stage, including the 2026-06-17 extensions through WBS-00.27.
 
 The repo is ready for feature vertical slices under the master WBS. The recommended next implementation line remains:
 

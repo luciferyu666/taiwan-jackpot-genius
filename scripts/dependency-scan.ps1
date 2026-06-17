@@ -46,5 +46,5 @@ Invoke-Step "Node dependency vulnerability scan" {
 }
 
 Invoke-Step "Python dependency vulnerability scan" {
-  & $python -m pip_audit apps/api --desc off --ignore-vuln PYSEC-2026-161
+  & $python -m pip_audit apps/api --desc off
 }

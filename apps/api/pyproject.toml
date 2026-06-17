@@ -9,8 +9,9 @@ description = "FastAPI backend for Taiwan Jackpot Genius."
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
 dependencies = [
-  "fastapi==0.124.4",
+  "fastapi==0.137.1",
   "pydantic==2.13.4",
+  "starlette==1.3.1",
   "uvicorn[standard]==0.49.0"
 ]
 

@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-14
+最後更新：2026-06-17
 
 ## 1. 目的
 
@@ -29,6 +29,7 @@ Project Skills 不是全域常駐技能；新專案需要依自身產品、產�
 | `context-budget-workflow` | Context budget workflow | Project | `docs/agent/headroom-context-compression-layer.md`, `.agents/skills/tjg-context-budget/SKILL.md` | active | 管理大型 logs、JSON、CSV、MCP outputs、長對話與 token/cost pressure 的保留、摘要、切分或壓縮決策。 |
 | `headroom-evaluation-workflow` | Headroom evaluation workflow | Project | `docs/agent/headroom-context-compression-layer.md`, `.agents/skills/tjg-headroom-evaluation/SKILL.md` | active | 管理 Headroom source review、PoC gate、Windows 測試、cache/telemetry、benchmark 與 adoption decision。 |
 | `token-cost-benchmark-workflow` | Token cost benchmark workflow | Project | `docs/engineering/token-cost-benchmark.md`, `.agents/skills/tjg-token-cost-benchmark/SKILL.md` | active | 管理 token、latency、quality、retrieval、protected-field preservation 與 false omission evidence。 |
+| `loop-engineering-workflow` | Loop Engineering workflow | Project | `docs/agent/loop-engineering-orchestration-layer.md`, `.agents/skills/tjg-loop-engineering/SKILL.md` | active | 管理 recurring Agent loop 的 trigger、scope、stop conditions、verification、human approval、audit 與 rollback。 |
 
 實體 repo-local Skill implementations 位於 `.agents/skills`，目前 active 清單見第 13 節。
 
@@ -56,6 +57,7 @@ Project Skills 不是全域常駐技能；新專案需要依自身產品、產�
 | Context budget | `tjg-context-budget` | 避免大型 logs、JSON、CSV、MCP outputs 直接塞入上下文，並保護不可壓縮區域。 |
 | Headroom evaluation | `tjg-headroom-evaluation` | 讓 Headroom 只能透過 PoC、benchmark、安全審查與 rollback gate 逐步評估。 |
 | Token cost evidence | `tjg-token-cost-benchmark` | 要求以本專案任務量測 token savings、latency、quality 與資訊遺漏。 |
+| Loop engineering | `tjg-loop-engineering` | 讓 recurring Agent loops 先定義 trigger、scope、limits、stop conditions、approval gates 與 audit log。 |
 | Release verification | `tjg-release-check` | 交付前確認 checks、docs、WBS、無 secrets、無誇大文案。 |
 
 ## 4. Frontend Design Project Skill
@@ -166,7 +168,7 @@ Taiwan Jackpot Genius 所有推薦號碼皆根據歷史資料、統計特徵與�
 
 ## 13. Project-owned Skill Implementations
 
-以下已建立為 active repo-local Skills。所有 skill 目前只包含 `SKILL.md` protocol，不包含 executable scripts。
+以下已建立為 active repo-local Skills。Skills 不包含 executable scripts；部分 skill 可能包含 `agents/openai.yaml` 這類非執行 UI metadata。
 
 | Skill | Layer | Status | Source | Purpose |
 | --- | --- | --- | --- | --- |
@@ -182,6 +184,7 @@ Taiwan Jackpot Genius 所有推薦號碼皆根據歷史資料、統計特徵與�
 | `tjg-context-budget` | Layer 2 / 6 | active | `.agents/skills/tjg-context-budget/SKILL.md` | 大型 logs、JSON、CSV、tool outputs 與長對話的 context budget gate。 |
 | `tjg-headroom-evaluation` | Layer 1 / 6 | active | `.agents/skills/tjg-headroom-evaluation/SKILL.md` | Headroom PoC、source/license/version、Windows reliability、cache/telemetry 與 adoption gate。 |
 | `tjg-token-cost-benchmark` | Layer 6 | active | `.agents/skills/tjg-token-cost-benchmark/SKILL.md` | token/cost/latency/quality/retrieval benchmark 與 promotion evidence。 |
+| `tjg-loop-engineering` | Layer 2 / 3 / 4 | active | `.agents/skills/tjg-loop-engineering/SKILL.md` | recurring Agent loop 設計、stop conditions、safety limits、approval gates、audit 與 rollback。 |
 
 ## 14. Sources
 
@@ -195,4 +198,5 @@ Taiwan Jackpot Genius 所有推薦號碼皆根據歷史資料、統計特徵與�
 - Notion Project Skills Source：`https://app.notion.com/p/359baa9ca5ec80b49188e2d9ee9488ca`
 - Notion Agent Productivity Source：`https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df`
 - Notion Headroom Source：`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
+- Notion Loop Engineering Source：`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
 - OpenAI Codex Agent Skills reference：`https://developers.openai.com/codex/skills`

@@ -1,0 +1,4 @@
+interface:
+  display_name: "TJG Loop Engineering"
+  short_description: "Design safe, auditable agent loops"
+  default_prompt: "Use $tjg-loop-engineering to design a safe Taiwan Jackpot Genius agent loop."

@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-15
+最後更新：2026-06-17
 
 ## 1. 目的
 
@@ -17,6 +17,7 @@
 - 新增或修改管理後台、資料審核、系統維運功能。
 - 新增外部 API、connector、plugin、skill、script 或資料來源。
 - 新增或評估 Agent memory、Dreaming-style consolidation、desktop Agent、repo indexing、context compression、browser automation、anti-detection browser、GUI-to-CLI、external code-generation tools。
+- 新增或評估 recurring Agent loop、heartbeat automation、background repair workflow、auto-triage、auto-fix、auto-review 或 loop runner。
 - 新增資料匯出、通知、排程、部署或 production 設定。
 - 修改 `.env.example`、secrets、logging、rate limit、CORS 或 CSRF 設定。
 
@@ -78,6 +79,11 @@
 - Headroom 是否禁止用 remote install scripts、未審查 MCP config、未受控 proxy routing，並禁止 `headroom learn` 自動改寫 `AGENTS.md` 或 governance files。
 - OpenHuman / desktop memory / personal context assistant 類工具是否維持 personal-assess only；不得讀取 official data、secrets、member data、production context、browser cookies 或 authenticated sessions，除非未來 WBS 明確提升狀態並完成安全審查。
 - Agent-operable CLI 是否禁止自動安裝未知 package、操作 production/admin/member data、繞過 GUI 權限提示或對外發布。
+- Agent loop 是否已登錄 `docs/agent/loop-registry.md`，且狀態不是未審核 active。
+- Agent loop 是否具備 max iterations、max runtime、max diff、allowed paths、forbidden paths、stop conditions、human approval gates、rollback/disable plan 與 audit log。
+- Code-changing loop 是否使用 worktree 或等效隔離，且一次只處理單一 issue、PR、import report 或 drift report。
+- Agent loop 是否禁止 auto-merge、auto-deploy、production DB writes、member data export、external notification、public publishing 與 legal/privacy/responsible-gaming policy edits by default。
+- Agent loop 是否在需要 secrets、credentials、production access、member data、高風險檔案或重複失敗時停止。
 
 ## 8. Deployment / Release
 
@@ -103,4 +109,5 @@ Security-sensitive tasks must include:
 - Notion source：建議的 AI Agent 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec807c8c4fe4192ffc51d9`
 - Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
 - Reference：Anthropic Dreams documentation，`https://platform.claude.com/docs/en/managed-agents/dreams`
+- Notion source：Loop Engineering Agent methodology，`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
 - Repo skill：`.agents/skills/tjg-security-privacy-review/SKILL.md`

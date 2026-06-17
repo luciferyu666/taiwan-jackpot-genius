@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-15
+最後更新：2026-06-17
 
 ## 1. 目的
 
@@ -36,6 +36,9 @@ WBS 保存完整工作分解；Epic 保存可交付的主題型成果。後續�
 | EPIC-032 | Headroom PoC & Evaluation | Planned | WBS-08.01, WBS-14.07, WBS-16.03 | `docs/agent/headroom-context-compression-layer.md`, `.agents/skills/tjg-headroom-evaluation`, `.gitignore` |
 | EPIC-033 | Agent Context Observability | Planned | WBS-14.07, WBS-16.02, WBS-16.03 | `docs/engineering/token-cost-benchmark.md`, `.agents/skills/tjg-token-cost-benchmark` |
 | EPIC-034 | Agent Memory Layer | Done | WBS-00.26, WBS-16.02, WBS-16.03 | `docs/agent/memory-layer.md`, `.agents/memory/`, `docs/skill-registry.md`, `docs/security-review-checklist.md` |
+| EPIC-035 | Loop Engineering Orchestration Layer | Done | WBS-00.27, WBS-14.07, WBS-16.02, WBS-16.03 | `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-registry.md`, `.agents/skills/tjg-loop-engineering` |
+| EPIC-036 | Safe Agent Loop PoC | Planned | WBS-14.07, WBS-16.02, WBS-16.03 | `docs/agent/loop-registry.md`, `docs/agent/loop-runbook.md` |
+| EPIC-037 | Loop Safety & Audit System | Planned | WBS-08.01, WBS-14.07, WBS-16.02, WBS-16.03 | `docs/agent/loop-safety-policy.md`, future audit tables |
 
 ## 4. EPIC-019：AI Agent Productivity Stack
 
@@ -346,7 +349,70 @@ Acceptance criteria:
 - Managed Dreaming / external memory store 被列為 candidate only，不是已啟用依賴。
 - Future sessions 可用 `.agents/memory` 取得專案決策、pitfalls 與 phase handoff。
 
-## 14. First Batch Implementation Checklist
+## 14. EPIC-035：Loop Engineering Orchestration Layer
+
+Goal:
+
+- 將 Loop Engineering 正式納入 Taiwan Jackpot Genius Agent methodology，讓 recurring Agent work 具備 trigger、scope、verification、stop conditions、human approval、audit 與 rollback。
+
+Initial scope:
+
+- 只建立 governance、registry、runbook、safety policy 與一個 text-only Project Skill。
+- 不啟用 unattended loop runner。
+- 不建立 production deployment、production DB write、member data export、external notification 或 public publishing loop。
+
+Deliverables:
+
+| Item | Status | Repo Mapping |
+| --- | --- | --- |
+| 建立 Loop Engineering governance。 | Done | `docs/agent/loop-engineering-orchestration-layer.md` |
+| 建立 loop registry。 | Done | `docs/agent/loop-registry.md` |
+| 建立 loop runbook。 | Done | `docs/agent/loop-runbook.md` |
+| 建立 loop safety policy。 | Done | `docs/agent/loop-safety-policy.md` |
+| 建立 repo-local loop design skill。 | Done | `.agents/skills/tjg-loop-engineering/SKILL.md` |
+
+Acceptance criteria:
+
+- Loop Engineering 被定位為 methodology / orchestration discipline，不是自動執行授權。
+- 所有初始 loop 都是 `proposed`，沒有 active unattended loop。
+- Safety policy 明確定義 forbidden loops、human approval gates、stop conditions、audit fields 與 kill switch。
+
+## 15. EPIC-036：Safe Agent Loop PoC
+
+Goal:
+
+- 用低風險、可驗證、可回滾的 manual PoC 驗證 loop engineering 是否真的降低重複工作成本。
+
+Planned PoCs:
+
+- CI Failure Triage Loop。
+- Lottery Data Import Quality Loop。
+- Docs Drift Detection Loop。
+- Agent Tool Governance Review Loop。
+
+Acceptance criteria:
+
+- 每個 PoC 都有 run report、stop reason、tests/checks、token/runtime estimate、human approval notes 與 keep/modify/disable decision。
+- PoC 不碰 production、member data、secrets、deployment、public publishing 或 external notification。
+
+## 16. EPIC-037：Loop Safety & Audit System
+
+Goal:
+
+- 建立未來 active loops 的 audit trail、event records、approval records、dashboard 與 kill switch。
+
+Planned scope:
+
+- Design `agent_loops`, `agent_loop_runs`, `agent_loop_events`, and `agent_loop_approvals` tables when DB/migration work starts.
+- Define loop dashboard and weekly loop report only after at least one successful PoC.
+- Define disable policy and high-risk approval flow.
+
+Acceptance criteria:
+
+- Active loops cannot exist without run/event/audit records and disable path.
+- High-risk loop attempts are blocked until security review and human approval are complete.
+
+## 17. First Batch Implementation Checklist
 
 Detailed first batch task tracking lives in `docs/agent-first-batch-tasks.md`.
 
@@ -365,7 +431,7 @@ Remaining follow-up tasks stay under EPIC-021:
 - dedicated secrets scan。
 - structured Agent operation log。
 
-## 15. Source
+## 18. Source
 
 - Notion source：建議新增到 WBS 的 Epics，`https://app.notion.com/p/37dbaa9ca5ec80128160fb311d1b7974`
 - Notion source：CodeGraph：高度建議納入 Codex 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec802da4d4fa8bfaa30eca`
@@ -375,4 +441,5 @@ Remaining follow-up tasks stay under EPIC-021:
 - Conversation source：建議第一批實作任務，2026-06-13 Asia/Taipei.
 - Conversation source：Memory Layer / Dreaming-style Codex architecture upgrade, 2026-06-15 Asia/Taipei.
 - Reference：Anthropic Dreams documentation，`https://platform.claude.com/docs/en/managed-agents/dreams`
-- Fetched through Notion connector on 2026-06-14 Asia/Taipei.
+- Notion source：Loop Engineering Agent methodology，`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
+- Fetched through Notion connector on 2026-06-14 and 2026-06-17 Asia/Taipei.

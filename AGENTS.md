@@ -36,6 +36,8 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - Treat `docs/agent-operable-tool-layer.md` as the candidate governance document for CLI-Anything-style agent-operable tools.
 - Treat `docs/agent-tool-adoption-priority.md` as the canonical priority matrix for CodeGraph, CLI-Anything, OpenHuman, and future Agent tooling adoption.
 - Treat `docs/agent/headroom-context-compression-layer.md` as the candidate governance document for Headroom context compression and token-cost optimization.
+- Treat `docs/agent/loop-engineering-orchestration-layer.md` as the governance document for Loop Engineering and Agent orchestration.
+- Treat `docs/agent/loop-registry.md`, `docs/agent/loop-runbook.md`, and `docs/agent/loop-safety-policy.md` as the canonical registry, runbook, and safety policy for recurring Agent loops.
 - Treat `docs/agent-productivity-stack.md` as the operating index for Agent guidance, skills, checks, and source documents.
 - Treat `docs/agent-four-layer-skills.md` as the capability routing map for selecting original capability expansion, engineering delivery, frontend design, or content creation skills.
 - Treat `docs/skill-registry.md` as the canonical active/candidate/deprecated Skill Registry.
@@ -78,6 +80,18 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - Headroom-style context compression may be evaluated only as a priority PoC candidate. Do not route Codex, MCP, SDK, or LLM traffic through Headroom until source, version, telemetry, cache/store, Windows reliability, protected-field preservation, benchmark, and rollback gates are reviewed.
 - Do not promote any external Agent tool beyond the status in `docs/agent-tool-adoption-priority.md` without updating the priority matrix, Skill Registry, security review notes, and WBS state.
 - OpenHuman-style desktop or personal context assistants are personal-assess only unless a future WBS item explicitly promotes them after security review; they must not read official data, secrets, member data, production context, or authenticated browser sessions by default.
+- Loop Engineering is a governance method, not permission to run unattended automation. New loops must start as `proposed`, be registered, include stop conditions, and pass safety review before any PoC.
+
+## Loop Engineering Policy
+
+- Use Loop Engineering only for recurring, scoped, verifiable, reversible, and auditable work.
+- Allowed loop candidates include CI failure triage, staging data import quality reports, documentation drift detection, GitHub issue triage drafts, PR review checklist generation, and Agent tool governance review.
+- Forbidden default loops include production deployment, production database writes, member data export, user email or external notification sending, public content publishing, and legal/privacy/responsible-gaming policy edits.
+- Every loop must define goal, trigger, allowed tools, forbidden tools, allowed paths, forbidden paths, verification method, maximum iterations, maximum runtime, stop conditions, human approval gates, rollback plan, and audit log fields.
+- Prefer worktrees for code-changing loops.
+- Never run unattended loops with full access unless a later explicit WBS item approves a specific loop after safety review.
+- Never auto-merge pull requests, auto-deploy production, hide failed iterations, or continue after repeated failure without a new hypothesis.
+- Stop when credentials, secrets, production access, member data, high-risk files, or out-of-scope changes are required.
 
 ## Mandatory Workflow
 

@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-15
+最後更新：2026-06-17
 
 ## 1. 目的
 
@@ -40,6 +40,7 @@ Skills are not collected for quantity. Skills are project workflow gates.
 | Tech Radar Intake | 外部 Agent 工具、方法論與風險的評估入口 | `docs/tech-radar/` |
 | Tool Adoption Priority | Agent 工具 A/B/Personal Assess 導入優先級與 promotion gate | `docs/agent-tool-adoption-priority.md` |
 | Context Compression & Cost Optimization | 大型上下文、logs、tool outputs、token 成本與 Headroom PoC gate | `tjg-context-budget`, `tjg-headroom-evaluation`, `tjg-token-cost-benchmark`, `docs/agent/headroom-context-compression-layer.md` |
+| Loop Engineering & Orchestration | recurring Agent loops、heartbeat、worktree、stop conditions、audit、human approval gates | `tjg-loop-engineering`, `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-registry.md` |
 | Agent Operable Tool Layer | GUI / desktop / document / creative tools 的可審查 CLI 操作層 | `docs/agent-operable-tool-layer.md` |
 
 ### 2.1 Memory-first Routing
@@ -89,10 +90,27 @@ Select the smallest useful set of skills:
 | Large logs, JSON, CSV reports, MCP outputs, token pressure | `tjg-context-budget` |
 | Headroom proxy, SDK, MCP, wrap, memory, or compression PoC | `tjg-headroom-evaluation` |
 | Token savings, compression ratio, context cost, benchmark evidence | `tjg-token-cost-benchmark` |
+| recurring automation, heartbeat, loop design, loop registry, stop-condition review | `tjg-loop-engineering` |
 | Merge, release, deploy, final handoff | `tjg-release-check` |
 | Product copy, responsible gaming content, release notes | `tjg-content-writer` |
 
 Do not load unrelated skills just because they sound useful. A skill is a gate, not background decoration. If the task only needs a remembered decision or pitfall, update Memory instead of adding a Skill.
+
+### 4.1 Loop Engineering Rule
+
+Loop Engineering is allowed only for recurring, scoped, verifiable, reversible, and auditable work. New loops start as `proposed` in `docs/agent/loop-registry.md`.
+
+Forbidden default loops:
+
+- production deployment,
+- production database writes,
+- member data export,
+- user notification or external email sending,
+- public content publishing,
+- legal/privacy/responsible-gaming policy edits,
+- auto-merge or auto-approval.
+
+Code-changing loop PoCs should use a separate worktree and must stop when verification fails repeatedly, credentials are required, diff/runtime/iteration limits are exceeded, or scope expands.
 
 ## 5. Non-negotiable Project Gates
 
@@ -193,6 +211,7 @@ Only create or install new skills when an existing workflow is repeated, stable,
 
 - Notion source：AI Agent 頂級生產力：四大核心技能組合深度解析簡報，`https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df`
 - Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
+- Notion source：Loop Engineering Agent methodology，`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
 - Related project docs：`AGENTS.md`, `docs/project-skills-profile.md`, `docs/core-skills-foundation.md`, `docs/agent-productivity-stack.md`
 - Fetched through Notion connector on 2026-06-14 Asia/Taipei.
 
@@ -203,6 +222,7 @@ External Agent infrastructure ideas should enter the project through `docs/tech-
 Current radar notes:
 
 - `docs/tech-radar/2026-week115-agent-infra.md`
+- `docs/tech-radar/2026-loop-engineering-agent-methodology.md`
 
 Rules:
 
@@ -238,6 +258,7 @@ Current priorities:
 | A | CodeGraph | Priority trial after Milestone 1 Project Foundation; concrete tooling remains gated by version, telemetry, MCP, security review, and local POC. |
 | B | CLI-Anything | Small sandbox trial after v1.0 or stable frontend/report workflows; local development-support only. |
 | A | Headroom | Priority PoC candidate for local context compression and cost optimization; not installed or default until source, version, telemetry/cache, Windows reliability, benchmark, and rollback gates pass. |
+| Hold | Loop Runner / Heartbeat Automation | Methodology adopted through Loop Engineering governance; no unattended runner is active until manual PoC evidence exists. |
 | Personal Assess | OpenHuman | Personal knowledge/context evaluation only; not a team standard and not connected to official data, secrets, member data, production context, or authenticated sessions. |
 
 Promotion rule:
@@ -265,3 +286,23 @@ Rules:
 - Preserve or retrieve protected fields such as draw numbers, dates, number fields, model versions, request IDs, file paths, line numbers, permission scopes, and approval requirements.
 - Do not allow Headroom learning features to rewrite `AGENTS.md` or governance files without a separate reviewed WBS task.
 - Do not enable production runtime compression until local PoC, benchmark, security review, and rollback evidence are complete.
+
+## 13. Loop Engineering & Agent Orchestration
+
+Loop Engineering may be used to design recurring Agent work, but only through registry and safety gates.
+
+Current artifacts:
+
+- `docs/agent/loop-engineering-orchestration-layer.md`
+- `docs/agent/loop-registry.md`
+- `docs/agent/loop-runbook.md`
+- `docs/agent/loop-safety-policy.md`
+- `tjg-loop-engineering`
+
+Rules:
+
+- Treat every new loop as `proposed` until a reviewed PoC exists.
+- Prefer manual or worktree-based PoC before active automation.
+- Require stop conditions, maximum iterations, maximum runtime, maximum diff, allowed paths, forbidden paths, verification, human approval gates, rollback, and audit log fields.
+- Do not allow unattended loops to touch production, member data, secrets, deployment, public publishing, external notifications, or compliance policy text.
+- Record loop status changes in `docs/agent/loop-registry.md`, WBS, project state, and memory when the decision affects future work.
