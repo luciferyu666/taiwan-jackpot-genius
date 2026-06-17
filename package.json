@@ -7,6 +7,9 @@
     "apps/web",
     "packages/*"
   ],
+  "overrides": {
+    "eslint": "9.39.4"
+  },
   "scripts": {
     "lint:frontend": "node scripts/frontend-lint.mjs",
     "typecheck": "npm run typecheck --workspaces --if-present",

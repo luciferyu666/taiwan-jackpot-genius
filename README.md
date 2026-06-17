@@ -276,7 +276,7 @@ Game rules must live in backend configuration and database seed data, not hard-c
 
 ## Planned Stack
 
-- Frontend: Next.js, React, TypeScript, Tailwind CSS, Recharts or ECharts, TanStack Query, Zod.
+- Frontend: Next.js 16, React 19, TypeScript, Tailwind CSS. Charting, query caching, and runtime validation libraries remain planned for later feature slices.
 - Backend: FastAPI, Python, PostgreSQL, Redis, SQLAlchemy, Alembic, Celery or RQ.
 - ML/Data: pandas, NumPy, scikit-learn, LightGBM, MLflow, Great Expectations.
 - DevOps: Docker Compose, GitHub Actions, Sentry, managed PostgreSQL, Cloudflare.
@@ -363,12 +363,16 @@ Start the frontend:
 .\scripts\dev-web.ps1
 ```
 
-Note: `apps/web` has not been scaffolded yet. The frontend script is prepared and will run the web app after the Next.js project is created.
-
-Default frontend URL after `apps/web` is scaffolded:
+Default frontend URL:
 
 ```text
 http://127.0.0.1:13000
+```
+
+Run the frontend build:
+
+```powershell
+npm run build -w @taiwan-jackpot-genius/web
 ```
 
 ## Project Checks
@@ -401,7 +405,7 @@ GitHub Actions workflow:
 
 CI runs:
 
-- Frontend lint. Skips only while `apps/web` has not been scaffolded.
+- Frontend lint for `apps/web`.
 - Backend lint with Ruff.
 - Backend type check with mypy.
 - Python tests with pytest.
@@ -414,7 +418,7 @@ Python dependency scan exceptions are documented in `docs/security/dependency-sc
 
 ## Current Status
 
-This repository currently contains the project workspace foundation, planning documents extracted from the local `Taiwan Jackpot Genius 開發計畫 v1.0.pdf` plan, the Notion v1.0 development plan snapshot, WBS-01 product requirements / feature specifications / information architecture baseline, Memory-first Codex Agent governance, Loop Engineering methodology governance, the first FastAPI vertical slice for game rules and selection validation, fixture-backed draw history and statistics endpoints, and a deterministic rule-based recommendation endpoint.
+This repository currently contains the project workspace foundation, planning documents extracted from the local `Taiwan Jackpot Genius 開發計畫 v1.0.pdf` plan, the Notion v1.0 development plan snapshot, WBS-01 product requirements / feature specifications / information architecture baseline, Memory-first Codex Agent governance, Loop Engineering methodology governance, the first FastAPI vertical slice for game rules and selection validation, fixture-backed draw history and statistics endpoints, a deterministic rule-based recommendation endpoint, and the initial Next.js frontend scaffold.
 
 Run the API tests:
 

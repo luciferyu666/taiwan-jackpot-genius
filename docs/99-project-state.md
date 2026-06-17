@@ -60,8 +60,9 @@ Last updated: 2026-06-17
 - Fixture-backed draw history API has been scaffolded at `GET /api/games/{code}/draws`.
 - Fixture-backed draw statistics API has been scaffolded at `GET /api/games/{code}/stats`.
 - Rule-based recommendation API has been scaffolded at `POST /api/recommendations`.
+- `apps/web` Next.js frontend scaffold has been created with TypeScript, Tailwind CSS, ESLint, API client helpers, loading/error states, a responsive home dashboard, and disclaimer copy.
 - Docker Compose local PostgreSQL and Redis services are configured and currently used for development checks.
-- `apps/web` and ML runtime have not been scaffolded yet.
+- ML runtime has not been scaffolded yet.
 - Git history contains the workspace initialization, API vertical slice, collaboration workflow, local environment, monorepo, CI, PRD, user roles, core user-flow, feature-specification, and information-architecture documentation commits.
 
 ## Decisions Already Captured
@@ -114,7 +115,7 @@ Latest completed planning step:
 
 Latest completed implementation step:
 
-- WBS-02.04 deterministic rule-based recommendations, disclaimer enforcement, shared API schema, and `POST /api/recommendations`.
+- WBS-06.01 Next.js frontend scaffold, TypeScript/Tailwind/ESLint setup, API client helper, responsive home dashboard, and disclaimer banner.
 
 ## Suggested Next Implementation Step
 
@@ -122,5 +123,5 @@ Start with a narrow vertical slice:
 
 1. Add in-memory or database-ready recommendation save boundaries after authentication decisions are defined.
 2. Add recommendation result checking against draw results.
-3. Scaffold the first frontend game/history/stats/recommendation page once API contracts are stable.
+3. Implement the first data-driven frontend game/history/stats/recommendation page using the existing API contracts.
 4. Replace fixture-backed draw history with database-backed import once official source terms and import strategy are confirmed.

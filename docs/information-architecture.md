@@ -8,7 +8,7 @@
 
 本文件是 `WBS-01.05 建立 UX sitemap 與資訊架構` 的 repo 版基準。它定義 Taiwan Jackpot Genius 的 route inventory、資訊層級、導航規則、角色存取邊界與核心使用者流程對應。
 
-本文件不代表前端已 scaffold；`apps/web` 仍屬 WBS-06。後續建立 Next.js / React frontend 時，應以本文件拆 routes、layout、navigation、權限 guard、SEO 與驗收測試。
+`apps/web` 已完成 WBS-06.01 Next.js scaffold；後續資料驅動頁面、layout、navigation、權限 guard、SEO 與驗收測試仍應以本文件拆解。
 
 相關文件：
 

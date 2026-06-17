@@ -132,7 +132,7 @@ Taiwan Jackpot Genius 所有推薦號碼皆根據歷史資料、統計特徵與�
 
 - Monorepo。
 - Backend：FastAPI, Python 3.12.10, Pydantic, pytest, Ruff, mypy。
-- Frontend：Next.js / React / TypeScript，尚未 scaffold。
+- Frontend：Next.js 16 / React 19 / TypeScript / Tailwind CSS，`apps/web` scaffold 已建立。
 - Shared types：`packages/shared`。
 - Shared game config：`packages/shared/config/lottery-games.json`。
 - Checks：`.\scripts\codex-check.ps1 -SkipInstall`。

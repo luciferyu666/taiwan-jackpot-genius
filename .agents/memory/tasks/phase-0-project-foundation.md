@@ -42,7 +42,7 @@ This memory covers the initial Taiwan Jackpot Genius project foundation:
 - WBS-00 extended to Loop Engineering governance and formal adoption ADR with no active unattended loops.
 - WBS-01 completed for PRD, roles, flows, specs, and information architecture.
 - Backend API has 43 passing tests.
-- Frontend is not scaffolded.
+- Frontend Next.js scaffold exists under `apps/web`; data-driven feature pages are not implemented yet.
 - DB migrations and persistence are not implemented.
 - Auth, RBAC, member recommendation records, and notifications are not implemented.
 - ML/backtesting runtime is not implemented.
@@ -50,5 +50,5 @@ This memory covers the initial Taiwan Jackpot Genius project foundation:
 ## Next Useful Task Memories
 
 - `phase-1-api-persistence.md` after DB/migration work starts.
-- `phase-2-frontend-scaffold.md` after `apps/web` exists.
+- `phase-2-frontend-scaffold.md` to capture frontend scaffold lessons and next page-slice decisions.
 - `phase-3-ml-backtesting.md` after recommendation strategy evaluation begins.

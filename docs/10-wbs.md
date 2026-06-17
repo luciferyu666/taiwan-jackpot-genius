@@ -1473,7 +1473,7 @@ Status: Done
 驗證方式：
 
 ```text
-UX sitemap 已對齊核心使用者流程與角色權限邊界；apps/web 仍屬 WBS-06 planned，前端 scaffold 時需以此文件建立 routes、layout、navigation 與 protected route behavior。
+UX sitemap 已對齊核心使用者流程與角色權限邊界；`apps/web` 已於 WBS-06.01 建立 frontend scaffold，後續資料驅動 routes、layout、navigation 與 protected route behavior 仍需依此文件實作。
 ```
 
 ### WBS-01.06 完成 WBS-01 產品需求與資訊架構驗收
@@ -1688,4 +1688,66 @@ Python tests: 43 passed
 migration dry-run: passed for current stage
 security scan: passed
 dependency vulnerability scan: passed; no known vulnerabilities as of 2026-06-17
+```
+
+## WBS-06：前端系統開發任務
+
+### WBS-06.01 建立 Next.js / React Frontend Skeleton
+
+Status: Done
+
+已完成項目：
+
+- 建立 `apps/web` workspace package：
+  - Next.js 16 App Router。
+  - React 19。
+  - TypeScript。
+  - Tailwind CSS 4。
+  - ESLint frontend lint。
+- 建立 frontend app shell：
+  - `apps/web/app/layout.tsx`
+  - `apps/web/app/page.tsx`
+  - `apps/web/app/loading.tsx`
+  - `apps/web/app/error.tsx`
+  - `apps/web/app/not-found.tsx`
+  - `apps/web/app/globals.css`
+- 建立 MVP home dashboard：
+  - 支援遊戲入口：大樂透、威力彩、今彩 539。
+  - 歷史、分析、推薦、管理導覽。
+  - 本機 API base URL 狀態區。
+  - number-ball 視覺元件基礎。
+  - 必要非保證、非投資、非代購、18+ 與量力而為提醒。
+- 建立 frontend API client helper：
+  - `apps/web/src/lib/env.ts`
+  - `apps/web/src/lib/api-client.ts`
+- 修正 frontend lint wrapper：
+  - `scripts/frontend-lint.mjs` 改為在 `apps/web` cwd 執行 `npm run lint`，避免 Windows path with spaces 與 `--prefix` 交互問題。
+- 更新 npm workspace lockfile：
+  - 新增 Next.js / React / Tailwind / ESLint dependencies。
+  - 釘定 ESLint 9.39.4，避免 ESLint 10 與 Next / React lint plugin 相容性問題。
+  - 使用 Next lockfile patch 補齊 SWC optional dependency metadata，消除 build warning。
+- 更新 README、Project State、Master WBS、monorepo architecture、project skill profile 與 memory。
+
+驗證指令：
+
+```powershell
+npm run lint:frontend
+npm run typecheck -w @taiwan-jackpot-genius/web
+npm run build -w @taiwan-jackpot-genius/web
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+目前結果：
+
+```text
+frontend lint: passed
+frontend TypeScript type check: passed
+frontend Next.js build: passed
+backend lint: passed
+Python type check: passed
+TypeScript workspace type check: passed
+Python tests: 43 passed
+migration dry-run: passed for current stage
+security scan: passed
+dependency vulnerability scan: passed at high threshold; npm audit reports 2 moderate advisories in Next/PostCSS and recommends a breaking downgrade, so this remains a tracked residual risk
 ```

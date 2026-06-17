@@ -20,7 +20,7 @@ Separated repositories can be reconsidered after v1.0 if independent release cad
 ## Workspace Boundaries
 
 ```text
-apps/web              Next.js frontend, not scaffolded yet
+apps/web              Next.js frontend scaffold
 apps/api              FastAPI backend
 packages/shared       Shared TypeScript types, API schemas, and game config
 packages/config       Shared TypeScript/tool config
@@ -67,6 +67,18 @@ The backend can override the config path for tests or deployment with:
 ```text
 TJG_GAME_CONFIG_PATH
 ```
+
+## Frontend Usage
+
+`apps/web` is the first Next.js frontend scaffold.
+
+It currently owns:
+
+- App Router layout and home dashboard.
+- Tailwind CSS token baseline and number-ball/disclaimer UI primitives.
+- Loading, error, and not-found states.
+- API client URL helper for `NEXT_PUBLIC_API_BASE_URL`.
+- Frontend lint, type check, and build scripts.
 
 ## Type Check
 

@@ -87,7 +87,7 @@ Required verification for this first batch:
 Expected current-stage result:
 
 - Ruff lint passes.
-- Frontend lint skips while `apps/web` is not scaffolded.
+- Frontend lint now runs for `apps/web`; frontend E2E and route-level tests are still future work.
 - mypy passes.
 - TypeScript type check passes.
 - pytest passes.

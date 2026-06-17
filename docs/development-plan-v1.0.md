@@ -205,7 +205,7 @@ Repo mapping:
 - Local services: `compose.yaml`
 - API service: `apps/api`
 - Shared schemas/config: `packages/shared`
-- Frontend skeleton: planned under `apps/web`
+- Frontend skeleton: scaffolded under `apps/web`
 - ML runtime: planned under `ml`
 
 ## 9. Data Model
@@ -277,7 +277,7 @@ Planned frontend routes:
 
 Repo status:
 
-- `apps/web` is not scaffolded yet.
+- `apps/web` is scaffolded with Next.js, TypeScript, Tailwind CSS, lint/typecheck/build scripts, loading/error states, and a responsive home dashboard.
 - Frontend design rules live in `docs/frontend-design-foundation.md` and `.agents/skills/tjg-frontend-design-system/SKILL.md`.
 
 ## 12. Data Flow

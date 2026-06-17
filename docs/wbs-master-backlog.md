@@ -34,7 +34,7 @@ Epic overlay 另存於 `docs/wbs-epics.md`。WBS 保存完整工作分解；Epic
 | WBS-03 | 彩券歷史資料蒐集、匯入與處理任務 | Partial | fixture-backed importer and tests exist；official import pipeline planned |
 | WBS-04 | 後端系統開發任務 | Partial | FastAPI skeleton, games, draws, stats, recommendations done |
 | WBS-05 | API 設計與串接任務 | Partial | API contract and first endpoints done；auth/admin/backtest APIs planned |
-| WBS-06 | 前端系統開發任務 | Planned | `apps/web` not scaffolded |
+| WBS-06 | 前端系統開發任務 | Partial | `apps/web` Next.js scaffold done；data-driven pages planned |
 | WBS-07 | 會員系統開發任務 | Planned | roles and flows documented；auth implementation not started |
 | WBS-08 | 安全、權限與隱私保護任務 | Partial | security checklist, scans, governance docs done；auth/RBAC controls planned |
 | WBS-09 | AI／機器學習模型開發任務 | Partial | deterministic rule-based recommendation exists；ML runtime/backtesting planned |
@@ -122,9 +122,9 @@ Repo extension:
 
 | ID | Scope | Current Status |
 | --- | --- | --- |
-| WBS-06.01 | 建立 Next.js / React frontend skeleton、TypeScript、Tailwind、lint/format、routing、API client、env、error/loading/responsive layout。 | Planned |
-| WBS-06.02 | 建立 design system：tokens、inputs、modal、tabs、table、chart container、number ball、ticket、alert/disclaimer。 | Planned |
-| WBS-06.03 | 首頁開發。 | Planned |
+| WBS-06.01 | 建立 Next.js / React frontend skeleton、TypeScript、Tailwind、lint/format、routing、API client、env、error/loading/responsive layout。 | Done |
+| WBS-06.02 | 建立 design system：tokens、inputs、modal、tabs、table、chart container、number ball、ticket、alert/disclaimer。 | Partial |
+| WBS-06.03 | 首頁開發。 | Partial |
 | WBS-06.04 | 遊戲詳情頁開發。 | Planned |
 | WBS-06.05 | 歷史查詢頁開發。 | Planned |
 | WBS-06.06 | AI 推薦頁開發。 | Planned |
