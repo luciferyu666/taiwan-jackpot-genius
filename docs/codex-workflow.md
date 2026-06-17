@@ -33,6 +33,28 @@ This document defines how Codex should work inside the Taiwan Jackpot Genius rep
 - Run the required check flow before completion.
 - Commit only coherent changes with a concise English commit message.
 
+## Traceable Verification Evidence
+
+For release notes, WBS closure, governance review, or milestone handoff, do not record only a natural-language summary such as `43 passed`.
+
+Use `docs/verification/README.md` and include:
+
+- Commit hash.
+- CI run URL, or `Not available / local verification only`.
+- Test command.
+- Python version.
+- Node and npm version.
+- Dependency lockfile or manifest hash.
+- Coverage summary.
+- Lint, type check, unit test, migration, security, and dependency scan result.
+- Residual risk or advisory notes.
+
+Generate a local evidence skeleton with:
+
+```powershell
+.\scripts\verification-evidence.ps1 -OutputPath docs\verification\YYYY-MM-DD-local.md
+```
+
 ## Agent Memory and Skill Foundation
 
 The project treats Memory as Layer 1 and Skill Creator / Find Skills as the governed foundation for Codex AI Agent capability growth:

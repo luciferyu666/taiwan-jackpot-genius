@@ -1281,6 +1281,57 @@ https://app.notion.com/p/382baa9ca5ec8013a108c23882f0fc49
 本次為 governance / documentation update；未啟用 unattended loop runner、heartbeat automation、auto-fix、auto-merge、auto-deploy、production DB write、member data access、external notification 或 public publishing loop。
 ```
 
+### WBS-00.29 建立 Traceable Verification Evidence
+
+Status: Done
+
+Canonical mapping:
+
+- WBS-14.01：unit test evidence。
+- WBS-14.07：non-functional verification evidence。
+- WBS-16.02：release checklist / verification evidence workflow。
+
+已完成項目：
+
+- 建立 traceable verification evidence policy：
+  - `docs/verification/README.md`
+- 建立 local evidence skeleton generator：
+  - `scripts/verification-evidence.ps1`
+- 將 `codex-check` 的 Python test step 升級為 pytest-cov coverage summary：
+  - line coverage。
+  - branch coverage。
+  - `coverage.xml` local artifact。
+- 將 GitHub Actions Python test step 同步為 coverage command。
+- 將 coverage artifacts 排除提交：
+  - `.coverage`
+  - `coverage.xml`
+  - `htmlcov/`
+- 將 completion evidence 從單純 `43 passed` 升級為必須包含：
+  - commit hash。
+  - CI run URL 或 local-only status。
+  - test command。
+  - Python version。
+  - Node / npm version。
+  - dependency lockfile / manifest hash。
+  - coverage summary。
+  - lint / type / test / migration / security / dependency scan result。
+  - residual-risk notes。
+- 同步更新：
+  - `AGENTS.md`
+  - `README.md`
+  - `docs/codex-workflow.md`
+  - `docs/agent-productivity-stack.md`
+  - `docs/wbs-master-backlog.md`
+  - `docs/99-project-state.md`
+  - `.agents/memory/project.md`
+  - `.agents/memory/tasks/phase-0-project-foundation.md`
+
+驗證方式：
+
+```powershell
+.\scripts\codex-check.ps1
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD

@@ -42,6 +42,7 @@ Last updated: 2026-06-17
 - Codex AI Agent Frontend Design Foundation documented in `docs/frontend-design-foundation.md`.
 - Codex AI Agent Content Creation Foundation documented in `docs/content-creation-foundation.md`.
 - Project check script created at `scripts/codex-check.ps1`.
+- Traceable verification evidence schema documented in `docs/verification/README.md`; local evidence skeleton generator created at `scripts/verification-evidence.ps1`.
 - Development environment configured with Node/Python version files, `.env.example`, Docker Compose, PostgreSQL, Redis, and local startup scripts.
 - MVP architecture decision: monorepo.
 - Shared TypeScript package created at `packages/shared`.
@@ -79,7 +80,7 @@ Last updated: 2026-06-17
 - Project skills baseline: Frontend Design, UIUX Pro Max, brand design rules, Design System, compliance copy, tech-stack conventions, API contract sync, and lottery domain workflows are configured as Taiwan Jackpot Genius project protocols.
 - Skills routing baseline: original capability expansion, engineering delivery, frontend design, content creation, integration automation, and context compression / cost optimization are configured as Agent capability routing layers.
 - Repo-local skills baseline: 13 active project skills are checked into `.agents/skills` without executable scripts.
-- AGENTS.md mandatory workflow baseline: requirement clarification, affected-module identification, relevant skill checks, TDD preference, API contract sync, lottery/recommendation safeguards, security review triggers, and verification evidence are required.
+- AGENTS.md mandatory workflow baseline: requirement clarification, affected-module identification, relevant skill checks, TDD preference, API contract sync, lottery/recommendation safeguards, security review triggers, and traceable verification evidence are required.
 - Agent development workflow baseline: 0-7 phases from project startup through requirements, architecture, development, frontend, AI/ML, QA, and content/release are documented.
 - Agent foundation baseline: Skill Creator and Find Skills are adopted as governed foundation capabilities for skill creation, discovery, management, evaluation, and knowledge-base growth.
 - Core skills baseline: Superpowers, Jstack, and Frontend Expert M are adopted as project engineering protocols for TDD, QA, multi-expert review, requirement discovery, prioritization, architecture governance, and continuous improvement.
@@ -108,7 +109,7 @@ FastAPI game-rule vertical slice:
 - `GET /api/games`
 - `GET /api/games/{code}`
 - `POST /api/games/{code}/validate-selection`
-- Domain validation, draw-history importer, draw-statistics, recommendation, and API tests pass with `43 passed`.
+- Domain validation, draw-history importer, draw-statistics, recommendation, and API tests currently pass with 43 tests; release-quality evidence must include commit hash, CI/local status, command, runtime versions, dependency hashes, coverage summary, and residual-risk notes per `docs/verification/README.md`.
 
 Latest completed planning step:
 

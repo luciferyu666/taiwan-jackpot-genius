@@ -37,7 +37,7 @@ Canonical split:
 
 | Master WBS | Title | Current Status | Repo Mapping |
 | --- | --- | --- | --- |
-| WBS-00 | 專案初始化與工程工作區建置 | Done + extended | `docs/10-wbs.md` WBS-00.01 到 WBS-00.28 |
+| WBS-00 | 專案初始化與工程工作區建置 | Done + extended | `docs/10-wbs.md` WBS-00.01 到 WBS-00.29 |
 | WBS-01 | 產品需求、規格文件與資訊架構 | Done | PRD、roles、core flows、feature specs、information architecture done |
 | WBS-02 | 資料庫設計與建置任務 | Partial | `docs/03-data-model.md` exists；migration / DB-backed implementation planned |
 | WBS-03 | 彩券歷史資料蒐集、匯入與處理任務 | Partial | fixture-backed importer and tests exist；official import pipeline planned |
@@ -67,7 +67,7 @@ Canonical split:
 
 Repo extension:
 
-- WBS-00.06 到 WBS-00.28 已補充 Agent Foundation、Core Skills、Frontend Design、Content Creation、Global / Project Skills、four-layer routing、repo-local skills、AGENTS mandatory workflow、AI Agent development workflow、productivity stack、skill registry、安全 checklist、Master WBS backlog、WBS Epic overlay、第一批 Agent implementation checklist、Notion v1.0 development plan snapshot、Taiwan Jackpot Genius Agent Operating System、WBS-00 completion report、CodeGraph Codex workflow priority trial、Agent 可操作工具層候選治理、Agent 工具導入優先級矩陣、Headroom context compression / token-cost governance、Memory Layer / Dreaming-style repo-local project memory、Loop Engineering orchestration governance、Loop Engineering formal adoption ADR。
+- WBS-00.06 到 WBS-00.29 已補充 Agent Foundation、Core Skills、Frontend Design、Content Creation、Global / Project Skills、four-layer routing、repo-local skills、AGENTS mandatory workflow、AI Agent development workflow、productivity stack、skill registry、安全 checklist、Master WBS backlog、WBS Epic overlay、第一批 Agent implementation checklist、Notion v1.0 development plan snapshot、Taiwan Jackpot Genius Agent Operating System、WBS-00 completion report、CodeGraph Codex workflow priority trial、Agent 可操作工具層候選治理、Agent 工具導入優先級矩陣、Headroom context compression / token-cost governance、Memory Layer / Dreaming-style repo-local project memory、Loop Engineering orchestration governance、Loop Engineering formal adoption ADR、traceable verification evidence governance。
 
 ## 5. WBS-01：產品需求、規格文件與資訊架構
 
@@ -230,7 +230,7 @@ Repo extension:
 | WBS-14.04 | E2E 測試。 | Planned |
 | WBS-14.05 | ML 測試。 | Planned |
 | WBS-14.06 | 資料品質測試。 | Partial |
-| WBS-14.07 | 非功能測試。 | Planned |
+| WBS-14.07 | 非功能測試。 | Partial |
 
 ## 19. WBS-15：部署、維運與 DevOps 任務
 
@@ -249,7 +249,7 @@ Repo extension:
 | ID | Scope | Current Status |
 | --- | --- | --- |
 | WBS-16.01 | 技術文件：README、architecture、database schema、api spec、data import、ML pipeline、security、deployment、testing、runbook。 | Partial |
-| WBS-16.02 | 開發流程文件：branch strategy、commit convention、PR/issue templates、review checklists、release checklist、incident response。 | Partial |
+| WBS-16.02 | 開發流程文件：branch strategy、commit convention、PR/issue templates、review checklists、release checklist、verification evidence、incident response。 | Partial |
 | WBS-16.03 | 專案管理任務拆票：Epic、Issue、priority、dependency、milestone、owner、estimate、acceptance criteria。 | Partial |
 | WBS-16.04 | 驗收標準文件：MVP、v1.0、data correctness、security、UX、API、ML、deployment。 | Planned |
 

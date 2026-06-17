@@ -395,6 +395,12 @@ Fast repeat run after dependencies are installed:
 .\scripts\codex-check.ps1 -SkipInstall
 ```
 
+Generate traceable verification evidence skeleton:
+
+```powershell
+.\scripts\verification-evidence.ps1 -OutputPath docs\verification\YYYY-MM-DD-local.md
+```
+
 Run TypeScript workspace checks only:
 
 ```powershell
@@ -414,7 +420,7 @@ CI runs:
 - Frontend lint for `apps/web`.
 - Backend lint with Ruff.
 - Backend type check with mypy.
-- Python tests with pytest.
+- Python tests with pytest and coverage summary.
 - TypeScript workspace type check.
 - Migration dry-run.
 - Backend static security scan with Bandit.

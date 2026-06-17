@@ -210,6 +210,7 @@ For security-sensitive work:
 - `.\scripts\migration-dry-run.ps1`
 - `.\scripts\dependency-scan.ps1`
 - `.\scripts\dependency-scan.ps1 -SkipInstall`
+- `.\scripts\verification-evidence.ps1`
 - `npm install`
 - `npm ci`
 - `npm run lint:frontend`
@@ -234,8 +235,9 @@ The required flow is:
 1. Lint.
 2. Type check.
 3. Unit test.
-4. Migration check.
-5. Security scan.
+4. Coverage summary.
+5. Migration check.
+6. Security scan.
 
 If a check cannot run because the relevant subsystem does not exist yet, the command or final report must state the reason explicitly.
 

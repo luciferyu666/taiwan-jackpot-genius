@@ -69,8 +69,8 @@ if (Test-Path -LiteralPath "package.json") {
   }
 }
 
-Invoke-Step "Unit test" {
-  & $python -m pytest apps/api
+Invoke-Step "Unit test with coverage" {
+  & $python -m pytest apps/api --cov=tjg_api --cov-branch --cov-report=term-missing:skip-covered --cov-report=xml:coverage.xml
 }
 
 Invoke-Step "Migration check" {
