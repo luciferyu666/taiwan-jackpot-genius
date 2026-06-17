@@ -307,11 +307,20 @@ Detailed epic backlog lives in `docs/wbs-epics.md`.
 
 Given the current repo state, the next narrow implementation slices should be selected from:
 
+The first four slices are now captured as executable Goal Contracts under `docs/goals/`.
+
 1. WBS-11.03 / WBS-04.05：推薦對獎服務 vertical slice。
 2. WBS-06.04 / WBS-06.05 / WBS-06.07：dedicated API-backed game detail, draw-history, and trend-analysis pages, plus frontend/E2E tests for the homepage and member records page.
 3. WBS-03.03 / WBS-03.06：import job persistence, row-level audit logs, source checksums, missing-period/future-date quality reports, and admin review UI.
 4. WBS-07.02 / WBS-08.02：auth hardening, rate limits, refresh/logout behavior, password reset, and email verification.
 5. WBS-02.01 / WBS-02.03：extend migrations to recommendation results, import jobs, model versions, and audit logs when those slices start.
+
+| Goal | Primary WBS | Execution contract |
+| --- | --- | --- |
+| Goal-001 Official Data Import Pipeline | WBS-03.03 / WBS-03.06 / WBS-02.03 / WBS-12.02 | `docs/goals/goal-001-official-data-import-pipeline.md` |
+| Goal-002 Recommendation Result Checking Domain Service | WBS-11.03 / WBS-04.05 / WBS-02.01 / WBS-05.04 | `docs/goals/goal-002-recommendation-result-checking-domain-service.md` |
+| Goal-003 Frontend Read-only Dashboard | WBS-06.04 / WBS-06.05 / WBS-06.07 / WBS-10.03 / WBS-14.03 | `docs/goals/goal-003-frontend-read-only-dashboard.md` |
+| Goal-004 Quality Gate Expansion | WBS-14.03 / WBS-14.04 / WBS-14.07 / WBS-16.02 / WBS-16.04 | `docs/goals/goal-004-quality-gate-expansion.md` |
 
 ## 23. Source
 
@@ -325,6 +334,7 @@ Given the current repo state, the next narrow implementation slices should be se
 - Notion source：TJG Engineering Roadmap / WBS - TJG Engineering Development Blueprint v0.1，`https://app.notion.com/p/382baa9ca5ec80409830cc05ce0f2c0b`
 - Notion source：Taiwan Jackpot Genius 工程開發藍圖，`https://app.notion.com/p/382baa9ca5ec80dc8547d767f6af82b5`
 - Notion confirmation：已確認兩個 Notion 頁面，`https://app.notion.com/p/382baa9ca5ec8065a481e66342567589`
+- Notion source：下一步，`https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
 - Reference：StraTA arXiv preprint，`https://arxiv.org/abs/2605.06642`
 - OpenAI Codex reference：Follow a goal，`https://developers.openai.com/codex/use-cases/follow-goals`
 - Notion source：AI Agent 頂級生產力簡報，`https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df`

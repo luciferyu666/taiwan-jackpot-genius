@@ -220,6 +220,8 @@ Milestone statuses are repo-state summaries, not contractual delivery promises.
 
 Given the repo state at adoption time, the next narrow implementation slices remain:
 
+The first executable contracts for these slices now live under `docs/goals/`. Use the Goal Contract files as the execution layer before starting implementation.
+
 1. WBS-11.03 / WBS-04.05 / WBS-02.03: persist recommendation result checks and expose owner-scoped result-checking API.
 2. WBS-06.04 / WBS-06.05 / WBS-06.07: dedicated data-driven game detail, draw-history, and trend-analysis pages using existing API contracts.
 3. WBS-03.03 / WBS-03.06 / WBS-12.02: import job persistence, row-level audit logs, checksum/provenance capture, missing-period/future-date reports, and admin import review UI.

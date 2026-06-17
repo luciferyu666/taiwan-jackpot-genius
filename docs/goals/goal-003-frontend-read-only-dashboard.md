@@ -1,0 +1,122 @@
+# Goal-003: Frontend Read-only Dashboard
+
+Status: Ready for execution
+Last updated: 2026-06-18
+Source: `https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
+
+## Goal Prompt
+
+Goal name:
+
+- Goal-003 Frontend Read-only Dashboard.
+
+Outcome:
+
+- Extend the existing API-backed homepage into dedicated read-only frontend views for game detail, draw-history lookup, and trend/statistics exploration using existing Games, Draws, and Stats API contracts.
+
+Non-goals:
+
+- Do not add mutating user actions.
+- Do not add member-only result checking UI unless explicitly added.
+- Do not create admin pages.
+- Do not add charting dependencies unless the implementation plan justifies them and the user approves dependency impact.
+- Do not introduce gambling-hype design or prediction-certainty copy.
+
+Scope:
+
+- Next.js routes and components under `apps/web/app`.
+- API client helpers under `apps/web/lib`.
+- Shared TypeScript response types under `packages/shared` only when API contract changes are necessary.
+- Frontend styles under `apps/web/app/globals.css`.
+- Documentation, browser verification evidence, WBS state, and task memory.
+
+Forbidden scope:
+
+- Production deploys: forbidden.
+- Production DB writes: forbidden.
+- Member data export: forbidden.
+- External notifications: forbidden.
+- Public publishing: forbidden.
+- Legal / privacy / responsible-gaming policy edits: forbidden unless separately approved.
+- External tool or skill install: forbidden.
+- Auth/session redesign: forbidden unless Goal-003 is revised.
+
+Source of truth:
+
+- `AGENTS.md`
+- `.agents/memory/project.md`
+- `.agents/memory/tasks/phase-2-homepage-games-stats.md`
+- `docs/frontend-design-foundation.md`
+- `docs/information-architecture.md`
+- `docs/04-api-contract.md`
+- `packages/shared`
+- Existing `apps/web/app/page.tsx` homepage implementation.
+
+Required skills:
+
+- `tjg-goal-mode`
+- `tjg-strategy-planner`
+- `tjg-frontend-design-system`
+- `tjg-content-writer` when product-facing Traditional Chinese copy changes.
+
+Acceptance criteria:
+
+- A user can navigate to read-only game detail, draw-history, and trend/statistics views from the existing frontend.
+- Views use current API contracts and handle loading, empty, unavailable, and error states without stale or misleading statistics.
+- Copy preserves non-guarantee, no ticket sale/agency, no official-affiliation, and 18+ responsible-gaming boundaries.
+- Layout fits desktop and mobile without horizontal overflow or text overlap.
+- UI maintains trustworthy data-product styling and avoids generic card-wall or gambling-hype treatment.
+- Frontend lint, TypeScript type check, and browser verification evidence are recorded.
+
+Verification plan:
+
+- `npm run typecheck -w @taiwan-jackpot-genius/web`
+- `npm run lint -w @taiwan-jackpot-genius/web`
+- `npm run build -w @taiwan-jackpot-genius/web` when frontend runtime changes are substantial.
+- `.\scripts\codex-check.ps1 -SkipInstall`
+- Browser verification for desktop and mobile using the available local browser path.
+- Screenshot or DOM assertion evidence under `docs/verification/` or `logs/` as appropriate.
+
+Rubric:
+
+- Primary: `docs/agent/rubrics/frontend-ui-rubric.md`
+- Secondary: `docs/agent/rubrics/docs-quality-rubric.md`
+- Pass threshold: compliance copy and verification score 4 or above; no dimension below 3.
+
+Iteration policy:
+
+- Max iterations: 3 focused UI implementation loops.
+- Max runtime: one Codex work session unless the user enables a longer goal.
+- Max diff: keep to read-only routes, shared components, API client, styles, docs, memory, and verification.
+- Revise strategy if a new chart library, auth changes, or API shape changes become necessary.
+
+Stop conditions:
+
+- Stop if the existing APIs cannot support the view without backend contract changes.
+- Stop if a dependency must be added without approval.
+- Stop if browser verification shows layout overlap that cannot be fixed within the goal scope.
+- Stop if requested copy implies prediction certainty or lottery outcome improvement.
+
+Human approval gates:
+
+- Adding frontend dependencies.
+- Changing public API response shapes.
+- Expanding to authenticated member flows or admin UI.
+- Publishing or deploying externally.
+
+Progress checkpoints:
+
+- Checkpoint 1: Route and data-flow plan maps each view to existing API contracts.
+- Checkpoint 2: UI states implemented and type/lint pass.
+- Checkpoint 3: Browser verification and full codex check recorded.
+
+Completion evidence:
+
+- Files changed.
+- Frontend checks and browser evidence.
+- API contract changes, if any.
+- Residual risks and deferred frontend tests.
+
+Judge decision:
+
+- Pending until execution.

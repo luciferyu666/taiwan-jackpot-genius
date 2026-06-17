@@ -2467,3 +2467,55 @@ Full Codex check: passed; 56 backend tests, 91% total coverage, Alembic migratio
 Browser verification: desktop/mobile layout passed, /member/recommendations returns 308 redirect to /dashboard/recommendations
 Full browser register/save/list E2E: not run because Docker Desktop engine was unavailable locally
 ```
+
+### WBS-16.03 / WBS-00.32 建立第一批可執行 Goal Contracts
+
+Status: Done
+
+Canonical mapping:
+
+- WBS-16.03：將 roadmap next slices 拆成可執行 Goal Contracts。
+- WBS-00.32：沿用 Goal-Oriented Agent Management 的 Goal Prompt、rubric、stop conditions 與 human approval gates。
+- WBS-14.07：每個 Goal Contract 必須定義 verification 與 residual-risk evidence。
+
+已完成項目：
+
+- 新增 `docs/goals/` 作為 Goal Contract 目錄。
+- 建立第一批可執行契約：
+  - Goal-001 Official Data Import Pipeline。
+  - Goal-002 Recommendation Result Checking Domain Service。
+  - Goal-003 Frontend Read-only Dashboard。
+  - Goal-004 Quality Gate Expansion。
+- 每份契約定義：
+  - outcome。
+  - non-goals。
+  - scope and forbidden scope。
+  - source of truth。
+  - required skills。
+  - acceptance criteria。
+  - verification plan。
+  - rubric。
+  - iteration policy。
+  - stop conditions。
+  - human approval gates。
+- 同步 Project State、Engineering Roadmap、Master WBS、Task Memory 與 verification evidence。
+
+未包含項目：
+
+- 尚未執行 Goal-001 到 Goal-004 的實作。
+- 尚未啟用遠端官方資料下載、scheduled sync、active loop runner、production deployment 或外部工具。
+
+驗證指令：
+
+```powershell
+git diff --check
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+目前結果：
+
+```text
+git diff --cached --check: passed
+Full Codex check: passed; 68 backend tests, 86% total coverage, Alembic migration dry-run passed
+Residual risk: existing moderate Next/PostCSS advisory GHSA-qx2v-qp2m-jg93 remains advisory under current high-severity gate
+```

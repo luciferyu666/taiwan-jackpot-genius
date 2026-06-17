@@ -1,0 +1,39 @@
+# Taiwan Jackpot Genius Goal Contracts
+
+Status: Active
+Last updated: 2026-06-18
+Source: `https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
+
+## Purpose
+
+This directory converts the accepted TJG Engineering Roadmap baseline into the first executable Goal Contracts.
+
+The roadmap remains the planning baseline. Goal Contracts define the bounded execution unit that a Codex session can pick up with clear outcome, non-goals, source of truth, required skills, acceptance criteria, verification, rubric, iteration policy, stop conditions, and human approval gates.
+
+## Contract Index
+
+| Goal | Title | Primary WBS | Status | Recommended order |
+| --- | --- | --- | --- | --- |
+| Goal-001 | Official Data Import Pipeline | WBS-03.03, WBS-03.06, WBS-02.03, WBS-12.02 | Ready for execution | 1 |
+| Goal-002 | Recommendation Result Checking Domain Service | WBS-11.03, WBS-04.05, WBS-02.01, WBS-05.04 | Ready for execution | 2 |
+| Goal-003 | Frontend Read-only Dashboard | WBS-06.04, WBS-06.05, WBS-06.07, WBS-10.03, WBS-14.03 | Ready for execution | 3 |
+| Goal-004 | Quality Gate Expansion | WBS-14.03, WBS-14.04, WBS-14.07, WBS-16.02, WBS-16.04 | Ready for execution | 4 |
+
+## Execution Rules
+
+- Execute one Goal Contract at a time unless the user explicitly approves a combined scope.
+- Start each execution with `AGENTS.md`, `.agents/memory/project.md`, relevant task memory, and the selected Goal Contract.
+- Use Strategy Brief first for non-trivial execution.
+- Use the smallest project skill gates listed in the selected contract.
+- Keep implementation inside the contract scope. If a needed change is outside scope, revise the Goal Contract before continuing.
+- Do not infer production deployment, scheduled automation, external write actions, official remote scraping, or member-data export from any Goal Contract.
+- Every completed Goal Contract must update verification evidence, project state, WBS status, and task memory when durable decisions or lessons are created.
+
+## Maintenance
+
+Update this index when:
+
+- A Goal Contract is completed, superseded, blocked, or split.
+- The accepted Engineering Roadmap changes priority order.
+- A new project-state snapshot changes the recommended next slice.
+- A Goal Contract needs an explicit human approval gate before execution.

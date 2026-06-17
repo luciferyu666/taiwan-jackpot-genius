@@ -1,0 +1,125 @@
+# Goal-004: Quality Gate Expansion
+
+Status: Ready for execution
+Last updated: 2026-06-18
+Source: `https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
+
+## Goal Prompt
+
+Goal name:
+
+- Goal-004 Quality Gate Expansion.
+
+Outcome:
+
+- Expand the current quality gate from backend-centric checks into a more traceable MVP delivery gate that covers frontend verification, E2E or browser smoke checks, dependency advisory tracking, verification evidence completeness, and release-readiness residual-risk reporting.
+
+Non-goals:
+
+- Do not lower or remove existing lint, type, test, migration, or security checks.
+- Do not auto-fix dependencies with breaking changes.
+- Do not add CI secrets, deployment credentials, or production environments.
+- Do not enable auto-merge, auto-deploy, or unattended loop runners.
+- Do not introduce external SaaS tooling without security and registry review.
+
+Scope:
+
+- Check scripts under `scripts`.
+- CI workflow under `.github/workflows` if the change can be verified locally and does not require secrets.
+- Frontend test or browser smoke harness only if dependency impact is reviewed.
+- Verification evidence docs under `docs/verification`.
+- WBS, project state, release docs, and task memory.
+
+Forbidden scope:
+
+- Production deploys: forbidden.
+- Production DB writes: forbidden.
+- Member data export: forbidden.
+- External notifications: forbidden.
+- Public publishing: forbidden.
+- Legal / privacy / responsible-gaming policy edits: forbidden unless separately approved.
+- External tool or skill install: forbidden without source, license, version, telemetry, rollback, and registry review.
+- Changing quality gates to ignore failures silently: forbidden.
+
+Source of truth:
+
+- `AGENTS.md`
+- `.agents/memory/project.md`
+- `docs/verification/README.md`
+- `scripts/codex-check.ps1`
+- `scripts/verification-evidence.ps1`
+- `.github/workflows/ci.yml`
+- `docs/security-review-checklist.md`
+- `docs/agent/rubrics/`
+
+Required skills:
+
+- `tjg-goal-mode`
+- `tjg-strategy-planner`
+- `tjg-release-check`
+- `tjg-security-privacy-review` when dependency, CI, secrets, or external-tool behavior changes.
+- `tjg-frontend-design-system` if frontend browser verification is added.
+
+Acceptance criteria:
+
+- Quality gate clearly distinguishes required failures from advisory residual risks.
+- Verification evidence captures commit, CI/local status, exact commands, Python/Node versions, dependency hashes, coverage, migration check, security scan, and dependency scan status.
+- Frontend changes have an explicit lint/type/build/browser or E2E verification path.
+- Dependency advisory policy documents why moderate npm advisories may remain residual risk and when they must block.
+- CI and local scripts remain consistent enough that a future PR can reproduce the gate.
+- No secret, token, or production credential is required to run the local gate.
+
+Verification plan:
+
+- `.\scripts\codex-check.ps1 -SkipInstall`
+- `.\scripts\verification-evidence.ps1 -OutputPath docs\verification\YYYY-MM-DD-quality-gate-expansion.md`
+- Focused tests for any modified scripts where practical.
+- CI dry review if `.github/workflows/ci.yml` changes.
+- Security review notes for dependency or external-tool changes.
+
+Rubric:
+
+- Primary: `docs/agent/rubrics/docs-quality-rubric.md`
+- Secondary: `docs/agent/rubrics/security-review-rubric.md`
+- Release gate: `tjg-release-check`
+- Pass threshold: safety, traceability, and verification score 4 or above; no dimension below 3.
+
+Iteration policy:
+
+- Max iterations: 3 focused quality-gate loops.
+- Max runtime: one Codex work session unless the user enables a longer goal.
+- Max diff: keep to scripts, CI, verification docs, release docs, WBS, memory, and tests.
+- Revise strategy if a new dependency, external service, secret, or CI credential is needed.
+
+Stop conditions:
+
+- Stop if the gate requires production credentials or external write access.
+- Stop if dependency remediation requires a breaking change that has not been approved.
+- Stop if CI behavior cannot be reproduced or explained locally.
+- Stop if quality gate changes would hide, downgrade, or skip failures without documented approval.
+
+Human approval gates:
+
+- Adding new testing or browser automation dependencies.
+- Changing CI permissions.
+- Introducing secrets or external services.
+- Changing dependency vulnerability block thresholds.
+- Enabling auto-merge, auto-deploy, or unattended loop execution.
+
+Progress checkpoints:
+
+- Checkpoint 1: Current gate gaps documented.
+- Checkpoint 2: Script/CI/evidence updates pass locally.
+- Checkpoint 3: Full codex check and release-readiness notes recorded.
+
+Completion evidence:
+
+- Files changed.
+- Commands and results.
+- Dependency advisory status.
+- CI/local parity notes.
+- Residual risks and follow-up tasks.
+
+Judge decision:
+
+- Pending until execution.
