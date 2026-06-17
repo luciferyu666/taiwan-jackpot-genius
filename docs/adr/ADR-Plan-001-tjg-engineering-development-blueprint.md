@@ -59,5 +59,6 @@ Acceptance requires:
 
 - Accepted Notion baseline: `TJG Engineering Roadmap / WBS - TJG Engineering Development Blueprint v0.1`, `https://app.notion.com/p/382baa9ca5ec80409830cc05ce0f2c0b`.
 - Supporting Notion source: `Taiwan Jackpot Genius 工程開發藍圖`, `https://app.notion.com/p/382baa9ca5ec80dc8547d767f6af82b5`.
+- Notion confirmation: `已確認兩個 Notion 頁面`, `https://app.notion.com/p/382baa9ca5ec8065a481e66342567589`.
 - Roadmap baseline: `docs/roadmap/tjg-engineering-development-blueprint.md`.
 - Master WBS: `docs/wbs-master-backlog.md`.

@@ -25,6 +25,7 @@ Accepted baseline source:
 
 - Notion source: `TJG Engineering Roadmap / WBS - TJG Engineering Development Blueprint v0.1`, `https://app.notion.com/p/382baa9ca5ec80409830cc05ce0f2c0b`.
 - Fetch note: confirmed on 2026-06-18 Asia/Taipei that this page resolves with the accepted roadmap baseline title and content.
+- Notion confirmation: `已確認兩個 Notion 頁面`, `https://app.notion.com/p/382baa9ca5ec8065a481e66342567589`.
 
 Supporting source:
 

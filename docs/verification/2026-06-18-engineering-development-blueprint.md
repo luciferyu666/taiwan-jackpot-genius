@@ -9,8 +9,10 @@ Generated at: 2026-06-18 Asia/Taipei
 | Scope | TJG Engineering Development Blueprint v0.1 accepted roadmap baseline |
 | Accepted Notion baseline | `https://app.notion.com/p/382baa9ca5ec80409830cc05ce0f2c0b` |
 | Supporting Notion source | `https://app.notion.com/p/382baa9ca5ec80dc8547d767f6af82b5` |
+| Notion confirmation | `https://app.notion.com/p/382baa9ca5ec8065a481e66342567589` |
 | Original adoption source commit | `befe8ee4b465baaf6759d2c082c256c61a0a7363` |
 | Source-confirmation update source commit | `594035d` / `594035d docs(roadmap): adopt engineering blueprint` |
+| Notion-confirmation update source commit | `ec59e7a` / `ec59e7a docs(roadmap): confirm blueprint source` |
 | Branch | `main` |
 | Worktree status during verification | Dirty, expected documentation changes |
 | CI run URL | Not available / local verification only |

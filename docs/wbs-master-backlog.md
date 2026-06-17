@@ -324,6 +324,7 @@ Given the current repo state, the next narrow implementation slices should be se
 - Notion source：TJG System Design Specification v0.1，`https://app.notion.com/p/382baa9ca5ec801cb6efe87c27f5c89d`
 - Notion source：TJG Engineering Roadmap / WBS - TJG Engineering Development Blueprint v0.1，`https://app.notion.com/p/382baa9ca5ec80409830cc05ce0f2c0b`
 - Notion source：Taiwan Jackpot Genius 工程開發藍圖，`https://app.notion.com/p/382baa9ca5ec80dc8547d767f6af82b5`
+- Notion confirmation：已確認兩個 Notion 頁面，`https://app.notion.com/p/382baa9ca5ec8065a481e66342567589`
 - Reference：StraTA arXiv preprint，`https://arxiv.org/abs/2605.06642`
 - OpenAI Codex reference：Follow a goal，`https://developers.openai.com/codex/use-cases/follow-goals`
 - Notion source：AI Agent 頂級生產力簡報，`https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df`

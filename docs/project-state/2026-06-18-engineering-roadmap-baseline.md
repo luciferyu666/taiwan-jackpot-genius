@@ -19,6 +19,7 @@ It does not replace the broader 2026-06-17 progress snapshot. It adds a roadmap-
 | Verification evidence | `docs/verification/2026-06-18-engineering-development-blueprint.md` |
 | Accepted Notion baseline | `https://app.notion.com/p/382baa9ca5ec80409830cc05ce0f2c0b` |
 | Supporting Notion source | `https://app.notion.com/p/382baa9ca5ec80dc8547d767f6af82b5` |
+| Notion confirmation | `https://app.notion.com/p/382baa9ca5ec8065a481e66342567589` |
 | Fetch note | Accepted baseline URL was re-fetched on 2026-06-18 Asia/Taipei and now resolves with the accepted roadmap title and content. |
 
 ## 3. Roadmap Priority Baseline
