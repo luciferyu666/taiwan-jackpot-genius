@@ -21,7 +21,9 @@
 | external write action | human approval required |
 | production access | forbidden by default |
 | strategy brief | required before PoC |
+| goal prompt and rubric | required before PoC |
 | strategy self-review | required after PoC |
+| rubric judge report | required after PoC |
 
 ## 3. Forbidden Defaults
 
@@ -60,6 +62,8 @@ Every PoC or active loop run must record:
 
 - loop key,
 - strategy brief reference or summary,
+- goal prompt reference or summary,
+- rubric used,
 - trigger,
 - inputs,
 - worktree or branch,
@@ -69,6 +73,7 @@ Every PoC or active loop run must record:
 - stop reason,
 - strategy deviations,
 - strategy revision gate result,
+- rubric judge decision,
 - human approvals requested,
 - risk flags,
 - runtime/token estimate when available,
@@ -96,7 +101,7 @@ Stop the loop and revise the Strategy Brief before continuing when:
 - scope expands beyond the registry contract,
 - auth, RBAC, member data, privacy, deployment, migration, official raw data, external write, or compliance policy scope appears,
 - the loop needs secrets, credentials, browser cookies, authenticated sessions, or production access,
-- runtime, token use, iterations, diff size, or tool behavior exceeds the Strategy Brief,
+- runtime, token use, iterations, diff size, or tool behavior exceeds the Strategy Brief or Goal Prompt,
 - the same failure repeats without a new hypothesis.
 
 ## 8. Sources
@@ -106,3 +111,5 @@ Stop the loop and revise the Strategy Brief before continuing when:
 - `docs/adr/ADR-Agent-001-loop-engineering-governance.md`
 - `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md`
 - `docs/agent/strategy-first-agent-pattern.md`
+- `docs/adr/ADR-Agent-004-goal-oriented-agent-management.md`
+- `docs/agent/goal-oriented-agent-management-layer.md`

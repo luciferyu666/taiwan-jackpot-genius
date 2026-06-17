@@ -14,6 +14,7 @@ This document defines how Codex should work inside the Taiwan Jackpot Genius rep
 - Use `docs/agent-development-workflow.md` to identify the current 0-7 development phase.
 - Use `docs/agent/memory-layer.md` as the Layer 1 Memory governance document before selecting skills or tools.
 - Use `docs/agent/strategy-first-agent-pattern.md`, `tjg-strategy-planner`, and `tjg-strategy-self-review` for non-trivial work.
+- Use `docs/agent/goal-oriented-agent-management-layer.md`, `docs/agent/goal-prompt-template.md`, `docs/agent/rubrics/`, `tjg-goal-mode`, and `tjg-rubric-judge` for long-running, high-impact, loop-backed, automation-adjacent, release-sensitive, or governance-changing work.
 - Use `docs/agent-productivity-stack.md` as the operating index when selecting guidance, skills, source docs, and checks.
 - Use `docs/agent-four-layer-skills.md` to select the relevant capability layer before loading detailed skill context.
 - Use `docs/agent-tool-adoption-priority.md` before promoting, installing, or trialing external Agent tools.
@@ -21,6 +22,7 @@ This document defines how Codex should work inside the Taiwan Jackpot Genius rep
 - Use `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-registry.md`, `docs/agent/loop-runbook.md`, `docs/agent/loop-safety-policy.md`, and `tjg-loop-engineering` before designing or evaluating recurring Agent loops, heartbeat-style checks, or looped automations.
 - Use `docs/adr/ADR-Agent-001-loop-engineering-governance.md` as the accepted decision record for Loop Engineering adoption.
 - Use `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md` as the accepted decision record for StraTA-inspired Strategy-First Agent methodology.
+- Use `docs/adr/ADR-Agent-004-goal-oriented-agent-management.md` as the accepted decision record for Goal-Oriented Agent Management.
 - Apply `docs/global-skills-profile.md` as the concise always-on Global Skills profile.
 - Apply `docs/project-skills-profile.md` for Taiwan Jackpot Genius project-specific design, compliance, tech-stack, API contract, and domain workflows.
 - Load the matching `.agents/skills/*/SKILL.md` when a repo-local Project Skill directly matches the task.
@@ -77,6 +79,7 @@ The project treats Memory as Layer 1 and Skill Creator / Find Skills as the gove
 - External managed memory stores, Dreaming-style tools, Headroom, and context compression workflows must preserve privacy boundaries, no-compression zones, protected fields, original retrieval, benchmark evidence, cache/store boundaries, and rollback plans before promotion.
 - Loop Engineering workflows must preserve registry status, stop conditions, iteration/runtime/diff limits, human approval gates, audit logs, and disable/rollback paths before any `approved-for-poc` or active loop.
 - Strategy-first workflows must preserve mission, non-goals, allowed scope, forbidden scope, validation plan, stop conditions, human approval gates, strategy revision gate, and post-task self-review for non-trivial work.
+- Goal-oriented workflows must preserve outcome, non-goals, scope, forbidden scope, source of truth, verification, rubric, iteration policy, stop conditions, human approval gates, and evidence-based judge decision before durable work is closed.
 
 Global Memory is outside this repo. Project Memory and Task Memory stay sanitized and repo-local. Global Skills stay concise and always-on. Project Skills provide this product's context. Task Skills are loaded only when the current task needs their detail.
 
@@ -93,6 +96,18 @@ Use the StraTA-inspired Strategy-First pattern for non-trivial work:
 7. Produce Strategy Self-Review before final handoff.
 
 StraTA is methodology only. Do not use it as lottery prediction, runtime dependency, RL training, unattended optimization, or evidence of improved winning odds.
+
+## Goal-Oriented Workflow
+
+Use Goal-Oriented Agent Management for durable or high-impact work:
+
+1. Start from memory and Strategy Brief.
+2. Create a Goal Prompt with outcome, non-goals, scope, forbidden scope, source of truth, required skills, acceptance criteria, verification, rubric, iteration policy, stop conditions, and human approval gates.
+3. Execute inside the Goal Prompt.
+4. Stop and revise when scope, risk, tests, source, approval, or tool behavior changes.
+5. Use `tjg-rubric-judge` to evaluate evidence before closing the checkpoint or final handoff.
+
+Codex `/goal` is optional and bounded. It is not permission for unattended production automation, active loop runners, auto-merge, auto-deploy, production DB writes, member-data export, external notifications, public publishing, or compliance policy edits.
 
 ## Core Skills Workflow
 
@@ -185,6 +200,7 @@ git log --oneline --decorate --max-count=5
 .\scripts\migration-dry-run.ps1
 .\scripts\dependency-scan.ps1
 .\scripts\dependency-scan.ps1 -SkipInstall
+.\scripts\verification-evidence.ps1
 npm install
 npm ci
 npm run lint:frontend
@@ -210,6 +226,8 @@ Task type: feature
 WBS id:
 Goal:
 Strategy brief:
+Goal prompt:
+Rubric:
 User-visible behavior:
 Design direction or UIUX impact:
 Files likely affected:
@@ -414,6 +432,7 @@ Loop key:
 Goal:
 Non-goals:
 Strategy brief:
+Goal prompt:
 Trigger / cadence:
 Inputs:
 Allowed tools:
@@ -424,11 +443,13 @@ Max iterations:
 Max runtime:
 Max diff:
 Verification:
+Rubric:
 Stop conditions:
 Strategy revision gate:
 Human approval gates:
 Audit log fields:
 Strategy self-review:
+Rubric judge report:
 Rollback / disable plan:
 Registry status:
 Security review notes:

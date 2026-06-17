@@ -30,6 +30,7 @@ Skills are not collected for quantity. Skills are project workflow gates.
 | --- | --- | --- |
 | Memory Layer | 跨任務決策、教訓、phase state 與 Dreaming-style consolidation | `docs/agent/memory-layer.md`, `.agents/memory/` |
 | Strategic Trajectory Control | 非 trivial 任務先定義 strategy，再執行 tactical phases 與 self-review | `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md`, `docs/agent/strategy-first-agent-pattern.md`, `tjg-strategy-planner`, `tjg-strategy-self-review` |
+| Goal-Oriented Management | 將 durable work 轉成 outcome、rubric、iteration policy、stop conditions 與 evidence 的 completion contract | `docs/adr/ADR-Agent-004-goal-oriented-agent-management.md`, `docs/agent/goal-oriented-agent-management-layer.md`, `tjg-goal-mode`, `tjg-rubric-judge` |
 | Operating Rules | 每次任務的最高層行為規則 | `AGENTS.md` |
 | Project Skills | 專案特有 workflow gates | `.agents/skills`, `docs/project-skills-profile.md` |
 | TDD Workflow | Red -> Green -> Refactor 與 contract sync | `tjg-api-tdd`, `docs/core-skills-foundation.md` |
@@ -84,6 +85,8 @@ Select the smallest useful set of skills:
 | WBS, PRD, scope, risk, acceptance criteria | `tjg-project-planner` |
 | Non-trivial implementation, governance, loop, tool, release, or risk-bearing work | `tjg-strategy-planner` |
 | Post-task review for non-trivial work | `tjg-strategy-self-review` |
+| Long-running, high-impact, worktree-backed, loop-backed, automation-adjacent, release-sensitive, or governance-changing work | `tjg-goal-mode` |
+| Goal Mode checkpoint, loop PoC, high-impact task, release-sensitive task, or evidence-based completion review | `tjg-rubric-judge` |
 | Lottery rules, draw numbers, result checking, recommendation copy | `tjg-lottery-domain` |
 | Official history, CSV/Excel, ROC dates, data quality | `tjg-data-import-pipeline` |
 | FastAPI endpoint, Pydantic schema, TypeScript API contract | `tjg-api-tdd` |
@@ -115,7 +118,22 @@ For non-trivial work:
 
 The Strategy Brief must not override lottery randomness, privacy, security, compliance, TDD, API contract, loop safety, or release verification gates.
 
-### 4.2 Loop Engineering Rule
+### 4.2 Goal-Oriented Management Rule
+
+Goal-Oriented Agent Management is adopted as a scoped completion contract, not as unattended automation permission.
+
+For durable or high-impact work:
+
+1. Start from Memory and Strategy Brief.
+2. Use `tjg-goal-mode`.
+3. Define outcome, non-goals, scope, forbidden scope, source of truth, required skills, acceptance criteria, verification, rubric, iteration policy, stop conditions, and human approval gates.
+4. Execute inside the Goal Prompt.
+5. Use `tjg-rubric-judge` at checkpoints or before final handoff.
+6. Stop or escalate when forbidden scope, missing approvals, repeated test failure, production data, member data, deploys, external writes, or legal/privacy/responsible-gaming edits appear.
+
+Codex `/goal` may be used only as a controlled execution surface for bounded work. It must not override `AGENTS.md`, product boundaries, security/privacy review, loop safety, Skill Registry, or release verification.
+
+### 4.3 Loop Engineering Rule
 
 Loop Engineering is allowed only for recurring, scoped, verifiable, reversible, and auditable work. New loops start as `proposed` in `docs/agent/loop-registry.md`.
 
@@ -235,7 +253,9 @@ Only create or install new skills when an existing workflow is repeated, stable,
 - Notion source：Loop Engineering formal adoption conclusion，`https://app.notion.com/p/382baa9ca5ec8013a108c23882f0fc49`
 - Notion source：Loop Engineering Agent methodology，`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
 - Notion source：StraTA Taiwan Jackpot Genius adoption note，`https://app.notion.com/p/382baa9ca5ec80c79451f9c7ca0fa16a`
+- Notion source：AI Agent 自動化與「目標模式」實務指南，`https://app.notion.com/p/382baa9ca5ec80fda813f89e565ccaf1`
 - Reference：StraTA arXiv preprint，`https://arxiv.org/abs/2605.06642`
+- OpenAI Codex reference：Follow a goal，`https://developers.openai.com/codex/use-cases/follow-goals`
 - Related project docs：`AGENTS.md`, `docs/project-skills-profile.md`, `docs/core-skills-foundation.md`, `docs/agent-productivity-stack.md`
 - Fetched through Notion connector on 2026-06-14 Asia/Taipei.
 
@@ -283,6 +303,7 @@ Current priorities:
 | A | CodeGraph | Priority trial after Milestone 1 Project Foundation; concrete tooling remains gated by version, telemetry, MCP, security review, and local POC. |
 | B | CLI-Anything | Small sandbox trial after v1.0 or stable frontend/report workflows; local development-support only. |
 | A | Headroom | Priority PoC candidate for local context compression and cost optimization; not installed or default until source, version, telemetry/cache, Windows reliability, benchmark, and rollback gates pass. |
+| Methodology | Goal Mode / `/goal` | Active as Goal-Oriented Agent Management governance; optional Codex execution surface only, not unattended production automation. |
 | Hold | Loop Runner / Heartbeat Automation | Methodology adopted through Loop Engineering governance; no unattended runner is active until manual PoC evidence exists. |
 | Personal Assess | OpenHuman | Personal knowledge/context evaluation only; not a team standard and not connected to official data, secrets, member data, production context, or authenticated sessions. |
 
@@ -332,3 +353,24 @@ Rules:
 - Require stop conditions, maximum iterations, maximum runtime, maximum diff, allowed paths, forbidden paths, verification, human approval gates, rollback, and audit log fields.
 - Do not allow unattended loops to touch production, member data, secrets, deployment, public publishing, external notifications, or compliance policy text.
 - Record loop status changes in `docs/agent/loop-registry.md`, WBS, project state, and memory when the decision affects future work.
+
+## 14. Goal-Oriented Agent Management
+
+Goal-Oriented Agent Management may be used to structure durable Codex work, but only as a scoped completion contract.
+
+Current artifacts:
+
+- `docs/adr/ADR-Agent-004-goal-oriented-agent-management.md`
+- `docs/agent/goal-oriented-agent-management-layer.md`
+- `docs/agent/goal-prompt-template.md`
+- `docs/agent/rubrics/`
+- `tjg-goal-mode`
+- `tjg-rubric-judge`
+
+Rules:
+
+- Use Goal Prompt after Strategy Brief for long-running or high-impact tasks.
+- Select one relevant rubric and define pass threshold before execution.
+- Use evidence-based judging before final handoff.
+- Keep `/goal` user-controlled and bounded.
+- Do not use Goal Mode to approve unattended loops, production deploys, external writes, member-data exports, public publishing, or compliance policy edits.

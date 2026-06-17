@@ -15,11 +15,13 @@ This protocol prevents Codex work from becoming a sequence of reactive edits. It
 3. Identify whether the task is trivial or non-trivial.
 4. For non-trivial tasks, use `tjg-strategy-planner`.
 5. Produce a Strategy Brief with mission, non-goals, scope, tactical phases, validation, stop conditions, human approval gates, and revision gate.
-6. Select the smallest relevant project skill gates.
-7. Execute tactical phases without exceeding the Strategy Brief.
-8. Stop and revise the strategy when a Strategy Revision Gate triggers.
-9. Run validation.
-10. Use `tjg-strategy-self-review` before final handoff for non-trivial work.
+6. For durable, high-impact, loop-backed, automation-adjacent, worktree-backed, security-sensitive, release-sensitive, or governance-changing work, use `tjg-goal-mode` to define Goal Prompt, rubric, iteration policy, and stop conditions.
+7. Select the smallest relevant project skill gates.
+8. Execute tactical phases without exceeding the Strategy Brief or Goal Prompt.
+9. Stop and revise the strategy when a Strategy Revision Gate triggers.
+10. Run validation.
+11. Use `tjg-rubric-judge` when Goal Mode, loop PoC, release-sensitive, or high-impact work requires evidence-based completion review.
+12. Use `tjg-strategy-self-review` before final handoff for non-trivial work.
 
 ## 3. Strategy Brief Minimum Shape
 
@@ -90,6 +92,7 @@ Stop execution and revise the strategy when:
 The final handoff should include:
 
 - what strategy was used,
+- what Goal Prompt or rubric was used when durable work required it,
 - what changed,
 - what checks ran,
 - any strategy deviation or residual risk,

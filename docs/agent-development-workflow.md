@@ -14,10 +14,10 @@
 
 | Phase | 名稱 | 主要 Skills / Protocol | 主要產出 |
 | --- | --- | --- | --- |
-| 0 | 專案啟動 | Memory Layer, Strategy-First Agent pattern, Global Skills, Project Skills, Skill Creator, Find Skills, Agent tool priority, CodeGraph trial gate, Headroom PoC gate, Loop Engineering gate | `AGENTS.md`, `.agents/memory`, `.agents/skills`, workflow docs, registry, security checklist, Strategy Brief / Self-Review templates |
+| 0 | 專案啟動 | Memory Layer, Strategy-First Agent pattern, Goal-Oriented Agent Management, Global Skills, Project Skills, Skill Creator, Find Skills, Agent tool priority, CodeGraph trial gate, Headroom PoC gate, Loop Engineering gate | `AGENTS.md`, `.agents/memory`, `.agents/skills`, workflow docs, registry, security checklist, Strategy Brief / Self-Review templates, Goal Prompt templates, rubrics |
 | 1 | 需求階段 | `tjg-project-planner`, Office Hours, CEO Review | PRD, WBS, Epic, acceptance criteria, non-goals, risk list |
 | 2 | 架構階段 | `tjg-project-planner`, `tjg-security-privacy-review`, engineering review | architecture, data model, API contract, ML pipeline, security notes |
-| 3 | 開發階段 | Strategy Brief, Superpowers-style TDD, `tjg-api-tdd`, `tjg-data-import-pipeline`, `tjg-lottery-domain`, `tjg-context-budget` | tests, minimum implementation, refactor, API docs, migrations, fixtures, context budget notes |
+| 3 | 開發階段 | Strategy Brief, Goal Prompt when durable, Superpowers-style TDD, `tjg-api-tdd`, `tjg-data-import-pipeline`, `tjg-lottery-domain`, `tjg-context-budget` | tests, minimum implementation, refactor, API docs, migrations, fixtures, context budget notes, rubric judge report when needed |
 | 4 | 前端階段 | `tjg-frontend-design-system`, Frontend Design, UIUX Pro Max | design system, page components, chart components, responsive UI, accessibility, screenshot QA |
 | 5 | AI / ML 階段 | `tjg-ml-backtesting`, `tjg-lottery-domain`, `tjg-token-cost-benchmark` | baseline strategy, rule-based strategy, ML ranker, backtest report, model version, explanation, token/cost evidence when compression is evaluated |
 | 6 | QA 階段 | QA role, `tjg-release-check`, `tjg-security-privacy-review` | E2E tests, API tests, permission tests, security checks, mobile checks, release readiness |
@@ -36,6 +36,10 @@ Required artifacts:
 - `docs/agent/strategy-first-agent-pattern.md`
 - `docs/agent/strategy-brief-template.md`
 - `docs/agent/strategy-self-review-template.md`
+- `docs/adr/ADR-Agent-004-goal-oriented-agent-management.md`
+- `docs/agent/goal-oriented-agent-management-layer.md`
+- `docs/agent/goal-prompt-template.md`
+- `docs/agent/rubrics/`
 - `.agents/memory/README.md`
 - `.agents/memory/project.md`
 - `.agents/memory/tasks/`
@@ -69,6 +73,7 @@ Done criteria:
 - Agent-operable tools have source, license, version, script review, sandbox, filesystem/network scope, artifact review, and rollback gates before use.
 - Agent loops have registry, stop conditions, safety limits, verification, human approval gates, audit log, disable path, and explicit `proposed` / `approved-for-poc` / `active` status before use.
 - Strategy-first methodology is documented as governance only: no StraTA RL training, no runtime dependency, no lottery prediction usage, and no unattended strategy optimizer.
+- Goal-Oriented Agent Management is documented as completion contract only: `/goal` is optional and bounded, not unattended production automation permission.
 
 Memory gate:
 
@@ -81,6 +86,12 @@ Strategy gate:
 - Before non-trivial work, use `tjg-strategy-planner` and produce a Strategy Brief.
 - After non-trivial execution, use `tjg-strategy-self-review`.
 - Revise strategy before continuing when assumptions, tests, risk, or scope change.
+
+Goal gate:
+
+- Before long-running, high-impact, worktree-backed, loop-backed, automation-adjacent, security-sensitive, release-sensitive, or governance-changing work, use `tjg-goal-mode`.
+- Define outcome, non-goals, scope, forbidden scope, verification, rubric, iteration policy, stop conditions, and human approval gates before execution.
+- Use `tjg-rubric-judge` before closing Goal Mode checkpoints or final handoff.
 
 ## 4. Phase 1：需求階段
 
@@ -144,6 +155,7 @@ Required outputs:
 
 - Failing test first when practical.
 - Strategy Brief for non-trivial implementation.
+- Goal Prompt for durable, high-impact, loop-backed, or release-sensitive implementation.
 - Minimum implementation.
 - Refactor under passing tests.
 - API docs updates.
@@ -159,6 +171,7 @@ Gate:
 - CodeGraph output must be verified against source files before editing and must not replace tests or release checks.
 - Headroom or other context compression output must not replace original source files, exact test failure lines, API contracts, security findings, legal/compliance text, or raw lottery data.
 - Code-changing Agent loops must use `tjg-loop-engineering`, stay within registered scope, prefer worktrees, and stop on repeated failure or limit breach.
+- Goal Mode execution must stay within the Goal Prompt and use rubric judging before completion.
 - Strategy Revision Gate must stop work before auth, RBAC, privacy, deployment, migration, compliance, external write, or official raw-data scope is added unexpectedly.
 
 ## 7. Phase 4：前端階段

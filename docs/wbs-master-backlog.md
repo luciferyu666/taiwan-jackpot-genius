@@ -37,7 +37,7 @@ Canonical split:
 
 | Master WBS | Title | Current Status | Repo Mapping |
 | --- | --- | --- | --- |
-| WBS-00 | 專案初始化與工程工作區建置 | Done + extended | `docs/10-wbs.md` WBS-00.01 到 WBS-00.31 |
+| WBS-00 | 專案初始化與工程工作區建置 | Done + extended | `docs/10-wbs.md` WBS-00.01 到 WBS-00.32 |
 | WBS-01 | 產品需求、規格文件與資訊架構 | Done | PRD、roles、core flows、feature specs、information architecture done |
 | WBS-02 | 資料庫設計與建置任務 | Partial | Initial Alembic / SQLAlchemy persistence exists for lottery games, draws, users, and recommendation records |
 | WBS-03 | 彩券歷史資料蒐集、匯入與處理任務 | Partial | fixture-backed importer, official source registry, format-v1 cleaning/standardization, local CSV dry-run/persist importer, and tests exist；remote download/scheduled sync planned |
@@ -67,7 +67,7 @@ Canonical split:
 
 Repo extension:
 
-- WBS-00.06 到 WBS-00.31 已補充 Agent Foundation、Core Skills、Frontend Design、Content Creation、Global / Project Skills、four-layer routing、repo-local skills、AGENTS mandatory workflow、AI Agent development workflow、productivity stack、skill registry、安全 checklist、Master WBS backlog、WBS Epic overlay、第一批 Agent implementation checklist、Notion v1.0 development plan snapshot、Taiwan Jackpot Genius Agent Operating System、WBS-00 completion report、CodeGraph Codex workflow priority trial、Agent 可操作工具層候選治理、Agent 工具導入優先級矩陣、Headroom context compression / token-cost governance、Memory Layer / Dreaming-style repo-local project memory、Loop Engineering orchestration governance、Loop Engineering formal adoption ADR、traceable verification evidence governance、dated Project State Snapshot、StraTA-inspired Strategy-First Agent methodology。
+- WBS-00.06 到 WBS-00.32 已補充 Agent Foundation、Core Skills、Frontend Design、Content Creation、Global / Project Skills、four-layer routing、repo-local skills、AGENTS mandatory workflow、AI Agent development workflow、productivity stack、skill registry、安全 checklist、Master WBS backlog、WBS Epic overlay、第一批 Agent implementation checklist、Notion v1.0 development plan snapshot、Taiwan Jackpot Genius Agent Operating System、WBS-00 completion report、CodeGraph Codex workflow priority trial、Agent 可操作工具層候選治理、Agent 工具導入優先級矩陣、Headroom context compression / token-cost governance、Memory Layer / Dreaming-style repo-local project memory、Loop Engineering orchestration governance、Loop Engineering formal adoption ADR、traceable verification evidence governance、dated Project State Snapshot、StraTA-inspired Strategy-First Agent methodology、Goal-Oriented Agent Management methodology 與 rubric-based judge governance。
 
 ## 5. WBS-01：產品需求、規格文件與資訊架構
 
@@ -275,6 +275,9 @@ Detailed epic backlog lives in `docs/wbs-epics.md`.
 | EPIC-038 | Strategic Trajectory Abstraction for Agent Decisions | Done | WBS-00.31, WBS-14.07, WBS-16.02, WBS-16.03 |
 | EPIC-039 | StraTA-Inspired Project Skills | Done | WBS-00.31, WBS-16.01, WBS-16.03 |
 | EPIC-040 | Strategy-First Loop PoC | Planned | WBS-14.07, WBS-16.02, WBS-16.03 |
+| EPIC-041 | Goal-Oriented Agent Management | Done | WBS-00.32, WBS-14.07, WBS-16.02, WBS-16.03 |
+| EPIC-042 | Rubric-Based Agent Evaluation | Done | WBS-00.32, WBS-14.07, WBS-16.02, WBS-16.03 |
+| EPIC-043 | Goal Mode PoC | Planned | WBS-14.07, WBS-16.02, WBS-16.03 |
 
 ## 22. Suggested Next Master WBS Work
 
@@ -293,7 +296,9 @@ Given the current repo state, the next narrow implementation slices should be se
 - Notion source：Taiwan Jackpot Genius 開發計畫 v1.0，`https://app.notion.com/p/37dbaa9ca5ec80999164d12599604724`
 - Notion source：StraTA Agent methodology，`https://app.notion.com/p/382baa9ca5ec800ea829d9c938f6a8bc`
 - Notion source：StraTA Taiwan Jackpot Genius adoption note，`https://app.notion.com/p/382baa9ca5ec80c79451f9c7ca0fa16a`
+- Notion source：AI Agent 自動化與「目標模式」實務指南，`https://app.notion.com/p/382baa9ca5ec80fda813f89e565ccaf1`
 - Reference：StraTA arXiv preprint，`https://arxiv.org/abs/2605.06642`
+- OpenAI Codex reference：Follow a goal，`https://developers.openai.com/codex/use-cases/follow-goals`
 - Notion source：AI Agent 頂級生產力簡報，`https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df`
 - Notion source：CodeGraph：高度建議納入 Codex 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec802da4d4fa8bfaa30eca`
 - Notion source：CLI-Anything：適合列為「Agent 可操作工具層」候選，`https://app.notion.com/p/37dbaa9ca5ec80bfae5bd1e7e470bd3f`

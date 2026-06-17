@@ -16,7 +16,7 @@
 | Non-goals | 不實作新產品功能、不 scaffold frontend app、不建立 DB migrations、不實作 auth/admin/ML runtime。 |
 | Affected modules | repo root, docs, scripts, CI, Docker Compose, shared package, Agent skills, project state。 |
 | Required skill gates | `tjg-project-planner`, `tjg-release-check`, `docs/tjg-agent-operating-system.md`。 |
-| Acceptance criteria | WBS-00.01 到 WBS-00.31 有可追蹤 artifacts；本機檢查通過；Docker Compose 可解析；PostgreSQL / Redis health check 可用；deferred work 有明確後續 WBS。 |
+| Acceptance criteria | WBS-00.01 到 WBS-00.32 有可追蹤 artifacts；本機檢查通過；Docker Compose 可解析；PostgreSQL / Redis health check 可用；deferred work 有明確後續 WBS。 |
 | Verification | `docker compose -f compose.yaml config --quiet`, `docker ps`, `.\scripts\codex-check.ps1 -SkipInstall`。 |
 
 ## 3. WBS-00 Acceptance Matrix
@@ -54,6 +54,7 @@
 | WBS-00.29 | Traceable verification evidence governance。 | Done | `docs/verification/README.md`, `scripts/verification-evidence.ps1`, `docs/verification/2026-06-17-local-baseline.md` |
 | WBS-00.30 | Project State Snapshot。 | Done | `docs/project-state/2026-06-17-progress-and-governance.md` |
 | WBS-00.31 | StraTA-inspired Strategy-First Agent methodology。 | Done | `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md`, `docs/agent/strategy-first-agent-pattern.md`, `.agents/skills/tjg-strategy-planner`, `.agents/skills/tjg-strategy-self-review` |
+| WBS-00.32 | Goal-Oriented Agent Management methodology。 | Done | `docs/adr/ADR-Agent-004-goal-oriented-agent-management.md`, `docs/agent/goal-oriented-agent-management-layer.md`, `docs/agent/goal-prompt-template.md`, `docs/agent/rubrics/`, `.agents/skills/tjg-goal-mode`, `.agents/skills/tjg-rubric-judge` |
 
 ## 4. Engineering Baseline
 
@@ -126,10 +127,11 @@ These items are intentionally not part of WBS-00 completion:
 | Explicit third-party skill allowlist / denylist, version lock, dedicated secrets scan | EPIC-021 |
 | Managed Dreaming / external memory store activation | EPIC-034 future extension |
 | Active loop runner, heartbeat automation, loop audit tables, and loop dashboard | EPIC-036 / EPIC-037 |
+| Goal Mode PoC run reports and promotion decision | EPIC-043 |
 
 ## 7. Closure Decision
 
-WBS-00 is complete for current project stage, including the 2026-06-17 extensions through WBS-00.31: traceable verification governance, dated project-state snapshot, and StraTA-inspired Strategy-First Agent methodology.
+WBS-00 is complete for current project stage, including the 2026-06-17 extensions through WBS-00.32: traceable verification governance, dated project-state snapshot, StraTA-inspired Strategy-First Agent methodology, and Goal-Oriented Agent Management methodology.
 
 The repo is ready for feature vertical slices under the master WBS. The recommended next implementation line remains:
 

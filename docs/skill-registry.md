@@ -49,9 +49,13 @@
 | `repo-local-task-memory` | project | active | `.agents/memory/tasks/` | Phase and vertical-slice task memory | none | Task handoff files committed only when safe and useful. |
 | `adr-agent-001-loop-engineering-governance` | project | active | `docs/adr/ADR-Agent-001-loop-engineering-governance.md` | Formal accepted Loop Engineering methodology decision | none | Governance-first adoption; runner disabled and all loops remain proposed. |
 | `adr-agent-003-strategic-trajectory-abstraction` | project | active | `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md` | Formal accepted StraTA-inspired Strategy-First Agent methodology decision | none | Methodology only; no RL training, runtime dependency, lottery prediction use, or unattended optimizer. |
+| `adr-agent-004-goal-oriented-agent-management` | project | active | `docs/adr/ADR-Agent-004-goal-oriented-agent-management.md` | Formal accepted Goal-Oriented Agent Management decision | none | Completion contract only; `/goal` optional and bounded, not unattended automation permission. |
 | `strategic-trajectory-abstraction` | project | active | `docs/agent/strategic-trajectory-abstraction.md` | Strategy-first Agent decision governance | none | Adds Strategy Brief, Strategy Revision Gate, and Strategy Self-Review for non-trivial work. |
 | `strategy-first-agent-pattern` | project | active | `docs/agent/strategy-first-agent-pattern.md` | Operating protocol for Strategy Brief and self-review | none | Requires strategy before non-trivial execution and review after execution. |
 | `strategy-templates` | project | active | `docs/agent/strategy-brief-template.md`, `docs/agent/strategy-self-review-template.md` | Strategy Brief and Strategy Self-Review templates | none | Templates only; no executable artifacts. |
+| `goal-oriented-agent-management-layer` | project | active | `docs/agent/goal-oriented-agent-management-layer.md` | Goal Prompt, rubric, iteration policy, stop conditions, and judge governance | none | Active methodology; does not authorize unattended runners or production automation. |
+| `goal-prompt-template` | project | active | `docs/agent/goal-prompt-template.md` | Goal Prompt template for durable work | none | Template only; use with `tjg-goal-mode`. |
+| `agent-rubrics` | project | active | `docs/agent/rubrics/` | Evidence-based judging rubrics and report template | none | Use with `tjg-rubric-judge`; keep concise to avoid context bloat. |
 | `loop-engineering-orchestration-layer` | project | active | `docs/agent/loop-engineering-orchestration-layer.md` | Loop Engineering governance | none | Methodology adopted; no active unattended loops. |
 | `loop-registry` | project | active | `docs/agent/loop-registry.md` | Canonical loop status and contract registry | none | All loops currently proposed. |
 | `loop-runbook` | project | active | `docs/agent/loop-runbook.md` | Manual PoC, run report, stop flow, retrospective | none | Use before any loop PoC. |
@@ -72,6 +76,8 @@
 | `tjg-project-planner` | project | active | `.agents/skills/tjg-project-planner/SKILL.md` | PRD, WBS, epic, risk, acceptance planning | none | Text protocol only. |
 | `tjg-strategy-planner` | project | active | `.agents/skills/tjg-strategy-planner/SKILL.md` | Strategy Brief before non-trivial work | none | Text protocol only; methodology gate, not runtime automation. |
 | `tjg-strategy-self-review` | project | active | `.agents/skills/tjg-strategy-self-review/SKILL.md` | Strategy Self-Review after non-trivial work | none | Text protocol only; requires validation evidence and deviation review. |
+| `tjg-goal-mode` | project | active | `.agents/skills/tjg-goal-mode/SKILL.md` | Goal Prompt, completion contract, rubric, iteration policy, stop conditions, human gates | none | Text protocol only; does not authorize unattended automation. |
+| `tjg-rubric-judge` | project | active | `.agents/skills/tjg-rubric-judge/SKILL.md` | Evidence-based judge report and Pass / Needs Revision / Blocked / Stop / Escalate decision | none | Text protocol only; requires concrete evidence. |
 | `tjg-lottery-domain` | project | active | `.agents/skills/tjg-lottery-domain/SKILL.md` | Lottery rules, validation, result checking, recommendation copy | none | Text protocol with operating-system gate. |
 | `tjg-data-import-pipeline` | project | active | `.agents/skills/tjg-data-import-pipeline/SKILL.md` | Draw import, CSV/Excel normalization, data quality | none | Text protocol only. |
 | `tjg-api-tdd` | project | active | `.agents/skills/tjg-api-tdd/SKILL.md` | FastAPI endpoint TDD and API contract sync | none | Text protocol with operating-system gate. |
@@ -121,5 +127,7 @@
 - Notion source：Loop Engineering Agent methodology，`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
 - Notion source：StraTA Agent methodology，`https://app.notion.com/p/382baa9ca5ec800ea829d9c938f6a8bc`
 - Notion source：StraTA Taiwan Jackpot Genius adoption note，`https://app.notion.com/p/382baa9ca5ec80c79451f9c7ca0fa16a`
+- Notion source：AI Agent 自動化與「目標模式」實務指南，`https://app.notion.com/p/382baa9ca5ec80fda813f89e565ccaf1`
 - Reference：StraTA arXiv preprint，`https://arxiv.org/abs/2605.06642`
+- OpenAI Codex reference：Follow a goal，`https://developers.openai.com/codex/use-cases/follow-goals`
 - Related registry source：`docs/agent-foundation-layer.md`

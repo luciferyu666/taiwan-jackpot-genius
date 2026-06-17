@@ -1433,6 +1433,78 @@ Canonical mapping:
 
 - `docs/verification/2026-06-17-strata-methodology.md`
 
+### WBS-00.32 建立 Goal-Oriented Agent Management Methodology
+
+Status: Done
+
+Canonical mapping:
+
+- WBS-14.07：Agent workflow / loop PoC verification。
+- WBS-16.02：開發流程、review checklist、release handoff。
+- WBS-16.03：Epic、Issue、Codex task 拆解與驗收。
+
+已完成項目：
+
+- 建立 formal ADR：
+  - `docs/adr/ADR-Agent-004-goal-oriented-agent-management.md`
+- 建立 Goal-Oriented Agent Management governance：
+  - `docs/agent/goal-oriented-agent-management-layer.md`
+- 建立 Goal Prompt template：
+  - `docs/agent/goal-prompt-template.md`
+- 建立 rubric library：
+  - `docs/agent/rubrics/backend-feature-rubric.md`
+  - `docs/agent/rubrics/frontend-ui-rubric.md`
+  - `docs/agent/rubrics/data-import-rubric.md`
+  - `docs/agent/rubrics/recommendation-rubric.md`
+  - `docs/agent/rubrics/security-review-rubric.md`
+  - `docs/agent/rubrics/docs-quality-rubric.md`
+  - `docs/agent/rubrics/rubric-judge-report-template.md`
+- 建立 repo-local Project Skills：
+  - `.agents/skills/tjg-goal-mode/SKILL.md`
+  - `.agents/skills/tjg-rubric-judge/SKILL.md`
+- 建立 task memory：
+  - `.agents/memory/tasks/phase-0-goal-oriented-agent-management.md`
+- 同步更新：
+  - `AGENTS.md`
+  - `docs/tjg-agent-operating-system.md`
+  - `docs/agent-development-workflow.md`
+  - `docs/agent-productivity-stack.md`
+  - `docs/project-skills-profile.md`
+  - `docs/skill-registry.md`
+  - `docs/agent/loop-engineering-orchestration-layer.md`
+  - `docs/agent/loop-registry.md`
+  - `docs/agent/loop-runbook.md`
+  - `docs/wbs-master-backlog.md`
+  - `docs/wbs-epics.md`
+  - `docs/99-project-state.md`
+  - `docs/project-state/2026-06-17-progress-and-governance.md`
+  - `.agents/memory/project.md`
+
+正式定位：
+
+```text
+Goal-Oriented Agent Management is a scoped completion contract for long-running or high-impact Codex work.
+It is not unattended production automation permission.
+```
+
+明確不採用：
+
+- 不啟用 unattended runner。
+- 不啟用 active automation。
+- 不允許 auto-merge、auto-deploy、production DB write、member-data export、external notification 或 public publishing。
+- 不用 Goal Mode 繞過 Loop Engineering、Security Review、Release Check、Skill Registry 或 human approval gates。
+- 不把 Codex `/goal` 視為 production automation approval；它只是可選且受限的 Codex execution surface。
+
+驗證方式：
+
+```powershell
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+驗證證據：
+
+- `docs/verification/2026-06-17-goal-oriented-agent-management.md`
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD

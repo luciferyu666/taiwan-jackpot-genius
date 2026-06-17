@@ -10,7 +10,7 @@
 
 目前所有 loop 都是 `proposed`；沒有 active unattended loop。正式採納決策見 `docs/adr/ADR-Agent-001-loop-engineering-governance.md`。
 
-StraTA-inspired Strategy Brief is required before any loop moves beyond `proposed`; Strategy Self-Review is required after any PoC run.
+StraTA-inspired Strategy Brief is required before any loop moves beyond `proposed`; Goal Prompt and rubric are required before any PoC run; Strategy Self-Review and Rubric Judge report are required after any PoC run.
 
 ## 2. Status Legend
 
@@ -42,6 +42,7 @@ risk_level: low | medium | high
 goal:
 non_goals:
 strategy_brief:
+goal_prompt:
 trigger:
 inputs:
 allowed_tools:
@@ -52,12 +53,14 @@ max_iterations: 3
 max_runtime_minutes: 20
 max_diff_lines: 300
 verification:
+rubric:
 stop_conditions:
 strategy_revision_gate:
 human_approval_gates:
 rollback_plan:
 audit_log_fields:
 strategy_self_review:
+rubric_judge_report:
 ```
 
 ## 5. Registry Rules
@@ -66,7 +69,8 @@ strategy_self_review:
 - Moving to `approved-for-poc` requires `docs/agent/loop-safety-policy.md` review and explicit human approval.
 - Moving to `active` requires at least one successful PoC run report, cost/runtime evidence, verification evidence, and a disable path.
 - Moving beyond `proposed` requires a Strategy Brief and explicit Strategy Revision Gate.
-- Every PoC run report must include Strategy Self-Review.
+- Every PoC run must define a Goal Prompt and rubric before execution.
+- Every PoC run report must include Strategy Self-Review and Rubric Judge report.
 - Any loop touching auth, RBAC, member data, admin flows, external APIs, deployment, dependency changes, official lottery data, or ML/backtesting must also use `tjg-security-privacy-review`.
 - Any active loop must update this registry when paused, disabled, rejected, or materially changed.
 - Short names from planning notes, such as `docs-drift-check` or `agent-tool-governance`, are aliases only. The canonical loop keys are listed in Section 3.
@@ -77,5 +81,9 @@ strategy_self_review:
 - `docs/adr/ADR-Agent-001-loop-engineering-governance.md`
 - `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md`
 - `docs/agent/strategy-first-agent-pattern.md`
+- `docs/adr/ADR-Agent-004-goal-oriented-agent-management.md`
+- `docs/agent/goal-oriented-agent-management-layer.md`
+- `docs/agent/goal-prompt-template.md`
 - Notion formal adoption conclusion：`https://app.notion.com/p/382baa9ca5ec8013a108c23882f0fc49`
 - Notion source：`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
+- Notion Goal Mode source：`https://app.notion.com/p/382baa9ca5ec80fda813f89e565ccaf1`

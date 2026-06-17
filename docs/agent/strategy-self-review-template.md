@@ -25,6 +25,10 @@ Validation evidence:
 - Docs / WBS / memory:
 - Browser / screenshot / manual QA:
 
+Goal / rubric evidence:
+- Goal Prompt used:
+- Rubric Judge decision:
+
 Assumptions changed:
 - None / list changed assumptions.
 

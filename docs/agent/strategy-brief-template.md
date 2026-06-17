@@ -21,6 +21,11 @@ Constraints:
 - Architecture / data:
 - Testing / verification:
 
+Goal mode:
+- Required: No / Yes
+- Goal Prompt:
+- Rubric:
+
 Allowed scope:
 - Files / modules:
 - Tools / commands:

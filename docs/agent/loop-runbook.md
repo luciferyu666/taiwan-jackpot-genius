@@ -14,12 +14,13 @@
 
 1. Read `AGENTS.md`, `.agents/memory/project.md`, and relevant task memory.
 2. Use `tjg-strategy-planner` to define the loop strategy before drafting the contract.
-3. Use `tjg-loop-engineering`.
-4. Confirm the task is recurring, scoped, verifiable, reversible, and cost-bounded.
-5. Draft the loop contract in `docs/agent/loop-registry.md`.
-6. Review safety with `docs/agent/loop-safety-policy.md`.
-7. Add required skill gates, tools, allowed paths, forbidden paths, stop conditions, human approval gates, and strategy revision gates.
-8. Keep the loop `proposed` until safety review explicitly moves it to `approved-for-poc`.
+3. Use `tjg-goal-mode` to define the Goal Prompt, rubric, iteration policy, stop conditions, and human approval gates.
+4. Use `tjg-loop-engineering`.
+5. Confirm the task is recurring, scoped, verifiable, reversible, and cost-bounded.
+6. Draft the loop contract in `docs/agent/loop-registry.md`.
+7. Review safety with `docs/agent/loop-safety-policy.md`.
+8. Add required skill gates, tools, allowed paths, forbidden paths, stop conditions, human approval gates, strategy revision gates, and judge rubric.
+9. Keep the loop `proposed` until safety review explicitly moves it to `approved-for-poc`.
 
 ## 3. Manual PoC Flow
 
@@ -28,7 +29,7 @@
 3. Run only allowlisted tools.
 4. Stop immediately if the loop needs credentials, secrets, production access, or a forbidden path.
 5. Run the required verification.
-6. Produce a run report and Strategy Self-Review.
+6. Produce a run report, Strategy Self-Review, and Rubric Judge report.
 7. Update registry status only after review; do not mark a loop `active` without accepted PoC evidence.
 
 ## 4. Stop Flow
@@ -60,8 +61,11 @@ Tools used:
 Tests/checks run:
 Stop reason:
 Strategy brief:
+Goal prompt:
+Rubric used:
 Strategy followed:
 Strategy deviations:
+Judge decision:
 Human approvals needed:
 Risks found:
 Token/runtime estimate:
@@ -74,7 +78,9 @@ Decision:
 
 - Did the loop solve the intended recurring problem?
 - Did the loop follow the Strategy Brief?
+- Did the loop satisfy the Goal Prompt?
 - Did a Strategy Revision Gate trigger?
+- Did the Rubric Judge pass the evidence?
 - Was verification sufficient?
 - Did the loop stop at the correct time?
 - Did it touch unexpected files or tools?
@@ -89,3 +95,6 @@ Decision:
 - `docs/adr/ADR-Agent-001-loop-engineering-governance.md`
 - `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md`
 - `docs/agent/strategy-first-agent-pattern.md`
+- `docs/adr/ADR-Agent-004-goal-oriented-agent-management.md`
+- `docs/agent/goal-oriented-agent-management-layer.md`
+- `docs/agent/goal-prompt-template.md`

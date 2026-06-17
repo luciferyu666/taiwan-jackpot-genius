@@ -200,6 +200,15 @@ docs/agent/strategy-brief-template.md
 docs/agent/strategy-self-review-template.md
 ```
 
+Goal-Oriented Agent Management:
+
+```text
+docs/adr/ADR-Agent-004-goal-oriented-agent-management.md
+docs/agent/goal-oriented-agent-management-layer.md
+docs/agent/goal-prompt-template.md
+docs/agent/rubrics/
+```
+
 Token cost benchmark:
 
 ```text
@@ -224,6 +233,7 @@ Agent infrastructure tech radar:
 docs/tech-radar/2026-week115-agent-infra.md
 docs/tech-radar/2026-loop-engineering-agent-methodology.md
 docs/tech-radar/2026-strata-strategic-trajectory-abstraction.md
+docs/tech-radar/2026-goal-oriented-agent-management.md
 ```
 
 Codex AI Agent skills and tools routing architecture:
@@ -285,6 +295,8 @@ Current repo-local skills:
 - `tjg-project-planner`
 - `tjg-strategy-planner`
 - `tjg-strategy-self-review`
+- `tjg-goal-mode`
+- `tjg-rubric-judge`
 - `tjg-lottery-domain`
 - `tjg-data-import-pipeline`
 - `tjg-api-tdd`
@@ -498,7 +510,7 @@ Python dependency scan exceptions are documented in `docs/security/dependency-sc
 
 ## Current Status
 
-This repository currently contains the project workspace foundation, planning documents extracted from the local `Taiwan Jackpot Genius 開發計畫 v1.0.pdf` plan, the Notion v1.0 development plan snapshot, WBS-01 product requirements / feature specifications / information architecture baseline, Memory-first Codex Agent governance, Loop Engineering methodology governance, the first FastAPI vertical slice for game rules and selection validation, fixture-backed draw history and statistics endpoints, a deterministic rule-based recommendation endpoint, initial Alembic / SQLAlchemy persistence for lottery games, draws, users, and recommendation records, a local official CSV import dry-run/persist boundary with format-v1 cleaning and standardization, a walk-forward backtesting baseline with uniform-random comparison, a deterministic result-checking domain service, MVP auth/RBAC APIs with personalized recommendation record save/list behavior, the initial Next.js frontend scaffold, an API-backed home dashboard for Games/Stats, and the first member recommendation records frontend page at `/dashboard/recommendations`.
+This repository currently contains the project workspace foundation, planning documents extracted from the local `Taiwan Jackpot Genius 開發計畫 v1.0.pdf` plan, the Notion v1.0 development plan snapshot, WBS-01 product requirements / feature specifications / information architecture baseline, Memory-first Codex Agent governance, Strategy-First methodology governance, Goal-Oriented Agent Management governance, Loop Engineering methodology governance, the first FastAPI vertical slice for game rules and selection validation, fixture-backed draw history and statistics endpoints, a deterministic rule-based recommendation endpoint, initial Alembic / SQLAlchemy persistence for lottery games, draws, users, and recommendation records, a local official CSV import dry-run/persist boundary with format-v1 cleaning and standardization, a walk-forward backtesting baseline with uniform-random comparison, a deterministic result-checking domain service, MVP auth/RBAC APIs with personalized recommendation record save/list behavior, the initial Next.js frontend scaffold, an API-backed home dashboard for Games/Stats, and the first member recommendation records frontend page at `/dashboard/recommendations`.
 
 Run the API tests:
 

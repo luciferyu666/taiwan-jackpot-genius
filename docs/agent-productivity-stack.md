@@ -15,6 +15,7 @@
 | Memory layer | `docs/agent/memory-layer.md`, `.agents/memory/` | Layer 1 project / task memory governance, Dreaming-style consolidation, and reusable lessons before skill selection。 |
 | Operating rules | `AGENTS.md` | Agent 每次工作前的最高層 repo guidance。 |
 | Strategy-first decisions | `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md`, `docs/agent/strategic-trajectory-abstraction.md`, `docs/agent/strategy-first-agent-pattern.md`, `docs/agent/strategy-brief-template.md`, `docs/agent/strategy-self-review-template.md` | StraTA-inspired Strategy Brief, Strategy Revision Gate, and Strategy Self-Review before and after non-trivial work。 |
+| Goal-oriented management | `docs/adr/ADR-Agent-004-goal-oriented-agent-management.md`, `docs/agent/goal-oriented-agent-management-layer.md`, `docs/agent/goal-prompt-template.md`, `docs/agent/rubrics/` | Goal Prompt, rubric judge, iteration policy, stop conditions, and evidence-based completion contracts for durable work。 |
 | Development operating system | `docs/tjg-agent-operating-system.md` | 將 skills 轉成 Taiwan Jackpot Genius 的任務 gates。 |
 | Development workflow | `docs/agent-development-workflow.md` | 0 到 7 階段開發流程。 |
 | CodeGraph workflow | `docs/codegraph-codex-workflow.md` | Priority-trial repo intelligence workflow for Codex exploration and impact analysis。 |
@@ -45,23 +46,26 @@
 4. Apply `docs/tjg-agent-operating-system.md` to select the smallest useful skill gates.
 5. Identify the workflow phase in `docs/agent-development-workflow.md`.
 6. For non-trivial work, use `tjg-strategy-planner` and create a Strategy Brief before selecting tools or editing files.
-7. Check `docs/agent-tool-adoption-priority.md` before any external Agent tool is promoted, installed, or trialed.
-8. If large logs, JSON, CSV reports, MCP outputs, or context compression are involved, apply `docs/agent/headroom-context-compression-layer.md` and `tjg-context-budget`.
-9. If recurring automation, heartbeat checks, or repeated Agent loops are involved, apply `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-safety-policy.md`, and `tjg-loop-engineering`.
-10. If CodeGraph is installed and approved, use `docs/codegraph-codex-workflow.md` for cross-file impact analysis.
-11. If external CLI / GUI tooling is involved, apply `docs/agent-operable-tool-layer.md`.
-12. Select relevant repo-local skills from `.agents/skills`.
-13. Read the smallest relevant WBS, product, architecture, or domain docs.
-14. Implement the narrowest useful slice.
-15. Run required checks.
-16. For non-trivial work, run Strategy Self-Review.
-17. Update memory, docs, WBS, and project state when behavior, workflow, or phase state changes.
-18. Commit coherent changes.
+7. For long-running, high-impact, loop-backed, automation-adjacent, worktree-backed, security-sensitive, release-sensitive, or governance-changing work, use `tjg-goal-mode` and create a Goal Prompt with rubric and stop conditions.
+8. Check `docs/agent-tool-adoption-priority.md` before any external Agent tool is promoted, installed, or trialed.
+9. If large logs, JSON, CSV reports, MCP outputs, or context compression are involved, apply `docs/agent/headroom-context-compression-layer.md` and `tjg-context-budget`.
+10. If recurring automation, heartbeat checks, or repeated Agent loops are involved, apply `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-safety-policy.md`, and `tjg-loop-engineering`.
+11. If CodeGraph is installed and approved, use `docs/codegraph-codex-workflow.md` for cross-file impact analysis.
+12. If external CLI / GUI tooling is involved, apply `docs/agent-operable-tool-layer.md`.
+13. Select relevant repo-local skills from `.agents/skills`.
+14. Read the smallest relevant WBS, product, architecture, or domain docs.
+15. Implement the narrowest useful slice.
+16. Run required checks.
+17. For Goal Mode, loop PoC, release-sensitive, or high-impact work, use `tjg-rubric-judge` against the selected rubric.
+18. For non-trivial work, run Strategy Self-Review.
+19. Update memory, docs, WBS, and project state when behavior, workflow, or phase state changes.
+20. Commit coherent changes.
 
 ## 4. Escalation Rules
 
 - Ambiguous product scope：use `tjg-project-planner`.
 - Non-trivial implementation, governance, loop, tool, ML, security, release, WBS, or cross-module work：use `tjg-strategy-planner` before execution and `tjg-strategy-self-review` after execution.
+- Long-running, high-impact, worktree-backed, loop-backed, automation-adjacent, release-sensitive, or governance-changing work：use `tjg-goal-mode` before execution and `tjg-rubric-judge` before final handoff or checkpoint closure.
 - Lottery rules or recommendation copy：use `tjg-lottery-domain`.
 - API behavior：use `tjg-api-tdd`.
 - Data import：use `tjg-data-import-pipeline`.
@@ -89,6 +93,7 @@
 - Keep `docs/agent/headroom-context-compression-layer.md` synchronized with Headroom source, package version, Windows issue status, cache/telemetry policy, and PoC evidence.
 - Keep `docs/engineering/token-cost-benchmark.md` synchronized with benchmark fields before promoting context compression workflows.
 - Keep `docs/agent/strategic-trajectory-abstraction.md`, `docs/agent/strategy-first-agent-pattern.md`, and `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md` synchronized when strategy-first rules, templates, or repo-local strategy skills change.
+- Keep `docs/agent/goal-oriented-agent-management-layer.md`, `docs/agent/goal-prompt-template.md`, `docs/agent/rubrics/`, and `docs/adr/ADR-Agent-004-goal-oriented-agent-management.md` synchronized when Goal Prompt, rubric, `/goal`, or judge rules change.
 - Keep `docs/agent/loop-registry.md`, `docs/agent/loop-runbook.md`, and `docs/agent/loop-safety-policy.md` synchronized when loops move from `proposed` to `approved-for-poc`, `active`, `paused`, `disabled`, or `rejected`.
 - Keep `docs/codegraph-codex-workflow.md` synchronized with CodeGraph trial status, telemetry policy, version pinning, and evaluation results.
 - Keep `docs/agent-operable-tool-layer.md` synchronized with CLI-Anything / CLI-Hub candidate status, allowed use cases, denied use cases, and trial evidence.
@@ -106,4 +111,6 @@
 - Notion source：Loop Engineering Agent methodology，`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
 - Notion source：StraTA Agent methodology，`https://app.notion.com/p/382baa9ca5ec800ea829d9c938f6a8bc`
 - Notion source：StraTA Taiwan Jackpot Genius adoption note，`https://app.notion.com/p/382baa9ca5ec80c79451f9c7ca0fa16a`
+- Notion source：AI Agent 自動化與「目標模式」實務指南，`https://app.notion.com/p/382baa9ca5ec80fda813f89e565ccaf1`
 - Reference：StraTA arXiv preprint，`https://arxiv.org/abs/2605.06642`
+- OpenAI Codex reference：Follow a goal，`https://developers.openai.com/codex/use-cases/follow-goals`

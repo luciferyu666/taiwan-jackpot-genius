@@ -42,6 +42,9 @@ WBS 保存完整工作分解；Epic 保存可交付的主題型成果。後續�
 | EPIC-038 | Strategic Trajectory Abstraction for Agent Decisions | Done | WBS-00.31, WBS-14.07, WBS-16.02, WBS-16.03 | `docs/adr/ADR-Agent-003-strategic-trajectory-abstraction.md`, `docs/agent/strategic-trajectory-abstraction.md`, `docs/agent/strategy-first-agent-pattern.md` |
 | EPIC-039 | StraTA-Inspired Project Skills | Done | WBS-00.31, WBS-16.01, WBS-16.03 | `.agents/skills/tjg-strategy-planner`, `.agents/skills/tjg-strategy-self-review`, `docs/skill-registry.md` |
 | EPIC-040 | Strategy-First Loop PoC | Planned | WBS-14.07, WBS-16.02, WBS-16.03 | `docs/agent/loop-runbook.md`, `docs/agent/loop-registry.md`, future run reports |
+| EPIC-041 | Goal-Oriented Agent Management | Done | WBS-00.32, WBS-14.07, WBS-16.02, WBS-16.03 | `docs/adr/ADR-Agent-004-goal-oriented-agent-management.md`, `docs/agent/goal-oriented-agent-management-layer.md`, `docs/agent/goal-prompt-template.md` |
+| EPIC-042 | Rubric-Based Agent Evaluation | Done | WBS-00.32, WBS-14.07, WBS-16.02, WBS-16.03 | `docs/agent/rubrics/`, `.agents/skills/tjg-rubric-judge`, `docs/skill-registry.md` |
+| EPIC-043 | Goal Mode PoC | Planned | WBS-14.07, WBS-16.02, WBS-16.03 | Future Goal Prompt run reports and judge reports |
 
 ## 4. EPIC-019：AI Agent Productivity Stack
 
@@ -473,7 +476,68 @@ Acceptance criteria:
 - PoC run report includes Strategy Brief, Strategy Self-Review, verification evidence, stop reason, human approval notes, and keep/amend/reject decision.
 - No unattended runner, auto-merge, auto-deploy, production write, public publishing, external notification, or member-data access is enabled.
 
-## 20. First Batch Implementation Checklist
+## 20. EPIC-041：Goal-Oriented Agent Management
+
+Goal:
+
+- 將「目標模式」正式納入 Taiwan Jackpot Genius Agent methodology，作為 durable work 的 scoped completion contract。
+
+Scope:
+
+- Formal ADR。
+- Goal-Oriented Agent Management governance。
+- Goal Prompt template。
+- AGENTS / operating system / workflow / WBS / project state / memory sync。
+- 明確區分 Codex `/goal` 可用介面與專案治理授權。
+
+Non-goals:
+
+- 不啟用 unattended runner。
+- 不允許 auto-merge、auto-deploy、production DB write、member-data export、external notification、public publishing。
+- 不繞過 Loop Engineering、Security Review 或 Release Check。
+
+Acceptance criteria:
+
+- Goal-Oriented Management documented and linked from AGENTS, productivity stack, workflow, operating system, Skill Registry, WBS, project state, and memory.
+- `/goal` is documented as optional and bounded, not as automation permission.
+- Goal Prompt requires outcome, non-goals, scope, verification, rubric, iteration policy, stop conditions, and human approval gates.
+
+## 21. EPIC-042：Rubric-Based Agent Evaluation
+
+Goal:
+
+- 建立 evidence-based judge 機制，避免 Agent 只用敘述自評完成。
+
+Scope:
+
+- 建立 backend、frontend、data import、recommendation、security、docs quality rubrics。
+- 建立 Rubric Judge report template。
+- 建立 `tjg-rubric-judge` repo-local skill。
+
+Acceptance criteria:
+
+- Rubrics remain concise and project-specific.
+- `tjg-rubric-judge` requires concrete evidence before `Pass`.
+- Security, privacy, lottery randomness, recommendation disclaimers, API contract, release verification, and loop safety cannot be waived by rubric judge.
+
+## 22. EPIC-043：Goal Mode PoC
+
+Goal:
+
+- 用低風險手動任務驗證 Goal Prompt + Rubric Judge 是否提升長任務完成品質。
+
+Planned candidates:
+
+- Docs drift detection manual PoC。
+- Agent tool governance review PoC。
+- CI failure triage PoC。
+
+Acceptance criteria:
+
+- PoC has Goal Prompt, rubric, run report, judge report, verification evidence, stop reason, and keep/amend/reject decision.
+- No active automation, auto-merge, auto-deploy, production writes, public publishing, external notification, legal/privacy/responsible-gaming edits, or member-data access is enabled.
+
+## 23. First Batch Implementation Checklist
 
 Detailed first batch task tracking lives in `docs/agent-first-batch-tasks.md`.
 
@@ -492,7 +556,7 @@ Remaining follow-up tasks stay under EPIC-021:
 - dedicated secrets scan。
 - structured Agent operation log。
 
-## 21. Source
+## 24. Source
 
 - Notion source：建議新增到 WBS 的 Epics，`https://app.notion.com/p/37dbaa9ca5ec80128160fb311d1b7974`
 - Notion source：CodeGraph：高度建議納入 Codex 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec802da4d4fa8bfaa30eca`
@@ -506,5 +570,7 @@ Remaining follow-up tasks stay under EPIC-021:
 - Notion source：Loop Engineering formal adoption conclusion，`https://app.notion.com/p/382baa9ca5ec8013a108c23882f0fc49`
 - Notion source：StraTA Agent methodology，`https://app.notion.com/p/382baa9ca5ec800ea829d9c938f6a8bc`
 - Notion source：StraTA Taiwan Jackpot Genius adoption note，`https://app.notion.com/p/382baa9ca5ec80c79451f9c7ca0fa16a`
+- Notion source：AI Agent 自動化與「目標模式」實務指南，`https://app.notion.com/p/382baa9ca5ec80fda813f89e565ccaf1`
 - Reference：StraTA arXiv preprint，`https://arxiv.org/abs/2605.06642`
+- OpenAI Codex reference：Follow a goal，`https://developers.openai.com/codex/use-cases/follow-goals`
 - Fetched through Notion connector on 2026-06-14 and 2026-06-17 Asia/Taipei.
