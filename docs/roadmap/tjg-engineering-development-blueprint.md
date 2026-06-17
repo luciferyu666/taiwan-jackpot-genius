@@ -21,14 +21,15 @@ This is a planning baseline, not evidence that every item is implemented. Actual
 
 ## 2. Sources
 
-Primary source:
+Accepted baseline source:
+
+- Notion source: `TJG Engineering Roadmap / WBS - TJG Engineering Development Blueprint v0.1`, `https://app.notion.com/p/382baa9ca5ec80409830cc05ce0f2c0b`.
+- Fetch note: confirmed on 2026-06-18 Asia/Taipei that this page resolves with the accepted roadmap baseline title and content.
+
+Supporting source:
 
 - Notion source: `Taiwan Jackpot Genius 工程開發藍圖`, `https://app.notion.com/p/382baa9ca5ec80dc8547d767f6af82b5`.
-
-Baseline placeholder / user-designated roadmap page:
-
-- Notion source: `TJG Engineering Roadmap / WBS`, `https://app.notion.com/p/382baa9ca5ec80409830cc05ce0f2c0b`.
-- Fetch note: this page currently resolved as title `bbbbbbbb` with empty content on 2026-06-18 Asia/Taipei. The accepted content source is therefore the complete engineering blueprint page above.
+- This was the complete engineering blueprint source used to create the repo-local baseline.
 
 Related repo sources:
 

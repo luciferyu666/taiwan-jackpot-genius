@@ -44,7 +44,7 @@ Tradeoffs:
 
 - Requires future WBS and project-state updates to keep the roadmap baseline current.
 - Adds another planning document that must stay aligned with `docs/wbs-master-backlog.md`.
-- The second user-provided Notion URL currently resolves as an empty placeholder; traceability must distinguish it from the complete source page.
+- The user-designated Notion baseline page was later confirmed to resolve with the accepted roadmap title and content; keep it as the accepted baseline URL and keep the original engineering blueprint page as supporting source.
 
 ## Validation
 
@@ -57,7 +57,7 @@ Acceptance requires:
 
 ## Sources
 
-- Complete Notion source: `Taiwan Jackpot Genius 工程開發藍圖`, `https://app.notion.com/p/382baa9ca5ec80dc8547d767f6af82b5`.
-- User-designated baseline URL: `TJG Engineering Roadmap / WBS`, `https://app.notion.com/p/382baa9ca5ec80409830cc05ce0f2c0b`.
+- Accepted Notion baseline: `TJG Engineering Roadmap / WBS - TJG Engineering Development Blueprint v0.1`, `https://app.notion.com/p/382baa9ca5ec80409830cc05ce0f2c0b`.
+- Supporting Notion source: `Taiwan Jackpot Genius 工程開發藍圖`, `https://app.notion.com/p/382baa9ca5ec80dc8547d767f6af82b5`.
 - Roadmap baseline: `docs/roadmap/tjg-engineering-development-blueprint.md`.
 - Master WBS: `docs/wbs-master-backlog.md`.

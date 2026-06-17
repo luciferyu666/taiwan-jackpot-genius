@@ -17,9 +17,9 @@ It does not replace the broader 2026-06-17 progress snapshot. It adds a roadmap-
 | ADR | `docs/adr/ADR-Plan-001-tjg-engineering-development-blueprint.md` |
 | ADR status | Accepted |
 | Verification evidence | `docs/verification/2026-06-18-engineering-development-blueprint.md` |
-| Primary Notion source | `https://app.notion.com/p/382baa9ca5ec80dc8547d767f6af82b5` |
-| User-designated baseline URL | `https://app.notion.com/p/382baa9ca5ec80409830cc05ce0f2c0b` |
-| Fetch note | User-designated baseline URL currently resolves as empty placeholder title `bbbbbbbb`; the complete content source is the engineering blueprint page. |
+| Accepted Notion baseline | `https://app.notion.com/p/382baa9ca5ec80409830cc05ce0f2c0b` |
+| Supporting Notion source | `https://app.notion.com/p/382baa9ca5ec80dc8547d767f6af82b5` |
+| Fetch note | Accepted baseline URL was re-fetched on 2026-06-18 Asia/Taipei and now resolves with the accepted roadmap title and content. |
 
 ## 3. Roadmap Priority Baseline
 

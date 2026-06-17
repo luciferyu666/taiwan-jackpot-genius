@@ -7,9 +7,10 @@ Generated at: 2026-06-18 Asia/Taipei
 | Field | Value |
 | --- | --- |
 | Scope | TJG Engineering Development Blueprint v0.1 accepted roadmap baseline |
-| Primary Notion source | `https://app.notion.com/p/382baa9ca5ec80dc8547d767f6af82b5` |
-| User-designated baseline URL | `https://app.notion.com/p/382baa9ca5ec80409830cc05ce0f2c0b` |
-| Verified source commit before this documentation commit | `befe8ee4b465baaf6759d2c082c256c61a0a7363` |
+| Accepted Notion baseline | `https://app.notion.com/p/382baa9ca5ec80409830cc05ce0f2c0b` |
+| Supporting Notion source | `https://app.notion.com/p/382baa9ca5ec80dc8547d767f6af82b5` |
+| Original adoption source commit | `befe8ee4b465baaf6759d2c082c256c61a0a7363` |
+| Source-confirmation update source commit | `594035d` / `594035d docs(roadmap): adopt engineering blueprint` |
 | Branch | `main` |
 | Worktree status during verification | Dirty, expected documentation changes |
 | CI run URL | Not available / local verification only |
@@ -53,5 +54,5 @@ Generated at: 2026-06-18 Asia/Taipei
 
 - CI run URL is not available because this workspace has no configured remote CI evidence.
 - npm audit still reports moderate advisory `GHSA-qx2v-qp2m-jg93` through Next/PostCSS; the current project gate blocks high severity and above.
-- The user-designated baseline URL currently resolves as an empty Notion page titled `bbbbbbbb`; the complete content source is the engineering blueprint page.
+- The accepted Notion baseline URL was re-fetched on 2026-06-18 Asia/Taipei and now resolves with the accepted roadmap title and content.
 - This change is documentation and planning governance only. It does not change API behavior, database schema, frontend runtime, recommendation defaults, active automation, external tool status, deployment, or production configuration.
