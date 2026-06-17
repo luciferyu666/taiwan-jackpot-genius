@@ -99,10 +99,10 @@ Costs:
 ## Sources
 
 - Notion source：AI Agent 自動化與「目標模式」實務指南，`https://app.notion.com/p/382baa9ca5ec80fda813f89e565ccaf1`
+- Notion confirmation：Goal-Oriented Agent Management 已正式納入 Taiwan Jackpot Genius，`https://app.notion.com/p/382baa9ca5ec805ea292f4375f503632`
 - OpenAI Codex use case：Follow a goal，`https://developers.openai.com/codex/use-cases/follow-goals`
 - OpenAI Codex app commands：`https://developers.openai.com/codex/app/commands`
 - OpenAI Codex automations：`https://developers.openai.com/codex/app/automations`
 - OpenAI Codex worktrees：`https://developers.openai.com/codex/app/worktrees`
 - OpenAI AGENTS.md guide：`https://developers.openai.com/codex/guides/agents-md`
 - OpenAI Codex skills：`https://developers.openai.com/codex/skills`
-

@@ -52,7 +52,7 @@ Adopted artifacts:
 ## Sources
 
 - Notion source：`https://app.notion.com/p/382baa9ca5ec80fda813f89e565ccaf1`
+- Notion confirmation：`https://app.notion.com/p/382baa9ca5ec805ea292f4375f503632`
 - OpenAI Codex Follow a goal：`https://developers.openai.com/codex/use-cases/follow-goals`
 - OpenAI Codex app commands：`https://developers.openai.com/codex/app/commands`
 - OpenAI Codex automations：`https://developers.openai.com/codex/app/automations`
-

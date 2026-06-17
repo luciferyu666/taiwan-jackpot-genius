@@ -101,6 +101,7 @@ Source evidence:
 - Latest homepage frontend slice: `docs/verification/2026-06-17-homepage-games-stats.md`
 - Latest official format slice: `docs/verification/2026-06-17-official-format-normalization.md`
 - Latest Goal-Oriented Agent Management governance slice: `docs/verification/2026-06-17-goal-oriented-agent-management.md`
+- Notion confirmation: `https://app.notion.com/p/382baa9ca5ec805ea292f4375f503632`
 
 | Field | Status |
 | --- | --- |
