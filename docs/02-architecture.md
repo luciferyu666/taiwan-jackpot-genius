@@ -1,5 +1,7 @@
 # Architecture
 
+Architecture baseline note: `docs/architecture/tjg-system-design-spec.md` is the proposed system design baseline for product boundaries, probability baseline, official data governance, recommendation integrity, Agent governance, security/privacy, and verification expectations. `ADR-System-001` keeps this baseline in `Proposed` status until the adoption gates are closed.
+
 ## Target Shape
 
 ```text
@@ -71,4 +73,3 @@ Scheduled or manual import
 | Date format | Taiwan calendar dates must be converted to Gregorian dates. |
 | Missing draw detection | Yearly data should be checked for missing draw periods. |
 | Source tracking | Import source and import timestamp must be saved. |
-

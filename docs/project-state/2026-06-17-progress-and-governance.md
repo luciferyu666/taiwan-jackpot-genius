@@ -17,6 +17,7 @@ Primary sources:
 - `docs/verification/2026-06-17-local-baseline.md`
 - `docs/agent/loop-registry.md`
 - `.agents/memory/project.md`
+- Notion source: `TJG System Design Specification v0.1`, `https://app.notion.com/p/382baa9ca5ec801cb6efe87c27f5c89d`
 
 ## 2. Current Commit
 
@@ -39,6 +40,7 @@ Update note: this snapshot was later amended on 2026-06-17 to record WBS-00.31 S
 | WBS-00 | Done + extended | Project workspace, local environment, monorepo, CI, Codex workflow, Agent governance, Memory Layer, Loop Engineering, traceable verification governance |
 | WBS-00.31 | Done | StraTA-inspired Strategy-First Agent methodology, Strategy Brief / Self-Review templates, strategy skills, ADR-Agent-003 |
 | WBS-00.32 | Done | Goal-Oriented Agent Management, Goal Prompt template, rubric library, goal/rubric skills, ADR-Agent-004 |
+| System Design Specification v0.1 | Proposed baseline | `docs/architecture/tjg-system-design-spec.md` and `docs/adr/ADR-System-001-tjg-system-design-specification.md`; remains Proposed until probability display, official downloadable-data wording, Headroom PoC-only status, and Composio-class production/PII gates are confirmed |
 | WBS-01 | Done | PRD, roles, core user flows, feature specs, information architecture, UX sitemap |
 | Legacy execution `WBS-02.01` | Done | FastAPI game rules and validation vertical slice; canonical mapping: WBS-04, WBS-05, WBS-14 |
 | Legacy execution `WBS-02.02` | Done | Fixture-backed draw history importer and `GET /api/games/{code}/draws`; canonical mapping: WBS-03, WBS-04, WBS-05, WBS-14 |
@@ -101,6 +103,7 @@ Source evidence:
 - Latest homepage frontend slice: `docs/verification/2026-06-17-homepage-games-stats.md`
 - Latest official format slice: `docs/verification/2026-06-17-official-format-normalization.md`
 - Latest Goal-Oriented Agent Management governance slice: `docs/verification/2026-06-17-goal-oriented-agent-management.md`
+- Latest system design specification governance slice: `docs/verification/2026-06-17-system-design-spec.md`
 - Notion confirmation: `https://app.notion.com/p/382baa9ca5ec805ea292f4375f503632`
 
 | Field | Status |
