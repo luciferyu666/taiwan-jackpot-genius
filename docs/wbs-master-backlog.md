@@ -337,6 +337,7 @@ The first four slices are now captured as executable Goal Contracts under `docs/
 - Notion source：下一步，`https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
 - Notion confirmation：Goal Contracts 已正式落成到 repo，`https://app.notion.com/p/382baa9ca5ec808a8228e3c8c1feee6b`
 - Notion follow-up confirmation：Goal Contracts confirmation 已補進追溯鏈，`https://app.notion.com/p/382baa9ca5ec8030b982c3825d57ab00`
+- Notion second-level confirmation record：follow-up confirmation 已補進 Goal Contracts 第二層追溯鏈，`https://app.notion.com/p/382baa9ca5ec8032ba7ee9450206c37a`
 - Reference：StraTA arXiv preprint，`https://arxiv.org/abs/2605.06642`
 - OpenAI Codex reference：Follow a goal，`https://developers.openai.com/codex/use-cases/follow-goals`
 - Notion source：AI Agent 頂級生產力簡報，`https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df`

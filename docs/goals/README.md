@@ -5,6 +5,7 @@ Last updated: 2026-06-18
 Source: `https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
 Confirmation: `https://app.notion.com/p/382baa9ca5ec808a8228e3c8c1feee6b`
 Follow-up confirmation: `https://app.notion.com/p/382baa9ca5ec8030b982c3825d57ab00`
+Second-level confirmation record: `https://app.notion.com/p/382baa9ca5ec8032ba7ee9450206c37a`
 
 ## Purpose
 
@@ -15,6 +16,8 @@ The roadmap remains the planning baseline. Goal Contracts define the bounded exe
 The Notion confirmation page verifies that commit `3a749aa docs(goals): add first executable goal contracts` added execution contracts only. It did not implement API, UI, DB changes, production-impacting automation, remote official data downloads, or external tool execution.
 
 The follow-up confirmation page verifies that commit `f4afa1d docs(goals): record Notion confirmation` added the Goal Contracts confirmation to the repo traceability chain without changing any Goal execution status or enabling automation.
+
+The second-level confirmation record verifies that commit `81cf29e docs(goals): record follow-up Notion confirmation` added the follow-up confirmation to this traceability chain and kept the same non-implementation, non-automation boundary.
 
 ## Contract Index
 

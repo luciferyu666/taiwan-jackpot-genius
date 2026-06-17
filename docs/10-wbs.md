@@ -2507,6 +2507,7 @@ Canonical mapping:
 - 尚未啟用遠端官方資料下載、scheduled sync、active loop runner、production deployment 或外部工具。
 - Notion confirmation：`https://app.notion.com/p/382baa9ca5ec808a8228e3c8c1feee6b`
 - Notion follow-up confirmation：`https://app.notion.com/p/382baa9ca5ec8030b982c3825d57ab00`
+- Notion second-level confirmation record：`https://app.notion.com/p/382baa9ca5ec8032ba7ee9450206c37a`
 
 驗證指令：
 
