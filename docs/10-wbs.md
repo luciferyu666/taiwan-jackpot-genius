@@ -2506,6 +2506,7 @@ Canonical mapping:
 - 尚未執行 Goal-001 到 Goal-004 的實作。
 - 尚未啟用遠端官方資料下載、scheduled sync、active loop runner、production deployment 或外部工具。
 - Notion confirmation：`https://app.notion.com/p/382baa9ca5ec808a8228e3c8c1feee6b`
+- Notion follow-up confirmation：`https://app.notion.com/p/382baa9ca5ec8030b982c3825d57ab00`
 
 驗證指令：
 

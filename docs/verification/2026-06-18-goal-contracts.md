@@ -9,10 +9,12 @@ Generated at: 2026-06-18 Asia/Taipei
 | Scope | First executable Goal Contracts for MVP mainline delivery |
 | Notion source | `https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2` |
 | Notion confirmation | `https://app.notion.com/p/382baa9ca5ec808a8228e3c8c1feee6b` |
+| Notion follow-up confirmation | `https://app.notion.com/p/382baa9ca5ec8030b982c3825d57ab00` |
 | Roadmap source | `docs/roadmap/tjg-engineering-development-blueprint.md` |
 | Goal contracts | `docs/goals/` |
 | Source commit before change | `6399116` / `docs(roadmap): record Notion confirmation` |
 | Goal-contract commit | `3a749aa` / `docs(goals): add first executable goal contracts` |
+| Goal-contract confirmation commit | `f4afa1d` / `docs(goals): record Notion confirmation` |
 | Branch | `main` |
 | Worktree status during verification | Dirty, expected documentation and memory changes |
 | CI run URL | Not available / local verification only |
@@ -58,5 +60,6 @@ git diff --check
 
 - This change creates execution contracts only. It does not implement official remote import automation, result-check API persistence, new frontend pages, or expanded quality gates.
 - The Notion confirmation page records the same boundary: no API implementation, no UI implementation, no DB implementation, no automation enabled, no remote official data download, and no external tool execution.
+- The Notion follow-up confirmation page records that `f4afa1d` updated traceability only and did not change Goal execution state.
 - CI run URL is not available because this workspace has no configured remote CI evidence.
 - npm audit still reports moderate advisory `GHSA-qx2v-qp2m-jg93` through Next/PostCSS; the current project gate blocks high severity and above.
