@@ -36,7 +36,7 @@ WBS 保存完整工作分解；Epic 保存可交付的主題型成果。後續�
 | EPIC-032 | Headroom PoC & Evaluation | Planned | WBS-08.01, WBS-14.07, WBS-16.03 | `docs/agent/headroom-context-compression-layer.md`, `.agents/skills/tjg-headroom-evaluation`, `.gitignore` |
 | EPIC-033 | Agent Context Observability | Planned | WBS-14.07, WBS-16.02, WBS-16.03 | `docs/engineering/token-cost-benchmark.md`, `.agents/skills/tjg-token-cost-benchmark` |
 | EPIC-034 | Agent Memory Layer | Done | WBS-00.26, WBS-16.02, WBS-16.03 | `docs/agent/memory-layer.md`, `.agents/memory/`, `docs/skill-registry.md`, `docs/security-review-checklist.md` |
-| EPIC-035 | Loop Engineering Orchestration Layer | Done | WBS-00.27, WBS-14.07, WBS-16.02, WBS-16.03 | `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-registry.md`, `.agents/skills/tjg-loop-engineering` |
+| EPIC-035 | Loop Engineering Orchestration Layer | Done | WBS-00.27, WBS-00.28, WBS-14.07, WBS-16.02, WBS-16.03 | `docs/adr/ADR-Agent-001-loop-engineering-governance.md`, `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-registry.md`, `.agents/skills/tjg-loop-engineering` |
 | EPIC-036 | Safe Agent Loop PoC | Planned | WBS-14.07, WBS-16.02, WBS-16.03 | `docs/agent/loop-registry.md`, `docs/agent/loop-runbook.md` |
 | EPIC-037 | Loop Safety & Audit System | Planned | WBS-08.01, WBS-14.07, WBS-16.02, WBS-16.03 | `docs/agent/loop-safety-policy.md`, future audit tables |
 
@@ -365,6 +365,7 @@ Deliverables:
 
 | Item | Status | Repo Mapping |
 | --- | --- | --- |
+| 建立正式方法論 ADR。 | Done | `docs/adr/ADR-Agent-001-loop-engineering-governance.md` |
 | 建立 Loop Engineering governance。 | Done | `docs/agent/loop-engineering-orchestration-layer.md` |
 | 建立 loop registry。 | Done | `docs/agent/loop-registry.md` |
 | 建立 loop runbook。 | Done | `docs/agent/loop-runbook.md` |
@@ -375,6 +376,7 @@ Acceptance criteria:
 
 - Loop Engineering 被定位為 methodology / orchestration discipline，不是自動執行授權。
 - 所有初始 loop 都是 `proposed`，沒有 active unattended loop。
+- Loop promotion status 使用 `proposed`、`approved-for-poc`、`active`、`paused`、`disabled`、`rejected`。
 - Safety policy 明確定義 forbidden loops、human approval gates、stop conditions、audit fields 與 kill switch。
 
 ## 15. EPIC-036：Safe Agent Loop PoC
@@ -442,4 +444,5 @@ Remaining follow-up tasks stay under EPIC-021:
 - Conversation source：Memory Layer / Dreaming-style Codex architecture upgrade, 2026-06-15 Asia/Taipei.
 - Reference：Anthropic Dreams documentation，`https://platform.claude.com/docs/en/managed-agents/dreams`
 - Notion source：Loop Engineering Agent methodology，`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
+- Notion source：Loop Engineering formal adoption conclusion，`https://app.notion.com/p/382baa9ca5ec8013a108c23882f0fc49`
 - Fetched through Notion connector on 2026-06-14 and 2026-06-17 Asia/Taipei.

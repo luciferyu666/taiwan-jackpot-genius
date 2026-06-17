@@ -47,6 +47,7 @@
 | `agent-memory-layer` | project | active | `docs/agent/memory-layer.md` | Global / Project / Task Memory governance and Dreaming-style consolidation | none | Layer 1 governance; external managed memory tools remain candidate only. |
 | `repo-local-project-memory` | project | active | `.agents/memory/project.md` | Taiwan Jackpot Genius project decisions, constraints, pitfalls, and retrieval notes | none | Sanitized project memory committed to repo. |
 | `repo-local-task-memory` | project | active | `.agents/memory/tasks/` | Phase and vertical-slice task memory | none | Task handoff files committed only when safe and useful. |
+| `adr-agent-001-loop-engineering-governance` | project | active | `docs/adr/ADR-Agent-001-loop-engineering-governance.md` | Formal accepted Loop Engineering methodology decision | none | Governance-first adoption; runner disabled and all loops remain proposed. |
 | `loop-engineering-orchestration-layer` | project | active | `docs/agent/loop-engineering-orchestration-layer.md` | Loop Engineering governance | none | Methodology adopted; no active unattended loops. |
 | `loop-registry` | project | active | `docs/agent/loop-registry.md` | Canonical loop status and contract registry | none | All loops currently proposed. |
 | `loop-runbook` | project | active | `docs/agent/loop-runbook.md` | Manual PoC, run report, stop flow, retrospective | none | Use before any loop PoC. |
@@ -110,5 +111,6 @@
 - Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
 - Reference：Anthropic Dreams documentation，`https://platform.claude.com/docs/en/managed-agents/dreams`
 - User request：Memory Layer / Dreaming-style Codex architecture upgrade, 2026-06-15。
+- Notion source：Loop Engineering formal adoption conclusion，`https://app.notion.com/p/382baa9ca5ec8013a108c23882f0fc49`
 - Notion source：Loop Engineering Agent methodology，`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
 - Related registry source：`docs/agent-foundation-layer.md`

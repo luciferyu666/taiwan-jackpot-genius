@@ -18,6 +18,7 @@ This document defines how Codex should work inside the Taiwan Jackpot Genius rep
 - Use `docs/agent-tool-adoption-priority.md` before promoting, installing, or trialing external Agent tools.
 - Use `docs/agent/headroom-context-compression-layer.md` and `tjg-context-budget` before evaluating context compression, large output handling, or token-cost optimization.
 - Use `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-registry.md`, `docs/agent/loop-runbook.md`, `docs/agent/loop-safety-policy.md`, and `tjg-loop-engineering` before designing or evaluating recurring Agent loops, heartbeat-style checks, or looped automations.
+- Use `docs/adr/ADR-Agent-001-loop-engineering-governance.md` as the accepted decision record for Loop Engineering adoption.
 - Apply `docs/global-skills-profile.md` as the concise always-on Global Skills profile.
 - Apply `docs/project-skills-profile.md` for Taiwan Jackpot Genius project-specific design, compliance, tech-stack, API contract, and domain workflows.
 - Load the matching `.agents/skills/*/SKILL.md` when a repo-local Project Skill directly matches the task.
@@ -50,7 +51,7 @@ The project treats Memory as Layer 1 and Skill Creator / Find Skills as the gove
 - Adopted skills must be recorded in the project Skill Library registry described in `docs/agent-foundation-layer.md`.
 - External Agent tools must also follow `docs/agent-tool-adoption-priority.md`: CodeGraph and Headroom are A-level priority PoC/trial candidates, CLI-Anything is B-level sandbox candidate, and OpenHuman is personal-assess only unless a future WBS item changes that status after review.
 - External managed memory stores, Dreaming-style tools, Headroom, and context compression workflows must preserve privacy boundaries, no-compression zones, protected fields, original retrieval, benchmark evidence, cache/store boundaries, and rollback plans before promotion.
-- Loop Engineering workflows must preserve registry status, stop conditions, iteration/runtime/diff limits, human approval gates, audit logs, and disable/rollback paths before any PoC or active loop.
+- Loop Engineering workflows must preserve registry status, stop conditions, iteration/runtime/diff limits, human approval gates, audit logs, and disable/rollback paths before any `approved-for-poc` or active loop.
 
 Global Memory is outside this repo. Project Memory and Task Memory stay sanitized and repo-local. Global Skills stay concise and always-on. Project Skills provide this product's context. Task Skills are loaded only when the current task needs their detail.
 
@@ -396,7 +397,7 @@ Loop engineering completion criteria:
 - The loop is registered in `docs/agent/loop-registry.md`.
 - Safety limits and stop conditions are explicit.
 - Forbidden paths, tools, production data, member data, secrets, public publishing, and deployment boundaries are documented.
-- No loop is marked `active` without PoC evidence, verification, cost/runtime notes, and disable path.
+- No loop is marked `active` without PoC evidence, verification, cost/runtime notes, human approval, and disable path.
 - Required checks pass when repository files are changed.
 
 ## Commit Guidance

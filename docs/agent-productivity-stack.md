@@ -27,7 +27,7 @@
 | Tech radar | `docs/tech-radar/` | External Agent infrastructure, tooling, and methodology intake。 |
 | Tool adoption priority | `docs/agent-tool-adoption-priority.md` | CodeGraph、CLI-Anything、OpenHuman 與 future Agent tools 的 A/B/Personal Assess priority matrix。 |
 | Context compression | `docs/agent/headroom-context-compression-layer.md`, `docs/engineering/token-cost-benchmark.md` | Headroom PoC governance, context budget policy, token-cost benchmark schema。 |
-| Loop engineering | `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-registry.md`, `docs/agent/loop-runbook.md`, `docs/agent/loop-safety-policy.md` | Recurring Agent loop design, registry, runbook, stop conditions, safety limits, and audit policy。 |
+| Loop engineering | `docs/adr/ADR-Agent-001-loop-engineering-governance.md`, `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-registry.md`, `docs/agent/loop-runbook.md`, `docs/agent/loop-safety-policy.md` | Formal Loop Engineering adoption decision, recurring Agent loop design, registry, runbook, stop conditions, safety limits, and audit policy。 |
 | Agent operable tools | `docs/agent-operable-tool-layer.md` | Candidate layer for CLI-Anything-style reviewed CLI operation of GUI / desktop / document tools。 |
 | First batch tasks | `docs/agent-first-batch-tasks.md` | Initial Agent infrastructure implementation checklist。 |
 | Verification | `scripts/codex-check.ps1` | lint、type check、unit test、migration check、security/dependency scan。 |
@@ -83,7 +83,7 @@
 - Keep `docs/agent-tool-adoption-priority.md` synchronized with tool status, trial timing, allowed use cases, prohibited use cases, and Skill Registry entries.
 - Keep `docs/agent/headroom-context-compression-layer.md` synchronized with Headroom source, package version, Windows issue status, cache/telemetry policy, and PoC evidence.
 - Keep `docs/engineering/token-cost-benchmark.md` synchronized with benchmark fields before promoting context compression workflows.
-- Keep `docs/agent/loop-registry.md`, `docs/agent/loop-runbook.md`, and `docs/agent/loop-safety-policy.md` synchronized when loops move from proposed to PoC, active, paused, disabled, or blocked.
+- Keep `docs/agent/loop-registry.md`, `docs/agent/loop-runbook.md`, and `docs/agent/loop-safety-policy.md` synchronized when loops move from `proposed` to `approved-for-poc`, `active`, `paused`, `disabled`, or `rejected`.
 - Keep `docs/codegraph-codex-workflow.md` synchronized with CodeGraph trial status, telemetry policy, version pinning, and evaluation results.
 - Keep `docs/agent-operable-tool-layer.md` synchronized with CLI-Anything / CLI-Hub candidate status, allowed use cases, denied use cases, and trial evidence.
 
@@ -96,4 +96,5 @@
 - Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
 - User request：Memory Layer / Dreaming-style Codex architecture upgrade, 2026-06-15。
 - Reference：Anthropic Dreams documentation, `https://platform.claude.com/docs/en/managed-agents/dreams`
+- Notion source：Loop Engineering formal adoption conclusion，`https://app.notion.com/p/382baa9ca5ec8013a108c23882f0fc49`
 - Notion source：Loop Engineering Agent methodology，`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`

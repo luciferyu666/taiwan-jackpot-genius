@@ -152,6 +152,7 @@ docs/agent/headroom-context-compression-layer.md
 Loop Engineering orchestration layer:
 
 ```text
+docs/adr/ADR-Agent-001-loop-engineering-governance.md
 docs/agent/loop-engineering-orchestration-layer.md
 docs/agent/loop-registry.md
 docs/agent/loop-runbook.md
@@ -251,6 +252,7 @@ Current repo-local skills:
 - `tjg-context-budget`
 - `tjg-headroom-evaluation`
 - `tjg-token-cost-benchmark`
+- `tjg-loop-engineering`
 
 ## Initial Scope
 

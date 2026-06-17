@@ -42,6 +42,7 @@ Required artifacts:
 - `docs/tech-radar/` when external Agent infrastructure, tools, or methods influence project workflow
 - `docs/agent-tool-adoption-priority.md` before any external Agent tool is promoted, installed, or trialed
 - `docs/agent/headroom-context-compression-layer.md` when Headroom or context compression is evaluated
+- `docs/adr/ADR-Agent-001-loop-engineering-governance.md` when Loop Engineering adoption or loop status promotion is evaluated
 - `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-registry.md`, `docs/agent/loop-runbook.md`, and `docs/agent/loop-safety-policy.md` when recurring Agent loops or heartbeat-style automations are evaluated
 - `docs/engineering/token-cost-benchmark.md` when token savings, compression ratio, latency, or context-cost claims are made
 - `docs/codegraph-codex-workflow.md` when repo intelligence is used to accelerate Codex exploration
@@ -61,7 +62,7 @@ Done criteria:
 - Context compression has no-compression zones, protected fields, benchmark requirements, cache/store policy, and rollback gates before use.
 - CodeGraph or any repo indexing tool has source, license, version, telemetry, local-only, ignore, evaluation, and rollback gates before use.
 - Agent-operable tools have source, license, version, script review, sandbox, filesystem/network scope, artifact review, and rollback gates before use.
-- Agent loops have registry, stop conditions, safety limits, verification, human approval gates, audit log, disable path, and explicit `proposed` / `poc` / `active` status before use.
+- Agent loops have registry, stop conditions, safety limits, verification, human approval gates, audit log, disable path, and explicit `proposed` / `approved-for-poc` / `active` status before use.
 
 Memory gate:
 
@@ -252,5 +253,6 @@ Gate:
 - Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
 - Reference：Anthropic Dreams documentation，`https://platform.claude.com/docs/en/managed-agents/dreams`
 - User request：Memory Layer / Dreaming-style Codex architecture upgrade, 2026-06-15。
+- Notion source：Loop Engineering formal adoption conclusion，`https://app.notion.com/p/382baa9ca5ec8013a108c23882f0fc49`
 - Notion source：Loop Engineering Agent methodology，`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
 - Fetched through Notion connector on 2026-06-14 and 2026-06-17 Asia/Taipei.

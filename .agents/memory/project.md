@@ -15,10 +15,11 @@ This file stores project-level memory for Taiwan Jackpot Genius. It should help 
 | `tjg-architecture-001` | project | active | WBS-00.04 | MVP architecture is a monorepo with `apps/web`, `apps/api`, `packages/shared`, `packages/config`, `ml`, `data`, `infra`, `docs`, `scripts`, and `tests`. | `README.md`, `docs/monorepo-architecture.md` | Do not force monorepo on unrelated projects. |
 | `tjg-backend-001` | project | active | API vertical slices | FastAPI backend currently has game rules, draw history, draw stats, and deterministic rule-based recommendation endpoints. | `docs/10-wbs.md`, `docs/99-project-state.md`, API tests | Do not assume DB-backed persistence exists yet. |
 | `tjg-checks-001` | project | active | WBS-00.05 | Required verification command is `.\scripts\codex-check.ps1 -SkipInstall` for repeat checks after dependencies are installed. Current baseline has 43 Python tests. | `scripts/codex-check.ps1`, `docs/99-project-state.md` | Frontend lint is skipped only because `apps/web` is not scaffolded. |
-| `tjg-agent-governance-001` | project | active | WBS-00.06 to WBS-00.27 | Agent productivity should improve through governed memory, project-specific workflow gates, verified skills, and safe loop governance, not by accumulating generic skills or unattended automation. | `docs/agent/memory-layer.md`, `docs/tjg-agent-operating-system.md` | Do not promote external tools, skills, or loops without registry/security review. |
+| `tjg-agent-governance-001` | project | active | WBS-00.06 to WBS-00.28 | Agent productivity should improve through governed memory, project-specific workflow gates, verified skills, and safe loop governance, not by accumulating generic skills or unattended automation. | `docs/agent/memory-layer.md`, `docs/tjg-agent-operating-system.md` | Do not promote external tools, skills, or loops without registry/security review. |
 | `tjg-tooling-001` | project | active | Tool priority docs | CodeGraph is A-level priority trial, Headroom is A-level priority PoC candidate, CLI-Anything is B-level sandbox candidate, Managed Dreaming / external memory store is Hold, and OpenHuman is personal-assess only. | `docs/agent-tool-adoption-priority.md`, `docs/tech-radar/2026-week115-agent-infra.md` | Candidate or Hold status is not authorization to install or run tools. |
 | `tjg-memory-001` | project | active | 2026-06-15 memory upgrade | Memory Layer is now Layer 1 in the Codex Agent architecture. Skills, tools, agents, and projects come after memory retrieval. | `docs/agent/memory-layer.md`, `.agents/memory/README.md` | Global memory must not be committed into this repo. |
-| `tjg-loop-engineering-001` | project | active | WBS-00.27 | Loop Engineering is adopted as Agent orchestration methodology, but all loops start as proposed and no unattended runner is active. | `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-registry.md` | Do not infer permission to run auto-fix, auto-merge, auto-deploy, production DB write, external notification, or public publishing loops. |
+| `tjg-loop-engineering-001` | project | active | WBS-00.27 / WBS-00.28 / ADR-Agent-001 | Loop Engineering is adopted as governance-first Agent orchestration methodology; `ADR-Agent-001` is Accepted, all initial loops remain proposed, and no unattended runner is active. | `docs/adr/ADR-Agent-001-loop-engineering-governance.md`, `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-registry.md` | Do not infer permission to run auto-fix, auto-merge, auto-deploy, production DB write, external notification, or public publishing loops. |
+| `tjg-loop-status-001` | project | active | formal adoption conclusion | Loop status vocabulary is `proposed`, `approved-for-poc`, `active`, `paused`, `disabled`, and `rejected`; avoid older `poc` / `blocked` wording for loop registry transitions. | `docs/adr/ADR-Agent-001-loop-engineering-governance.md`, `docs/agent/loop-registry.md` | Do not apply this status vocabulary to unrelated skill registry status fields. |
 
 ## Retrieval Notes
 
@@ -31,7 +32,7 @@ This file stores project-level memory for Taiwan Jackpot Genius. It should help 
 
 - After completing a major WBS item.
 - After adding a new external Agent tool candidate.
-- After promoting any loop from proposed to PoC or active.
+- After promoting any loop from `proposed` to `approved-for-poc` or `active`.
 - After implementing frontend scaffold.
 - After introducing DB persistence, auth, member data, or ML backtesting runtime.
 - After changing product boundary or compliance wording.

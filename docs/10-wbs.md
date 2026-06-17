@@ -1208,6 +1208,77 @@ Loop Engineering 已納入方法論與治理文件；目前所有 loop 皆為 pr
 `.\scripts\codex-check.ps1` 已通過；pytest 43 passed，dependency scan 回報 no known vulnerabilities。
 ```
 
+### WBS-00.28 建立 Loop Engineering Formal Adoption ADR
+
+Status: Done
+
+已完成項目：
+
+- 從 Notion「正式納入結論」建立正式 Agent Methodology Decision Record：
+  - `docs/adr/ADR-Agent-001-loop-engineering-governance.md`
+- 將決策登記為：
+
+```text
+ADR-Agent-001: Adopt Loop Engineering as Governance-First Agent Orchestration Layer
+Status: Accepted
+```
+
+- 明確生效範圍：
+  - Taiwan Jackpot Genius Agent Methodology。
+  - Codex Workflow。
+  - Skill Registry。
+  - Agent Governance。
+  - Tech Radar。
+  - WBS / Epics。
+  - Project State / Memory。
+- 明確目前執行狀態：
+  - Governance adopted。
+  - Registry proposed。
+  - Runner disabled。
+  - Unattended loops not enabled。
+  - Production-impacting loops forbidden。
+- 將 loop registry 狀態語彙收斂為：
+  - `proposed`
+  - `approved-for-poc`
+  - `active`
+  - `paused`
+  - `disabled`
+  - `rejected`
+- 同步更新：
+  - `AGENTS.md`
+  - `README.md`
+  - `docs/codex-workflow.md`
+  - `docs/agent-development-workflow.md`
+  - `docs/agent-productivity-stack.md`
+  - `docs/tjg-agent-operating-system.md`
+  - `docs/agent-foundation-layer.md`
+  - `docs/agent-four-layer-skills.md`
+  - `docs/agent-tool-adoption-priority.md`
+  - `docs/agent/loop-engineering-orchestration-layer.md`
+  - `docs/agent/loop-registry.md`
+  - `docs/agent/loop-runbook.md`
+  - `docs/agent/loop-safety-policy.md`
+  - `docs/tech-radar/2026-loop-engineering-agent-methodology.md`
+  - `docs/skill-registry.md`
+  - `docs/wbs-00-completion-report.md`
+  - `docs/wbs-epics.md`
+  - `docs/wbs-master-backlog.md`
+  - `docs/99-project-state.md`
+  - `.agents/memory/project.md`
+  - `.agents/memory/tasks/phase-0-project-foundation.md`
+
+來源：
+
+```text
+https://app.notion.com/p/382baa9ca5ec8013a108c23882f0fc49
+```
+
+驗證方式：
+
+```text
+本次為 governance / documentation update；未啟用 unattended loop runner、heartbeat automation、auto-fix、auto-merge、auto-deploy、production DB write、member data access、external notification 或 public publishing loop。
+```
+
 ## WBS-01: 產品需求、規格文件與資訊架構
 
 ### WBS-01.01 建立產品需求文件 PRD

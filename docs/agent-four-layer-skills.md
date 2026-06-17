@@ -22,10 +22,11 @@
 
 因此，本文件現在主要治理 Layer 2 Skills Layer 與 Layer 3 Tools Layer 的 capability routing；Memory retrieval must happen before skill selection。
 
-2026-06-14 起，本文件保留原四層作為核心基線，並新增 extension layers 來承接外部工具治理與 context compression：
+2026-06-14 起，本文件保留原四層作為核心基線，並新增 extension layers 來承接外部工具治理、context compression 與 Loop Engineering：
 
 - Layer 5：Integration & Automation。
 - Layer 6：Context Compression & Cost Optimization。
+- Layer 7：Loop Engineering & Agent Orchestration。
 
 ## 2. 與既有 Skill Scope 的關係
 
@@ -37,6 +38,7 @@
 | Layer 4：內容創作層 | Codex 如何產出文件、圖解、翻譯與發布草稿？ | Project Skills + Task Skills |
 | Layer 5：整合與自動化層 | Codex 如何審查、操作或串接外部工具、MCP、CLI、SaaS？ | Project governance + Task Skills |
 | Layer 6：上下文壓縮與成本優化層 | Codex 如何管理大型上下文、logs、tool outputs、token 成本與可逆壓縮？ | Project Skills + candidate tooling |
+| Layer 7：Loop Engineering & Agent Orchestration | Codex 如何把 recurring work 變成可驗證、可停止、可審計、可人工接管的 loop？ | Project governance + Task Skills |
 
 使用順序：
 
@@ -290,9 +292,15 @@ Default decision:
 - It is not installed, not active, and not a default dependency.
 - Legal, privacy, responsible-gaming, security, raw lottery data, secrets, member data, and production data are no-compression zones.
 
-## 9. Loop Engineering & Agent Orchestration Extension
+## 9. Layer 7：Loop Engineering & Agent Orchestration Extension
 
 目標：讓 recurring Agent work 具備 trigger、scope、verification、stop conditions、human approval、audit log 與 rollback，而不是讓 Agent 無限制自動循環。
+
+正式採納決策：
+
+- `docs/adr/ADR-Agent-001-loop-engineering-governance.md`
+- Status: Accepted
+- Current state: governance adopted, registry proposed, runner disabled, unattended loops not enabled.
 
 Loop Engineering 橫跨 Skills、Tools 與 Agents：
 
@@ -329,7 +337,7 @@ Default decision:
 | `tjg-context-budget` | Layer 2 / 6 | project | active | `.agents/skills/tjg-context-budget/SKILL.md` |
 | `tjg-headroom-evaluation` | Layer 1 / 6 | project | active | `.agents/skills/tjg-headroom-evaluation/SKILL.md` |
 | `tjg-token-cost-benchmark` | Layer 6 | project | active | `.agents/skills/tjg-token-cost-benchmark/SKILL.md` |
-| `tjg-loop-engineering` | Layer 2 / 3 / 4 | project | active | `.agents/skills/tjg-loop-engineering/SKILL.md` |
+| `tjg-loop-engineering` | Layer 7 | project | active | `.agents/skills/tjg-loop-engineering/SKILL.md` |
 
 Earlier candidate names are consolidated into the active repo-local skills above. Future expansions must still follow `docs/agent-foundation-layer.md` Skill Creator, evaluation, and registry rules.
 
@@ -346,6 +354,7 @@ Earlier candidate names are consolidated into the active repo-local skills above
 - Notion source：Taiwan Jackpot Genius：AI Agent 四層技能配置，`https://app.notion.com/p/59612346acb646929e3b860ed2a6cea0`
 - Notion source：建議建立的專案專屬 Skills，`https://app.notion.com/p/359baa9ca5ec80b49188e2d9ee9488ca`
 - Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
+- Notion source：Loop Engineering formal adoption conclusion，`https://app.notion.com/p/382baa9ca5ec8013a108c23882f0fc49`
 - Notion source：Loop Engineering Agent methodology，`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
 - OpenAI Codex Agent Skills reference：`https://developers.openai.com/codex/skills`
 - Fetched through Notion connector on 2026-06-14 Asia/Taipei.

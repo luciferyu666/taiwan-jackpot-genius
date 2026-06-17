@@ -142,7 +142,7 @@ Next gated task:
 
 - Complete manual PoC design for CI failure triage, data import quality, docs drift, or agent tool governance.
 - Record run report, stop reason, verification, token/runtime, human approvals, and disable path.
-- Promote only a narrow loop from `proposed` to `poc` after safety review.
+- Promote only a narrow loop from `proposed` to `approved-for-poc` after safety review and human approval.
 
 ## 6. Security / Privacy Boundaries
 
@@ -169,6 +169,7 @@ All priority levels inherit these boundaries:
 - Notion source：對 Taiwan Jackpot Genius 的導入優先級，`https://app.notion.com/p/Taiwan-Jackpot-Genius-37ebaa9ca5ec80a2b6ddfac6c1887309`
 - Notion source：GitHub 上的 Project Headroom，`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
 - Reference：Anthropic Dreams documentation，`https://platform.claude.com/docs/en/managed-agents/dreams`
+- Notion source：Loop Engineering formal adoption conclusion，`https://app.notion.com/p/382baa9ca5ec8013a108c23882f0fc49`
 - Notion source：Loop Engineering Agent methodology，`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
 - Related doc：`docs/codegraph-codex-workflow.md`
 - Related doc：`docs/agent-operable-tool-layer.md`

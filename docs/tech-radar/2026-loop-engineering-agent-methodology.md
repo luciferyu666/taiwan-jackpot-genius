@@ -1,6 +1,6 @@
 # Tech Radar 2026: Loop Engineering Agent Methodology
 
-版本：v0.1
+版本：v0.2
 狀態：Active radar note
 最後更新：2026-06-17
 
@@ -8,13 +8,14 @@
 
 本文件將 Notion「循環工程（Loop Engineering）」整理為 Taiwan Jackpot Genius 的 Agent methodology radar note。
 
-結論：採用 Loop Engineering 作為方法論與治理層；不直接啟用 unattended automation、loop runner、production deployment loop 或 production DB write loop。
+結論：採用 Loop Engineering 作為方法論與治理層；不直接啟用 unattended automation、loop runner、production deployment loop 或 production DB write loop。正式採納決策登記於 `docs/adr/ADR-Agent-001-loop-engineering-governance.md`。
 
 ## 2. Radar Decision
 
 | Item | Category | Ring | TJG Decision |
 | --- | --- | --- | --- |
 | Loop Engineering | Agent Orchestration Methodology | Adopt | 正式納入 Agent 開發方法論。 |
+| ADR-Agent-001 | Agent Methodology Decision Record | Adopt | Accepted；正式定位為 governance-first Agent orchestration layer。 |
 | Heartbeat-style checks | Agent Automation | Priority PoC | 只從 CI、docs drift、staging data quality 開始。 |
 | Worktree-based loops | Agent Execution Safety | Adopt | code-changing loop PoC 預設使用隔離 worktree。 |
 | Connector-based loops | Agent Tooling | Candidate | 需遵守 MCP/connector/security review。 |
@@ -69,5 +70,6 @@ Future only after PoC evidence:
 
 ## 6. Source
 
+- Notion formal adoption conclusion：`https://app.notion.com/p/382baa9ca5ec8013a108c23882f0fc49`
 - Notion source：`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
 - Fetched through Notion connector on 2026-06-17 Asia/Taipei.

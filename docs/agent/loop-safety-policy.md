@@ -1,12 +1,14 @@
 # Agent Loop Safety Policy
 
-版本：v0.1
+版本：v0.2
 狀態：Active policy
 最後更新：2026-06-17
 
 ## 1. 目的
 
 本 policy 防止 Agent loops 失控、過度修改、重複失敗、越權讀寫、製造不可審計變更，或把風險自動化。
+
+正式採納決策見 `docs/adr/ADR-Agent-001-loop-engineering-governance.md`。目前沒有 active unattended loop runner；所有初始 loop 維持 `proposed`。
 
 ## 2. Default Limits
 
@@ -84,3 +86,4 @@ Disable or pause a loop immediately when:
 
 - `docs/security-review-checklist.md`
 - `docs/agent/loop-engineering-orchestration-layer.md`
+- `docs/adr/ADR-Agent-001-loop-engineering-governance.md`

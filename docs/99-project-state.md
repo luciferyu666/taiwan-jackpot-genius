@@ -23,6 +23,7 @@ Last updated: 2026-06-17
 - Token cost benchmark schema documented in `docs/engineering/token-cost-benchmark.md`.
 - Codex Agent Memory Layer governance documented in `docs/agent/memory-layer.md`.
 - Repo-local Project / Task Memory created under `.agents/memory`.
+- Loop Engineering formal adoption decision documented in `docs/adr/ADR-Agent-001-loop-engineering-governance.md`.
 - Loop Engineering orchestration governance documented in `docs/agent/loop-engineering-orchestration-layer.md`.
 - Agent loop registry, runbook, and safety policy documented in `docs/agent/loop-registry.md`, `docs/agent/loop-runbook.md`, and `docs/agent/loop-safety-policy.md`.
 - Codex AI Agent Productivity Stack documented in `docs/agent-productivity-stack.md`.
@@ -75,7 +76,7 @@ Last updated: 2026-06-17
 - Global skills baseline: Skill Creator, Find Skills, Superpowers / TDD, Jstack, Review / QA / Ship, security review, testing, versioning, and Skill Registry are configured as concise always-on global protocols.
 - Project skills baseline: Frontend Design, UIUX Pro Max, brand design rules, Design System, compliance copy, tech-stack conventions, API contract sync, and lottery domain workflows are configured as Taiwan Jackpot Genius project protocols.
 - Skills routing baseline: original capability expansion, engineering delivery, frontend design, content creation, integration automation, and context compression / cost optimization are configured as Agent capability routing layers.
-- Repo-local skills baseline: 12 active project skills are checked into `.agents/skills` without executable scripts.
+- Repo-local skills baseline: 13 active project skills are checked into `.agents/skills` without executable scripts.
 - AGENTS.md mandatory workflow baseline: requirement clarification, affected-module identification, relevant skill checks, TDD preference, API contract sync, lottery/recommendation safeguards, security review triggers, and verification evidence are required.
 - Agent development workflow baseline: 0-7 phases from project startup through requirements, architecture, development, frontend, AI/ML, QA, and content/release are documented.
 - Agent foundation baseline: Skill Creator and Find Skills are adopted as governed foundation capabilities for skill creation, discovery, management, evaluation, and knowledge-base growth.
@@ -89,12 +90,12 @@ Last updated: 2026-06-17
 - Context compression baseline: Headroom is governed as a candidate local context compression layer only; no Codex, MCP, SDK, proxy, LLM, memory, or learn routing is active until source/version/telemetry/cache/Windows/protected-field/benchmark/security/rollback gates pass.
 - Memory layer baseline: Codex Agent architecture is Layer 1 Memory, Layer 2 Skills, Layer 3 Tools, Layer 4 Agents, Layer 5 Projects. Project memory lives in `.agents/memory/project.md`; task memory lives in `.agents/memory/tasks/`; Global Memory remains outside the repo and is not committed.
 - Dreaming-style memory baseline: consolidation produces reviewable output and must not automatically overwrite or delete source memory. Managed Dreaming / external memory stores remain candidate only; no external memory API or memory store is enabled.
-- Loop engineering baseline: Loop Engineering is adopted as Agent orchestration methodology with proposed loops only. No unattended loop runner, heartbeat automation, auto-fix, auto-merge, auto-deploy, production DB write, external notification, or public publishing loop is active.
+- Loop engineering baseline: `ADR-Agent-001` is Accepted. Loop Engineering is adopted as a governance-first Agent orchestration methodology with proposed loops only. No unattended loop runner, heartbeat automation, auto-fix, auto-merge, auto-deploy, production DB write, external notification, or public publishing loop is active. Registry status values are `proposed`, `approved-for-poc`, `active`, `paused`, `disabled`, and `rejected`.
 - Agent first batch baseline: AGENT-001 through AGENT-009, SECURITY-001, DOCS-001, and TEST-001 are tracked as done in `docs/agent-first-batch-tasks.md`.
 - Development plan baseline: Notion v1.0 plan is captured as a source snapshot; canonical implementation details remain in PRD, WBS, roadmap, architecture, data model, API contract, and compliance docs.
 - Agent operating system baseline: skills are treated as project workflow gates, not a quantity goal; TJG gates enforce lottery randomness, data correctness, TDD/API contract sync, frontend design quality, ML backtesting discipline, security/privacy review, and release verification.
 - Tech radar baseline: external Agent infrastructure and tooling ideas are captured as methodology input under `docs/tech-radar/`, not adopted automatically as tools or dependencies; Headroom is tracked as a context compression / token-cost PoC candidate.
-- WBS-00 closure baseline: project initialization, local environment, monorepo structure, CI, Codex workflow, Agent governance, repo-local skills, release checks, CodeGraph Codex workflow priority-trial documentation, Agent operable tool layer candidate governance, Agent tool adoption priority matrix, Headroom context compression governance, Memory Layer repo-local project/task memory, and Loop Engineering orchestration governance are complete; frontend scaffold, DB migrations, official import, auth, backtesting, deployment, CodeGraph tooling activation, Headroom tooling activation, managed Dreaming / external memory store activation, active loop runner / heartbeat automation, CLI-Anything tooling activation, OpenHuman team adoption, and secrets-scan hardening remain under later WBS items.
+- WBS-00 closure baseline: project initialization, local environment, monorepo structure, CI, Codex workflow, Agent governance, repo-local skills, release checks, CodeGraph Codex workflow priority-trial documentation, Agent operable tool layer candidate governance, Agent tool adoption priority matrix, Headroom context compression governance, Memory Layer repo-local project/task memory, Loop Engineering orchestration governance, and Loop Engineering formal adoption ADR are complete; frontend scaffold, DB migrations, official import, auth, backtesting, deployment, CodeGraph tooling activation, Headroom tooling activation, managed Dreaming / external memory store activation, active loop runner / heartbeat automation, CLI-Anything tooling activation, OpenHuman team adoption, and secrets-scan hardening remain under later WBS items.
 - WBS-01 closure baseline: PRD, user roles, core flows, feature specifications, information architecture, and UX sitemap are complete for the current planning baseline; implementation remains under later WBS vertical slices.
 
 ## Completed Implementation Step
@@ -109,7 +110,7 @@ FastAPI game-rule vertical slice:
 
 Latest completed planning step:
 
-- WBS-00.27 Loop Engineering orchestration governance is complete in `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-registry.md`, `docs/agent/loop-runbook.md`, `docs/agent/loop-safety-policy.md`, and `.agents/skills/tjg-loop-engineering/SKILL.md`.
+- WBS-00.28 Loop Engineering formal adoption conclusion is complete in `docs/adr/ADR-Agent-001-loop-engineering-governance.md`; `ADR-Agent-001` is Accepted, all loops remain `proposed`, and no unattended loop runner is active.
 
 Latest completed implementation step:
 

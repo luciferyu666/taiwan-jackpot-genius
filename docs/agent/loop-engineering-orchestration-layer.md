@@ -1,6 +1,6 @@
 # Loop Engineering Orchestration Layer
 
-版本：v0.1
+版本：v0.2
 狀態：Active governance
 最後更新：2026-06-17
 
@@ -12,7 +12,46 @@ Loop Engineering 不是新工具、不是自動執行授權，也不是取代 Me
 
 本專案目前只採用方法論與 proposed registry；沒有任何 loop 被設為 active，也沒有啟用 unattended automation。
 
-## 2. 與現有 Agent 架構的關係
+## 2. 正式採納決策
+
+本方法論已由 `docs/adr/ADR-Agent-001-loop-engineering-governance.md` 正式登記為：
+
+```text
+ADR-Agent-001: Adopt Loop Engineering as Governance-First Agent Orchestration Layer
+Status: Accepted
+```
+
+生效範圍：
+
+- Taiwan Jackpot Genius Agent Methodology
+- Codex Workflow
+- Skill Registry
+- Agent Governance
+- Tech Radar
+- WBS / Epics
+- Project State / Memory
+
+目前執行狀態：
+
+| Area | Current State |
+| --- | --- |
+| Governance | adopted |
+| Registry | proposed only |
+| Runner | disabled |
+| Unattended loops | not enabled |
+| Production-impacting loops | forbidden |
+| External write actions | human approval required |
+
+正式政策：
+
+```text
+Taiwan Jackpot Genius adopts Loop Engineering as an agent orchestration methodology,
+not as an uncontrolled automation runtime.
+```
+
+所有 loop 必須維持 `proposed`，直到有明確安全審查、PoC run report、verification evidence、rollback / disable path 與人工核准。
+
+## 3. 與現有 Agent 架構的關係
 
 目前 Codex Agent 架構仍維持：
 
@@ -32,7 +71,15 @@ Loop Engineering 橫跨 Layer 2 到 Layer 4：
 - Agents 分離建置、審查、測試與發版判斷。
 - Projects 提供 source of truth 與驗證結果。
 
-## 3. 採用原則
+在 capability routing 與 Agent methodology 的延伸層中，Loop Engineering 登記為：
+
+```text
+Layer 7: Loop Engineering & Agent Orchestration
+```
+
+此 Layer 7 不取代 Memory-first 五層架構，而是約束 recurring Agent work 的外層治理方式。
+
+## 4. 採用原則
 
 採用低風險、可驗證、可回滾的 loop。暫不採用會直接改 production、會員資料、公開發布或正式合規文案的 loop。
 
@@ -50,14 +97,14 @@ Loop Engineering 橫跨 Layer 2 到 Layer 4：
 | User notification loop | Hold | 涉及會員與合規。 |
 | Production DB write loop | Forbidden | 不允許 Agent loop 直接寫 production data。 |
 
-## 4. Loop Contract
+## 5. Loop Contract
 
 每個 loop 必須先登錄到 `docs/agent/loop-registry.md`，至少包含：
 
 | Field | Required Meaning |
 | --- | --- |
 | `loop_key` | Stable loop id. |
-| `status` | `proposed`, `poc`, `active`, `paused`, `disabled`, `blocked`. |
+| `status` | `proposed`, `approved-for-poc`, `active`, `paused`, `disabled`, `rejected`. |
 | `goal` | 可觀測 outcome。 |
 | `non_goals` | 明確不做事項。 |
 | `trigger` | 事件、cadence 或手動觸發條件。 |
@@ -75,7 +122,7 @@ Loop Engineering 橫跨 Layer 2 到 Layer 4：
 | `rollback_plan` | 回滾或停用方式。 |
 | `audit_log` | 必須記錄的 run fields。 |
 
-## 5. Safety Defaults
+## 6. Safety Defaults
 
 - Code-changing loop must prefer a separate Git worktree.
 - One loop run handles one issue, PR, import report, or drift report.
@@ -86,7 +133,7 @@ Loop Engineering 橫跨 Layer 2 到 Layer 4：
 - No loop may publish public content, send external messages, or notify users without explicit human approval.
 - Stop after repeated failure, missing credentials, missing source, scope creep, high-risk file changes, failed verification, or diff/runtime/iteration limit breach.
 
-## 6. First PoC Candidates
+## 7. First PoC Candidates
 
 | Loop | Registry Key | Status | Primary Skill Gates |
 | --- | --- | --- | --- |
@@ -96,7 +143,7 @@ Loop Engineering 橫跨 Layer 2 到 Layer 4：
 | Agent Tool Governance | `agent-tool-governance-review` | proposed | `tjg-loop-engineering`, `tjg-security-privacy-review` |
 | Recommendation Backtest | `recommendation-backtest-report` | proposed | `tjg-loop-engineering`, `tjg-ml-backtesting`, `tjg-token-cost-benchmark` |
 
-## 7. Required Artifacts
+## 8. Required Artifacts
 
 | Artifact | Purpose |
 | --- | --- |
@@ -104,8 +151,10 @@ Loop Engineering 橫跨 Layer 2 到 Layer 4：
 | `docs/agent/loop-runbook.md` | How to design, run, stop, and review loops. |
 | `docs/agent/loop-safety-policy.md` | Safety limits, forbidden loops, approvals, audit rules. |
 | `.agents/skills/tjg-loop-engineering/SKILL.md` | Repo-local skill for loop design/review tasks. |
+| `docs/adr/ADR-Agent-001-loop-engineering-governance.md` | Formal accepted methodology decision record. |
 
-## 8. Sources
+## 9. Sources
 
+- Notion formal adoption conclusion：`https://app.notion.com/p/382baa9ca5ec8013a108c23882f0fc49`
 - Notion source：`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
 - Fetched through Notion connector on 2026-06-17 Asia/Taipei.

@@ -36,6 +36,7 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - Treat `docs/agent-operable-tool-layer.md` as the candidate governance document for CLI-Anything-style agent-operable tools.
 - Treat `docs/agent-tool-adoption-priority.md` as the canonical priority matrix for CodeGraph, CLI-Anything, OpenHuman, and future Agent tooling adoption.
 - Treat `docs/agent/headroom-context-compression-layer.md` as the candidate governance document for Headroom context compression and token-cost optimization.
+- Treat `docs/adr/ADR-Agent-001-loop-engineering-governance.md` as the formal accepted decision record for Loop Engineering adoption.
 - Treat `docs/agent/loop-engineering-orchestration-layer.md` as the governance document for Loop Engineering and Agent orchestration.
 - Treat `docs/agent/loop-registry.md`, `docs/agent/loop-runbook.md`, and `docs/agent/loop-safety-policy.md` as the canonical registry, runbook, and safety policy for recurring Agent loops.
 - Treat `docs/agent-productivity-stack.md` as the operating index for Agent guidance, skills, checks, and source documents.
@@ -80,7 +81,8 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - Headroom-style context compression may be evaluated only as a priority PoC candidate. Do not route Codex, MCP, SDK, or LLM traffic through Headroom until source, version, telemetry, cache/store, Windows reliability, protected-field preservation, benchmark, and rollback gates are reviewed.
 - Do not promote any external Agent tool beyond the status in `docs/agent-tool-adoption-priority.md` without updating the priority matrix, Skill Registry, security review notes, and WBS state.
 - OpenHuman-style desktop or personal context assistants are personal-assess only unless a future WBS item explicitly promotes them after security review; they must not read official data, secrets, member data, production context, or authenticated browser sessions by default.
-- Loop Engineering is a governance method, not permission to run unattended automation. New loops must start as `proposed`, be registered, include stop conditions, and pass safety review before any PoC.
+- Loop Engineering is a governance method, not permission to run unattended automation. New loops must start as `proposed`, be registered, include stop conditions, and pass safety review before moving to `approved-for-poc`.
+- Loop status values are `proposed`, `approved-for-poc`, `active`, `paused`, `disabled`, and `rejected`; no loop may become `active` without PoC evidence, verification evidence, cost/runtime notes, rollback path, and human approval.
 
 ## Loop Engineering Policy
 

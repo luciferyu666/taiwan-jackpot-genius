@@ -50,6 +50,7 @@
 | WBS-00.25 | Headroom context compression 與 token-cost governance。 | Done | `docs/agent/headroom-context-compression-layer.md`, `docs/engineering/token-cost-benchmark.md` |
 | WBS-00.26 | Codex Agent Memory Layer。 | Done | `docs/agent/memory-layer.md`, `.agents/memory/` |
 | WBS-00.27 | Loop Engineering orchestration governance。 | Done | `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-registry.md`, `.agents/skills/tjg-loop-engineering` |
+| WBS-00.28 | Loop Engineering formal adoption conclusion。 | Done | `docs/adr/ADR-Agent-001-loop-engineering-governance.md`, `docs/agent/loop-registry.md` |
 
 ## 4. Engineering Baseline
 
@@ -125,7 +126,7 @@ These items are intentionally not part of WBS-00 completion:
 
 ## 7. Closure Decision
 
-WBS-00 is complete for current project stage, including the 2026-06-17 extensions through WBS-00.27.
+WBS-00 is complete for current project stage, including the 2026-06-17 extensions through WBS-00.28.
 
 The repo is ready for feature vertical slices under the master WBS. The recommended next implementation line remains:
 

@@ -12,6 +12,7 @@ This memory covers the initial Taiwan Jackpot Genius project foundation:
 - First FastAPI backend vertical slices.
 - Agent governance, tool governance, and memory-layer upgrade.
 - Loop Engineering governance and proposed-loop registry.
+- Loop Engineering formal adoption ADR.
 
 ## What Worked
 
@@ -20,9 +21,10 @@ This memory covers the initial Taiwan Jackpot Genius project foundation:
 | `phase0-vertical-slice-001` | The most effective implementation pattern was a narrow vertical slice: game rules first, then draw history, stats, and recommendation. | `docs/10-wbs.md`, commits `c7d6f90`, `06d4322`, `03dbb20` |
 | `phase0-shared-config-001` | Shared lottery game config should live in `packages/shared/config/lottery-games.json` and be loaded by the FastAPI backend, preventing frontend/backend rule drift. | `docs/monorepo-architecture.md`, `README.md` |
 | `phase0-checks-001` | `.\scripts\codex-check.ps1 -SkipInstall` is the release gate even for docs/governance changes. | `docs/codex-workflow.md`, `docs/99-project-state.md` |
-| `phase0-agent-docs-001` | Agent governance works best when every new layer is linked from AGENTS, README, productivity stack, skill registry, WBS, and project state. | WBS-00.22 to WBS-00.27 |
+| `phase0-agent-docs-001` | Agent governance works best when every new layer is linked from AGENTS, README, productivity stack, skill registry, WBS, and project state. | WBS-00.22 to WBS-00.28 |
 | `phase0-tooling-001` | External tools should be documented as candidate/trial first; do not install CodeGraph, Headroom, CLI-Anything, or memory tooling just because they are useful. | `docs/agent-tool-adoption-priority.md`, `docs/security-review-checklist.md` |
 | `phase0-loop-engineering-001` | Loop Engineering should start as registry/runbook/safety governance with proposed loops only; do not create an active loop runner before manual PoC evidence exists. | `docs/agent/loop-engineering-orchestration-layer.md`, `docs/agent/loop-registry.md` |
+| `phase0-loop-engineering-002` | `ADR-Agent-001` formally accepts Loop Engineering as governance-first orchestration, not runtime automation. Use `approved-for-poc` for reviewed manual PoCs and keep all current loops `proposed`. | `docs/adr/ADR-Agent-001-loop-engineering-governance.md`, `docs/agent/loop-registry.md` |
 
 ## Known Pitfalls
 
@@ -37,7 +39,7 @@ This memory covers the initial Taiwan Jackpot Genius project foundation:
 ## Task Exit State
 
 - WBS-00 completed and extended to Memory Layer governance.
-- WBS-00 extended to Loop Engineering governance with no active unattended loops.
+- WBS-00 extended to Loop Engineering governance and formal adoption ADR with no active unattended loops.
 - WBS-01 completed for PRD, roles, flows, specs, and information architecture.
 - Backend API has 43 passing tests.
 - Frontend is not scaffolded.

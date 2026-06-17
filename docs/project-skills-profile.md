@@ -29,7 +29,7 @@ Project Skills 不是全域常駐技能；新專案需要依自身產品、產�
 | `context-budget-workflow` | Context budget workflow | Project | `docs/agent/headroom-context-compression-layer.md`, `.agents/skills/tjg-context-budget/SKILL.md` | active | 管理大型 logs、JSON、CSV、MCP outputs、長對話與 token/cost pressure 的保留、摘要、切分或壓縮決策。 |
 | `headroom-evaluation-workflow` | Headroom evaluation workflow | Project | `docs/agent/headroom-context-compression-layer.md`, `.agents/skills/tjg-headroom-evaluation/SKILL.md` | active | 管理 Headroom source review、PoC gate、Windows 測試、cache/telemetry、benchmark 與 adoption decision。 |
 | `token-cost-benchmark-workflow` | Token cost benchmark workflow | Project | `docs/engineering/token-cost-benchmark.md`, `.agents/skills/tjg-token-cost-benchmark/SKILL.md` | active | 管理 token、latency、quality、retrieval、protected-field preservation 與 false omission evidence。 |
-| `loop-engineering-workflow` | Loop Engineering workflow | Project | `docs/agent/loop-engineering-orchestration-layer.md`, `.agents/skills/tjg-loop-engineering/SKILL.md` | active | 管理 recurring Agent loop 的 trigger、scope、stop conditions、verification、human approval、audit 與 rollback。 |
+| `loop-engineering-workflow` | Loop Engineering workflow | Project | `docs/adr/ADR-Agent-001-loop-engineering-governance.md`, `docs/agent/loop-engineering-orchestration-layer.md`, `.agents/skills/tjg-loop-engineering/SKILL.md` | active | 管理 recurring Agent loop 的 trigger、scope、stop conditions、verification、human approval、audit 與 rollback。 |
 
 實體 repo-local Skill implementations 位於 `.agents/skills`，目前 active 清單見第 13 節。
 
@@ -184,7 +184,7 @@ Taiwan Jackpot Genius 所有推薦號碼皆根據歷史資料、統計特徵與�
 | `tjg-context-budget` | Layer 2 / 6 | active | `.agents/skills/tjg-context-budget/SKILL.md` | 大型 logs、JSON、CSV、tool outputs 與長對話的 context budget gate。 |
 | `tjg-headroom-evaluation` | Layer 1 / 6 | active | `.agents/skills/tjg-headroom-evaluation/SKILL.md` | Headroom PoC、source/license/version、Windows reliability、cache/telemetry 與 adoption gate。 |
 | `tjg-token-cost-benchmark` | Layer 6 | active | `.agents/skills/tjg-token-cost-benchmark/SKILL.md` | token/cost/latency/quality/retrieval benchmark 與 promotion evidence。 |
-| `tjg-loop-engineering` | Layer 2 / 3 / 4 | active | `.agents/skills/tjg-loop-engineering/SKILL.md` | recurring Agent loop 設計、stop conditions、safety limits、approval gates、audit 與 rollback。 |
+| `tjg-loop-engineering` | Layer 7 | active | `.agents/skills/tjg-loop-engineering/SKILL.md` | recurring Agent loop 設計、stop conditions、safety limits、approval gates、audit 與 rollback。 |
 
 ## 14. Sources
 
@@ -198,5 +198,6 @@ Taiwan Jackpot Genius 所有推薦號碼皆根據歷史資料、統計特徵與�
 - Notion Project Skills Source：`https://app.notion.com/p/359baa9ca5ec80b49188e2d9ee9488ca`
 - Notion Agent Productivity Source：`https://app.notion.com/p/37dbaa9ca5ec8026a8c5cfce76c9b1df`
 - Notion Headroom Source：`https://app.notion.com/p/GitHub-Project-Headroom-37ebaa9ca5ec802dbd80ff3d9e99ac31`
+- Notion Loop Engineering Formal Adoption Conclusion：`https://app.notion.com/p/382baa9ca5ec8013a108c23882f0fc49`
 - Notion Loop Engineering Source：`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
 - OpenAI Codex Agent Skills reference：`https://developers.openai.com/codex/skills`

@@ -1,6 +1,6 @@
 # Agent Loop Registry
 
-版本：v0.1
+版本：v0.2
 狀態：Active registry
 最後更新：2026-06-17
 
@@ -8,18 +8,18 @@
 
 本文件是 Taiwan Jackpot Genius 的 canonical loop registry。任何 recurring automation、heartbeat-style check、agent loop、background repair workflow 或 repeated Codex run，在執行前都必須先登錄於此。
 
-目前所有 loop 都是 `proposed`；沒有 active unattended loop。
+目前所有 loop 都是 `proposed`；沒有 active unattended loop。正式採納決策見 `docs/adr/ADR-Agent-001-loop-engineering-governance.md`。
 
 ## 2. Status Legend
 
 | Status | Meaning |
 | --- | --- |
 | proposed | 只完成設計，尚未執行。 |
-| poc | 可在 sandbox / worktree / staging 資料中手動試行。 |
-| active | 已通過安全、驗證、成本與 rollback gates，可依明確 trigger 執行。 |
+| approved-for-poc | 已通過安全審查，可在 sandbox / worktree / staging 資料中人工試行。 |
+| active | 已通過 PoC、驗證、成本與 rollback gates，可依明確 trigger 執行。 |
 | paused | 暫停，需 review 後才可恢復。 |
 | disabled | 停用，不可執行。 |
-| blocked | 因安全、資料、權限或工具問題被阻擋。 |
+| rejected | 因安全、資料、權限、驗證、價值或維護成本問題被拒絕。 |
 
 ## 3. Proposed Loops
 
@@ -58,12 +58,15 @@ audit_log_fields:
 ## 5. Registry Rules
 
 - New loops start as `proposed`.
-- Moving to `poc` requires `docs/agent/loop-safety-policy.md` review.
+- Moving to `approved-for-poc` requires `docs/agent/loop-safety-policy.md` review and explicit human approval.
 - Moving to `active` requires at least one successful PoC run report, cost/runtime evidence, verification evidence, and a disable path.
 - Any loop touching auth, RBAC, member data, admin flows, external APIs, deployment, dependency changes, official lottery data, or ML/backtesting must also use `tjg-security-privacy-review`.
-- Any active loop must update this registry when paused, disabled, blocked, or materially changed.
+- Any active loop must update this registry when paused, disabled, rejected, or materially changed.
+- Short names from planning notes, such as `docs-drift-check` or `agent-tool-governance`, are aliases only. The canonical loop keys are listed in Section 3.
 
 ## 6. Sources
 
 - `docs/agent/loop-engineering-orchestration-layer.md`
+- `docs/adr/ADR-Agent-001-loop-engineering-governance.md`
+- Notion formal adoption conclusion：`https://app.notion.com/p/382baa9ca5ec8013a108c23882f0fc49`
 - Notion source：`https://app.notion.com/p/382baa9ca5ec808f9befceb5659c6f09`
