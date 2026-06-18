@@ -1,0 +1,132 @@
+# Frontend App Shell Assessment
+
+Status: Goal-003 Slice 1 assessment
+Date: 2026-06-18
+
+## Summary
+
+`apps/web` already exists and is ready for a bounded Goal-003 read-only app
+shell slice. The correct action is to extend the existing Next.js App Router
+workspace minimally, not create a new frontend framework or re-scaffold the app.
+
+## Workspace Findings
+
+| Area | Current state | Slice 1 decision |
+| --- | --- | --- |
+| Frontend location | `apps/web` | Use existing workspace. |
+| Framework | Next.js `16.2.9` with React `19.2.7` | Keep Next.js. |
+| Router | App Router under `apps/web/app` | Continue with App Router. |
+| Language | TypeScript | Keep strict TypeScript. |
+| Styling | Tailwind CSS 4 plus project CSS in `app/globals.css` | Extend existing tokens/styles only when needed. |
+| Shared package | `@taiwan-jackpot-genius/shared` via npm workspace/file dependency | Use shared response types for read-only API contracts. |
+| API base URL | `NEXT_PUBLIC_API_BASE_URL`, default `http://127.0.0.1:18080` | Keep existing env behavior. |
+| API client | `apps/web/src/lib/api-client.ts` has generic GET/POST helpers | Add read-only helpers separately if needed; do not remove existing member helpers in this slice. |
+| Root scripts | `npm run lint:frontend`, `npm run typecheck`, `npm run typecheck:shared` | Use existing scripts. |
+| Web scripts | `dev`, `build`, `start`, `lint`, `typecheck` | Use existing scripts; do not add test framework. |
+| Existing page | `/` already loads Games/Stats API data and fallback game config | Refine public shell for read-only dashboard positioning. |
+| Existing member route | `/dashboard/recommendations` exists from prior MVP member slice | Do not modify or expand; remove public shell promotion if needed. |
+
+## Existing Frontend Structure
+
+```text
+apps/web/
+  app/
+    components/site-header.tsx
+    dashboard/recommendations/
+    member/recommendations/ redirect target configured in next.config.ts
+    error.tsx
+    globals.css
+    layout.tsx
+    loading.tsx
+    not-found.tsx
+    page.tsx
+  src/lib/
+    api-client.ts
+    env.ts
+```
+
+## Current App Router Behavior
+
+- `app/layout.tsx` defines global metadata and `zh-Hant-TW` document language.
+- `app/page.tsx` is a server component with `dynamic = "force-dynamic"`.
+- The homepage currently consumes:
+  - `GET /api/games`
+  - `GET /api/games/{code}/stats?limit=30&top=6`
+- If the API is unavailable, the homepage falls back to
+  `packages/shared/config/lottery-games.json` and avoids stale statistics.
+
+## Design System Fit
+
+The current visual language is a trustworthy data product:
+
+- restrained green/blue/amber palette,
+- number-ball visual elements,
+- card-like panels with small radius,
+- visible non-guarantee and responsible-gaming copy,
+- API unavailable state.
+
+Slice 1 should improve the shell around read-only dashboard use:
+
+- keep supported games visible,
+- make read-only state explicit,
+- remove public-shell emphasis on member/admin/mutating routes,
+- add explicit placeholders for latest draws, statistics, hot/cold numbers, and
+  gap/missing count without fake data.
+
+## API Client Assessment
+
+The existing `api-client.ts` includes both GET and POST helpers because the
+repo already has an earlier member recommendation page. Goal-003 Slice 1 must
+not remove those helpers, because that would be an unrelated regression.
+
+For the public read-only dashboard, a narrow read-only client wrapper can be
+added to expose only:
+
+- `getGames`
+- `getGameStats`
+- future `getGameDraws`
+
+The wrapper must not expose:
+
+- auth tokens,
+- owner-scoped recommendation endpoints,
+- result-checking endpoints,
+- member APIs,
+- admin APIs,
+- mutation endpoints.
+
+## Test Infrastructure
+
+No frontend unit or E2E test framework is currently configured. This slice
+should not add a new test framework.
+
+Available verification:
+
+- `npm run typecheck:shared`
+- `npm run lint -w @taiwan-jackpot-genius/web`
+- `npm run typecheck -w @taiwan-jackpot-genius/web`
+- `npm run build -w @taiwan-jackpot-genius/web`
+- `.\scripts\codex-check.ps1 -SkipInstall`
+- browser or DOM verification using the existing local frontend runtime.
+
+## Risks And Constraints
+
+- Existing `/dashboard/recommendations` is member-oriented and remains outside
+  Goal-003 Slice 1.
+- `/history`, `/analytics`, `/games/{code}`, and similar dedicated read-only
+  routes are not implemented in this slice.
+- The public dashboard must not call `POST /api/recommendations/{id}/check` or
+  `GET /api/recommendations/{id}/result`.
+- Browser verification on this Windows host may need DOM/layout checks in
+  addition to screenshots.
+
+## Decision
+
+Proceed with a minimal app-shell update in `apps/web`:
+
+1. Keep Next.js App Router.
+2. Keep existing API-backed homepage pattern.
+3. Add documentation-backed read-only API plan.
+4. Add or refine a read-only API helper if it reduces endpoint misuse.
+5. Keep member, notification, ML, admin, import, automation, backend, and
+   production deployment work out of scope.
