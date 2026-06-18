@@ -1,22 +1,46 @@
 # Recommendation Result Owner-Boundary Test Plan
 
-Status: Required before API implementation
-Goal: Goal-002 Slice 5
+Status: Implemented for Slice 6 `POST /check`; still required for future read/batch/production changes
+Goal: Goal-002 Slice 5 planning, Slice 6 implementation
 Last updated: 2026-06-18
 
 ## Scope
 
-This plan defines the tests that must exist before implementing the future
-owner-scoped recommendation result-checking API.
+This plan defines the owner-boundary tests for the owner-scoped recommendation
+result-checking API. Slice 6 implemented the local/test `POST /check` endpoint
+and its first executable coverage.
 
 Covered draft endpoints:
 
 - `POST /api/recommendations/{recommendation_id}/check`
-- `GET /api/recommendations/{recommendation_id}/result`
+- `GET /api/recommendations/{recommendation_id}/result` (draft/deferred)
 
-This plan does not implement the endpoints, member UI, notifications, batch
-checking, Auth/RBAC changes, automation, external tool calls, or production DB
-writes.
+This plan does not authorize member UI, notifications, batch checking,
+Auth/RBAC changes, automation, external tool calls, production release, or
+production DB writes.
+
+## Slice 6 Coverage
+
+Implemented test file:
+
+- `apps/api/tests/test_recommendation_result_checking_api.py`
+
+Implemented owner-boundary/API cases:
+
+- Unauthenticated `POST /check` returns `401`.
+- Authenticated member can check their own recommendation.
+- User A cannot check User B's recommendation; the response is generic `404`
+  and no result row is created.
+- `GET /api/recommendations/{recommendation_id}/result` remains unavailable.
+- Operator role cannot use member result checking.
+- Wrong-game draw is rejected before persistence.
+- Unsupported `gameCode` is rejected before persistence.
+- Number override payloads are rejected without echoing submitted numbers.
+- Future draw is rejected before persistence.
+- Duplicate recommendation/draw result returns `409`.
+- Batch checking endpoint remains unavailable.
+- Tests use a provided local test session and do not depend on production
+  database state.
 
 ## Test Fixtures
 
@@ -38,7 +62,7 @@ database connections or raw official data dumps.
 
 ## Authentication Tests
 
-Required before API implementation:
+Implemented for Slice 6 `POST /check`; still required for future `GET /result`:
 
 | Test | Expected result |
 | --- | --- |
@@ -51,7 +75,8 @@ Required before API implementation:
 
 ## Authorization Tests
 
-Required before API implementation:
+Implemented for Slice 6 `POST /check`; still required for future `GET /result`
+and admin/service-account policy changes:
 
 | Test | Expected result |
 | --- | --- |
@@ -73,7 +98,8 @@ Service account policy:
 
 ## Data Integrity Tests
 
-Required before API implementation:
+Implemented for Slice 6 `POST /check` where applicable; extend before future
+read, batch, or production changes:
 
 | Test | Expected result |
 | --- | --- |
@@ -84,13 +110,14 @@ Required before API implementation:
 | Request body cannot override `mainNumbers`. | `400`; no submitted numbers are echoed. |
 | Request body cannot override `specialNumbers` or second-area numbers. | `400`; no submitted numbers are echoed. |
 | Draw selector must resolve to one draw. | `404` for missing draw, `422` for ambiguous selector if applicable. |
-| Duplicate result for same recommendation/draw follows final policy. | Draft default `409`; no overwrite. |
+| Duplicate result for same recommendation/draw follows current policy. | Slice 6 policy is `409`; no overwrite. |
 | Existing result cannot be overwritten without explicit policy. | No update to existing row. |
 | Result source is controlled by server-side import/checking policy. | Client cannot choose an arbitrary `resultSource`. |
 
 ## Privacy Tests
 
-Required before API implementation:
+Covered for the Slice 6 `POST /check` boundary where applicable; extend before
+future read, batch, logging, or production changes:
 
 | Test | Expected result |
 | --- | --- |
@@ -122,7 +149,7 @@ Rate limit policy proposal:
 
 ## Error-Response Policy Tests
 
-Before implementation, choose and test one final cross-user response policy:
+Slice 6 selected and tested one cross-user response policy:
 
 Preferred policy:
 
@@ -143,13 +170,13 @@ Tests must assert:
 
 ## Required Test Files
 
-Suggested future test files:
+Current implemented test file:
 
 - `apps/api/tests/test_recommendation_result_checking_api.py`
-- `apps/api/tests/test_recommendation_result_owner_boundary.py`
 
-Do not add these files until the API implementation slice begins, unless a
-future contract-first TDD slice explicitly asks for failing tests.
+Optional future split if the surface grows:
+
+- `apps/api/tests/test_recommendation_result_owner_boundary.py`
 
 ## Pass Criteria For Future API Implementation
 

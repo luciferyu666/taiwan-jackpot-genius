@@ -1,17 +1,19 @@
 # Auth / RBAC Readiness For Recommendation Result Checking
 
-Status: Assessment only
-Goal: Goal-002 Slice 5
+Status: Assessment plus Slice 6 local/test implementation note
+Goal: Goal-002 Slice 5 planning, Slice 6 implementation
 Last updated: 2026-06-18
 
 ## Scope
 
 This assessment reviews whether the current authentication, user identity,
-recommendation ownership, and result persistence model is ready for a future
-owner-scoped recommendation result-checking API.
+recommendation ownership, and result persistence model is ready for
+owner-scoped recommendation result-checking API work.
 
-This document does not implement Auth/RBAC, API routes, migrations, frontend
-code, notifications, automation, external tools, or production database writes.
+Slice 6 implemented the local/test `POST /api/recommendations/{id}/check`
+route without changing Auth/RBAC. This document still does not implement
+migrations, frontend code, notifications, automation, external tools,
+production release, or production database writes.
 
 ## Current Auth Layer Status
 
@@ -44,6 +46,9 @@ Readiness conclusion:
 
 - The current auth layer is sufficient to design and locally test an
   owner-scoped API contract.
+- The current auth layer is sufficient for the Slice 6 local/test owner-scoped
+  `POST /check` endpoint when combined with route-level owner lookup by
+  `(recommendation_id, current_user.id)`.
 - It is not production-ready for a public member result-checking release without
   auth hardening.
 
@@ -160,20 +165,31 @@ Readiness conclusion:
 - Future implementation should add an owner-aware application function or route
   helper that loads the recommendation by `(recommendation_id, current_user.id)`.
 
-## Missing Prerequisites For Owner-Scoped API
+## Slice 6 Local/Test API Boundary
 
-Required before implementation can be accepted:
+Slice 6 uses the existing bearer token and active-user lookup. The route allows
+members and admins through the same local role gate used elsewhere, but it does
+not grant an admin owner bypass; the recommendation is still loaded by current
+user id. Operator and content-reviewer roles are rejected for member result
+checking.
 
-- API tests for unauthenticated, malformed token, and expired/invalid token
-  requests.
-- API tests for User A unable to check or read User B's recommendation/result.
-- Final policy for cross-user status code: privacy-first `404` or explicit
-  `403`.
-- Owner-aware recommendation lookup helper or repository query.
-- Draw lookup policy: `drawId`, `drawNo`, or both.
-- Future-draw rejection policy.
-- Duplicate-result policy: draft `409 Conflict` or idempotent existing-result
-  return.
+Owner boundary remains an API/application concern:
+
+- Load saved recommendation by `(recommendation_id, current_user.id)`.
+- Resolve draw only after ownership is confirmed.
+- Use saved recommendation numbers only.
+- Persist through `RecommendationResultCheckingService`.
+- Return generic `404` for direct-ID cross-user access.
+
+## Remaining Prerequisites For Production Owner-Scoped API
+
+Required before production release or broader API expansion can be accepted:
+
+- API tests for malformed token and expired/invalid token requests beyond the
+  current unauthenticated coverage, if production auth behavior changes.
+- API tests for the future read endpoint when approved.
+- Admin/service-account policy if either role should read or check member
+  results.
 - Safe error-message policy that avoids user enumeration.
 - Log-safety check or explicit no-sensitive-logging review.
 - Rate-limit residual risk note or implementation plan.
@@ -190,17 +206,15 @@ Production prerequisites:
 
 ## Implementation Recommendation
 
-API implementation should remain deferred after Slice 5.
+Slice 6 implemented the first local/test owner-scoped `POST /check` route after
+locking:
 
-The next approved implementation slice may add owner-scoped API tests and a
-route only if it first locks:
-
-- Authentication behavior.
-- Owner-boundary behavior.
-- Cross-user response status.
-- Duplicate result policy.
-- Draw selector policy.
-- Future-draw policy.
+- Authentication behavior: bearer token required.
+- Owner-boundary behavior: lookup by current user's recommendation only.
+- Cross-user response status: generic `404`.
+- Duplicate result policy: `409 Conflict`.
+- Draw selector policy: `drawId` or `drawNo`, with mismatch rejection.
+- Future-draw policy: reject before persistence.
 
 Production release should remain deferred until auth hardening and abuse
 controls are completed.
@@ -209,7 +223,8 @@ controls are completed.
 
 This assessment does not authorize:
 
-- Public or owner-scoped API implementation in Slice 5.
+- Production release of result-checking APIs.
+- `GET /api/recommendations/{recommendation_id}/result`.
 - Auth/RBAC implementation changes.
 - Production database writes.
 - Direct `user_id` denormalization into `recommendation_results`.

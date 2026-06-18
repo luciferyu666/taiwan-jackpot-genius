@@ -28,9 +28,9 @@ Current Slice 4 strategy brief:
 
 - `docs/goals/goal-002-recommendation-result-checking/slice-4-check-and-persist-strategy-brief.md`
 
-Current Slice 5 strategy brief:
+Current Slice 6 strategy brief:
 
-- `docs/goals/goal-002-recommendation-result-checking/slice-5-api-contract-owner-boundary-strategy-brief.md`
+- `docs/goals/goal-002-recommendation-result-checking/slice-6-owner-boundary-api-strategy-brief.md`
 
 Current schema assessment:
 
@@ -53,7 +53,8 @@ Current repo baseline:
 - Goal-002 Slice 1 is accepted as a pure domain result-checking service only. Slice 2 records schema assessment and validation hardening.
 - Goal-002 Slice 3 adds local/test `recommendation_results` migration and repository persistence.
 - Goal-002 Slice 4 adds local/test check-and-persist orchestration service.
-- Goal-002 Slice 5 adds draft-only API contract, owner-boundary test plan, and Auth/RBAC readiness assessment. Goal-002 is not fully complete; owner-scoped API implementation, member UI, notifications, batch checking, automation, auth/RBAC expansion, frontend code, and production DB writes remain deferred.
+- Goal-002 Slice 5 adds draft-only API contract, owner-boundary test plan, and Auth/RBAC readiness assessment.
+- Goal-002 Slice 6 adds local/test owner-scoped `POST /api/recommendations/{recommendation_id}/check`, owner-boundary API tests, Pydantic schemas, shared TypeScript API types, and HTTP/schema mapping. Goal-002 is not fully complete; result read endpoint, member UI, notifications, batch checking, automation, auth/RBAC hardening, frontend code, production release, and production DB writes remain deferred.
 
 ## Goal Prompt
 

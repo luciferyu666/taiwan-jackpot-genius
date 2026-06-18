@@ -1,24 +1,26 @@
 # Recommendation Result Checking API Contract
 
-Status: Draft contract only
-Implementation: Deferred
-Owner-boundary tests: Required before implementation
+Status: Local/test API vertical slice implemented
+Implementation: `POST /api/recommendations/{recommendation_id}/check` implemented for local/test use
+Owner-boundary tests: Implemented for the `POST /check` endpoint
 Last updated: 2026-06-18
 
 ## Scope
 
-This document defines the future owner-scoped recommendation result-checking API
-contract for Goal-002 Slice 5.
+This document defines the owner-scoped recommendation result-checking API
+contract for Goal-002. Slice 5 drafted the contract and owner-boundary plan.
+Slice 6 implemented the local/test `POST /check` vertical slice.
 
-This document does not expose a working HTTP endpoint, does not connect to a
-member UI, does not send notifications, does not enable automation, and does not
-authorize production database writes.
+This document now describes one working local/test HTTP endpoint. It does not
+connect to a member UI, does not send notifications, does not enable automation,
+does not authorize production release, and does not authorize production
+database writes.
 
 ## Contract Decisions
 
 - Result checking is historical matching against an imported draw, not
   prediction.
-- The future endpoint must require bearer authentication.
+- The check endpoint must require bearer authentication.
 - The current user must own the recommendation before the application computes,
   reads, or persists any result.
 - The endpoint must use the persisted recommendation record as the source of
@@ -38,7 +40,7 @@ Authorization: Bearer <accessToken>
 Content-Type: application/json
 ```
 
-Status: Draft contract only. Route implementation is deferred.
+Status: Implemented for local/test use in Goal-002 Slice 6.
 
 ### Path Parameters
 
@@ -66,7 +68,7 @@ slice explicitly allows using `targetDrawNo` from the saved recommendation.
 | --- | --- | --- | --- |
 | `drawId` | UUID | Conditional | Preferred draw selector. Must point to an imported draw. |
 | `drawNo` | string | Conditional | Alternate draw selector. Must be resolved within the recommendation game. |
-| `gameCode` | string | Optional | If supplied, must match the saved recommendation game and selected draw game. Supported values: `lotto649`, `superlotto638`, `dailycash539`. |
+| `gameCode` | string | Optional | If supplied, must match the saved recommendation game and selected draw game. Supported canonical values: `lotto649`, `super-lotto638`, `daily-cash`. |
 
 Rejected request body fields:
 
@@ -94,7 +96,7 @@ Rejected request body fields:
 
 ### Duplicate / Idempotency Policy
 
-Draft default:
+Current Slice 6 policy:
 
 - `POST` is not idempotent by default.
 - If a result already exists for `(recommendation_id, draw_id)`, return `409
@@ -103,7 +105,7 @@ Draft default:
   prove that the existing result belongs to the authenticated owner and matches
   the requested draw.
 
-No `Idempotency-Key` header is required for Slice 5. If idempotent behavior is
+No `Idempotency-Key` header is required for Slice 6. If idempotent behavior is
 adopted later, the API contract and tests must be updated first.
 
 ### Success Response
@@ -173,16 +175,16 @@ Additional audit fields:
 | `403` | Authenticated role is not allowed to use member result checking, or a future approved policy chooses explicit owner-denied semantics | Do not include target recommendation metadata. |
 | `404` | Recommendation not found for current user | Preferred response for direct-ID cross-user access to reduce enumeration risk. |
 | `404` | Draw result not found | Do not expose private recommendation metadata. |
-| `409` | Result already exists for this recommendation/draw under draft duplicate policy | Include no other user's data. |
+| `409` | Result already exists for this recommendation/draw under current duplicate policy | Include no other user's data. |
 | `422` | Rule mismatch, wrong game draw, future draw, or uncheckable recommendation | Safe reason only; do not expose other-user data. |
 | `500` | Unexpected server error | Generic internal error. |
 
 Owner-boundary note:
 
-- Direct-ID cross-user access should return a generic `404` by default, even
-  though the internal classification is an authorization failure. A `403`
-  response for "recommendation not owned" may be used only if the project later
-  accepts the enumeration tradeoff and adds explicit tests.
+- Direct-ID cross-user access returns a generic `404` in Slice 6, even though
+  the internal classification is an authorization failure. A `403` response for
+  "recommendation not owned" may be used only if the project later accepts the
+  enumeration tradeoff and adds explicit tests.
 
 ## Endpoint: Read Recommendation Result
 
@@ -191,7 +193,8 @@ GET /api/recommendations/{recommendation_id}/result?drawId=<uuid>
 Authorization: Bearer <accessToken>
 ```
 
-Status: Draft contract only. Route implementation is deferred.
+Status: Draft contract only. Route implementation is deferred and was not
+implemented in Slice 6.
 
 Purpose:
 
@@ -224,29 +227,51 @@ Response shape:
 - No cross-user result checking.
 - No owner bypass through `drawId`, `drawNo`, or `gameCode`.
 - No batch checking in this slice.
-- No public endpoint.
+- No public unauthenticated endpoint.
 - No external tool calls.
-- No production data mutation outside the application service.
+- No production data mutation.
 - No response should expose another user's recommendation metadata, draw choice,
   score, model version, feature snapshot, or result state.
 - Logs must not include tokens, full emails, submitted payloads, or other
   sensitive member identifiers.
 
-## Implementation Prerequisites
+## Slice 6 Implementation Status
 
-Before implementing either endpoint:
+Implemented:
 
-1. Add owner-boundary API tests from
-   `docs/security/recommendation-result-owner-boundary-test-plan.md`.
-2. Confirm auth/RBAC readiness from
-   `docs/security/auth-rbac-readiness-for-result-checking.md`.
-3. Decide final cross-user response status: privacy-first `404` or explicit
-   `403`.
-4. Decide duplicate policy: `409 Conflict` or idempotent existing-result return.
-5. Decide whether `drawId` is required or `drawNo` can be accepted.
-6. Add FastAPI schemas and shared TypeScript contract only in an approved
-   implementation slice.
-7. Run the full project check script before claiming implementation complete.
+1. `POST /api/recommendations/{recommendation_id}/check` requires bearer
+   authentication.
+2. The route resolves the saved recommendation by
+   `(recommendation_id, current_user.id)` before draw lookup, result checking,
+   or result persistence.
+3. Direct-ID cross-user access returns generic `404` with no other-user
+   recommendation metadata.
+4. Duplicate `(recommendation_id, draw_id)` returns `409 Conflict`.
+5. Request body fields that attempt to override persisted recommendation
+   content are rejected and not echoed.
+6. `drawId` and `drawNo` are both supported as selectors; if both are supplied,
+   they must refer to the same draw.
+7. Future draws and wrong-game draws are rejected before persistence.
+8. Response JSON uses camelCase and includes `modelVersion` inherited from the
+   saved recommendation record.
+
+Still deferred:
+
+1. `GET /api/recommendations/{recommendation_id}/result`.
+2. Production release of result checking.
+3. Admin/service-account access policies.
+4. Batch checking.
+5. Member UI and notifications.
+6. Production auth/RBAC hardening, rate limiting, and audit logging.
+7. Frontend client consumption for this endpoint.
+
+Before implementing the deferred read endpoint or production release:
+
+1. Add or extend owner-boundary API tests for the new behavior.
+2. Confirm auth/RBAC readiness again.
+3. Decide whether read behavior requires `drawId`, `drawNo`, or latest result.
+4. Add frontend client helpers only if the frontend consumes the endpoint.
+5. Run the full project check script before claiming implementation complete.
 
 ## Out Of Scope
 
@@ -254,7 +279,7 @@ Before implementing either endpoint:
 - Notifications.
 - Batch checking.
 - Admin review UI.
-- Production DB write.
+- Production DB write or production release.
 - Remote official data download.
 - Scheduled import.
 - ML Ranker.

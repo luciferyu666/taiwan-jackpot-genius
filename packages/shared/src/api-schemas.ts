@@ -155,6 +155,32 @@ export interface RecommendationRecordResponse {
   readonly createdAt: string;
 }
 
+export interface RecommendationResultCheckRequest {
+  readonly drawId?: string | null;
+  readonly drawNo?: string | null;
+  readonly gameCode?: LotteryGameCode | null;
+}
+
+export interface RecommendationResultCheckResponse {
+  readonly id: string;
+  readonly recommendationId: string;
+  readonly drawId: string;
+  readonly gameCode: LotteryGameCode;
+  readonly mainHitCount: number;
+  readonly specialHitCount: number;
+  readonly specialHit: boolean;
+  readonly secondAreaHit: boolean;
+  readonly prizeTier: string | null;
+  readonly isWinning: boolean;
+  readonly matchedMainNumbers: readonly number[];
+  readonly matchedSpecialNumbers: readonly number[];
+  readonly resultSource: string;
+  readonly modelVersion: string;
+  readonly checkedAt: string;
+  readonly createdAt: string;
+  readonly validationWarnings: readonly string[];
+}
+
 export interface SelectionValidationRequest {
   readonly mainNumbers: readonly number[];
   readonly specialNumbers?: readonly number[] | null;

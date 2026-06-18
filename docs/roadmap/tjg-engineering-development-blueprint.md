@@ -222,7 +222,7 @@ Given the current repo state, use `docs/roadmap/next-engineering-task-layers.md`
 
 The first executable contracts for these slices now live under `docs/goals/`. Use the Goal Contract files as the execution layer before starting implementation.
 
-1. Immediate exclusive mainline: Goal-002 Recommendation Result Checking Domain Service. Slice 5 draft-only API contract and owner-boundary planning are complete; continue only with explicit approval before owner-scoped API tests/route implementation, member integration, batch checking, notifications, automation, auth/RBAC expansion, frontend code, or production DB writes.
+1. Immediate exclusive mainline: Goal-002 Recommendation Result Checking Domain Service. Slice 6 local/test owner-scoped `POST /api/recommendations/{recommendation_id}/check` is complete; continue only with explicit approval before result read endpoint, member integration, batch checking, notifications, automation, auth/RBAC hardening, frontend code, production release, or production DB writes.
 2. Parallel hardening: Goal-001 production-hardening backlog, import data-quality specs, parser planning, DB/migration quality, and security boundary checklist.
 3. Later start: Goal-003 Frontend Read-only Dashboard and Goal-004 Quality Gate Expansion.
 4. Deferred until separate approval: remote official download, scheduled import, member result-checking UI, notifications, ML ranker, unattended automation, and production deployment.

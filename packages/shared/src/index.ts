@@ -16,6 +16,8 @@ export type {
   RecommendationItemResponse,
   RecommendationRecordResponse,
   RecommendationRequest,
+  RecommendationResultCheckRequest,
+  RecommendationResultCheckResponse,
   RecommendationResponse,
   RecommendationStrategy,
   SelectionValidationRequest,

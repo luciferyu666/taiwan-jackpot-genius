@@ -9,7 +9,7 @@ Initial API paths are planned under `/api`.
 | `GET` | `/api/games/{code}/stats` | Get statistical summaries. |
 | `POST` | `/api/recommendations` | Generate recommendation numbers. |
 | `GET` | `/api/recommendations/me` | Get my recommendation records. |
-| `POST` | `/api/recommendations/{recommendation_id}/check` | Draft only; future owner-scoped recommendation result checking. |
+| `POST` | `/api/recommendations/{recommendation_id}/check` | Local/test owner-scoped recommendation result checking. |
 | `GET` | `/api/recommendations/{recommendation_id}/result` | Draft only; future owner-scoped recommendation result read. |
 | `GET` | `/api/backtests/{strategy}` | Get strategy backtest results. |
 | `POST` | `/api/auth/register` | Register account. |
@@ -281,5 +281,5 @@ Response:
 Current implementation note:
 
 ```text
-The result-checking domain service exists and covers 大樂透, 威力彩, and 今彩 539 prize-tier matching. Local/test recommendation_results persistence and local/test check-and-persist orchestration exist behind backend services. The owner-scoped result-checking API contract is draft-only at docs/api/recommendation-result-checking-api-contract.md. API implementation, owner-boundary tests, batch checking, member UI, and notification workflow remain deferred.
+The result-checking domain service exists and covers 大樂透, 威力彩, and 今彩 539 prize-tier matching. Local/test recommendation_results persistence and local/test check-and-persist orchestration exist behind backend services. `POST /api/recommendations/{recommendation_id}/check` is implemented as a local/test owner-scoped vertical slice with owner-boundary API tests. `GET /api/recommendations/{recommendation_id}/result`, batch checking, member UI, notification workflow, production result-checking release, production auth hardening, rate limiting, audit logging, and shared TypeScript client consumption remain deferred.
 ```
