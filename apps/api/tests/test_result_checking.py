@@ -4,6 +4,7 @@ import pytest
 
 from tjg_api.domain.draw_history import LotteryDraw
 from tjg_api.domain.result_checking import (
+    ResultCheckingService,
     ResultCheckingValidationError,
     check_selection_against_draw,
 )
@@ -58,6 +59,46 @@ def test_lotto649_no_prize_when_hits_do_not_match_any_prize_tier():
     assert result.special_hit_count == 0
     assert result.matched_main_numbers == (1, 2)
     assert result.matched_special_numbers == ()
+
+
+def test_lotto649_zero_hits_returns_no_prize_without_warnings():
+    service = ResultCheckingService()
+
+    result = service.check(
+        game_code="lotto649",
+        selected_main_numbers=(8, 9, 10, 11, 12, 13),
+        selected_special_numbers=None,
+        draw=_draw("lotto649", main_numbers=(1, 2, 3, 4, 5, 6), special_numbers=(7,)),
+    )
+
+    assert result.is_winning is False
+    assert result.prize_tier is None
+    assert result.main_hit_count == 0
+    assert result.special_hit_count == 0
+    assert result.matched_main_numbers == ()
+    assert result.matched_special_numbers == ()
+    assert result.validation_warnings == ()
+
+
+def test_lotto649_number_order_does_not_affect_result_checking():
+    ordered_result = check_selection_against_draw(
+        game_code="lotto649",
+        selected_main_numbers=(1, 2, 3, 4, 5, 6),
+        selected_special_numbers=None,
+        draw=_draw("lotto649", main_numbers=(1, 2, 3, 4, 5, 6), special_numbers=(7,)),
+    )
+    reversed_result = check_selection_against_draw(
+        game_code="lotto649",
+        selected_main_numbers=(6, 5, 4, 3, 2, 1),
+        selected_special_numbers=None,
+        draw=_draw("lotto649", main_numbers=(6, 5, 4, 3, 2, 1), special_numbers=(7,)),
+    )
+
+    assert reversed_result.main_hit_count == ordered_result.main_hit_count
+    assert reversed_result.special_hit_count == ordered_result.special_hit_count
+    assert reversed_result.matched_main_numbers == ordered_result.matched_main_numbers
+    assert reversed_result.matched_special_numbers == ordered_result.matched_special_numbers
+    assert reversed_result.prize_tier == ordered_result.prize_tier
 
 
 def test_super_lotto638_result_checking_handles_second_area_tiers():
@@ -120,6 +161,26 @@ def test_daily_cash_result_checking_handles_fixed_prize_tiers():
         assert result.prize_tier.fixed_prize_amount == fixed_prize_amount
 
 
+def test_daily_cash_zero_or_one_hit_returns_no_prize():
+    draw = _draw("daily-cash", main_numbers=(1, 2, 3, 4, 5), special_numbers=None)
+
+    for main_numbers, expected_hits in [
+        ((6, 7, 8, 9, 10), 0),
+        ((1, 6, 7, 8, 9), 1),
+    ]:
+        result = check_selection_against_draw(
+            game_code="daily-cash",
+            selected_main_numbers=main_numbers,
+            selected_special_numbers=None,
+            draw=draw,
+        )
+
+        assert result.is_winning is False
+        assert result.prize_tier is None
+        assert result.main_hit_count == expected_hits
+        assert result.special_hit_count == 0
+
+
 def test_result_checking_rejects_game_mismatch_and_invalid_selection():
     draw = _draw("daily-cash", main_numbers=(1, 2, 3, 4, 5), special_numbers=None)
 
@@ -137,6 +198,18 @@ def test_result_checking_rejects_game_mismatch_and_invalid_selection():
             selected_main_numbers=(1, 1, 2, 3, 4),
             selected_special_numbers=None,
             draw=draw,
+        )
+
+    with pytest.raises(ResultCheckingValidationError, match="outside 1-49"):
+        check_selection_against_draw(
+            game_code="lotto649",
+            selected_main_numbers=(1, 2, 3, 4, 5, 50),
+            selected_special_numbers=None,
+            draw=_draw(
+                "lotto649",
+                main_numbers=(1, 2, 3, 4, 5, 6),
+                special_numbers=(7,),
+            ),
         )
 
 

@@ -38,6 +38,7 @@ class ResultCheck:
     matched_special_numbers: tuple[int, ...]
     prize_tier: PrizeTier | None
     disclaimer: str
+    validation_warnings: tuple[str, ...] = ()
 
 
 _PRIZE_TIERS: dict[str, tuple[PrizeTier, ...]] = {
@@ -75,6 +76,25 @@ _PRIZE_TIERS: dict[str, tuple[PrizeTier, ...]] = {
 def list_prize_tiers(game_code: str) -> tuple[PrizeTier, ...]:
     game = get_game_rule(game_code)
     return _PRIZE_TIERS[game.code]
+
+
+class ResultCheckingService:
+    """Pure domain service for checking a selection against an imported draw."""
+
+    def check(
+        self,
+        *,
+        game_code: str,
+        selected_main_numbers: Sequence[int],
+        selected_special_numbers: Sequence[int] | None,
+        draw: LotteryDraw,
+    ) -> ResultCheck:
+        return check_selection_against_draw(
+            game_code=game_code,
+            selected_main_numbers=selected_main_numbers,
+            selected_special_numbers=selected_special_numbers,
+            draw=draw,
+        )
 
 
 def check_selection_against_draw(
