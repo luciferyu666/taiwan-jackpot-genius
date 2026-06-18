@@ -1,15 +1,16 @@
 # Frontend Smoke Test Harness Assessment
 
-Status: Goal-003 Slice 4 assessment
+Status: Goal-003 Slice 5 coverage update
 Date: 2026-06-18
 Timezone: Asia/Taipei
 
 ## Summary
 
 `apps/web` has no configured frontend unit, smoke, or E2E test runner yet.
-Goal-003 Slice 4 should add one lightweight browser-level smoke harness for
-read-only route regression. The selected option is a minimal Playwright setup
-scoped to the web workspace.
+Goal-003 Slice 4 added one lightweight browser-level smoke harness for
+read-only route regression. Goal-003 Slice 5 extends the same Playwright setup
+with draw-history control, invalid-query fallback, mobile-control usability,
+and trend-label coverage.
 
 The harness remains an explicit command in this slice. It is not added to
 `.\scripts\codex-check.ps1` until browser provisioning and CI behavior are
@@ -138,6 +139,33 @@ with Playwright smoke tests:
 Manual CDP should only be rerun when visual layout evidence is needed beyond
 the smoke test output.
 
+## Slice 5 Coverage Extension
+
+Slice 5 keeps the same Playwright harness and adds route smoke assertions for:
+
+- draw-history controls on `/games/lotto649`, `/games/super-lotto638`, and
+  `/games/daily-cash`;
+- `drawLimit` link changes for `10`, `20`, and `50` row display options;
+- `historyView` link changes for `detailed` and `compact` display modes;
+- invalid `drawLimit` / `historyView` query params falling back to `20` and
+  `detailed`;
+- mobile usability for the draw-history controls with no horizontal overflow;
+- historical-only trend labels: `歷史頻率統計`, `遺漏期數觀察`,
+  `歷史高頻號`, `歷史低頻號`, and `最近 60 期`;
+- required non-guarantee copy and forbidden wording absence.
+
+The explicit command remains:
+
+```powershell
+npm run test:e2e -w @taiwan-jackpot-genius/web
+```
+
+Current Slice 5 local result:
+
+```text
+10 passed
+```
+
 ## Test Data / Mocking Strategy
 
 Do not introduce production network dependencies, external services, or fake
@@ -164,6 +192,13 @@ For Slice 4:
 - Do not add E2E to `codex-check`.
 - Record E2E output in
   `docs/verification/goal-003-frontend-read-only-dashboard.md`.
+
+For Slice 5:
+
+- Keep E2E explicit-only.
+- Do not add E2E to `codex-check` or GitHub Actions yet.
+- Continue using the same production `next build && next start` Playwright
+  `webServer` path.
 
 Future Goal-004 / WBS-14 work should decide:
 

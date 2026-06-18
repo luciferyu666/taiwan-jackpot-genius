@@ -19,8 +19,8 @@ Current premise:
 - Implementation commit: `cd266c9 feat(data): add official import job audit pipeline`.
 - Acceptance-state commit: `71deee4 docs(state): record goal 001 acceptance status`.
 - Goal-002 Recommendation Result Checking Domain Service is complete through Slice 8.
-- Goal-003 Slice 4 frontend smoke / E2E route regression is complete.
-- Do not start later Goal-003 draw-history query/search or richer trend pages, Goal-004, member result UI, notifications, ML ranker, remote download, scheduled import, automation, or production deployment without a new explicit slice request.
+- Goal-003 Slice 5 draw-history controls / trend refinement is complete.
+- Do not start later Goal-003 dedicated draw-history query/search page, dedicated trend/statistics page, Goal-004, member result UI, notifications, ML ranker, remote download, scheduled import, automation, or production deployment without a new explicit slice request.
 - Goal-002 Slice 1 is accepted as pure domain result checking only.
 - Goal-002 Slice 2 records schema assessment and validation hardening.
 - Goal-002 Slice 3 records local/test `recommendation_results` migration and repository persistence; API/member/batch owner-boundary work remains deferred until explicitly approved.
@@ -33,14 +33,19 @@ Current premise:
 - Goal-003 Slice 2 records strategy brief, dashboard data adapter, public Games/Stats/latest Draws consumption, route loading copy, ready/partial/empty/error/fallback states, browser verification, and project-state/memory sync.
 - Goal-003 Slice 3 records strategy brief, game-detail data adapter, public `/games/{code}` route, homepage detail links, recent draw table, aggregate stats/trend section, unknown-code not-found behavior, browser verification, and project-state/memory sync.
 - Goal-003 Slice 4 records strategy brief, frontend smoke test harness assessment, minimal Playwright route smoke coverage, explicit E2E command, and verification/project-state/memory sync. E2E is not yet part of CI or `codex-check`.
+- Goal-003 Slice 5 records strategy brief, game detail draw-history controls,
+  validated URL query state, compact/detailed display modes, historical-only
+  trend labels, invalid-query fallback, mobile control usability, extended
+  Playwright route smoke coverage, and verification/project-state/memory sync.
 
 ## Layer 1: Execute Immediately
 
-No exclusive immediate mainline is currently active after Goal-003 Slice 3.
+No exclusive immediate mainline is currently active after Goal-003 Slice 5.
 
 Next implementation must be selected explicitly from:
 
-- Later Goal-003 slice: draw-history query/search or richer trend/statistics page.
+- Later Goal-003 slice: dedicated draw-history query/search page or dedicated
+  trend/statistics exploration page.
 - Goal-004 Quality Gate Expansion.
 - A separately approved hardening slice from Layer 2.
 
@@ -153,6 +158,23 @@ Goal-003 Slice 4 completed:
 - Verification:
   `docs/verification/goal-003-frontend-read-only-dashboard.md`
 
+Goal-003 Slice 5 completed:
+
+- Strategy brief:
+  `docs/goals/goal-003-frontend-read-only-dashboard/slice-5-draw-history-trend-refinement-strategy-brief.md`
+- Game detail data adapter:
+  `apps/web/src/lib/game-detail-data.ts`
+- Read-only game detail route controls:
+  `apps/web/app/games/[code]/page.tsx`
+- Styles:
+  `apps/web/app/globals.css`
+- Extended Playwright route smoke coverage:
+  `apps/web/e2e/read-only-dashboard.spec.ts`
+- API consumption plan:
+  `docs/frontend/read-only-dashboard-api-consumption-plan.md`
+- Verification:
+  `docs/verification/goal-003-frontend-read-only-dashboard.md`
+
 ## Layer 2: Parallel Hardening
 
 These tasks can be prepared in parallel, but should not interrupt the selected
@@ -201,7 +223,8 @@ Possible future Goal splits:
 
 These tasks should wait until a separate Goal Contract or slice is approved.
 
-- Goal-003 draw-history query/search page and richer trend/statistics pages.
+- Goal-003 dedicated draw-history query/search page and dedicated
+  trend/statistics exploration pages.
 - Goal-004 Quality Gate Expansion, including possible CI/browser provisioning
   for the new frontend smoke/E2E harness.
 - Remote official download.
@@ -223,7 +246,7 @@ These tasks should wait until a separate Goal Contract or slice is approved.
 
 ## Shortest Executable Path
 
-1. Pick the next approved slice: a later Goal-003 draw-history query / richer trend slice or Goal-004.
+1. Pick the next approved slice: a later Goal-003 dedicated draw-history query/search page, dedicated trend/statistics exploration page, or Goal-004.
 2. Start with strategy brief and the smallest relevant skill gates.
 3. Implement only the approved frontend or quality-gate scope.
 4. Run targeted checks and `.\scripts\codex-check.ps1 -SkipInstall`.

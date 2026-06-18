@@ -1,6 +1,6 @@
 # Frontend App Shell Assessment
 
-Status: Goal-003 Slice 4 assessment; homepage, game detail, and smoke E2E implemented
+Status: Goal-003 Slice 5 assessment; homepage, game detail, draw-history controls, trend copy refinement, and smoke E2E implemented
 Date: 2026-06-18
 
 ## Summary
@@ -98,7 +98,9 @@ The wrapper must not expose:
 ## Test Infrastructure
 
 Goal-003 Slice 4 adds a minimal Playwright smoke / E2E harness for public
-read-only route regression.
+read-only route regression. Goal-003 Slice 5 extends that harness for
+game-detail draw-history controls, invalid-query fallback, mobile control
+usability, and historical-only trend labels.
 
 Available verification:
 
@@ -118,8 +120,9 @@ local Chrome channel. It is explicit-only for this slice and is not part of
 
 - Existing `/dashboard/recommendations` is member-oriented and remains outside
   Goal-003 Slice 1.
-- `/history`, `/analytics`, `/games/{code}`, and similar dedicated read-only
-  routes are not implemented in this slice.
+- Dedicated `/history`, `/analytics`, and similar read-only exploration routes
+  are not implemented in this slice. `/games/{code}` is implemented as the
+  first read-only game detail route.
 - The public dashboard must not call `POST /api/recommendations/{id}/check` or
   `GET /api/recommendations/{id}/result`.
 - Browser verification on this Windows host may need DOM/layout checks in
@@ -227,5 +230,24 @@ Still deferred:
 - CI/browser provisioning for E2E.
 - Adding E2E to `codex-check`.
 - Dedicated draw-history query/search page.
-- Dedicated richer trend/statistics page.
+- Dedicated trend/statistics exploration page.
 - Production accessibility review.
+
+## Slice 5 Result
+
+Implemented in Goal-003 Slice 5:
+
+- Game detail draw-history count controls for 10 / 20 / 50 rows.
+- Detailed and compact draw-history display modes.
+- Safe invalid-query fallback for `drawLimit` and `historyView`.
+- Historical-only trend labels and `最近 60 期` data-window copy.
+- Playwright route smoke coverage extended to 10 tests.
+
+Still deferred:
+
+- Dedicated draw-history query/search page.
+- Dedicated trend/statistics exploration page.
+- Frontend unit tests.
+- CI/browser provisioning for E2E.
+- Adding E2E to `codex-check`.
+- Charting dependency evaluation, if needed.

@@ -2814,6 +2814,83 @@ Rubric Judge: Pass using docs/agent/rubrics/frontend-ui-rubric.md
 Verification evidence: docs/verification/goal-003-frontend-read-only-dashboard.md
 ```
 
+### WBS-06.04 / WBS-06.05 / WBS-06.07 / WBS-10.03 / WBS-14.03 / Goal-003 Slice 5 建立 Game Detail Draw History Controls + Trend Refinement
+
+Status: Partial
+
+Canonical mapping:
+
+- WBS-05.02：frontend consumes existing public draw-history API `limit` query only。
+- WBS-06.04：game detail route refinement。
+- WBS-06.05：draw-history display controls inside game detail route；dedicated query/search page remains pending。
+- WBS-06.07 / WBS-10.03：aggregate trend/stat wording refinement；dedicated trend/statistics exploration page remains pending。
+- WBS-13.01 / WBS-13.05：non-guarantee and historical-only lottery copy。
+- WBS-14.03 / WBS-14.04：Playwright route smoke coverage extended。
+
+已完成項目：
+
+- 建立 Goal-003 Slice 5 strategy brief：
+  - `docs/goals/goal-003-frontend-read-only-dashboard/slice-5-draw-history-trend-refinement-strategy-brief.md`
+- 新增 game detail URL query validation：
+  - `drawLimit=10|20|50`，default `20`。
+  - `historyView=detailed|compact`，default `detailed`。
+- Game detail page 依 validated `drawLimit` 讀取：
+  - `GET /api/games/{code}/draws?limit=...`
+- 新增 draw-history controls：
+  - 10 / 20 / 50 期。
+  - 詳細模式 / 精簡模式。
+- 新增 compact draw-history list mode，使用同一批已載入 draw rows。
+- Refine trend/stat copy：
+  - `歷史頻率統計`
+  - `遺漏期數觀察`
+  - `歷史高頻號`
+  - `歷史低頻號`
+  - `最近 60 期`
+- Invalid query params fall back to safe defaults without crashing。
+- Playwright smoke coverage 擴充到：
+  - draw-history controls on all known game detail routes。
+  - count/mode change behavior。
+  - invalid query fallback。
+  - mobile control usability。
+  - trend labels。
+  - no horizontal overflow。
+- 更新 API consumption plan、frontend smoke assessment、Project State、Master WBS、Roadmap、Task Memory 和 verification evidence。
+
+未包含項目：
+
+- 尚未建立 dedicated draw-history query/search page。
+- 尚未建立 draw-number lookup UI。
+- 尚未建立 date-range filtering UI。
+- 尚未建立 dedicated trend/statistics exploration page。
+- 尚未新增 charting dependency。
+- 尚未建立 frontend unit/component tests。
+- 尚未將 E2E 納入 CI 或 `.\scripts\codex-check.ps1`。
+- 尚未新增 member result UI、notifications、ML ranker UI、admin/import/scheduler UI。
+- 尚未修改 backend route、backend behavior、migration、production DB、deployment 或 external product tools。
+
+驗證指令：
+
+```powershell
+npm run typecheck:shared
+npm run lint -w @taiwan-jackpot-genius/web
+npm run typecheck -w @taiwan-jackpot-genius/web
+npm run build -w @taiwan-jackpot-genius/web
+npm run test:e2e -w @taiwan-jackpot-genius/web
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+目前結果：
+
+```text
+Shared TypeScript typecheck: passed
+Frontend lint: passed
+Frontend TypeScript type check: passed
+Frontend Next.js build: passed
+Playwright E2E: passed; 10 tests covered homepage, three game detail routes, draw-history controls, count/mode changes, invalid query fallback, mobile control usability, unknown game route, desktop/mobile overflow, compliance copy, forbidden wording, visible states, and stack-trace absence
+Full Codex check: passed; 120 backend tests, 89% total coverage, Alembic migration dry-run passed through 20260618_0004_recommendation_results, Bandit and pip-audit passed, npm audit high-severity gate completed with existing moderate PostCSS advisory tracked as residual risk
+Verification evidence: docs/verification/goal-003-frontend-read-only-dashboard.md
+```
+
 ### WBS-06.06 / WBS-06.08 建立會員推薦紀錄 Frontend Vertical Slice
 
 Status: Partial

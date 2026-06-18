@@ -1,6 +1,6 @@
 # Goal-003: Frontend Read-only Dashboard
 
-Status: Slice 4 complete; full goal not complete
+Status: Slice 5 complete; full goal not complete
 Last updated: 2026-06-18
 Source: `https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
 Readiness gate: `docs/goals/goal-003-frontend-read-only-dashboard/readiness-from-goal-002.md`
@@ -14,9 +14,11 @@ Readiness note:
   plan. Goal-003 Slice 2 wires the homepage shell to public read-only data and
   explicit UI states. Goal-003 Slice 3 adds the first read-only game detail
   route with recent draw history and basic trend/stat sections. Goal-003 Slice
-  4 adds explicit Playwright smoke / E2E route regression coverage. Dedicated
-  draw-history lookup, richer trend pages, charting, CI E2E provisioning, and
-  frontend unit tests still require later slices.
+  4 adds explicit Playwright smoke / E2E route regression coverage. Goal-003
+  Slice 5 refines game detail draw-history controls and historical-only trend
+  wording. Dedicated draw-history lookup/search page, dedicated trend pages,
+  charting, CI E2E provisioning, and frontend unit tests still require later
+  slices.
 
 Goal name:
 
@@ -140,6 +142,41 @@ slices:
 - Adding E2E to `codex-check`.
 - Charting dependency evaluation, if needed.
 
+## Slice 5 Completion
+
+Completed scope:
+
+- Strategy brief:
+  `docs/goals/goal-003-frontend-read-only-dashboard/slice-5-draw-history-trend-refinement-strategy-brief.md`.
+- Game detail URL query state:
+  - `drawLimit=10|20|50`, default `20`.
+  - `historyView=detailed|compact`, default `detailed`.
+- Game detail route passes the validated draw limit into:
+  - `GET /api/games/{code}/draws?limit=...`
+- Game detail route renders:
+  - draw-history count controls,
+  - detailed table mode,
+  - compact list mode,
+  - safe fallback for invalid query params,
+  - historical-only trend labels and `最近 60 期` data-window copy.
+- Playwright route smoke coverage now includes draw-history controls,
+  count/mode changes, invalid query fallback, mobile control usability, trend
+  labels, compliance copy, forbidden wording absence, unknown route safety, and
+  desktop/mobile no-horizontal-overflow.
+- API consumption plan, frontend smoke assessment, verification evidence,
+  project state, WBS, roadmap, and memory are updated.
+
+Slice 5 did not complete the full Goal-003 outcome. The following remain future
+slices:
+
+- Dedicated draw-history query/search page with draw-number/date lookup.
+- Dedicated trend/statistics exploration page beyond current aggregate
+  refinement.
+- Frontend unit tests.
+- CI/browser provisioning for E2E.
+- Adding E2E to `codex-check`.
+- Charting dependency evaluation, if needed.
+
 Non-goals:
 
 - Do not add mutating user actions.
@@ -203,7 +240,7 @@ Verification plan:
 - `npm run lint -w @taiwan-jackpot-genius/web`
 - `npm run build -w @taiwan-jackpot-genius/web` when frontend runtime changes are substantial.
 - `npm run test:e2e -w @taiwan-jackpot-genius/web` for explicit route smoke
-  regression after Slice 4.
+  regression after Slice 4 and Slice 5.
 - `.\scripts\codex-check.ps1 -SkipInstall`
 - Browser verification for desktop and mobile using the available local browser path.
 - Screenshot or DOM assertion evidence under `docs/verification/` or `logs/` as appropriate.
@@ -250,6 +287,6 @@ Completion evidence:
 
 Current judge decision:
 
-- Slice 1 through Slice 4 are accepted locally with residual risks documented
+- Slice 1 through Slice 5 are accepted locally with residual risks documented
   in `docs/verification/goal-003-frontend-read-only-dashboard.md`.
   Full Goal-003 remains open.
