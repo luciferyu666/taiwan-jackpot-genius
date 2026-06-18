@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -36,8 +38,37 @@ export const dynamic = "force-dynamic";
 
 type GameDetailSearchParams = Record<string, string | string[] | undefined>;
 
+const GAME_METADATA_BY_CODE: Readonly<Record<string, string>> = {
+  "daily-cash": "今彩 539",
+  lotto649: "大樂透",
+  "super-lotto638": "威力彩",
+};
+
 export function generateStaticParams() {
   return GAME_DETAIL_ROUTE_CODES.map((code) => ({ code }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  readonly params: Promise<{ readonly code: string }>;
+}): Promise<Metadata> {
+  const { code } = await params;
+
+  if (!isLotteryGameCode(code)) {
+    return {
+      title: "找不到遊戲",
+      description:
+        "Taiwan Jackpot Genius 僅提供已支援遊戲的公開歷史資料分析與理性投注提醒；統計僅供參考，不保證中獎。",
+    };
+  }
+
+  const gameName = GAME_METADATA_BY_CODE[code];
+
+  return {
+    title: `${gameName}歷史資料 | Taiwan Jackpot Genius`,
+    description: `${gameName}歷史開獎資料、統計趨勢與理性投注提醒。所有統計只描述已匯入歷史資料，不保證中獎。`,
+  };
 }
 
 export default async function GameDetailPage({

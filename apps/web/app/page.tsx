@@ -7,6 +7,7 @@ import type {
   NumberRankViewModel,
   SupportedGameCardViewModel,
 } from "@/src/lib/dashboard-data";
+import type { Metadata } from "next";
 
 import Link from "next/link";
 
@@ -15,6 +16,12 @@ import { loadHomeDashboardData } from "@/src/lib/dashboard-data";
 import { SiteHeader } from "./components/site-header";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "台灣彩券歷史資料分析 | Taiwan Jackpot Genius",
+  description:
+    "Taiwan Jackpot Genius 提供台灣彩券歷史資料分析、統計趨勢、歷史開獎資料與理性投注提醒；統計僅供參考，不保證中獎。",
+};
 
 const dashboardPlanItems = [
   {

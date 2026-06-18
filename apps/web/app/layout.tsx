@@ -4,9 +4,18 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Taiwan Jackpot Genius",
+  applicationName: "Taiwan Jackpot Genius",
+  metadataBase: new URL("https://taiwan-jackpot-genius.local"),
+  title: {
+    default: "Taiwan Jackpot Genius | 台灣彩券歷史資料分析與理性投注提醒",
+    template: "%s | Taiwan Jackpot Genius",
+  },
   description:
-    "台灣彩券歷史資料、統計分析與負責任的號碼推薦工作台。",
+    "台灣彩券歷史資料分析、統計趨勢、歷史開獎資料與理性投注提醒；推薦與統計僅供參考，不保證中獎。",
+  robots: {
+    follow: true,
+    index: true,
+  },
 };
 
 export default function RootLayout({

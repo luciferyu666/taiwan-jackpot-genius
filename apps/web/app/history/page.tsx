@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import Link from "next/link";
 
 import { DrawHistoryCards } from "@/src/components/draw-history/DrawHistoryCards";
@@ -12,6 +14,12 @@ import {
 import { SiteHeader } from "../components/site-header";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "歷史開獎資料 | Taiwan Jackpot Genius",
+  description:
+    "Taiwan Jackpot Genius 歷史開獎資料查詢，提供台灣彩券近期公開資料、理性投注提醒與不保證中獎的風險提示。",
+};
 
 export default async function HistoryPage({
   searchParams,

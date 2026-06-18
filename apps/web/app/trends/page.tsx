@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import Link from "next/link";
 
 import { TrendExplorerControls } from "@/src/components/trends/TrendExplorerControls";
@@ -11,6 +13,12 @@ import {
 import { SiteHeader } from "../components/site-header";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "統計趨勢 | Taiwan Jackpot Genius",
+  description:
+    "Taiwan Jackpot Genius 統計趨勢頁，整理台灣彩券歷史資料的頻率、遺漏期數與高低頻觀察；統計僅供參考，不保證中獎。",
+};
 
 export default async function TrendsPage({
   searchParams,
