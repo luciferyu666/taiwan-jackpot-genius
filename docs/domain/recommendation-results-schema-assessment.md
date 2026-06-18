@@ -1,6 +1,6 @@
 # Recommendation Results Schema Assessment
 
-Status: Goal-002 Slice 2 migration plan only
+Status: Goal-002 Slice 3 local/test persistence implemented
 Last updated: 2026-06-18
 
 ## Purpose
@@ -11,24 +11,46 @@ Result checking remains historical reconciliation against imported draw data. It
 
 ## Current Schema Status
 
-`recommendation_results` is not implemented yet.
+`recommendation_results` is implemented for local/test persistence by Goal-002
+Slice 3:
 
-The current data-model document contains a planning baseline only:
+- Alembic revision:
+  `apps/api/alembic/versions/20260618_0004_recommendation_results.py`
+- ORM model: `RecommendationResultModel`
+- Repository:
+  `apps/api/src/tjg_api/persistence/recommendation_results.py`
+- Tests:
+  `apps/api/tests/test_recommendation_results_persistence.py`
+
+This implementation does not expose a public API endpoint, does not connect to
+member UI, does not send notifications, does not enable automation, and does not
+authorize production database writes.
+
+The implemented local/test schema is:
 
 ```sql
 CREATE TABLE recommendation_results (
   id UUID PRIMARY KEY,
   recommendation_id UUID NOT NULL REFERENCES recommendations(id),
   draw_id UUID NOT NULL REFERENCES lottery_draws(id),
+  game_code TEXT NOT NULL,
   main_hit_count INT NOT NULL DEFAULT 0,
   special_hit_count INT NOT NULL DEFAULT 0,
+  special_hit BOOLEAN NOT NULL DEFAULT FALSE,
+  second_area_hit BOOLEAN NOT NULL DEFAULT FALSE,
   prize_tier TEXT,
+  is_winning BOOLEAN NOT NULL DEFAULT FALSE,
+  matched_main_numbers JSON NOT NULL,
+  matched_special_numbers JSON NOT NULL,
+  result_source TEXT NOT NULL,
   checked_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   UNIQUE (recommendation_id, draw_id)
 );
 ```
 
-No Alembic migration or repository exists for this table.
+The local/test repository prevents duplicate `(recommendation_id, draw_id)`
+records before insert and the schema enforces the same uniqueness boundary.
 
 ## Required Fields
 
@@ -53,30 +75,31 @@ No Alembic migration or repository exists for this table.
 
 ## Gap Analysis
 
-| Required capability | Current planning schema | Gap |
+| Required capability | Slice 3 local/test schema | Status |
 | --- | --- | --- |
 | Link recommendation | `recommendation_id` | Covered. |
 | Link draw | `draw_id` | Covered. |
-| Preserve game code | missing | Add `game_code TEXT NOT NULL`. |
+| Preserve game code | `game_code` | Covered for local/test persistence. |
 | Main hit count | `main_hit_count` | Covered. |
-| Special hit | `special_hit_count` | Covered as count, but add explicit semantic documentation. |
-| Second-area hit | `special_hit_count` | Covered as count, but add explicit semantic documentation. |
+| Special hit | `special_hit_count` and `special_hit` | Covered. |
+| Second-area hit | `special_hit_count` and `second_area_hit` | Covered. |
 | Prize tier | `prize_tier` | Covered. |
-| Winning flag | missing | Add `is_winning BOOLEAN NOT NULL`. |
+| Winning flag | `is_winning` | Covered. |
 | Check timestamp | `checked_at` | Covered. |
-| Result source | missing | Add `result_source TEXT NOT NULL`. |
-| Matched-number audit | missing | Add JSON fields or normalized rows before public API. |
-| Model/audit context | missing | Add `model_version` and optional `rule_version` or equivalent audit context. |
+| Result source | `result_source` | Covered. |
+| Matched-number audit | `matched_main_numbers`, `matched_special_numbers` | Covered as JSON for local/test persistence. |
+| Model/audit context | Recommendation join still preserves `model_version`; no copied result-row field yet | Deferred to owner-scoped orchestration/API slice. |
 
-## Migration Need
+## Migration Status
 
-A migration is needed before implementing `recommendation_results` persistence or opening a public result-checking API.
+Alembic migration added for local/test persistence only.
 
-This slice records migration plan only; migration not applied.
+The migration is included in local dry-run verification. It was not applied to
+production, staging, or any member-data database.
 
-## Proposed Migration Plan
+## Implemented Migration Shape
 
-Future migration should create `recommendation_results` with at least:
+The local/test migration creates:
 
 ```sql
 CREATE TABLE recommendation_results (
@@ -93,29 +116,34 @@ CREATE TABLE recommendation_results (
   matched_main_numbers JSON NOT NULL,
   matched_special_numbers JSON NOT NULL,
   result_source TEXT NOT NULL,
-  model_version TEXT,
-  rule_version TEXT,
   checked_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   UNIQUE (recommendation_id, draw_id)
 );
 ```
 
-Suggested indexes:
+Implemented indexes:
 
-- `(recommendation_id, draw_id)` unique index.
-- `(game_code, checked_at)`.
+- `recommendation_id`.
+- `draw_id`.
+- `game_code`.
 - `(is_winning, checked_at)`.
 
-Suggested constraints:
+Implemented constraints:
 
 - `main_hit_count >= 0`.
 - `special_hit_count >= 0`.
 - `result_source <> ''`.
-- `game_code` references supported game codes through application validation or a future FK/check constraint.
+- `game_code <> ''`.
+- Unique `(recommendation_id, draw_id)`.
+
+Application-level validation checks the referenced recommendation exists, the
+referenced draw exists, the draw game matches the domain result, and the draw
+number matches the domain result.
 
 ## Persistence Rules For Future Slice
 
-- Persist only after the authenticated owner boundary is tested.
+- Persist only through local/test repository calls until the authenticated owner
+  boundary is tested.
 - Do not store unrelated user data in result rows.
 - Do not store raw official source row payloads.
 - Preserve enough snapshot fields to audit a result later.
@@ -124,10 +152,15 @@ Suggested constraints:
 
 ## Deferred Decisions
 
-- Whether `matched_main_numbers` and `matched_special_numbers` should use JSON fields or normalized child rows.
-- Whether `special_hit` and `second_area_hit` should be separate booleans or derived from `special_hit_count` and game code.
-- Whether to use PostgreSQL JSONB in production while preserving SQLite-compatible test behavior.
-- Whether `rule_version` should come from game config version, import format version, or a dedicated rule registry.
+- Whether future production schema should keep JSON fields or normalize matched
+  number snapshots into child rows.
+- Whether future public API should copy `model_version` and `rule_version` into
+  result rows or resolve them through immutable recommendation and rule-version
+  joins.
+- Whether to use PostgreSQL JSONB in production while preserving
+  SQLite-compatible test behavior.
+- Whether `rule_version` should come from game config version, import format
+  version, or a dedicated rule registry.
 
 ## Security And Privacy Notes
 
@@ -138,6 +171,10 @@ Suggested constraints:
 
 ## Conclusion
 
-The planning schema is insufficient for the future owner-scoped result-checking API.
+The original planning schema was insufficient for persistence. Goal-002 Slice 3
+resolved the local/test persistence gap by adding a migration, ORM model,
+repository, duplicate prevention, and tests.
 
-Migration plan only; migration not applied.
+Owner-scoped API, member UI, batch checking, notifications, production writes,
+model-version copy policy, and production JSONB/normalization decisions remain
+deferred.

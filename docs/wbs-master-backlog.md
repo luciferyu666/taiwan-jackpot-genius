@@ -41,7 +41,7 @@ Canonical split:
 | --- | --- | --- | --- |
 | WBS-00 | 專案初始化與工程工作區建置 | Done + extended | `docs/10-wbs.md` WBS-00.01 到 WBS-00.32 |
 | WBS-01 | 產品需求、規格文件與資訊架構 | Done | PRD、roles、core flows、feature specs、information architecture done |
-| WBS-02 | 資料庫設計與建置任務 | Partial | Initial Alembic / SQLAlchemy persistence exists for lottery games, draws, users, and recommendation records |
+| WBS-02 | 資料庫設計與建置任務 | Partial | Initial Alembic / SQLAlchemy persistence exists for lottery games, draws, users, recommendation records, import jobs, and local/test recommendation results |
 | WBS-03 | 彩券歷史資料蒐集、匯入與處理任務 | Partial | fixture-backed importer, official source registry, format-v1 cleaning/standardization, local CSV dry-run/persist importer, import job persistence, row-level audit, checksum capture, and tests exist；remote download/scheduled sync planned |
 | WBS-04 | 後端系統開發任務 | Partial | FastAPI skeleton, games, draws, stats, recommendations done |
 | WBS-05 | API 設計與串接任務 | Partial | API contract and first endpoints done；auth/admin/backtest APIs planned |
@@ -50,7 +50,7 @@ Canonical split:
 | WBS-08 | 安全、權限與隱私保護任務 | Partial | security checklist, scans, MVP auth/RBAC boundary done；production hardening planned |
 | WBS-09 | AI／機器學習模型開發任務 | Partial | deterministic rule-based recommendation and walk-forward backtesting baseline with uniform-random comparison exist；full ML runtime/model registry planned |
 | WBS-10 | 數據分析與圖表功能任務 | Partial | hot/cold/frequency/missing-period stats API done；advanced charts planned |
-| WBS-11 | 推薦紀錄、對獎與通知任務 | Partial | authenticated recommendation save/list and result-checking domain service exist；check API/persist/notify planned |
+| WBS-11 | 推薦紀錄、對獎與通知任務 | Partial | authenticated recommendation save/list, result-checking domain service, and local/test result persistence exist；check API/batch/notify planned |
 | WBS-12 | 管理後台任務 | Planned | admin roles documented；implementation not started |
 | WBS-13 | 理性投注、合規文案與內容頁任務 | Partial | compliance docs and disclaimers exist；pages/components planned |
 | WBS-14 | 測試與品質保證任務 | Partial | API unit tests and codex checks exist；E2E/frontend/ML tests planned |
@@ -309,7 +309,7 @@ Given the current repo state, the next narrow implementation slices should follo
 
 The first four slices are now captured as executable Goal Contracts under `docs/goals/`.
 
-1. Immediate and exclusive mainline: WBS-11.03 / WBS-04.05 / WBS-02.01 / WBS-05.04 - Goal-002 Recommendation Result Checking Domain Service. Slice 1 is accepted as pure domain result checking only; Slice 2 records `recommendation_results` schema assessment and validation hardening with migration plan only. Do not apply migration, open API, start Goal-003, Goal-004, member UI, notifications, ML ranker, remote download, scheduled import, automation, or production deployment without explicit approval.
+1. Immediate and exclusive mainline: WBS-11.03 / WBS-04.05 / WBS-02.01 / WBS-05.04 - Goal-002 Recommendation Result Checking Domain Service. Slice 1 is accepted as pure domain result checking only; Slice 2 records `recommendation_results` schema assessment and validation hardening; Slice 3 adds local/test `recommendation_results` migration and repository. Do not open API, start Goal-003, Goal-004, member UI, notifications, ML ranker, remote download, scheduled import, automation, production deployment, or production DB writes without explicit approval.
 2. Parallel hardening: WBS-03.05 / WBS-03.06 / WBS-12.02 - Goal-001 data-quality, parser, admin-review, and import hardening backlog.
 3. Parallel hardening: WBS-02.01 / WBS-02.03 / WBS-14 - import-job schema review, repository tests, migration policy, and quality-gate preparation.
 4. Later start: WBS-06.04 / WBS-06.05 / WBS-06.07 - Goal-003 Frontend Read-only Dashboard after backend result-checking direction is stable.

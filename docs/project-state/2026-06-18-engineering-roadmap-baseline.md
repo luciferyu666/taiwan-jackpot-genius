@@ -64,7 +64,7 @@ It does not:
 
 The roadmap baseline is now routed through `docs/roadmap/next-engineering-task-layers.md`:
 
-1. Immediate exclusive mainline: Goal-002 Recommendation Result Checking Domain Service; Slice 2 schema assessment and validation hardening are complete, and the next increment needs explicit approval before `recommendation_results` migration, persistence repository, public API, or member integration work.
+1. Immediate exclusive mainline: Goal-002 Recommendation Result Checking Domain Service; Slice 3 local/test `recommendation_results` migration and repository are complete, and the next increment needs explicit approval before public API, member integration, batch checking, notifications, automation, or production DB writes.
 2. Parallel hardening: Goal-001 production hardening, DB/migration quality, security boundaries, and quality-gate prep.
 3. Later start: Goal-003 Frontend Read-only Dashboard and Goal-004 Quality Gate Expansion.
 4. Deferred until separate approval: remote official download, scheduled import, member result-checking UI, notifications, ML ranker, unattended automation, and production deployment.

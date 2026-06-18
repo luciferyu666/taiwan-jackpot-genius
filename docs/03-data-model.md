@@ -5,10 +5,9 @@ captured by Alembic revision `20260617_0001_initial_persistence` for
 `lottery_games`, `lottery_draws`, and `draw_numbers`, and by revision
 `20260617_0002_auth_recommendation_records` for `users` and
 `recommendations`. Revision `20260618_0003_import_jobs` adds local official
-import job metadata and row audits. Result checking, general audit logs, model
-versions, and ML/backtesting tables remain future migrations. A first
-result-checking domain service exists, but it does not persist
-`recommendation_results` yet.
+import job metadata and row audits. Revision `20260618_0004_recommendation_results`
+adds local/test recommendation result persistence. General audit logs, model
+versions, and ML/backtesting tables remain future migrations.
 
 ## `users`
 
@@ -183,10 +182,18 @@ CREATE TABLE recommendation_results (
   id UUID PRIMARY KEY,
   recommendation_id UUID NOT NULL REFERENCES recommendations(id),
   draw_id UUID NOT NULL REFERENCES lottery_draws(id),
+  game_code TEXT NOT NULL,
   main_hit_count INT NOT NULL DEFAULT 0,
   special_hit_count INT NOT NULL DEFAULT 0,
+  special_hit BOOLEAN NOT NULL DEFAULT FALSE,
+  second_area_hit BOOLEAN NOT NULL DEFAULT FALSE,
   prize_tier TEXT,
+  is_winning BOOLEAN NOT NULL DEFAULT FALSE,
+  matched_main_numbers JSONB NOT NULL,
+  matched_special_numbers JSONB NOT NULL,
+  result_source TEXT NOT NULL,
   checked_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   UNIQUE (recommendation_id, draw_id)
 );
 ```
@@ -194,22 +201,29 @@ CREATE TABLE recommendation_results (
 Current implementation note:
 
 - Prize-tier matching exists in `apps/api/src/tjg_api/domain/result_checking.py`.
-- `recommendation_results` persistence, unique result storage, batch checking,
-  and API exposure remain future WBS work.
+- `recommendation_results` local/test persistence exists in
+  `apps/api/src/tjg_api/persistence/recommendation_results.py`.
+- Alembic revision `20260618_0004_recommendation_results` creates the table,
+  indexes `recommendation_id`, `draw_id`, `game_code`, and
+  `(is_winning, checked_at)`, and enforces unique
+  `(recommendation_id, draw_id)`.
+- The repository preserves `game_code`, hit counts, special/second-area flags,
+  prize tier, winning flag, matched-number snapshots, result source,
+  `checked_at`, and `created_at`.
+- Batch checking, owner-scoped API exposure, member UI, notifications,
+  production migration policy, copied `model_version`, and `rule_version`
+  remain future WBS work.
 
 Goal-002 schema assessment on 2026-06-18:
 
 - Detailed assessment: `docs/domain/recommendation-results-schema-assessment.md`.
-- The planning schema covers `recommendation_id`, `draw_id`,
-  `main_hit_count`, `special_hit_count`, `prize_tier`, `checked_at`, and the
-  uniqueness boundary for `(recommendation_id, draw_id)`.
-- The planning schema is not sufficient for the future owner-scoped API slice
-  because it does not explicitly preserve `game_code`, `is_winning`,
-  `result_source`, matched-number snapshots, or model-version / audit context.
-- Migration unchanged: no `recommendation_results` migration was applied in the
-  Goal-002 domain-rule test expansion.
-- Next migration plan should extend the table before opening a public
-  `POST /api/recommendations/{id}/check` endpoint.
+- Slice 2 identified the original planning schema gaps.
+- Slice 3 resolves the local/test persistence gaps by adding `game_code`,
+  `is_winning`, `result_source`, special/second-area flags, and matched-number
+  snapshots.
+- The future owner-scoped API slice still needs an explicit ownership boundary
+  and audit-context decision before opening
+  `POST /api/recommendations/{id}/check`.
 
 ## Seed Data Requirements
 

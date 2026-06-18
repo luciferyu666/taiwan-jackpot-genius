@@ -1739,8 +1739,10 @@ Goal-002 slice status:
 
 - Slice 1 accepted as pure domain result-checking service only.
 - Goal-002 is not fully complete yet.
-- Persistence, public API, member integration, batch checking, and notifications remain deferred or pending explicit scope approval.
+- Local/test persistence is implemented in Slice 3.
+- Public API, member integration, batch checking, notifications, automation, and production DB writes remain deferred or pending explicit scope approval.
 - Slice 2 implementation commit: `f37ae5d feat(domain): harden result checking validation`.
+- Slice 3 implementation commit: `7da38e3 feat(db): add recommendation results persistence`.
 
 Canonical mapping:
 
@@ -2069,11 +2071,19 @@ Canonical mapping:
   - invalid second-area number 需拒絕。
   - cross-game draw / recommendation mismatch 需拒絕。
 - 完成 `recommendation_results` schema assessment；目前 planning schema 缺少 `game_code`、`is_winning`、`result_source`、matched-number snapshots、model-version / audit context，因此本切片未套用 migration。
+- Goal-002 Slice 3 新增 local/test `recommendation_results` persistence vertical slice：
+  - Alembic revision `20260618_0004_recommendation_results`。
+  - ORM model `RecommendationResultModel`。
+  - Repository `RecommendationResultsRepository`。
+  - 支援 create、get by id、list by `recommendation_id`、get by `recommendation_id + draw_id`。
+  - 保存 `game_code`、`main_hit_count`、`special_hit_count`、`special_hit`、`second_area_hit`、`prize_tier`、`is_winning`、matched-number snapshots、`result_source`、`checked_at`、`created_at`。
+  - 以 unique `(recommendation_id, draw_id)` 與 repository pre-check 防止重複對獎結果。
 - 新增 result-checking 文件：
   - `docs/domain-result-checking.md`
   - `docs/domain/result-checking-rules.md`
   - `docs/domain/recommendation-results-schema-assessment.md`
   - `docs/goals/goal-002-recommendation-result-checking/slice-2-persistence-strategy-brief.md`
+  - `docs/goals/goal-002-recommendation-result-checking/slice-3-persistence-vertical-slice-strategy-brief.md`
 - 新增 task memory：
   - `.agents/memory/tasks/phase-1-result-checking.md`
 - 新增 verification evidence：
@@ -2085,15 +2095,17 @@ Canonical mapping:
 未包含項目：
 
 - 尚未新增 public API endpoint。
-- 尚未新增 `recommendation_results` migration / persistence。
+- 尚未新增 owner-scoped public result-checking API。
 - 尚未批次掃描會員推薦紀錄。
 - 尚未建立通知流程。
+- 尚未將 `recommendation_results` migration 套用到 production DB。
 - 尚未處理促銷加碼獎、樂合彩、稅務、實際獎金分配或兌獎流程。
 
 驗證指令：
 
 ```powershell
 .\.venv\Scripts\python -m pytest apps/api/tests/test_result_checking.py -q
+.\.venv\Scripts\python -m pytest apps/api/tests/test_recommendation_results_persistence.py -q
 .\scripts\codex-check.ps1 -SkipInstall
 ```
 
@@ -2101,7 +2113,8 @@ Canonical mapping:
 
 ```text
 Targeted result-checking tests: 12 passed
-Full Codex check: passed; 78 Python tests, 88% total coverage, result-checking domain coverage 95%, Alembic migration dry-run passed through 20260618_0003_import_jobs
+Targeted recommendation-result persistence tests: 5 passed
+Full Codex check: passed; 83 Python tests, 88% total coverage, result-checking domain coverage 95%, recommendation-results repository coverage 83%, Alembic migration dry-run passed through 20260618_0004_recommendation_results
 Verification evidence: docs/verification/goal-002-result-checking.md
 ```
 

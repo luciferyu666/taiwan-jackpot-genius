@@ -220,3 +220,211 @@ Strategy revision needed:
 Recommendation:
 
 - Keep the strategy. Next work should request explicit approval before applying a migration or opening a public result-checking API.
+
+## Slice 3: Local Recommendation Results Persistence Vertical Slice
+
+Date: 2026-06-18
+
+### Scope
+
+- Created Slice 3 strategy brief for local/test persistence only.
+- Added Alembic revision `20260618_0004_recommendation_results`.
+- Added `RecommendationResultModel`.
+- Added `RecommendationResultsRepository`.
+- Added persistence tests for create, retrieve, special hit, second-area hit,
+  duplicate prevention, local migration, no production DB dependency, and domain
+  object immutability.
+- Kept `ResultCheckingService` pure and persistence-free.
+- Kept public API, member UI, notifications, ML Ranker, remote download,
+  scheduled import, automation, production DB writes, and external tools out of
+  scope.
+
+### Traceability
+
+| Field | Value |
+| --- | --- |
+| Slice 3 base commit | `14bde8bca9becbf37fd444cada4e9f70d0de718b` |
+| Slice 3 strategy commit | `9c5e8b6f64a5f00f3e4996f72f40cd567c6045a6` |
+| Slice 3 persistence commit | `7da38e3f2ffdb33c52e8f1393ab59a5afb556127` |
+| CI run URL | Not available / local verification only |
+
+### Commands
+
+```powershell
+.\.venv\Scripts\python -m pytest apps/api/tests/test_recommendation_results_persistence.py -q
+.\.venv\Scripts\python -m pytest apps/api/tests/test_result_checking.py -q
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+### TDD Red Evidence
+
+Initial targeted test run failed before implementation with:
+
+```text
+ModuleNotFoundError: No module named 'tjg_api.persistence.recommendation_results'
+```
+
+This was the expected red state because the repository did not exist yet.
+
+### Results
+
+| Check | Result |
+| --- | --- |
+| Targeted recommendation-result persistence tests | Passed; 5 tests |
+| Targeted result-checking tests | Passed; 12 tests |
+| Lint | Passed; Ruff all checks passed |
+| Frontend lint | Passed |
+| Python type check | Passed; mypy no issues in 23 source files |
+| TypeScript type check | Passed for web and shared workspaces |
+| Unit tests with coverage | Passed; 83 Python tests, 2 warnings |
+| Coverage summary | Total 88%; 1,665 statements, 140 missed, 314 branches, 78 partial branches |
+| Result-checking domain coverage | 95% |
+| Recommendation-results repository coverage | 83% |
+| Migration check | Passed; Alembic SQL dry-run through `20260618_0004_recommendation_results` |
+| Security scan | Passed; Bandit gate completed |
+| Python dependency scan | Passed; no known vulnerabilities found |
+| Node dependency scan | Gate completed with existing moderate Next/PostCSS advisory |
+
+Warnings:
+
+- Existing Starlette/httpx TestClient deprecation warning.
+- Alembic config deprecation warning for missing `path_separator`; migration
+  succeeded.
+
+### Migration Status
+
+Alembic migration added for local/test persistence only.
+
+No production database was accessed or written. The migration was verified by
+local SQLite upgrade in the repository test and by project Alembic SQL dry-run.
+
+### Repository Status
+
+Implemented:
+
+- `create` recommendation result.
+- `get_by_id`.
+- `list_by_recommendation_id`.
+- `get_by_recommendation_and_draw`.
+- Duplicate prevention for `(recommendation_id, draw_id)`.
+- `result_source` preservation.
+- `game_code`, hit counts, `special_hit`, `second_area_hit`, `prize_tier`,
+  `is_winning`, matched-number snapshots, `checked_at`, and `created_at`
+  persistence.
+
+Architecture boundary:
+
+- `ResultCheckingService` computes `ResultCheck`.
+- `RecommendationResultsRepository` persists `ResultCheck`-derived data.
+- No direct dependency from domain service to repository.
+
+### Schema Gaps
+
+Resolved in this slice:
+
+- `recommendation_results` migration exists for local/test persistence.
+- `game_code` is persisted.
+- `is_winning` is persisted.
+- `result_source` is persisted.
+- `special_hit` and `second_area_hit` are explicit booleans.
+- `matched_main_numbers` and `matched_special_numbers` are persisted as JSON
+  snapshots.
+- Duplicate `(recommendation_id, draw_id)` result policy is enforced.
+
+Deferred:
+
+- Owner-scoped public API.
+- Member result-checking UI.
+- Batch checking.
+- Notifications.
+- Production database migration/application policy.
+- Whether future production schema copies `model_version` and `rule_version`
+  into result rows or resolves them through immutable joins.
+- PostgreSQL JSONB / normalized child-row decision for matched-number snapshots.
+
+### Residual Risks
+
+- Future API must enforce own-user access before reading or writing result rows.
+- Repository currently validates referenced recommendation/draw existence and
+  draw/result game/draw number matching, but it does not enforce user ownership
+  because no public API is in scope.
+- Existing moderate Next/PostCSS advisory remains a tracked pre-production
+  dependency risk; `npm audit fix --force` suggests a breaking downgrade and was
+  not applied.
+- Alembic `path_separator` warning is non-blocking but should be cleaned up in a
+  future migration-quality pass.
+
+### Rubric Judge Verdict
+
+Pass for Goal-002 Slice 3.
+
+Scores:
+
+- Backend requirement fit: 5
+- Domain correctness: 5
+- API / contract quality: 5, because no public API or shared contract changed
+- Tests: 5
+- Verification / release readiness: 5
+- Security/privacy boundary: 4, because owner-scoped access remains correctly
+  deferred rather than partially implemented
+- Recommendation randomness and claims boundary: 5
+
+Critical failures: none.
+
+Forbidden-scope confirmation:
+
+- Goal-003: not started.
+- Goal-004: not started.
+- Public API endpoint: not added.
+- Member UI: not started.
+- Notifications: not started.
+- ML Ranker: not started.
+- Remote official download: not started.
+- Scheduled import: not started.
+- Automation / unattended runner: not enabled.
+- Production DB write: not performed.
+- External tool execution: not performed.
+- Recommendation generation logic: not changed.
+
+### Strategy Self-Review
+
+Strategy followed:
+
+- Yes. Slice 3 stayed within local/test persistence and docs-backed scope.
+
+Deviations:
+
+- The implemented schema also stores matched-number JSON snapshots because the
+  Slice 2 assessment identified them as audit-relevant and they are directly
+  available from `ResultCheck`.
+
+Wasteful steps:
+
+- None significant.
+
+Risky steps:
+
+- Alembic migration was added, but only as local/test persistence and verified
+  through local migration checks. No production DB write occurred.
+
+Validation evidence:
+
+- Targeted persistence tests passed.
+- Targeted result-checking tests passed.
+- Full `.\scripts\codex-check.ps1 -SkipInstall` passed.
+- Migration dry-run passed through the new revision.
+
+Assumptions changed:
+
+- The `recommendation_results` schema is no longer planning-only for local/test
+  persistence. It remains not exposed through any public/member API.
+
+Strategy revision needed:
+
+- No for Slice 3. Future work must start a new slice before API/member/batch
+  integration.
+
+Recommendation:
+
+- Keep the strategy. The next bounded Goal-002 slice should be owner-scoped API
+  planning/tests or batch-check planning, but only after explicit approval.

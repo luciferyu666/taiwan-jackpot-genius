@@ -9,7 +9,7 @@ Sources:
 
 ## Purpose
 
-This document defines the MVP result-checking rules for Taiwan Jackpot Genius. It supports Goal-002 and keeps prize-tier logic, validation rules, and product boundaries explicit before any persistence or API expansion.
+This document defines the MVP result-checking rules for Taiwan Jackpot Genius. It supports Goal-002 and keeps prize-tier logic, validation rules, and product boundaries explicit before any API, member UI, batch, notification, or production expansion.
 
 Result checking means comparing a saved recommendation or selected numbers against an official draw result that has already been imported. It is historical matching, not prediction.
 
@@ -38,6 +38,13 @@ Current documentation:
 
 ```text
 docs/domain-result-checking.md
+```
+
+Local/test persistence:
+
+```text
+apps/api/src/tjg_api/persistence/recommendation_results.py
+apps/api/alembic/versions/20260618_0004_recommendation_results.py
 ```
 
 ## Common Validation Rules
@@ -173,10 +180,10 @@ Before adding or changing `recommendation_results`, confirm whether the schema c
 
 If the schema is insufficient, create a migration plan first and do not apply it unless the active Goal-002 scope allows schema changes.
 
-Current Slice 2 assessment:
+Current Slice 3 status:
 
 - `docs/domain/recommendation-results-schema-assessment.md`
-- Status: migration plan only; migration not applied.
+- Status: local/test migration and repository implemented; public API, member UI, batch checking, notifications, automation, and production DB writes remain deferred.
 
 ## API Readiness Checklist
 

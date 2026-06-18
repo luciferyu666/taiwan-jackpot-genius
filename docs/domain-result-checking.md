@@ -1,6 +1,6 @@
 # 對獎網域服務
 
-Status: Goal-002 TDD-expanded domain slice
+Status: Goal-002 domain service with local/test persistence slice
 
 ## 目標
 
@@ -59,7 +59,15 @@ Goal-002 Slice 2 schema assessment:
 docs/domain/recommendation-results-schema-assessment.md
 ```
 
-狀態：migration plan only；migration not applied。
+Goal-002 Slice 3 local/test persistence:
+
+```text
+apps/api/src/tjg_api/persistence/recommendation_results.py
+apps/api/tests/test_recommendation_results_persistence.py
+apps/api/alembic/versions/20260618_0004_recommendation_results.py
+```
+
+狀態：Alembic migration added for local/test persistence only；未開放 public API，未連接會員 UI，未啟用通知、自動化或 production DB writes。
 
 ## 大樂透獎等
 
@@ -103,7 +111,7 @@ docs/domain/recommendation-results-schema-assessment.md
 ## 邊界
 
 - 目前沒有 API endpoint。
-- 目前沒有寫入 `recommendation_results`。
+- 已有 local/test `recommendation_results` repository；尚未開放 owner-scoped public API 或 production write 流程。
 - 目前沒有批次掃描會員推薦紀錄。
 - 目前沒有通知系統。
 - 目前不處理大樂透加碼獎、樂合彩、實際獎金分配、稅務、兌獎期限或兌獎地點。

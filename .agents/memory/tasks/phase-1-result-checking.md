@@ -18,14 +18,18 @@ Date: 2026-06-17
 - Recorded verification evidence at `docs/verification/goal-002-result-checking.md`.
 - Accepted Goal-002 Slice 1 as pure domain result-checking only; Goal-002 remains incomplete until persistence/API/member integration are separately approved and implemented.
 - Added Slice 2 strategy brief at `docs/goals/goal-002-recommendation-result-checking/slice-2-persistence-strategy-brief.md`.
-- Added detailed schema assessment at `docs/domain/recommendation-results-schema-assessment.md`; migration plan only, migration not applied.
+- Added detailed schema assessment at `docs/domain/recommendation-results-schema-assessment.md`; Slice 2 kept it as migration plan only, and Slice 3 later implemented local/test persistence.
 - Expanded edge-case tests for unsupported game code, duplicate draw numbers, invalid special number inputs, and invalid Super Lotto second-area numbers.
 - Hardened result-checking validation so unsupported game codes are reported as `ResultCheckingValidationError`.
+- Added Slice 3 strategy brief at `docs/goals/goal-002-recommendation-result-checking/slice-3-persistence-vertical-slice-strategy-brief.md`.
+- Added local/test `recommendation_results` Alembic migration `20260618_0004_recommendation_results`.
+- Added `RecommendationResultModel` and `RecommendationResultsRepository`.
+- Added persistence tests covering create, retrieve, special/second-area flags, duplicate recommendation/draw behavior, local migration upgrade, no production DB dependency, and domain result immutability.
 
 ## Boundaries
 
 - No public result-checking API endpoint exists yet.
-- No `recommendation_results` persistence exists yet.
+- Local/test `recommendation_results` persistence exists, but no production DB write or owner-scoped API exists yet.
 - No batch job scans member recommendation records yet.
 - No user notification flow exists yet.
 - Promotional add-on prizes, 樂合彩, taxes, actual payout calculation, redemption deadlines, and redemption locations are out of scope.
@@ -35,7 +39,7 @@ Date: 2026-06-17
 - Do not recreate the deterministic domain baseline; it already exists.
 - Do not reopen domain-rule coverage unless official rule assumptions or tests change.
 - Use the schema assessment in `docs/domain/recommendation-results-schema-assessment.md` before applying migrations.
-- Add `recommendation_results` migration and repository only if the active Goal-002 scope approves persistence changes.
+- Do not recreate the local/test `recommendation_results` migration or repository; Slice 3 already implemented them.
 - Add owner-scoped `POST /api/recommendations/{id}/check` only after persistence and API contract scope are confirmed.
 - Add batch result-checking job after official draw import.
 - Add dashboard display of pending/checked result states.
