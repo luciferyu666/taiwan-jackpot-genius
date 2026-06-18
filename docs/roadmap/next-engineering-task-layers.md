@@ -19,7 +19,7 @@ Current premise:
 - Implementation commit: `cd266c9 feat(data): add official import job audit pipeline`.
 - Acceptance-state commit: `71deee4 docs(state): record goal 001 acceptance status`.
 - Goal-002 Recommendation Result Checking Domain Service is complete through Slice 8.
-- Goal-003 Slice 5 draw-history controls / trend refinement is complete.
+- Goal-003 Slice 6 lightweight trend visualization is complete.
 - Do not start later Goal-003 dedicated draw-history query/search page, dedicated trend/statistics page, Goal-004, member result UI, notifications, ML ranker, remote download, scheduled import, automation, or production deployment without a new explicit slice request.
 - Goal-002 Slice 1 is accepted as pure domain result checking only.
 - Goal-002 Slice 2 records schema assessment and validation hardening.
@@ -37,10 +37,14 @@ Current premise:
   validated URL query state, compact/detailed display modes, historical-only
   trend labels, invalid-query fallback, mobile control usability, extended
   Playwright route smoke coverage, and verification/project-state/memory sync.
+- Goal-003 Slice 6 records strategy brief, lightweight game detail trend stat
+  components, historical summary cards, accessible data-window label, frequency
+  ranking, missing-period observations, no charting dependency, extended
+  Playwright route smoke coverage, and verification/project-state/memory sync.
 
 ## Layer 1: Execute Immediately
 
-No exclusive immediate mainline is currently active after Goal-003 Slice 5.
+No exclusive immediate mainline is currently active after Goal-003 Slice 6.
 
 Next implementation must be selected explicitly from:
 
@@ -165,6 +169,27 @@ Goal-003 Slice 5 completed:
 - Game detail data adapter:
   `apps/web/src/lib/game-detail-data.ts`
 - Read-only game detail route controls:
+  `apps/web/app/games/[code]/page.tsx`
+- Styles:
+  `apps/web/app/globals.css`
+- Extended Playwright route smoke coverage:
+  `apps/web/e2e/read-only-dashboard.spec.ts`
+- API consumption plan:
+  `docs/frontend/read-only-dashboard-api-consumption-plan.md`
+- Verification:
+  `docs/verification/goal-003-frontend-read-only-dashboard.md`
+
+Goal-003 Slice 6 completed:
+
+- Strategy brief:
+  `docs/goals/goal-003-frontend-read-only-dashboard/slice-6-trend-visualization-strategy-brief.md`
+- Lightweight trend components:
+  `apps/web/src/components/game-detail/TrendSummaryCards.tsx`
+  `apps/web/src/components/game-detail/StatWindowLabel.tsx`
+  `apps/web/src/components/game-detail/HistoricalNumberBadge.tsx`
+  `apps/web/src/components/game-detail/FrequencyRanking.tsx`
+  `apps/web/src/components/game-detail/GapObservationList.tsx`
+- Read-only game detail route integration:
   `apps/web/app/games/[code]/page.tsx`
 - Styles:
   `apps/web/app/globals.css`

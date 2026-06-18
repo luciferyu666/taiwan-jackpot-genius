@@ -1,6 +1,6 @@
 # Goal-003: Frontend Read-only Dashboard
 
-Status: Slice 5 complete; full goal not complete
+Status: Slice 6 complete; full goal not complete
 Last updated: 2026-06-18
 Source: `https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
 Readiness gate: `docs/goals/goal-003-frontend-read-only-dashboard/readiness-from-goal-002.md`
@@ -16,9 +16,11 @@ Readiness note:
   route with recent draw history and basic trend/stat sections. Goal-003 Slice
   4 adds explicit Playwright smoke / E2E route regression coverage. Goal-003
   Slice 5 refines game detail draw-history controls and historical-only trend
-  wording. Dedicated draw-history lookup/search page, dedicated trend pages,
-  charting, CI E2E provisioning, and frontend unit tests still require later
-  slices.
+  wording. Goal-003 Slice 6 adds lightweight accessible trend visualization
+  components to the existing game detail aggregate stats section. Dedicated
+  draw-history lookup/search page, dedicated trend pages, chart-data APIs,
+  heavy charting, CI E2E provisioning, and frontend unit tests still require
+  later slices.
 
 Goal name:
 
@@ -177,6 +179,40 @@ slices:
 - Adding E2E to `codex-check`.
 - Charting dependency evaluation, if needed.
 
+## Slice 6 Completion
+
+Completed scope:
+
+- Strategy brief:
+  `docs/goals/goal-003-frontend-read-only-dashboard/slice-6-trend-visualization-strategy-brief.md`.
+- Reusable game detail trend components:
+  - `apps/web/src/components/game-detail/TrendSummaryCards.tsx`
+  - `apps/web/src/components/game-detail/StatWindowLabel.tsx`
+  - `apps/web/src/components/game-detail/HistoricalNumberBadge.tsx`
+  - `apps/web/src/components/game-detail/FrequencyRanking.tsx`
+  - `apps/web/src/components/game-detail/GapObservationList.tsx`
+- Game detail route now renders summary cards, historical number badges,
+  frequency ranking, and missing-period observations from the existing stats
+  view model.
+- No backend route, API schema, shared TypeScript response shape, or charting
+  dependency was added.
+- Playwright route smoke coverage now asserts `資料視窗`,
+  `資料視窗：最近 60 期`, `出現次數`, `出現率`, historical trend labels, visible
+  stats state copy, compliance copy, forbidden wording absence, and mobile
+  no-horizontal-overflow.
+- API consumption plan and verification evidence are updated.
+
+Slice 6 did not complete the full Goal-003 outcome. The following remain future
+slices:
+
+- Dedicated draw-history query/search page with draw-number/date lookup.
+- Dedicated trend/statistics exploration page beyond current aggregate
+  visualization.
+- Chart-data API contract and charting dependency evaluation, if needed.
+- Frontend unit tests.
+- CI/browser provisioning for E2E.
+- Adding E2E to `codex-check`.
+
 Non-goals:
 
 - Do not add mutating user actions.
@@ -240,7 +276,7 @@ Verification plan:
 - `npm run lint -w @taiwan-jackpot-genius/web`
 - `npm run build -w @taiwan-jackpot-genius/web` when frontend runtime changes are substantial.
 - `npm run test:e2e -w @taiwan-jackpot-genius/web` for explicit route smoke
-  regression after Slice 4 and Slice 5.
+  regression after Slice 4, Slice 5, and Slice 6.
 - `.\scripts\codex-check.ps1 -SkipInstall`
 - Browser verification for desktop and mobile using the available local browser path.
 - Screenshot or DOM assertion evidence under `docs/verification/` or `logs/` as appropriate.
@@ -287,6 +323,6 @@ Completion evidence:
 
 Current judge decision:
 
-- Slice 1 through Slice 5 are accepted locally with residual risks documented
+- Slice 1 through Slice 6 are accepted locally with residual risks documented
   in `docs/verification/goal-003-frontend-read-only-dashboard.md`.
   Full Goal-003 remains open.

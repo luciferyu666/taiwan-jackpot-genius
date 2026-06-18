@@ -2891,6 +2891,80 @@ Full Codex check: passed; 120 backend tests, 89% total coverage, Alembic migrati
 Verification evidence: docs/verification/goal-003-frontend-read-only-dashboard.md
 ```
 
+### WBS-06.04 / WBS-06.07 / WBS-10.03 / WBS-14.03 / Goal-003 Slice 6 建立 Lightweight Trend Visualization
+
+Status: Partial
+
+Canonical mapping:
+
+- WBS-06.02：frontend design-system components for trend stats, number badges, and states。
+- WBS-06.04：game detail route trend section refinement。
+- WBS-06.07：aggregate historical trend visualization inside game detail route；dedicated trend page remains pending。
+- WBS-10.03：lightweight no-dependency visualization components。
+- WBS-14.03 / WBS-14.04：Playwright route smoke coverage for trend visualization labels and mobile no-overflow。
+
+已完成項目：
+
+- 建立 Goal-003 Slice 6 strategy brief：
+  - `docs/goals/goal-003-frontend-read-only-dashboard/slice-6-trend-visualization-strategy-brief.md`
+- 新增 reusable game detail trend components：
+  - `apps/web/src/components/game-detail/TrendSummaryCards.tsx`
+  - `apps/web/src/components/game-detail/StatWindowLabel.tsx`
+  - `apps/web/src/components/game-detail/HistoricalNumberBadge.tsx`
+  - `apps/web/src/components/game-detail/FrequencyRanking.tsx`
+  - `apps/web/src/components/game-detail/GapObservationList.tsx`
+- Game detail route 改用上述元件呈現：
+  - historical summary cards。
+  - accessible `資料視窗：最近 60 期` label。
+  - historical hot/cold number badges with rank labels。
+  - frequency ranking with hit-count and hit-rate labels。
+  - missing-period observation list。
+- 保持相同 public read-only API boundary：
+  - stats 仍為 `GET /api/games/{code}/stats?limit=60&top=8`。
+  - 未新增 backend route、API schema、shared TypeScript response shape。
+- 未新增 charting dependency。
+- Playwright smoke coverage 擴充到：
+  - trend visualization accessible labels。
+  - `資料視窗` / `最近 60 期`。
+  - `出現次數` / `出現率`。
+  - visible stats state copy。
+  - compact-mode link click stability。
+- 更新 API consumption plan、Goal Contract、Project State、Master WBS、Roadmap、Task Memory 和 verification evidence。
+
+未包含項目：
+
+- 尚未建立 dedicated draw-history query/search page。
+- 尚未建立 dedicated trend/statistics exploration page。
+- 尚未建立 chart-data API contract。
+- 尚未新增 heavy charting dependency。
+- 尚未建立 frontend unit/component tests。
+- 尚未將 E2E 納入 CI 或 `.\scripts\codex-check.ps1`。
+- 尚未新增 member result UI、notifications、ML ranker UI、admin/import/scheduler UI。
+- 尚未修改 backend route、backend behavior、migration、production DB、deployment 或 external product tools。
+
+驗證指令：
+
+```powershell
+npm run typecheck:shared
+npm run lint -w @taiwan-jackpot-genius/web
+npm run typecheck -w @taiwan-jackpot-genius/web
+npm run build -w @taiwan-jackpot-genius/web
+npm run test:e2e -w @taiwan-jackpot-genius/web
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+目前結果：
+
+```text
+Shared TypeScript typecheck: passed
+Frontend lint: passed
+Frontend TypeScript type check: passed
+Frontend Next.js build: passed
+Playwright E2E: passed; 10 tests covered homepage, three game detail routes, draw-history controls, count/mode changes, invalid query fallback, mobile control usability, lightweight trend visualization labels, unknown game route, desktop/mobile overflow, compliance copy, forbidden wording, visible states, and stack-trace absence
+Full Codex check: passed; 120 backend tests, 89% total coverage, Alembic migration dry-run passed through 20260618_0004_recommendation_results, Bandit and pip-audit passed, npm audit high-severity gate completed with existing moderate PostCSS advisory tracked as residual risk
+Verification evidence: docs/verification/goal-003-frontend-read-only-dashboard.md
+```
+
 ### WBS-06.06 / WBS-06.08 建立會員推薦紀錄 Frontend Vertical Slice
 
 Status: Partial

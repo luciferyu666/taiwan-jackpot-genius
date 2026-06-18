@@ -1,6 +1,6 @@
 # Read-only Dashboard API Consumption Plan
 
-Status: Goal-003 Slice 5 implemented for public homepage, game detail data states, route smoke tests, draw-history controls, and trend copy refinement
+Status: Goal-003 Slice 6 implemented for public homepage, game detail data states, route smoke tests, draw-history controls, trend copy refinement, and lightweight trend visualization
 Date: 2026-06-18
 
 ## Purpose
@@ -37,7 +37,7 @@ No auth token is required for public read-only candidates in this plan.
 | `GET /api/games/{code}` | Dedicated game detail page. | `GameRuleResponse` | Route-level loading panel. | Fallback to shared game config for known route code; unknown route renders not-found. | Not applicable if game missing. | Yes | Implemented in Slice 3 game detail route. |
 | `GET /api/games/{code}/draws?limit=...` | Latest and historical draw list. | `LotteryDrawResponse[]` | Route-level skeleton for homepage and game detail. | Draw-history unavailable message, or partial latest period/date from stats if available. | Show "尚無開獎資料" without fake numbers. | Yes | `limit=1` implemented in Slice 2 homepage; `limit=20` implemented in Slice 3 game detail route; validated `limit=10/20/50` display controls implemented in Slice 5 game detail route. |
 | `GET /api/games/{code}/draws?drawNo=...` | Draw number lookup. | `LotteryDrawResponse[]` | Inline search pending state. | Invalid/missing draw safe message. | Show no matching draw state. | Yes | Candidate for later slice. |
-| `GET /api/games/{code}/stats?limit=...&top=...` | Hot/cold numbers, frequencies, missing periods. | `GameStatsResponse` | Route-level skeleton through `app/loading.tsx` or route segment loading. | Per-game stats unavailable panel. | Show "等待統計資料" without stale rankings. | Yes | Implemented in Slice 2 homepage and Slice 3 game detail route. |
+| `GET /api/games/{code}/stats?limit=...&top=...` | Hot/cold numbers, frequencies, missing periods. | `GameStatsResponse` | Route-level skeleton through `app/loading.tsx` or route segment loading. | Per-game stats unavailable panel. | Show "等待統計資料" without stale rankings. | Yes | Implemented in Slice 2 homepage and Slice 3 game detail route; Slice 6 visualizes the game-detail aggregate stats with lightweight HTML/CSS components. |
 
 Slice 1 implementation consumed only:
 
@@ -70,6 +70,19 @@ display controls:
 - stats remain `GET /api/games/{code}/stats?limit=60&top=8`;
 - draw-number lookup, date-range filtering, pagination, and dedicated trend
   exploration remain deferred.
+
+Slice 6 keeps the same public read-only API boundary and adds only lightweight
+game-detail trend visualization components:
+
+- no backend route, schema, or shared API response shape changes;
+- no new charting dependency;
+- no fake or placeholder trend data;
+- stats remain `GET /api/games/{code}/stats?limit=60&top=8`;
+- the visualization renders the existing view-model fields for historical
+  hot/cold groups, frequency ranking, missing-period observations, and the
+  `最近 60 期` data-window label;
+- dedicated trend/statistics exploration pages and chart-data APIs remain
+  deferred.
 
 Route-code mapping:
 
@@ -124,6 +137,17 @@ exploration remain later Goal-003 slices.
 | Recent draw history table/list | Same loaded rows from draw history endpoint | Stable public read-only | ready, error, empty | no fake rows; same state panel as Slice 3 | Implemented |
 | Trend/stat wording | `GET /api/games/{code}/stats?limit=60&top=8` | Stable public read-only | ready, partial, error, empty | no fake bars, ranks, or chart data | Implemented |
 | Draw-number/date search | Existing backend supports fields, but product query UI is not in this slice | Deferred UI scope | Deferred | Not applicable | Deferred |
+
+## Slice 6 Lightweight Trend Visualization Matrix
+
+| Game detail visualization | Endpoint used | Endpoint status | UI state support | Fallback behavior | Slice 6 status |
+| --- | --- | --- | --- | --- | --- |
+| Historical summary cards | `GET /api/games/{code}/stats?limit=60&top=8` | Stable public read-only | ready, partial, empty, error, fallback | state message remains visible; no fake values | Implemented |
+| Historical hot/cold number groups | Same stats response `pools[].hotNumbers/coldNumbers` | Stable public read-only | ready, empty, error/fallback through view model state | render explicit empty/error message instead of number balls | Implemented |
+| Historical frequency ranking | Same stats response `pools[].frequencies` | Stable public read-only | ready, empty, error/fallback through view model state | render explicit state message instead of bars | Implemented |
+| Missing-period observations | Same stats response `frequencies[].missingPeriods` | Stable public read-only | ready, empty, error/fallback through view model state | render explicit state message instead of due-number implication | Implemented |
+| Charting dependency | Not applicable | Not added | Not applicable | Use HTML/CSS lists, labels, and meters only | Implemented as no-dependency |
+| Dedicated trend exploration page | Future stats/chart contract | Deferred | Deferred | Not applicable | Deferred |
 
 ## Available Stats Fields
 
@@ -246,7 +270,8 @@ Forbidden in this slice:
 
 ## Frontend Regression Coverage
 
-Goal-003 Slice 4 added a minimal Playwright smoke suite, and Slice 5 extends it:
+Goal-003 Slice 4 added a minimal Playwright smoke suite. Slice 5 extends it for
+draw-history controls, and Slice 6 extends it for lightweight trend visualization:
 
 ```text
 apps/web/e2e/read-only-dashboard.spec.ts
@@ -271,6 +296,11 @@ Coverage:
 - invalid `drawLimit` / `historyView` values fall back to safe defaults;
 - trend labels show historical-only language including `歷史頻率統計`,
   `遺漏期數觀察`, `歷史高頻號`, `歷史低頻號`, and `最近 60 期`;
+- trend visualization labels show `資料視窗`, the accessible
+  `資料視窗：最近 60 期` label, `出現次數`, and `出現率` without asserting live
+  numeric values;
+- lightweight trend components render visible state copy for ready, empty,
+  error, or partial stats conditions;
 - `/games/not-a-game` renders the safe not-found page;
 - desktop and mobile viewports have no horizontal overflow;
 - non-guarantee disclaimer, 18+ reminder, and budget/responsible-gaming copy
@@ -285,7 +315,7 @@ Remaining gaps:
 
 - dedicated draw-history query/search page;
 - dedicated trend/statistics exploration page beyond the current aggregate
-  refinement;
+  lightweight visualization;
 - frontend unit tests;
 - E2E browser provisioning in CI;
 - production accessibility review.

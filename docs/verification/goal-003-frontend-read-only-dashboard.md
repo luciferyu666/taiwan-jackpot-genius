@@ -1,6 +1,6 @@
 # Goal-003 Frontend Read-only Dashboard Verification
 
-Status: Slice 5 local verification passed
+Status: Slice 6 local verification passed
 Date: 2026-06-18
 Timezone: Asia/Taipei
 
@@ -15,6 +15,9 @@ Goal-003 Slice 4 adds a minimal Playwright smoke / E2E harness that turns the
 manual Browser CDP route-regression expectations into an explicit repo command.
 Goal-003 Slice 5 refines game detail draw-history controls and historical-only
 trend/stat wording while preserving the same public read-only API boundary.
+Goal-003 Slice 6 upgrades the existing game detail trend section with
+lightweight accessible HTML/CSS visualization components without adding a
+charting dependency or changing backend API contracts.
 
 Included:
 
@@ -44,6 +47,9 @@ Included:
 - Safe invalid-query fallback for `drawLimit` and `historyView`.
 - Historical-only trend labels for `歷史頻率統計`, `遺漏期數觀察`,
   `歷史高頻號`, `歷史低頻號`, and `最近 60 期`.
+- Lightweight trend visualization components for historical summary cards,
+  hot/cold number groups, frequency ranking, missing-period observations, and
+  `最近 60 期` data-window labels.
 
 Excluded:
 
@@ -77,6 +83,9 @@ Excluded:
 | `9b05526` | Slice 5 draw-history controls and trend refinement strategy brief. |
 | `4b2dfc6` | Game detail draw-history controls, validated query state, compact/detailed modes, and historical-only trend labels. |
 | `c3a7e09` | Extended Playwright route smoke coverage for controls, invalid query fallback, trend labels, and mobile usability. |
+| `4d77dc5` | Slice 6 lightweight trend visualization strategy brief. |
+| `a6273b3` | Lightweight game detail trend stat components and route integration. |
+| `eda8624` | Extended Playwright route smoke coverage for trend visualization labels and stable compact-mode navigation. |
 
 ## Runtime And Dependency Snapshot
 
@@ -96,7 +105,7 @@ Excluded:
 | `npm run lint -w @taiwan-jackpot-genius/web` | Passed |
 | `npm run typecheck -w @taiwan-jackpot-genius/web` | Passed |
 | `npm run build -w @taiwan-jackpot-genius/web` | Passed; Next.js build produced `/`, `/dashboard/recommendations`, and dynamic `/games/[code]`. |
-| `npm run test:e2e -w @taiwan-jackpot-genius/web` | Passed; 10 Playwright tests covered homepage, three game detail routes, draw-history controls, count/mode changes, invalid query fallback, mobile control usability, unknown game route, desktop/mobile overflow, compliance copy, forbidden wording, visible states, and stack-trace absence. |
+| `npm run test:e2e -w @taiwan-jackpot-genius/web` | Passed; 10 Playwright tests covered homepage, three game detail routes, draw-history controls, count/mode changes, invalid query fallback, mobile control usability, trend visualization labels, accessible data-window label, unknown game route, desktop/mobile overflow, compliance copy, forbidden wording, visible states, and stack-trace absence. |
 | `git diff --check` | Passed. |
 | `rg -n "必中|保證|精準預測|破解|穩賺|補償效應" apps/web -S` | Reviewed; matches are required non-guarantee copy (`不保證中獎`) and the E2E forbidden-wording assertion pattern. |
 | Browser CDP desktop/mobile verification | Passed for Slice 3; details below. |
@@ -289,6 +298,59 @@ Slice 5 Playwright coverage:
 | Trend labels | Historical-only trend labels and `最近 60 期` are visible. |
 | Product boundary | Required compliance copy is visible and unsafe wording is absent. |
 
+## Slice 6 Lightweight Trend Visualization
+
+Goal-003 Slice 6 keeps the existing public game detail routes read-only and
+adds no-dependency trend visualization components for the current aggregate
+stats section.
+
+Files:
+
+- `docs/goals/goal-003-frontend-read-only-dashboard/slice-6-trend-visualization-strategy-brief.md`
+- `apps/web/src/components/game-detail/TrendSummaryCards.tsx`
+- `apps/web/src/components/game-detail/StatWindowLabel.tsx`
+- `apps/web/src/components/game-detail/HistoricalNumberBadge.tsx`
+- `apps/web/src/components/game-detail/FrequencyRanking.tsx`
+- `apps/web/src/components/game-detail/GapObservationList.tsx`
+- `apps/web/app/games/[code]/page.tsx`
+- `apps/web/app/globals.css`
+- `apps/web/e2e/read-only-dashboard.spec.ts`
+- `docs/frontend/read-only-dashboard-api-consumption-plan.md`
+
+Implemented behavior:
+
+| Area | Status |
+| --- | --- |
+| API boundary | Still consumes only `GET /api/games/{code}/stats?limit=60&top=8` for the trend section. |
+| Dependency boundary | No charting package was added; `rg` found no existing Recharts, Chart.js, D3, VisX, Nivo, Victory, ECharts, or ApexCharts dependency. |
+| Summary cards | `TrendSummaryCards` renders data window, draw count, latest draw, and date range from the existing view model. |
+| Data-window label | `StatWindowLabel` exposes the accessible label `資料視窗：最近 60 期`. |
+| Hot/cold groups | `HistoricalNumberBadgeList` renders historical high/low number groups with rank labels, not color alone. |
+| Frequency ranking | `FrequencyRanking` renders rank, number, visual meter, hit count, and hit rate from existing frequency data. |
+| Missing-period observations | `GapObservationList` renders rank, number, and missing-period count with explicit historical-window wording. |
+| Empty/error states | Existing `ready`, `partial`, `empty`, `error`, and `fallback` view model states render state messages instead of fake visual data. |
+| Compliance | Keeps historical-only wording, required non-guarantee copy, 18+ notice, responsible-gaming copy, no ticket sale/agency, and no Taiwan Lottery affiliation. |
+
+Slice 6 Playwright coverage:
+
+| Area | Assertion status |
+| --- | --- |
+| Known game detail routes | Each route renders the trend visualization section and accessible data-window label. |
+| Historical frequency | `歷史頻率統計`, `出現次數`, and `出現率` are visible without asserting exact live numeric values. |
+| Gap observations | `遺漏期數觀察` and historical-window wording are visible. |
+| Data window | `最近 60 期`, `資料視窗`, and `資料視窗：最近 60 期` are visible. |
+| Mobile layout | Existing mobile no-horizontal-overflow smoke coverage still passes. |
+| Product boundary | Required compliance copy is visible and unsafe wording is absent. |
+
+Deferred:
+
+- dedicated trend/statistics exploration page,
+- chart-data API contract,
+- heavy charting dependency evaluation,
+- frontend unit/component tests,
+- CI/browser provisioning for E2E,
+- adding E2E to `codex-check`.
+
 ## Browser Verification
 
 Slice 1 verification used the already built frontend with `next start` on
@@ -425,6 +487,11 @@ draw-history endpoint as `limit`; `historyView` is frontend presentation state.
 No member, owner-scoped recommendation result, admin/import/scheduler,
 notification, authentication, or mutation endpoint was added or called.
 
+Slice 6 adds presentation components only. It does not change
+`apps/web/src/lib/game-detail-data.ts`, `apps/web/src/lib/read-only-api.ts`,
+shared TypeScript API schemas, backend routes, or stats endpoint parameters.
+The trend section still reads only the existing aggregate stats view model.
+
 ## Product Boundary Evidence
 
 Homepage copy now uses product-facing Traditional Chinese terms:
@@ -451,12 +518,68 @@ The app shell also preserves random-draw, no investment return, no ticket sale,
 no ticket agency, no Taiwan Lottery affiliation, 18+ and responsible-gaming
 copy.
 
+## Strategy Self-Review
+
+Strategy source:
+
+- `docs/goals/goal-003-frontend-read-only-dashboard/slice-6-trend-visualization-strategy-brief.md`
+
+Was the Strategy Brief followed?
+
+- Yes. Implementation stayed inside the existing game detail aggregate trend
+  section and did not add backend routes, API schema changes, charting
+  dependencies, member flows, admin flows, automation, deployment, or production
+  data writes.
+
+Deviations:
+
+- None in scope. One Playwright assertion was corrected from an overly narrow
+  state-label regex to visible user-facing trend-state copy, and compact-mode
+  link clicks were made more stable by targeting the `historyView=compact`
+  link.
+
+Wasteful steps:
+
+- Initial E2E run failed because the new trend-state assertion did not match
+  the API-backed ready-state copy. Future trend smoke assertions should prefer
+  visible section text and accessibility labels over internal state labels.
+
+Risky steps:
+
+- None. No external tools, dependencies, auth/member data, backend behavior, or
+  production-impacting actions were introduced.
+
+Validation evidence:
+
+- `npm run typecheck:shared`: passed.
+- `npm run lint -w @taiwan-jackpot-genius/web`: passed.
+- `npm run typecheck -w @taiwan-jackpot-genius/web`: passed.
+- `npm run build -w @taiwan-jackpot-genius/web`: passed.
+- `npm run test:e2e -w @taiwan-jackpot-genius/web`: passed, 10 tests.
+- `.\scripts\codex-check.ps1 -SkipInstall`: passed with 120 Python tests and
+  89% total coverage.
+
+Strategy revision needed:
+
+- No.
+
+Recommendation:
+
+- Keep this strategy for narrow game-detail visualization slices; use a new
+  strategy brief before any dedicated trend page, chart-data API, charting
+  dependency, or CI quality-gate expansion.
+
 ## Rubric Judge
 
 Rubric used: `docs/agent/rubrics/frontend-ui-rubric.md`.
 
 Evidence reviewed:
 
+- Goal-003 Slice 6 strategy brief.
+- Lightweight trend visualization components.
+- Game detail route integration for summary cards, historical number badges,
+  frequency ranking, and missing-period observations.
+- Extended Playwright route smoke coverage for trend visualization labels.
 - Goal-003 Slice 5 strategy brief.
 - Draw-history control and trend refinement implementation.
 - Extended Playwright route smoke spec.
@@ -483,17 +606,17 @@ Scores:
 
 | Dimension | Score | Note |
 | --- | --- | --- |
-| Page job and workflow | 5 | Homepage links to the supported game detail routes; each known route shows rules, latest draw, recent history, controls for draw-history display, and historical stats/trend sections with explicit states. |
-| Design quality | 4 | Trustworthy data-product style and clear hierarchy; route uses restrained panels, table/list modes, number balls, and section states. Local Windows screenshots can render high-contrast, so DOM/source CSS and Playwright layout assertions remain primary evidence. |
+| Page job and workflow | 5 | Homepage links to the supported game detail routes; each known route shows rules, latest draw, recent history, controls for draw-history display, and lightweight historical stats/trend visualization with explicit states. |
+| Design quality | 4 | Trustworthy data-product style and clear hierarchy; route uses restrained panels, table/list modes, summary cards, number badges, frequency rankings, missing-period lists, and section states without adding generic chart-heavy UI. Local Windows screenshots can render high-contrast, so DOM/source CSS and Playwright layout assertions remain primary evidence. |
 | Compliance copy | 5 | Non-guarantee, random-draw, no-ticket-sale/agency, no official affiliation, 18+, and budget reminder are visible on homepage and known game detail routes. |
-| Responsiveness / accessibility | 5 | Playwright desktop/mobile route checks show no horizontal overflow; Slice 5 mobile control interaction passes; unknown route is safe. |
+| Responsiveness / accessibility | 5 | Playwright desktop/mobile route checks show no horizontal overflow; Slice 6 asserts accessible data-window labels and stable trend visualization text; unknown route is safe. |
 | Verification | 5 | Shared typecheck, frontend lint/typecheck/build, explicit Playwright smoke/E2E, browser CDP history, forbidden-copy search, and full codex-check passed. |
 
 Critical failures: none.
 
 Decision: Pass.
 
-Required revisions: none for Slice 5.
+Required revisions: none for Slice 6.
 
 Residual risks:
 
@@ -502,7 +625,8 @@ Residual risks:
 - E2E depends on local Chrome channel availability until CI/browser
   provisioning is documented.
 - Draw-history query/search and dedicated trend/statistics exploration pages
-  remain future slices.
+  remain future slices; Slice 6 is only the current game detail aggregate trend
+  visualization.
 - Existing npm moderate Next/PostCSS advisory remains a pre-production review
   item under the current high-severity gate.
 
@@ -513,9 +637,9 @@ Residual risks:
   CI or `codex-check`.
 - Local E2E depends on the system Chrome channel; future CI adoption needs an
   explicit browser provisioning decision.
-- Manual CDP was not rerun for Slice 5 because Playwright route smoke covered
-  desktop/mobile controls and no-horizontal-overflow; prior CDP evidence remains
-  recorded for Slice 1 through Slice 3.
+- Manual CDP was not rerun for Slice 6 because Playwright route smoke covered
+  desktop/mobile no-horizontal-overflow and the new trend visualization labels;
+  prior CDP evidence remains recorded for Slice 1 through Slice 3.
 - Draw-history query/search, dedicated trend-analysis, and chart pages remain
   deferred to later Goal-003 slices.
 - Existing member recommendation page still exists at

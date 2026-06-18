@@ -5,11 +5,11 @@
 
 ## Scope
 
-This memory covers Goal-003 Slice 1 through Slice 5: the public read-only
+This memory covers Goal-003 Slice 1 through Slice 6: the public read-only
 dashboard app shell, API consumption plan, homepage data integration, game
 detail route, draw-history display controls, trend copy refinement, UI state
-coverage, browser verification, and explicit Playwright route smoke regression
-for the existing `apps/web` Next.js frontend.
+coverage, lightweight trend visualization, browser verification, and explicit
+Playwright route smoke regression for the existing `apps/web` Next.js frontend.
 
 ## What Worked
 
@@ -31,6 +31,8 @@ for the existing `apps/web` Next.js frontend.
 | `goal-003-controls-001` | For game detail draw-history controls, validate URL query state with a small whitelist and safe defaults. `drawLimit` may call the public draws endpoint as `limit`; `historyView` must remain frontend presentation state only. | `apps/web/src/lib/game-detail-data.ts`, `apps/web/app/games/[code]/page.tsx` |
 | `goal-003-controls-002` | Keep display controls as Server Component links when possible. This preserves read-only behavior, shareable URLs, and avoids adding client-side fetch state for simple route display changes. | `apps/web/app/games/[code]/page.tsx` |
 | `goal-003-trend-001` | Trend copy should say historical frequency / historical low frequency / missing-period observation, and should show the data window such as `最近 60 期`; do not present stats as future direction. | `apps/web/app/games/[code]/page.tsx`, `docs/frontend/read-only-dashboard-api-consumption-plan.md` |
+| `goal-003-trend-002` | Lightweight trend visualization can stay dependency-free by using server-compatible HTML/CSS components: summary cards, accessible data-window labels, ranked number badges, frequency rows with hit count/rate labels, and missing-period observation lists. | `apps/web/src/components/game-detail`, `apps/web/app/games/[code]/page.tsx`, `apps/web/app/globals.css` |
+| `goal-003-trend-003` | For aggregate stats on the game detail page, keep the adapter response shape stable; existing `GameTrendViewModel` already carries the window label, rank groups, frequency rows, and missing-period rows needed for lightweight visualization. | `apps/web/src/lib/game-detail-data.ts`, `apps/web/src/components/game-detail` |
 
 ## Known Pitfalls
 
@@ -45,10 +47,11 @@ for the existing `apps/web` Next.js frontend.
 | `goal-003-pitfall-007` | Playwright `reuseExistingServer` can accidentally hit an old Next.js bundle on the same port and make smoke tests validate stale UI. | Keep `reuseExistingServer` opt-in through `E2E_REUSE_SERVER=1`; default local E2E should start its own production `next start` server. |
 | `goal-003-pitfall-008` | Older Playwright versions can introduce high-severity npm advisories even as a dev dependency. | Pin a patched version, run `npm audit`, and use `npm dedupe` if Next optional peer resolution leaves a stale vulnerable Playwright copy. |
 | `goal-003-pitfall-009` | Invalid `drawLimit` / `historyView` URL params can produce unsupported backend queries or confusing UI if they are not normalized before loading data. | Parse query values through whitelist helpers before calling `loadGameDetailData`; default to `20` and `detailed`. |
+| `goal-003-pitfall-010` | Mobile Playwright clicks on route-control links can flake when a selector is broad and the page has re-rendered after navigation. | Prefer the exact href-bearing link locator, call `scrollIntoViewIfNeeded()`, then click; avoid asserting exact live trend numbers. |
 
 ## Task Exit State
 
-- Goal-003 full goal is not complete; Slice 1, Slice 2, Slice 3, Slice 4, and Slice 5 are complete.
+- Goal-003 full goal is not complete; Slice 1, Slice 2, Slice 3, Slice 4, Slice 5, and Slice 6 are complete.
 - `/` is a public read-only dashboard app shell.
 - `/games/lotto649`, `/games/super-lotto638`, and `/games/daily-cash` are public read-only game detail routes.
 - `/games/not-a-game` renders safe global not-found.
@@ -61,12 +64,18 @@ for the existing `apps/web` Next.js frontend.
 - Game detail route uses `drawLimit` only as the public draws endpoint `limit`; `historyView` changes frontend presentation only.
 - Game detail route supports detailed table and compact list display modes for currently loaded draw rows.
 - Game detail trend section uses historical-only labels and shows the `最近 60 期` stats window.
+- Game detail trend section now uses reusable lightweight visualization
+  components for summary cards, historical number badges, frequency ranking,
+  and missing-period observations.
+- Slice 6 did not add a charting dependency, chart-data API, backend route,
+  shared API schema change, or dedicated trend page.
 - Route loading plus ready/partial/empty/error/fallback states exist for homepage dashboard sections.
 - Route loading plus ready/partial/empty/error/fallback states exist for game detail sections.
 - Desktop and mobile CDP verification passed with no horizontal overflow.
 - Explicit Playwright route smoke/E2E coverage exists for `/`, the three known
   game detail routes, draw-history controls, invalid query fallback, mobile
-  control usability, and unknown game route.
+  control usability, lightweight trend visualization labels, and unknown game
+  route.
 - Frontend unit/component tests remain unimplemented.
 - E2E remains explicit-only and is not part of CI or `codex-check` yet.
 
