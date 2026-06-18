@@ -76,7 +76,12 @@ test("game detail draw history controls update read-only query state safely", as
   await expect(page.getByRole("heading", { name: "近期開獎紀錄" })).toBeVisible();
   await assertDrawHistorySafeState(page);
 
-  await page.getByRole("link", { name: "精簡模式" }).click();
+  const compactModeLink = page
+    .locator('a[href*="historyView=compact"]')
+    .filter({ hasText: "精簡模式" })
+    .first();
+  await compactModeLink.scrollIntoViewIfNeeded();
+  await compactModeLink.click();
   await expect(page).toHaveURL(/historyView=compact/);
   await expect(page.getByText("目前檢視：最近 10 期 / 精簡模式")).toBeVisible();
   await expect(page.getByRole("heading", { name: "近期開獎紀錄" })).toBeVisible();
@@ -112,7 +117,12 @@ test("game detail draw history controls are usable on mobile", async ({ page }) 
   await assertDrawHistoryControls(page);
   await assertNoHorizontalOverflow(page);
 
-  await page.getByRole("link", { name: "精簡模式" }).click();
+  const compactModeLink = page
+    .locator('a[href*="historyView=compact"]')
+    .filter({ hasText: "精簡模式" })
+    .first();
+  await compactModeLink.scrollIntoViewIfNeeded();
+  await compactModeLink.click();
   await expect(page).toHaveURL(/historyView=compact/);
   await expect(page.getByText("目前檢視：最近 50 期 / 精簡模式")).toBeVisible();
   await assertDrawHistorySafeState(page);
@@ -229,11 +239,24 @@ async function assertTrendLabels(page: Page) {
   await expect(
     page.getByRole("heading", { name: "歷史頻率統計與遺漏期數觀察" }),
   ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "歷史資料摘要" })).toBeVisible();
+  await expect(page.getByLabel("歷史統計資料摘要")).toBeVisible();
+  await expect(page.getByLabel("主號歷史統計視覺化")).toBeVisible();
   await expect(page.getByText("最近 60 期").first()).toBeVisible();
+  await expect(page.locator('[aria-label="資料視窗：最近 60 期"]').first()).toBeVisible();
+  await expect(page.getByText("資料視窗").first()).toBeVisible();
   await expect(page.getByText("歷史高頻號").first()).toBeVisible();
   await expect(page.getByText("歷史低頻號").first()).toBeVisible();
   await expect(page.getByText("遺漏期數觀察").first()).toBeVisible();
   await expect(page.getByText("歷史頻率統計").first()).toBeVisible();
+  await expect(page.getByText("出現次數").first()).toBeVisible();
+  await expect(page.getByText("出現率").first()).toBeVisible();
+  await expect(page.getByText(/歷史視窗|已匯入資料/).first()).toBeVisible();
+  await expect(
+    page
+      .getByText(/統計摘要只描述|統計讀取失敗|尚無統計資料|統計端點已回應/)
+      .first(),
+  ).toBeVisible();
 }
 
 async function assertStackTraceAbsent(page: Page) {
