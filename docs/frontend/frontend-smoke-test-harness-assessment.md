@@ -1,6 +1,6 @@
 # Frontend Smoke Test Harness Assessment
 
-Status: Goal-003 Slice 5 coverage update
+Status: Goal-003 Slice 7 coverage update
 Date: 2026-06-18
 Timezone: Asia/Taipei
 
@@ -10,7 +10,9 @@ Timezone: Asia/Taipei
 Goal-003 Slice 4 added one lightweight browser-level smoke harness for
 read-only route regression. Goal-003 Slice 5 extends the same Playwright setup
 with draw-history control, invalid-query fallback, mobile-control usability,
-and trend-label coverage.
+and trend-label coverage. Goal-003 Slice 6 extends trend visualization
+coverage, and Slice 7 extends the suite to the dedicated `/history` explorer
+route.
 
 The harness remains an explicit command in this slice. It is not added to
 `.\scripts\codex-check.ps1` until browser provisioning and CI behavior are
@@ -166,6 +168,37 @@ Current Slice 5 local result:
 10 passed
 ```
 
+## Slice 7 Coverage Extension
+
+Slice 7 keeps the same Playwright harness and adds route smoke assertions for:
+
+- `/history` rendering as a public read-only draw history explorer;
+- default history state: `game=lotto649`, `limit=20`, `view=detailed`;
+- game selector switching for 大樂透, 威力彩, and 今彩 539;
+- limit selector support for `10`, `20`, and `50`;
+- display mode switching between detailed and compact modes;
+- invalid `game`, `limit`, and `view` query params falling back safely;
+- optional `q` filtering that is visibly limited to currently loaded rows;
+- empty/error/fallback states without fake rows;
+- homepage navigation to `/history`;
+- game detail navigation to `/history?game=<code>`;
+- desktop and mobile no-horizontal-overflow coverage for `/history` and an
+  invalid `/history` query;
+- required disclaimer, 18+ reminder, responsible-gaming copy, forbidden wording
+  absence, and stack-trace absence.
+
+The explicit command remains:
+
+```powershell
+npm run test:e2e -w @taiwan-jackpot-genius/web
+```
+
+Current Slice 7 local result:
+
+```text
+15 passed
+```
+
 ## Test Data / Mocking Strategy
 
 Do not introduce production network dependencies, external services, or fake
@@ -199,6 +232,14 @@ For Slice 5:
 - Do not add E2E to `codex-check` or GitHub Actions yet.
 - Continue using the same production `next build && next start` Playwright
   `webServer` path.
+
+For Slice 7:
+
+- Keep E2E explicit-only.
+- Do not add E2E to `codex-check` or GitHub Actions yet.
+- Continue using the same production `next build && next start` Playwright
+  `webServer` path.
+- Treat `/history` as part of the public read-only route regression set.
 
 Future Goal-004 / WBS-14 work should decide:
 

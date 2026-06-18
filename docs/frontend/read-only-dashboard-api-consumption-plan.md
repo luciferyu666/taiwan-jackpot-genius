@@ -1,6 +1,6 @@
 # Read-only Dashboard API Consumption Plan
 
-Status: Goal-003 Slice 6 implemented for public homepage, game detail data states, route smoke tests, draw-history controls, trend copy refinement, and lightweight trend visualization
+Status: Goal-003 Slice 7 implemented for public homepage, game detail data states, route smoke tests, draw-history controls, lightweight trend visualization, and dedicated draw-history explorer route
 Date: 2026-06-18
 
 ## Purpose
@@ -35,7 +35,7 @@ No auth token is required for public read-only candidates in this plan.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `GET /api/games` | Supported game list and rules. | `GameRuleResponse[]` | Route-level skeleton through `app/loading.tsx`. | Show API unavailable message and fallback game config without stale stats. | Show no supported games message if API returns empty. | Yes | Implemented in Slice 2 homepage. |
 | `GET /api/games/{code}` | Dedicated game detail page. | `GameRuleResponse` | Route-level loading panel. | Fallback to shared game config for known route code; unknown route renders not-found. | Not applicable if game missing. | Yes | Implemented in Slice 3 game detail route. |
-| `GET /api/games/{code}/draws?limit=...` | Latest and historical draw list. | `LotteryDrawResponse[]` | Route-level skeleton for homepage and game detail. | Draw-history unavailable message, or partial latest period/date from stats if available. | Show "尚無開獎資料" without fake numbers. | Yes | `limit=1` implemented in Slice 2 homepage; `limit=20` implemented in Slice 3 game detail route; validated `limit=10/20/50` display controls implemented in Slice 5 game detail route. |
+| `GET /api/games/{code}/draws?limit=...` | Latest and historical draw list. | `LotteryDrawResponse[]` | Route-level skeleton for homepage, game detail, and history explorer. | Draw-history unavailable message, or partial latest period/date from stats if available. | Show "尚無開獎資料" without fake numbers. | Yes | `limit=1` implemented in Slice 2 homepage; `limit=20` implemented in Slice 3 game detail route; validated `limit=10/20/50` display controls implemented in Slice 5 game detail route; dedicated `/history` explorer implemented in Slice 7 using allowlisted `game`, `limit`, `view`, and loaded-row `q` filter. |
 | `GET /api/games/{code}/draws?drawNo=...` | Draw number lookup. | `LotteryDrawResponse[]` | Inline search pending state. | Invalid/missing draw safe message. | Show no matching draw state. | Yes | Candidate for later slice. |
 | `GET /api/games/{code}/stats?limit=...&top=...` | Hot/cold numbers, frequencies, missing periods. | `GameStatsResponse` | Route-level skeleton through `app/loading.tsx` or route segment loading. | Per-game stats unavailable panel. | Show "等待統計資料" without stale rankings. | Yes | Implemented in Slice 2 homepage and Slice 3 game detail route; Slice 6 visualizes the game-detail aggregate stats with lightweight HTML/CSS components. |
 
@@ -84,6 +84,25 @@ game-detail trend visualization components:
 - dedicated trend/statistics exploration pages and chart-data APIs remain
   deferred.
 
+Slice 7 keeps the public read-only API boundary and adds the dedicated
+draw-history explorer route:
+
+- route: `/history`;
+- validated URL query state: `game=lotto649|super-lotto638|daily-cash`,
+  default `lotto649`;
+- validated URL query state: `limit=10|20|50`, default `20`;
+- validated URL query state: `view=compact|detailed`, default `detailed`;
+- optional `q` filter is sanitized and applies only to the currently loaded
+  rows;
+- the route sends only `limit` to `GET /api/games/{code}/draws?limit=...`;
+- `game`, `view`, and `q` are frontend route state only and are not sent as
+  unsupported backend search parameters;
+- invalid query params fall back before the API call and render a safe state;
+- homepage links to `/history`;
+- game detail routes link to `/history?game=<code>`;
+- draw-number backend lookup, date-range filtering, pagination, and full
+  historical search remain deferred.
+
 Route-code mapping:
 
 | Route | Game | Shared/API code |
@@ -96,9 +115,10 @@ Unknown codes such as `/games/not-a-game` render the global safe not-found
 page. They do not call owner-scoped APIs or create member/session flows.
 
 The draw-history helper is used for latest-draw summaries on the public
-homepage and recent draw tables / compact lists on game detail routes.
-Draw-number lookup, date-range filtering, pagination, and dedicated trend
-exploration remain later Goal-003 slices.
+homepage, recent draw tables / compact lists on game detail routes, and the
+dedicated `/history` explorer. Draw-number backend lookup, date-range
+filtering, pagination, and dedicated trend exploration remain later Goal-003
+slices.
 
 ## Slice 2 Dashboard Section Matrix
 
@@ -113,7 +133,7 @@ exploration remain later Goal-003 slices.
 | Missing periods | stats response `frequencies[].missingPeriods` | Stable public read-only | ready, empty, error/fallback through card state | no due-number implication; only historical missing periods | Implemented |
 | Dedicated game detail page | `GET /api/games/{code}`, draws, stats | Stable public read-only | route loading, ready, partial, empty, error, fallback | fallback only for known-code game rule summary | Implemented in Slice 3 |
 | Game detail draw-history display controls | `GET /api/games/{code}/draws?limit=10|20|50` | Stable public read-only | URL defaults, ready, error, empty | invalid params fall back to `20` and `detailed`; no fake rows | Implemented in Slice 5 |
-| Dedicated draw-history query page | `GET /api/games/{code}/draws?...` | Stable public read-only but query/search page absent | Deferred | Not applicable | Deferred |
+| Dedicated draw-history explorer route | `GET /api/games/{code}/draws?limit=10|20|50` | Stable public read-only | URL defaults, ready, error, empty, fallback, loaded-row filter empty state | invalid `game`, `limit`, and `view` fall back safely; `q` filters currently loaded rows only | Implemented in Slice 7 |
 | Dedicated trend/statistics page | existing stats plus future confirmed fields | Needs page design and likely chart evaluation | Deferred | Not applicable | Deferred |
 
 ## Slice 3 Game Detail / Draw History Matrix
@@ -148,6 +168,17 @@ exploration remain later Goal-003 slices.
 | Missing-period observations | Same stats response `frequencies[].missingPeriods` | Stable public read-only | ready, empty, error/fallback through view model state | render explicit state message instead of due-number implication | Implemented |
 | Charting dependency | Not applicable | Not added | Not applicable | Use HTML/CSS lists, labels, and meters only | Implemented as no-dependency |
 | Dedicated trend exploration page | Future stats/chart contract | Deferred | Deferred | Not applicable | Deferred |
+
+## Slice 7 Draw History Explorer Matrix
+
+| History explorer behavior | Endpoint used | Endpoint status | UI state support | Fallback behavior | Slice 7 status |
+| --- | --- | --- | --- | --- | --- |
+| Dedicated route | `GET /api/games/{code}/draws?limit=...` | Stable public read-only | route loading through App Router, ready, empty, error, fallback | route renders state panel instead of fake rows | Implemented |
+| Game selector | Same endpoint after safe game allowlist | Stable public read-only | `lotto649`, `super-lotto638`, `daily-cash` | invalid `game` falls back to `lotto649` before the API call | Implemented |
+| Limit selector | `limit=10|20|50` | Stable public read-only | validated URL state | invalid `limit` falls back to `20` | Implemented |
+| Display mode selector | Same loaded rows | Frontend-only presentation | `detailed`, `compact` | invalid `view` falls back to `detailed` | Implemented |
+| Keyword filter | Same loaded rows | Frontend-only filter | filters draw number, date text, number text, and source label | no-match state says the filter only applies to loaded rows | Implemented |
+| Backend draw-number/date search | Not called | Deferred API/UI scope | Deferred | Not applicable | Deferred |
 
 ## Available Stats Fields
 
@@ -257,8 +288,16 @@ Slice 3 adapter file:
 apps/web/src/lib/game-detail-data.ts
 ```
 
+Slice 7 adapter file:
+
+```text
+apps/web/src/lib/draw-history-data.ts
+```
+
 These adapters map API responses into UI-facing view models and catch API /
-network failures before they reach React components.
+network failures before they reach React components. The Slice 7 adapter also
+parses allowlisted URL state, falls back before unsupported game codes reach the
+API, and filters only currently loaded rows for the optional `q` value.
 
 Forbidden in this slice:
 
@@ -271,7 +310,8 @@ Forbidden in this slice:
 ## Frontend Regression Coverage
 
 Goal-003 Slice 4 added a minimal Playwright smoke suite. Slice 5 extends it for
-draw-history controls, and Slice 6 extends it for lightweight trend visualization:
+draw-history controls, Slice 6 extends it for lightweight trend visualization,
+and Slice 7 extends it for the dedicated history explorer route:
 
 ```text
 apps/web/e2e/read-only-dashboard.spec.ts
@@ -301,6 +341,15 @@ Coverage:
   numeric values;
 - lightweight trend components render visible state copy for ready, empty,
   error, or partial stats conditions;
+- `/history` renders as a public read-only history explorer;
+- `/history` defaults safely to `大樂透`, `20 期`, and `詳細模式`;
+- `/history` game selector switches the supported games;
+- `/history` limit selector supports `10`, `20`, and `50`;
+- `/history` display mode selector switches `detailed` and `compact`;
+- invalid history query params fall back safely without stack traces;
+- `q` filtering is visibly limited to currently loaded rows;
+- homepage links to `/history`;
+- game detail pages link to `/history?game=<code>`;
 - `/games/not-a-game` renders the safe not-found page;
 - desktop and mobile viewports have no horizontal overflow;
 - non-guarantee disclaimer, 18+ reminder, and budget/responsible-gaming copy
@@ -311,9 +360,15 @@ Coverage:
 
 E2E remains explicit-only and is not part of `codex-check` or CI in this slice.
 
+Current Slice 7 local result:
+
+```text
+15 passed
+```
+
 Remaining gaps:
 
-- dedicated draw-history query/search page;
+- draw-number/date backend lookup inside the history explorer;
 - dedicated trend/statistics exploration page beyond the current aggregate
   lightweight visualization;
 - frontend unit tests;
