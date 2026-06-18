@@ -9,20 +9,28 @@ import type {
   NumberRankViewModel,
 } from "@/src/lib/dashboard-data";
 import type {
+  DrawHistoryLimit,
+  DrawHistoryViewMode,
   GameDetailLatestDrawViewModel,
+  RecentDrawHistoryViewModel,
   GameDetailViewModel,
-  RecentDrawViewModel,
 } from "@/src/lib/game-detail-data";
 
 import {
+  DRAW_HISTORY_LIMIT_OPTIONS,
+  DRAW_HISTORY_VIEW_MODE_OPTIONS,
   GAME_DETAIL_ROUTE_CODES,
   isLotteryGameCode,
   loadGameDetailData,
+  parseDrawHistoryLimit,
+  parseDrawHistoryViewMode,
 } from "@/src/lib/game-detail-data";
 
 import { SiteHeader } from "../../components/site-header";
 
 export const dynamic = "force-dynamic";
+
+type GameDetailSearchParams = Record<string, string | string[] | undefined>;
 
 export function generateStaticParams() {
   return GAME_DETAIL_ROUTE_CODES.map((code) => ({ code }));
@@ -30,8 +38,10 @@ export function generateStaticParams() {
 
 export default async function GameDetailPage({
   params,
+  searchParams,
 }: {
   readonly params: Promise<{ readonly code: string }>;
+  readonly searchParams?: Promise<GameDetailSearchParams>;
 }) {
   const { code } = await params;
 
@@ -39,7 +49,13 @@ export default async function GameDetailPage({
     notFound();
   }
 
-  const data = await loadGameDetailData(code);
+  const query = searchParams ? await searchParams : {};
+  const drawLimit = parseDrawHistoryLimit(query.drawLimit);
+  const historyView = parseDrawHistoryViewMode(query.historyView);
+  const data = await loadGameDetailData(code, {
+    drawLimit,
+    historyView,
+  });
 
   return (
     <main className="shell game-detail-page">
@@ -73,9 +89,9 @@ export default async function GameDetailPage({
       </section>
 
       <RecentDrawHistoryPanel
+        gameCode={data.game.code}
         gameName={data.game.name}
-        history={data.recentDrawHistory.rows}
-        state={data.recentDrawHistory.state}
+        history={data.recentDrawHistory}
       />
 
       <GameTrendPanel data={data} />
@@ -96,11 +112,11 @@ export default async function GameDetailPage({
           </li>
           <li>
             <span>近期開獎</span>
-            <p>最多顯示 20 筆公開歷史開獎，不補造缺漏資料。</p>
+            <p>依目前選擇顯示最近 10、20 或 50 筆公開歷史開獎，不補造缺漏資料。</p>
           </li>
           <li>
             <span>統計摘要</span>
-            <p>顯示熱門號、冷門號、頻率與遺漏期數，僅描述歷史資料。</p>
+            <p>顯示歷史高頻號、歷史低頻號、頻率與遺漏期數，僅描述歷史資料。</p>
           </li>
         </ul>
       </section>
@@ -112,9 +128,10 @@ export default async function GameDetailPage({
       >
         <strong>重要提醒</strong>
         <p>
-          推薦與統計僅供資料分析與娛樂參考，不保證中獎。熱門號、冷門號、頻率與
-          遺漏期數只描述已匯入的歷史資料；彩券開獎具有隨機性，不構成投資報酬承諾。
-          本服務不販售彩券、不代購彩券，也不代表台灣彩券官方。請年滿 18 歲並量力而為。
+          推薦與統計僅供資料分析與娛樂參考，不保證中獎。歷史高頻號、歷史低頻號、
+          頻率與遺漏期數只描述已匯入的歷史資料；彩券開獎具有隨機性，
+          不構成投資報酬承諾。本服務不販售彩券、不代購彩券，也不代表台灣彩券官方。
+          請年滿 18 歲並量力而為。
         </p>
       </section>
     </main>
@@ -213,13 +230,13 @@ function LatestDrawPanel({
 }
 
 function RecentDrawHistoryPanel({
+  gameCode,
   gameName,
   history,
-  state,
 }: {
+  readonly gameCode: string;
   readonly gameName: string;
-  readonly history: readonly RecentDrawViewModel[];
-  readonly state: DashboardStateViewModel;
+  readonly history: RecentDrawHistoryViewModel;
 }) {
   return (
     <section
@@ -233,48 +250,139 @@ function RecentDrawHistoryPanel({
           <h2 id="draw-history-title">近期開獎紀錄</h2>
         </div>
         <p>
-          顯示 {gameName} 已匯入的最近公開開獎資料。若資料尚未匯入或端點失敗，
+          顯示 {gameName} 已匯入的{history.limitLabel}公開開獎資料。若資料尚未匯入或端點失敗，
           本區塊只呈現明確狀態，不補造歷史紀錄。
         </p>
       </div>
 
-      {history.length > 0 ? (
-        <div className="history-table-wrap" aria-label={state.label}>
-          <table className="draw-history-table">
-            <thead>
-              <tr>
-                <th scope="col">期別</th>
-                <th scope="col">日期</th>
-                <th scope="col">主號</th>
-                <th scope="col">附加號碼</th>
-                <th scope="col">來源</th>
-              </tr>
-            </thead>
-            <tbody>
-              {history.map((draw) => (
-                <tr key={draw.drawNo}>
-                  <th scope="row">{draw.drawNo}</th>
-                  <td>{draw.drawDate}</td>
-                  <td>
-                    <NumberSet numbers={draw.mainNumbers} />
-                  </td>
-                  <td>
-                    {draw.specialNumbers.length > 0 ? (
-                      <NumberSet numbers={draw.specialNumbers} variant="special" />
-                    ) : (
-                      <span className="muted-table-text">無</span>
-                    )}
-                  </td>
-                  <td>{draw.source}</td>
+      <DrawHistoryControls
+        drawLimit={history.limit}
+        gameCode={gameCode}
+        historyView={history.viewMode}
+        limitLabel={history.limitLabel}
+        viewModeLabel={history.viewModeLabel}
+      />
+
+      {history.rows.length > 0 ? (
+        history.viewMode === "compact" ? (
+          <div className="history-compact-grid" aria-label={`${history.state.label}，精簡模式`}>
+            {history.rows.map((draw) => (
+              <article className="history-compact-card" key={draw.drawNo}>
+                <div className="history-compact-meta">
+                  <strong>{draw.drawNo}</strong>
+                  <span>{draw.drawDate}</span>
+                </div>
+                <div className="latest-number-block">
+                  <span>主號</span>
+                  <NumberSet numbers={draw.mainNumbers} />
+                </div>
+                {draw.specialNumbers.length > 0 ? (
+                  <div className="latest-number-block">
+                    <span>附加號碼</span>
+                    <NumberSet numbers={draw.specialNumbers} variant="special" />
+                  </div>
+                ) : null}
+                <span className="history-source-label">來源：{draw.source}</span>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="history-table-wrap" aria-label={history.state.label}>
+            <table className="draw-history-table">
+              <thead>
+                <tr>
+                  <th scope="col">期別</th>
+                  <th scope="col">日期</th>
+                  <th scope="col">主號</th>
+                  <th scope="col">附加號碼</th>
+                  <th scope="col">來源</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {history.rows.map((draw) => (
+                  <tr key={draw.drawNo}>
+                    <th scope="row">{draw.drawNo}</th>
+                    <td>{draw.drawDate}</td>
+                    <td>
+                      <NumberSet numbers={draw.mainNumbers} />
+                    </td>
+                    <td>
+                      {draw.specialNumbers.length > 0 ? (
+                        <NumberSet numbers={draw.specialNumbers} variant="special" />
+                      ) : (
+                        <span className="muted-table-text">無</span>
+                      )}
+                    </td>
+                    <td>{draw.source}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )
       ) : (
-        <DashboardStatePanel state={state} />
+        <DashboardStatePanel state={history.state} />
       )}
     </section>
+  );
+}
+
+function DrawHistoryControls({
+  drawLimit,
+  gameCode,
+  historyView,
+  limitLabel,
+  viewModeLabel,
+}: {
+  readonly drawLimit: DrawHistoryLimit;
+  readonly gameCode: string;
+  readonly historyView: DrawHistoryViewMode;
+  readonly limitLabel: string;
+  readonly viewModeLabel: string;
+}) {
+  const currentState = {
+    drawLimit,
+    historyView,
+  };
+
+  return (
+    <div className="history-controls" aria-label="開獎紀錄顯示設定">
+      <div className="history-control-group">
+        <span id="draw-history-limit-label">顯示期數</span>
+        <div className="history-control-options" aria-labelledby="draw-history-limit-label">
+          {DRAW_HISTORY_LIMIT_OPTIONS.map((limit) => (
+            <Link
+              aria-current={limit === drawLimit ? "true" : undefined}
+              className={`history-control-link ${limit === drawLimit ? "is-active" : ""}`}
+              href={buildGameDetailHref(gameCode, currentState, { drawLimit: limit })}
+              key={limit}
+            >
+              {limit} 期
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      <div className="history-control-group">
+        <span id="draw-history-view-label">檢視模式</span>
+        <div className="history-control-options" aria-labelledby="draw-history-view-label">
+          {DRAW_HISTORY_VIEW_MODE_OPTIONS.map((mode) => (
+            <Link
+              aria-current={mode === historyView ? "true" : undefined}
+              className={`history-control-link ${mode === historyView ? "is-active" : ""}`}
+              href={buildGameDetailHref(gameCode, currentState, { historyView: mode })}
+              key={mode}
+            >
+              {mode === "compact" ? "精簡模式" : "詳細模式"}
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      <p>
+        目前檢視：{limitLabel} / {viewModeLabel}
+      </p>
+    </div>
   );
 }
 
@@ -289,11 +397,12 @@ function GameTrendPanel({ data }: { readonly data: GameDetailViewModel }) {
     >
       <div className="section-heading">
         <div>
-          <p className="eyebrow">統計摘要</p>
-          <h2 id="trend-section-title">熱門、冷門、頻率與遺漏期數</h2>
+          <p className="eyebrow">歷史統計</p>
+          <h2 id="trend-section-title">歷史頻率統計與遺漏期數觀察</h2>
         </div>
         <p>
-          統計區塊使用公開 stats 端點，僅整理已匯入的歷史開獎資料；它不是未來開獎判斷。
+          統計區塊使用 {trend.dataWindowLabel} 的公開統計資料服務結果，只整理已匯入的歷史開獎資料；
+          它不是未來開獎判斷。
         </p>
       </div>
 
@@ -302,11 +411,15 @@ function GameTrendPanel({ data }: { readonly data: GameDetailViewModel }) {
           <div className="detail-panel-heading">
             <div>
               <p className="eyebrow">資料摘要</p>
-              <h3>{trend.state.label}</h3>
+              <h3>歷史資料摘要</h3>
             </div>
             <StatePill status={trend.state.status} />
           </div>
           <dl className="trend-stat-strip">
+            <div>
+              <dt>資料視窗</dt>
+              <dd>{trend.dataWindowLabel}</dd>
+            </div>
             <div>
               <dt>統計期數</dt>
               <dd>{trend.drawCountLabel}</dd>
@@ -327,13 +440,13 @@ function GameTrendPanel({ data }: { readonly data: GameDetailViewModel }) {
         <article className="detail-panel trend-rank-panel">
           <div className="detail-panel-heading">
             <div>
-              <p className="eyebrow">號碼排行</p>
-              <h3>主號統計</h3>
+              <p className="eyebrow">號碼觀察</p>
+              <h3>主號歷史統計</h3>
             </div>
           </div>
           <div className="pool-visuals">
-            <NumberRank title="熱門號" rank={trend.hotNumbers} />
-            <NumberRank title="冷門號" rank={trend.coldNumbers} />
+            <NumberRank title="歷史高頻號" rank={trend.hotNumbers} />
+            <NumberRank title="歷史低頻號" rank={trend.coldNumbers} />
             <MissingPeriodsRank
               numbers={trend.missingPeriods}
               state={trend.missingPeriodsState}
@@ -345,7 +458,7 @@ function GameTrendPanel({ data }: { readonly data: GameDetailViewModel }) {
 
       {trend.secondaryPoolName && trend.secondaryHotNumbers.length > 0 ? (
         <div className="secondary-pool detail-secondary-pool">
-          <span>{trend.secondaryPoolName} 熱門號</span>
+          <span>{trend.secondaryPoolName} 歷史高頻號</span>
           <NumberSet numbers={trend.secondaryHotNumbers} variant="special" />
         </div>
       ) : null}
@@ -404,8 +517,8 @@ function MissingPeriodsRank({
   readonly state: DashboardStateViewModel;
 }) {
   return (
-    <div className="missing-periods" aria-label="遺漏期數排行">
-      <span>遺漏期數</span>
+    <div className="missing-periods" aria-label="遺漏期數觀察">
+      <span>遺漏期數觀察</span>
       {numbers.length > 0 ? (
         <div>
           {numbers.map((item) => (
@@ -430,7 +543,8 @@ function FrequencyBars({
   readonly state: DashboardStateViewModel;
 }) {
   return (
-    <div className="frequency-bars" aria-label="頻率排行">
+    <div className="frequency-bars" aria-label="歷史頻率統計">
+      <span>歷史頻率統計</span>
       {items.length > 0 ? (
         items.map((item) => (
           <div className="frequency-row" key={item.number}>
@@ -446,6 +560,25 @@ function FrequencyBars({
       )}
     </div>
   );
+}
+
+function buildGameDetailHref(
+  gameCode: string,
+  currentState: {
+    readonly drawLimit: DrawHistoryLimit;
+    readonly historyView: DrawHistoryViewMode;
+  },
+  updates: {
+    readonly drawLimit?: DrawHistoryLimit;
+    readonly historyView?: DrawHistoryViewMode;
+  },
+) {
+  const params = new URLSearchParams({
+    drawLimit: (updates.drawLimit ?? currentState.drawLimit).toString(),
+    historyView: updates.historyView ?? currentState.historyView,
+  });
+
+  return `/games/${gameCode}?${params.toString()}#recent-draws`;
 }
 
 function InlineDataState({

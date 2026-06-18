@@ -165,6 +165,7 @@ a {
 .nav-links a:focus-visible,
 .card-actions a:focus-visible,
 .detail-link:focus-visible,
+.history-control-link:focus-visible,
 .text-link:focus-visible,
 .workflow-item:focus-visible,
 .primary-action:focus-visible,
@@ -671,6 +672,12 @@ a {
   gap: 8px;
 }
 
+.frequency-bars > span {
+  color: #43534d;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
 .missing-periods {
   display: grid;
   gap: 8px;
@@ -1111,7 +1118,7 @@ a {
 }
 
 .trend-stat-strip {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .rule-summary-list div,
@@ -1145,6 +1152,113 @@ a {
   display: grid;
   gap: 16px;
   padding: 18px 0;
+}
+
+.history-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(180px, 0.5fr);
+  gap: 12px;
+  align-items: end;
+  border: 1px solid #d9e2dc;
+  border-radius: 8px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 14px 34px rgba(20, 33, 29, 0.04);
+}
+
+.history-control-group {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+}
+
+.history-control-group > span {
+  color: #43534d;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.history-control-options {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.history-control-link {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #cbd8d2;
+  border-radius: 8px;
+  padding: 0 12px;
+  background: #fbfdfc;
+  color: #24352f;
+  font-size: 0.88rem;
+  font-weight: 900;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.history-control-link:hover,
+.history-control-link.is-active {
+  border-color: #25745c;
+  background: #edf7f2;
+  color: #174e3e;
+}
+
+.history-controls p {
+  margin: 0;
+  color: #5c6b65;
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.history-compact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.history-compact-card {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+  border: 1px solid #d9e2dc;
+  border-radius: 8px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 14px 34px rgba(20, 33, 29, 0.04);
+}
+
+.history-compact-meta {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #e2e9e5;
+  padding-bottom: 9px;
+}
+
+.history-compact-meta strong {
+  color: #14211d;
+  font-size: 1.05rem;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.history-compact-meta span,
+.history-source-label {
+  color: #5c6b65;
+  font-size: 0.82rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
 }
 
 .history-table-wrap {
@@ -1629,6 +1743,7 @@ a {
   .detail-hero,
   .detail-grid,
   .trend-grid,
+  .history-controls,
   .workflow-band,
   .section-heading,
   .api-boundary-panel,
@@ -1661,6 +1776,7 @@ a {
   .game-grid,
   .latest-draw-grid,
   .overview-stat-grid,
+  .history-compact-grid,
   .skeleton-grid {
     grid-template-columns: 1fr;
   }

@@ -54,10 +54,15 @@ export interface RecentDrawViewModel {
 export interface RecentDrawHistoryViewModel {
   readonly state: DashboardStateViewModel;
   readonly rows: readonly RecentDrawViewModel[];
+  readonly limit: DrawHistoryLimit;
+  readonly limitLabel: string;
+  readonly viewMode: DrawHistoryViewMode;
+  readonly viewModeLabel: string;
 }
 
 export interface GameTrendViewModel {
   readonly state: DashboardStateViewModel;
+  readonly dataWindowLabel: string;
   readonly drawCountLabel: string;
   readonly latestDrawLabel: string;
   readonly dateRangeLabel: string;
@@ -123,23 +128,63 @@ const GAME_META: Readonly<
   },
 };
 
+export const DRAW_HISTORY_LIMIT_OPTIONS = [10, 20, 50] as const;
+export type DrawHistoryLimit = (typeof DRAW_HISTORY_LIMIT_OPTIONS)[number];
+
+export const DRAW_HISTORY_VIEW_MODE_OPTIONS = ["detailed", "compact"] as const;
+export type DrawHistoryViewMode = (typeof DRAW_HISTORY_VIEW_MODE_OPTIONS)[number];
+
+export const DEFAULT_DRAW_HISTORY_LIMIT: DrawHistoryLimit = 20;
+export const DEFAULT_DRAW_HISTORY_VIEW_MODE: DrawHistoryViewMode = "detailed";
+export const GAME_DETAIL_STATS_WINDOW_LIMIT = 60;
+export const GAME_DETAIL_STATS_WINDOW_LABEL = `最近 ${GAME_DETAIL_STATS_WINDOW_LIMIT} 期`;
+
+export interface GameDetailLoadOptions {
+  readonly drawLimit?: DrawHistoryLimit;
+  readonly historyView?: DrawHistoryViewMode;
+}
+
 export const GAME_DETAIL_ROUTE_CODES = FALLBACK_GAMES.map((game) => game.code);
 
 export function isLotteryGameCode(code: string): code is LotteryGameCode {
   return FALLBACK_GAME_BY_CODE.has(code as LotteryGameCode);
 }
 
+export function parseDrawHistoryLimit(
+  value: string | readonly string[] | undefined,
+): DrawHistoryLimit {
+  const rawValue = firstQueryValue(value);
+  if (rawValue === undefined) {
+    return DEFAULT_DRAW_HISTORY_LIMIT;
+  }
+
+  const parsed = Number.parseInt(rawValue, 10);
+  return isDrawHistoryLimit(parsed) ? parsed : DEFAULT_DRAW_HISTORY_LIMIT;
+}
+
+export function parseDrawHistoryViewMode(
+  value: string | readonly string[] | undefined,
+): DrawHistoryViewMode {
+  const rawValue = firstQueryValue(value);
+  return isDrawHistoryViewMode(rawValue)
+    ? rawValue
+    : DEFAULT_DRAW_HISTORY_VIEW_MODE;
+}
+
 export async function loadGameDetailData(
   code: LotteryGameCode,
+  options: GameDetailLoadOptions = {},
 ): Promise<GameDetailViewModel> {
   const fallbackGame = fallbackGameResponseFor(code);
+  const drawLimit = options.drawLimit ?? DEFAULT_DRAW_HISTORY_LIMIT;
+  const historyView = options.historyView ?? DEFAULT_DRAW_HISTORY_VIEW_MODE;
   const [gameResult, drawsResult, statsResult] = await Promise.all([
     readApi(() => getReadOnlyGame(code, { cache: "no-store" })),
     readApi(() =>
       getReadOnlyGameDraws(
         code,
         {
-          limit: 20,
+          limit: drawLimit,
         },
         { cache: "no-store" },
       ),
@@ -148,7 +193,7 @@ export async function loadGameDetailData(
       getReadOnlyGameStats(
         code,
         {
-          limit: 60,
+          limit: GAME_DETAIL_STATS_WINDOW_LIMIT,
           top: 8,
         },
         { cache: "no-store" },
@@ -158,7 +203,10 @@ export async function loadGameDetailData(
 
   const game = gameResult.ok ? gameResult.data : fallbackGame;
   const ruleState = buildRuleState(gameResult);
-  const recentDrawHistory = buildRecentDrawHistory(drawsResult);
+  const recentDrawHistory = buildRecentDrawHistory(drawsResult, {
+    limit: drawLimit,
+    viewMode: historyView,
+  });
   const stats = statsResult.ok ? statsResult.data : null;
   const latestDraw = buildLatestDraw(
     stats,
@@ -243,9 +291,21 @@ function buildRuleSummary(game: GameRuleResponse): GameRuleSummaryViewModel {
 
 function buildRecentDrawHistory(
   drawsResult: ApiReadResult<LotteryDrawResponse[]>,
+  options: {
+    readonly limit: DrawHistoryLimit;
+    readonly viewMode: DrawHistoryViewMode;
+  },
 ): RecentDrawHistoryViewModel {
+  const base = {
+    limit: options.limit,
+    limitLabel: `最近 ${options.limit} 期`,
+    viewMode: options.viewMode,
+    viewModeLabel: options.viewMode === "compact" ? "精簡模式" : "詳細模式",
+  };
+
   if (!drawsResult.ok) {
     return {
+      ...base,
       rows: [],
       state: {
         status: "error",
@@ -257,6 +317,7 @@ function buildRecentDrawHistory(
 
   if (drawsResult.data.length === 0) {
     return {
+      ...base,
       rows: [],
       state: {
         status: "empty",
@@ -267,6 +328,7 @@ function buildRecentDrawHistory(
   }
 
   return {
+    ...base,
     rows: drawsResult.data.map((draw) => ({
       drawNo: draw.drawNo,
       drawDate: draw.drawDate,
@@ -341,6 +403,7 @@ function buildTrendViewModel(
   stats: GameStatsResponse | null,
 ): GameTrendViewModel {
   const unavailable = {
+    dataWindowLabel: GAME_DETAIL_STATS_WINDOW_LABEL,
     drawCountLabel: "--",
     latestDrawLabel: "等待資料",
     dateRangeLabel: "等待資料",
@@ -348,12 +411,12 @@ function buildTrendViewModel(
     hotNumbers: {
       status: "empty" as const,
       numbers: [],
-      message: "熱門號目前沒有可顯示資料。",
+      message: "歷史高頻號目前沒有可顯示資料。",
     },
     coldNumbers: {
       status: "empty" as const,
       numbers: [],
-      message: "冷門號目前沒有可顯示資料。",
+      message: "歷史低頻號目前沒有可顯示資料。",
     },
     missingPeriods: [],
     frequencyBars: [],
@@ -403,13 +466,14 @@ function buildTrendViewModel(
       : {
           status: "ready",
           label: "統計摘要已載入",
-          message: "統計摘要只描述已匯入的歷史資料，不代表未來開獎走勢。",
+          message: `${GAME_DETAIL_STATS_WINDOW_LABEL}統計摘要只描述已匯入的歷史資料，不代表未來開獎走勢。`,
         };
   const missingPeriods = buildMissingPeriodViewModels(mainPool?.frequencies ?? []);
   const frequencyBars = buildFrequencyBarViewModels(mainPool?.frequencies ?? []);
 
   return {
     state,
+    dataWindowLabel: GAME_DETAIL_STATS_WINDOW_LABEL,
     drawCountLabel: stats.drawCount.toLocaleString("zh-TW"),
     latestDrawLabel:
       stats.latestDrawNo && stats.latestDrawDate
@@ -418,8 +482,8 @@ function buildTrendViewModel(
     dateRangeLabel:
       stats.dateFrom && stats.dateTo ? `${stats.dateFrom} 至 ${stats.dateTo}` : "等待資料",
     disclaimer: stats.disclaimer,
-    hotNumbers: buildNumberRankViewModel(mainPool?.hotNumbers ?? [], "熱門號"),
-    coldNumbers: buildNumberRankViewModel(mainPool?.coldNumbers ?? [], "冷門號"),
+    hotNumbers: buildNumberRankViewModel(mainPool?.hotNumbers ?? [], "歷史高頻號"),
+    coldNumbers: buildNumberRankViewModel(mainPool?.coldNumbers ?? [], "歷史低頻號"),
     missingPeriods,
     missingPeriodsState:
       missingPeriods.length > 0
@@ -613,4 +677,27 @@ function numberTypeLabel(numberType: LotteryNumberType): string {
   };
 
   return labels[numberType];
+}
+
+function firstQueryValue(
+  value: string | readonly string[] | undefined,
+): string | undefined {
+  if (typeof value === "string" || value === undefined) {
+    return value;
+  }
+
+  return value[0];
+}
+
+function isDrawHistoryLimit(value: number): value is DrawHistoryLimit {
+  return (DRAW_HISTORY_LIMIT_OPTIONS as readonly number[]).includes(value);
+}
+
+function isDrawHistoryViewMode(
+  value: string | undefined,
+): value is DrawHistoryViewMode {
+  return (
+    value !== undefined &&
+    (DRAW_HISTORY_VIEW_MODE_OPTIONS as readonly string[]).includes(value)
+  );
 }
