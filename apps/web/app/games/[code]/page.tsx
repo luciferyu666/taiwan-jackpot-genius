@@ -4,9 +4,6 @@ import { notFound } from "next/navigation";
 import type {
   DashboardState,
   DashboardStateViewModel,
-  FrequencyBarViewModel,
-  MissingPeriodViewModel,
-  NumberRankViewModel,
 } from "@/src/lib/dashboard-data";
 import type {
   DrawHistoryLimit,
@@ -16,6 +13,13 @@ import type {
   GameDetailViewModel,
 } from "@/src/lib/game-detail-data";
 
+import { FrequencyRanking } from "@/src/components/game-detail/FrequencyRanking";
+import { GapObservationList } from "@/src/components/game-detail/GapObservationList";
+import {
+  HistoricalNumberBadge,
+  HistoricalNumberBadgeList,
+} from "@/src/components/game-detail/HistoricalNumberBadge";
+import { TrendSummaryCards } from "@/src/components/game-detail/TrendSummaryCards";
 import {
   DRAW_HISTORY_LIMIT_OPTIONS,
   DRAW_HISTORY_VIEW_MODE_OPTIONS,
@@ -406,7 +410,7 @@ function GameTrendPanel({ data }: { readonly data: GameDetailViewModel }) {
         </p>
       </div>
 
-      <div className="trend-grid">
+      <div className="trend-layout">
         <article className="detail-panel trend-summary-panel">
           <div className="detail-panel-heading">
             <div>
@@ -415,51 +419,63 @@ function GameTrendPanel({ data }: { readonly data: GameDetailViewModel }) {
             </div>
             <StatePill status={trend.state.status} />
           </div>
-          <dl className="trend-stat-strip">
-            <div>
-              <dt>資料視窗</dt>
-              <dd>{trend.dataWindowLabel}</dd>
-            </div>
-            <div>
-              <dt>統計期數</dt>
-              <dd>{trend.drawCountLabel}</dd>
-            </div>
-            <div>
-              <dt>最新期別</dt>
-              <dd>{trend.latestDrawLabel}</dd>
-            </div>
-            <div>
-              <dt>日期範圍</dt>
-              <dd>{trend.dateRangeLabel}</dd>
-            </div>
-          </dl>
+          <TrendSummaryCards
+            dateRangeLabel={trend.dateRangeLabel}
+            drawCountLabel={trend.drawCountLabel}
+            latestDrawLabel={trend.latestDrawLabel}
+            state={trend.state}
+            windowLabel={trend.dataWindowLabel}
+          />
           <InlineDataState message={trend.state.message} status={trend.state.status} />
           {trend.disclaimer ? <p className="trend-disclaimer">{trend.disclaimer}</p> : null}
         </article>
 
-        <article className="detail-panel trend-rank-panel">
-          <div className="detail-panel-heading">
-            <div>
-              <p className="eyebrow">號碼觀察</p>
-              <h3>主號歷史統計</h3>
-            </div>
-          </div>
-          <div className="pool-visuals">
-            <NumberRank title="歷史高頻號" rank={trend.hotNumbers} />
-            <NumberRank title="歷史低頻號" rank={trend.coldNumbers} />
-            <MissingPeriodsRank
-              numbers={trend.missingPeriods}
-              state={trend.missingPeriodsState}
-            />
-            <FrequencyBars items={trend.frequencyBars} state={trend.frequencyState} />
-          </div>
-        </article>
+        <div className="trend-visual-grid" aria-label="主號歷史統計視覺化">
+          <HistoricalNumberBadgeList
+            description="依此歷史視窗內主號出現次數排序，只描述已匯入資料。"
+            id="hot-number-ranking"
+            rank={trend.hotNumbers}
+            title="歷史高頻號"
+            windowLabel={trend.dataWindowLabel}
+          />
+          <HistoricalNumberBadgeList
+            description="依此歷史視窗內主號較少出現的號碼排序，不代表後續開獎方向。"
+            id="cold-number-ranking"
+            rank={trend.coldNumbers}
+            title="歷史低頻號"
+            variant="cold"
+            windowLabel={trend.dataWindowLabel}
+          />
+          <GapObservationList
+            description="依目前已匯入資料計算各號碼距離上次出現的期數。"
+            id="gap-observation-ranking"
+            numbers={trend.missingPeriods}
+            state={trend.missingPeriodsState}
+            title="遺漏期數觀察"
+            windowLabel={trend.dataWindowLabel}
+          />
+          <FrequencyRanking
+            description="以此歷史視窗內的出現次數排序，並同時顯示出現率。"
+            id="frequency-ranking"
+            items={trend.frequencyBars}
+            state={trend.frequencyState}
+            title="歷史頻率統計"
+            windowLabel={trend.dataWindowLabel}
+          />
+        </div>
       </div>
 
       {trend.secondaryPoolName && trend.secondaryHotNumbers.length > 0 ? (
         <div className="secondary-pool detail-secondary-pool">
           <span>{trend.secondaryPoolName} 歷史高頻號</span>
-          <NumberSet numbers={trend.secondaryHotNumbers} variant="special" />
+          <ol className="historical-badge-list historical-badge-list-inline">
+            {trend.secondaryHotNumbers.map((number, index) => (
+              <li key={number}>
+                <span className="historical-number-rank-label">第 {index + 1} 名</span>
+                <HistoricalNumberBadge number={number} variant="special" />
+              </li>
+            ))}
+          </ol>
         </div>
       ) : null}
     </section>
@@ -488,78 +504,6 @@ function StatePill({ status }: { readonly status: DashboardState }) {
   };
 
   return <span className={`state-pill state-${status}`}>{labelByStatus[status]}</span>;
-}
-
-function NumberRank({
-  title,
-  rank,
-}: {
-  readonly title: string;
-  readonly rank: NumberRankViewModel;
-}) {
-  return (
-    <div className="number-rank">
-      <span>{title}</span>
-      {rank.numbers.length > 0 ? (
-        <NumberSet numbers={rank.numbers} />
-      ) : (
-        <InlineDataState message={rank.message} status={rank.status} />
-      )}
-    </div>
-  );
-}
-
-function MissingPeriodsRank({
-  numbers,
-  state,
-}: {
-  readonly numbers: readonly MissingPeriodViewModel[];
-  readonly state: DashboardStateViewModel;
-}) {
-  return (
-    <div className="missing-periods" aria-label="遺漏期數觀察">
-      <span>遺漏期數觀察</span>
-      {numbers.length > 0 ? (
-        <div>
-          {numbers.map((item) => (
-            <p key={item.number}>
-              <strong>{item.number.toString().padStart(2, "0")}</strong>
-              <span>{item.missingPeriods} 期</span>
-            </p>
-          ))}
-        </div>
-      ) : (
-        <InlineDataState message={state.message} status={state.status} />
-      )}
-    </div>
-  );
-}
-
-function FrequencyBars({
-  items,
-  state,
-}: {
-  readonly items: readonly FrequencyBarViewModel[];
-  readonly state: DashboardStateViewModel;
-}) {
-  return (
-    <div className="frequency-bars" aria-label="歷史頻率統計">
-      <span>歷史頻率統計</span>
-      {items.length > 0 ? (
-        items.map((item) => (
-          <div className="frequency-row" key={item.number}>
-            <span>{item.number.toString().padStart(2, "0")}</span>
-            <div className="frequency-track">
-              <span style={{ width: `${item.widthPercent}%` }} />
-            </div>
-            <strong>{item.hitRatePercent}%</strong>
-          </div>
-        ))
-      ) : (
-        <InlineDataState message={state.message} status={state.status} />
-      )}
-    </div>
-  );
 }
 
 function buildGameDetailHref(
