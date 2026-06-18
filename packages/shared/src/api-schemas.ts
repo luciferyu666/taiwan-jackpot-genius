@@ -12,7 +12,19 @@ export interface ApiErrorResponse {
   readonly detail: string;
 }
 
-export type ApiResponse<T> = T | ApiErrorResponse;
+export interface ApiValidationErrorDetail {
+  readonly type: string;
+  readonly loc: readonly (string | number)[];
+  readonly msg: string;
+  readonly input?: unknown;
+  readonly ctx?: Readonly<Record<string, unknown>>;
+}
+
+export interface ApiValidationErrorResponse {
+  readonly detail: readonly ApiValidationErrorDetail[];
+}
+
+export type ApiResponse<T> = T | ApiErrorResponse | ApiValidationErrorResponse;
 
 export type UserRole = "member" | "admin" | "operator" | "content_reviewer";
 

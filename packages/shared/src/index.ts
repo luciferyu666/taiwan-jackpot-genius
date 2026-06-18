@@ -1,6 +1,8 @@
 export type {
   ApiErrorResponse,
   ApiResponse,
+  ApiValidationErrorDetail,
+  ApiValidationErrorResponse,
   AuthLoginRequest,
   AuthRegisterRequest,
   AuthTokenResponse,
