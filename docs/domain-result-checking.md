@@ -1,6 +1,6 @@
 # 對獎網域服務
 
-Status: first executable domain slice
+Status: Goal-002 TDD-expanded domain slice
 
 ## 目標
 
@@ -26,6 +26,12 @@ docs/domain/result-checking-rules.md
 apps/api/src/tjg_api/domain/result_checking.py
 ```
 
+主要介面：
+
+- `ResultCheckingService.check(...)`
+- `check_selection_against_draw(...)`
+- `ResultCheck.validation_warnings`
+
 測試位置：
 
 ```text
@@ -37,6 +43,14 @@ apps/api/tests/test_result_checking.py
 - 大樂透：`lotto649`
 - 威力彩：`super-lotto638`
 - 今彩 539：`daily-cash`
+
+最新 Goal-002 測試補強：
+
+- 大樂透 0 命中無獎。
+- 大樂透號碼順序不影響命中數、匹配號碼與獎等。
+- 今彩 539 的 0/1 命中無獎。
+- 推薦或選號超出遊戲範圍時拒絕。
+- cross-game checking 與重複號碼仍需拒絕。
 
 ## 大樂透獎等
 
@@ -90,3 +104,4 @@ apps/api/tests/test_result_checking.py
 
 - Taiwan Lottery / CTBC 獎號與獎金分配頁：`https://lotto.ctbcbank.com/result_all.htm`
 - Taiwan Lottery 遊戲介紹頁：`https://www.taiwanlottery.com/lotto/info/`
+- Notion Goal-002 confirmation：`https://app.notion.com/p/383baa9ca5ec80788b78c18743db0888`

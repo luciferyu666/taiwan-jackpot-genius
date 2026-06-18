@@ -63,9 +63,12 @@ Run a walk-forward backtest with the uniform-random baseline:
 ```
 
 The first result-checking domain service is implemented in
-`tjg_api.domain.result_checking`. It supports deterministic prize-tier matching
-for 大樂透, 威力彩, and 今彩 539, but the public result-checking API endpoint and
-`recommendation_results` persistence remain future work.
+`tjg_api.domain.result_checking`. It exposes `ResultCheckingService` and the
+existing `check_selection_against_draw` helper. It supports deterministic
+prize-tier matching for 大樂透, 威力彩, and 今彩 539, including zero-hit/no-prize,
+order-invariance, duplicate rejection, range rejection, and cross-game
+rejection. The public result-checking API endpoint and `recommendation_results`
+persistence remain future work.
 
 `POST /api/recommendations` currently supports the deterministic `balanced`
 strategy with model version `rules-v0.1.0` and requires

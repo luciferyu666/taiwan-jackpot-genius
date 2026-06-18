@@ -309,7 +309,7 @@ Given the current repo state, the next narrow implementation slices should follo
 
 The first four slices are now captured as executable Goal Contracts under `docs/goals/`.
 
-1. Immediate and exclusive mainline: WBS-11.03 / WBS-04.05 / WBS-02.01 / WBS-05.04 - Goal-002 Recommendation Result Checking Domain Service. Use `docs/goals/goal-002-recommendation-result-checking/strategy-brief.md` and `docs/domain/result-checking-rules.md`; do not start Goal-003, Goal-004, member UI, notifications, ML ranker, remote download, scheduled import, automation, or production deployment in parallel.
+1. Immediate and exclusive mainline: WBS-11.03 / WBS-04.05 / WBS-02.01 / WBS-05.04 - Goal-002 Recommendation Result Checking Domain Service. Domain-rule expansion is complete; next work is `recommendation_results` migration planning and owner-boundary API tests only after explicit approval. Do not start Goal-003, Goal-004, member UI, notifications, ML ranker, remote download, scheduled import, automation, or production deployment in parallel.
 2. Parallel hardening: WBS-03.05 / WBS-03.06 / WBS-12.02 - Goal-001 data-quality, parser, admin-review, and import hardening backlog.
 3. Parallel hardening: WBS-02.01 / WBS-02.03 / WBS-14 - import-job schema review, repository tests, migration policy, and quality-gate preparation.
 4. Later start: WBS-06.04 / WBS-06.05 / WBS-06.07 - Goal-003 Frontend Read-only Dashboard after backend result-checking direction is stable.

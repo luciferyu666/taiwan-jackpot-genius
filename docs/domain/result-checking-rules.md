@@ -2,7 +2,10 @@
 
 Status: Active MVP rule spec
 Last updated: 2026-06-18
-Source: `https://app.notion.com/p/383baa9ca5ec80ec8af8dc8aeed64f7b`
+Sources:
+
+- `https://app.notion.com/p/383baa9ca5ec80ec8af8dc8aeed64f7b`
+- `https://app.notion.com/p/383baa9ca5ec80788b78c18743db0888`
 
 ## Purpose
 
@@ -65,6 +68,7 @@ The domain result should support:
 - matched main numbers
 - matched special or second-area numbers
 - `prize_tier`
+- `validation_warnings`
 - disclaimer / non-guarantee wording
 
 Future API or persistence layers may map these fields into snake_case or camelCase response schemas, but public contract changes must update API docs, shared TypeScript contracts when relevant, and tests.

@@ -2028,9 +2028,13 @@ Canonical mapping:
 
 - 新增 deterministic result-checking domain：
   - `apps/api/src/tjg_api/domain/result_checking.py`
+- 新增明名純 domain service：
+  - `ResultCheckingService`
+  - 保留既有 `check_selection_against_draw` 函式相容。
 - 建立獎等資料結構：
   - `PrizeTier`
   - `ResultCheck`
+  - `validation_warnings`
 - 支援三款 MVP 遊戲對獎：
   - 大樂透：頭獎、貳獎、參獎、肆獎、伍獎、陸獎、柒獎、普獎。
   - 威力彩：頭獎、貳獎、參獎、肆獎、伍獎、陸獎、柒獎、捌獎、玖獎、普獎。
@@ -2045,12 +2049,20 @@ Canonical mapping:
   - 特別號 / 第二區規則。
   - draw game mismatch。
 - 回傳非保證與官方公告優先聲明。
+- Goal-002 TDD 補強測試：
+  - 大樂透 0 命中無獎。
+  - 大樂透號碼順序不影響命中數、匹配號碼與獎等。
+  - 今彩 539 的 0/1 命中無獎。
+  - 推薦或選號超出遊戲範圍時拒絕。
+- 完成 `recommendation_results` schema assessment；目前 planning schema 缺少 `game_code`、`is_winning`、`result_source`、matched-number snapshots、model-version / audit context，因此本切片未套用 migration。
 - 新增 result-checking 文件：
   - `docs/domain-result-checking.md`
+  - `docs/domain/result-checking-rules.md`
 - 新增 task memory：
   - `.agents/memory/tasks/phase-1-result-checking.md`
 - 新增 verification evidence：
   - `docs/verification/2026-06-17-result-checking-domain.md`
+  - `docs/verification/goal-002-result-checking.md`
 - 新增測試：
   - `apps/api/tests/test_result_checking.py`
 
@@ -2072,9 +2084,9 @@ Canonical mapping:
 目前結果：
 
 ```text
-Targeted result-checking tests: 5 passed
-Full Codex check: passed; 66 Python tests, 86% total coverage, Alembic migration dry-run passed
-Verification evidence: docs/verification/2026-06-17-result-checking-domain.md
+Targeted result-checking tests: 8 passed
+Full Codex check: passed; 74 Python tests, 88% total coverage, result-checking domain coverage 95%, Alembic migration dry-run passed through 20260618_0003_import_jobs
+Verification evidence: docs/verification/goal-002-result-checking.md
 ```
 
 ## Legacy Execution WBS-02: Backend API Vertical Slice

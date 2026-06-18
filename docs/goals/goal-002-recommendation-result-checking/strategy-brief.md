@@ -2,7 +2,10 @@
 
 Status: Active immediate mainline
 Last updated: 2026-06-18
-Source: `https://app.notion.com/p/383baa9ca5ec80ec8af8dc8aeed64f7b`
+Sources:
+
+- `https://app.notion.com/p/383baa9ca5ec80ec8af8dc8aeed64f7b`
+- `https://app.notion.com/p/383baa9ca5ec80788b78c18743db0888`
 
 ## Mission
 
@@ -39,6 +42,11 @@ Therefore the next implementation work must not recreate the baseline. It should
 - Existing domain doc: `docs/domain-result-checking.md`.
 - Existing tests: `apps/api/tests/test_result_checking.py`.
 - Existing implementation: `apps/api/src/tjg_api/domain/result_checking.py`.
+- Goal-002 confirmation page (1) narrows the current engineering action to
+  domain-rule coverage, pure domain service shape, schema assessment, verification
+  evidence, and state/memory sync. It still excludes API, member UI,
+  notifications, automation, remote official download, scheduled import, and
+  production database writes.
 
 ## Constraints
 

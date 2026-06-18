@@ -6,6 +6,7 @@ Sources:
 
 - `https://app.notion.com/p/383baa9ca5ec800fa726ca5ee65c803f`
 - `https://app.notion.com/p/383baa9ca5ec80ec8af8dc8aeed64f7b`
+- `https://app.notion.com/p/383baa9ca5ec80788b78c18743db0888`
 
 ## Purpose
 
@@ -19,6 +20,7 @@ Current premise:
 - Acceptance-state commit: `71deee4 docs(state): record goal 001 acceptance status`.
 - The only immediate implementation mainline is Goal-002 Recommendation Result Checking Domain Service.
 - Do not start Goal-003, Goal-004, member UI, notifications, ML ranker, remote download, scheduled import, automation, or production deployment while Goal-002 remains active.
+- Goal-002 domain-rule expansion is complete for the current confirmation page; persistence/API owner-boundary work remains deferred until explicitly approved.
 
 ## Layer 1: Execute Immediately
 
@@ -30,7 +32,7 @@ Current repo note:
 
 - The pure result-checking domain baseline already exists in `apps/api/src/tjg_api/domain/result_checking.py`.
 - Domain tests already exist in `apps/api/tests/test_result_checking.py`.
-- Goal-002 should not recreate this baseline. The next work is to formalize strategy/rules and then advance only the approved Goal-002 vertical slice.
+- Goal-002 should not recreate this baseline. The current domain-rule expansion added `ResultCheckingService`, `validation_warnings`, 0-hit/no-prize coverage, order-invariance coverage, Daily Cash 0/1-hit no-prize coverage, and out-of-range rejection coverage.
 
 Created planning files:
 
@@ -65,13 +67,13 @@ Goal-002 acceptance criteria:
 
 Goal-002 suggested issue split:
 
-1. Goal-002 Strategy Brief: maintain `docs/goals/goal-002-recommendation-result-checking/strategy-brief.md`.
-2. Prize Tier Rule Spec: maintain `docs/domain/result-checking-rules.md` and mark any unconfirmed rule as out of scope or needs confirmation.
-3. Result Checking Domain Tests: extend `apps/api/tests/test_result_checking.py` only for uncovered gaps.
-4. Result Checking Service: refine the pure domain service only if tests or rule spec expose gaps.
-5. Result Checking Persistence Planning: review whether the planned `recommendation_results` schema is enough before adding migration work.
-6. Owner-scoped API Planning: open API/member persistence only when the active Goal-002 scope confirms it.
-7. Verification Evidence: record targeted pytest, full check status, coverage, migration status, residual risk, WBS update, and memory update.
+1. Goal-002 Strategy Brief: done; maintain only if scope changes.
+2. Prize Tier Rule Spec: done for MVP rules; unconfirmed rules remain out of scope.
+3. Result Checking Domain Tests: done for the current confirmed gaps.
+4. Result Checking Service: done for the current pure domain shape.
+5. Result Checking Persistence Planning: next; planned `recommendation_results` schema is insufficient and needs a migration plan before API work.
+6. Owner-scoped API Planning: later; open API/member persistence only when the active Goal-002 scope confirms it.
+7. Verification Evidence: done for domain-rule expansion at `docs/verification/goal-002-result-checking.md`.
 
 ## Layer 2: Parallel Hardening
 
@@ -106,12 +108,12 @@ Possible future Goal splits:
 - Keep Goal-001 and Goal-002 free of external automation.
 - Do not enable production DB writes, remote official download, schedules, or external action providers.
 - Add a result-checking security checklist covering oversized payloads, invalid game codes, duplicate numbers, cross-game checking, future data leakage, and repeated result overwrites.
-- Update `tjg-lottery-domain` later with result-checking and prize-tier guidance if the workflow repeats.
+- `tjg-lottery-domain` now includes result-checking gate guidance; keep it synchronized if persistence/API behavior is added.
 
 ### Quality Gate Preparation
 
 - Consider adding Goal-001 import tests and CLI smoke to a future Quality Gate Expansion.
-- Reserve a future Goal-002 gate for `apps/api/tests/test_result_checking.py`, prize-tier tests, cross-game validation tests, and invalid-number rejection tests.
+- Consider adding `apps/api/tests/test_result_checking.py` to a future Quality Gate Expansion smoke set.
 - Keep existing npm moderate Next/PostCSS advisories on the pre-production review list.
 
 ## Layer 3: Start Later
@@ -139,13 +141,12 @@ These tasks should wait until Goal-002 is stable or a separate Goal Contract is 
 
 ## Shortest Executable Path
 
-1. Create Goal-002 Strategy Brief.
-2. Maintain the result-checking rule spec.
-3. Extend failing result-checking tests only for confirmed gaps.
-4. Implement the approved Goal-002 increment.
-5. Run targeted pytest.
-6. Run `.\scripts\codex-check.ps1 -SkipInstall`.
-7. Record verification evidence, Rubric Judge result, Project State update, and memory update.
+1. Use the schema assessment in `docs/03-data-model.md`.
+2. Draft the `recommendation_results` migration plan with `game_code`, `is_winning`, `result_source`, matched-number snapshots, and model-version / audit context.
+3. Ask for explicit approval before applying the migration or opening a public API.
+4. Add failing persistence / owner-boundary tests before implementation.
+5. Run targeted pytest and `.\scripts\codex-check.ps1 -SkipInstall`.
+6. Update verification evidence, Project State, WBS, and memory.
 
 Target MVP progression:
 

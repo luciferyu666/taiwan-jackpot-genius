@@ -41,6 +41,8 @@ Update note: this snapshot was amended on 2026-06-18 from Notion next-task layer
 
 Update note: this snapshot was amended on 2026-06-18 from Notion Goal-002 mainline source `https://app.notion.com/p/383baa9ca5ec80ec8af8dc8aeed64f7b` to mark Goal-002 as the only immediate engineering mainline. Strategy and rule specs are `docs/goals/goal-002-recommendation-result-checking/strategy-brief.md` and `docs/domain/result-checking-rules.md`.
 
+Update note: this snapshot was amended on 2026-06-18 from Notion Goal-002 confirmation source `https://app.notion.com/p/383baa9ca5ec80788b78c18743db0888` to record Goal-002 domain-rule expansion: `ResultCheckingService`, `validation_warnings`, expanded result-checking tests, schema assessment, and verification evidence at `docs/verification/goal-002-result-checking.md`. Persistence, API, member UI, notifications, automation, scheduled import, remote download, and production writes remain deferred.
+
 ## 3. Completed WBS
 
 | WBS / Slice | Status | Evidence |
@@ -59,6 +61,7 @@ Update note: this snapshot was amended on 2026-06-18 from Notion Goal-002 mainli
 | WBS-03.03 / WBS-03.06 | Partial | Goal-001 local official import pipeline adds import jobs, row-level accepted/rejected audit rows, source checksum, format version, dry-run/persist mode, and CLI quality summary |
 | WBS-07.01 / WBS-07.02 / WBS-07.04 | Partial | Register, login, bearer auth, current-user profile, and member recommendation record save/list |
 | WBS-11.01 / WBS-11.02 | Partial | Authenticated recommendation generation persists member records; current member can list records |
+| WBS-11.03 / WBS-04.05 | Partial | Goal-002 domain-rule expansion complete: pure result-checking service wrapper, expanded rule tests, schema assessment, and verification evidence exist; persistence/API/batch/notification remain pending |
 | WBS-06.01 | Done | Initial Next.js frontend scaffold, API client helper, loading/error states, disclaimer banner |
 | WBS-06.03 | Partial | Homepage dashboard consumes Games and Stats APIs for game rules, latest draw state, hot/cold numbers, frequency summaries, fallback states, and responsive visualization |
 | WBS-06.06 / WBS-06.08 | Partial | `/dashboard/recommendations` member recommendation records page with login/register, saved recommendation generation, and current-member record listing |
@@ -82,8 +85,8 @@ Canonical WBS numbering rule:
 | WBS-06 Frontend System | Partial | Scaffold, API-backed homepage stats dashboard, and member recommendation records page exist; dedicated game/history/trend pages and E2E coverage are pending |
 | WBS-08 Security / Privacy | Partial | Security checklist, scans, MVP bearer auth/RBAC/member-data boundary exist; production hardening pending |
 | WBS-09 AI / ML | Partial | Deterministic rule-based recommendation and walk-forward backtesting baseline with uniform-random comparison exist; full ML runtime/model registry remains pending |
-| WBS-11 Recommendation Records / Result Checking | Partial | Authenticated save/list and result-checking domain service exist; result persistence, API, batch checking, and notification flows not implemented |
-| WBS-14 Test & QA | Partial | 71 backend tests, 88% total coverage, frontend lint/typecheck, and browser layout verification exist; frontend unit/E2E and broader ML tests pending |
+| WBS-11 Recommendation Records / Result Checking | Partial | Authenticated save/list and Goal-002 domain-rule expanded result-checking service exist; result persistence, API, batch checking, and notification flows not implemented |
+| WBS-14 Test & QA | Partial | 74 backend tests, 88% total coverage, frontend lint/typecheck, and browser layout verification exist; frontend unit/E2E and broader ML tests pending |
 | WBS-15 Deployment / DevOps | Partial | Local Docker Compose and CI exist; staging/production deployment not configured |
 | WBS-16 Documentation / Delivery | Partial | Core docs exist; release, runbook, acceptance, and issue/milestone templates remain incomplete |
 
@@ -112,6 +115,7 @@ Source evidence:
 - Latest homepage frontend slice: `docs/verification/2026-06-17-homepage-games-stats.md`
 - Latest official format slice: `docs/verification/2026-06-17-official-format-normalization.md`
 - Latest Goal-001 official import pipeline slice: `docs/verification/2026-06-18-official-import-pipeline.md`
+- Latest Goal-002 result checking domain-rule expansion: `docs/verification/goal-002-result-checking.md`
 - Latest Goal-Oriented Agent Management governance slice: `docs/verification/2026-06-17-goal-oriented-agent-management.md`
 - Latest system design specification governance slice: `docs/verification/2026-06-17-system-design-spec.md`
 - Notion confirmation: `https://app.notion.com/p/382baa9ca5ec805ea292f4375f503632`
@@ -123,8 +127,8 @@ Source evidence:
 | Frontend lint | Passed |
 | Backend type check | Passed |
 | TypeScript type check | Passed |
-| Unit tests | 71 passed |
-| Coverage summary | Total 88%; 1,550 statements, 130 missed, 292 branches, 70 partial branches |
+| Unit tests | 74 passed |
+| Coverage summary | Total 88%; 1,554 statements, 130 missed, 292 branches, 70 partial branches |
 | Migration check | Passed locally through Alembic revision `20260618_0003_import_jobs` |
 | Browser verification | Homepage desktop/mobile content, responsive width, non-guarantee copy, and console checks passed through Chrome DevTools Protocol |
 | CI status | Not available; local-only verification |
@@ -187,7 +191,7 @@ Recommended narrow implementation sequence:
 
 Use `docs/roadmap/next-engineering-task-layers.md` as the current task routing guide.
 
-1. Immediate execution：Goal-002 Recommendation Result Checking Domain Service is the only immediate mainline. The pure domain baseline already exists, so continue from Strategy Brief, result-checking rule spec, test-gap review, and the approved persistence/API owner-boundary increment.
+1. Immediate execution：Goal-002 Recommendation Result Checking Domain Service remains the only immediate mainline. Domain-rule expansion is complete; continue only with `recommendation_results` migration planning and owner-boundary API tests after explicit approval.
 2. Parallel hardening：Goal-001 production-hardening backlog, import quality specs, parser planning, DB/migration quality, security boundary checklist, and quality-gate preparation.
 3. Later start：Goal-003 Frontend Read-only Dashboard and Goal-004 Quality Gate Expansion.
 4. Deferred until separate approval：remote official download, scheduled import, member result-checking UI, notifications, ML ranker, unattended automation, and production deployment.

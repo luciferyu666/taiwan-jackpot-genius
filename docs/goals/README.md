@@ -6,6 +6,7 @@ Source: `https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
 Confirmation: `https://app.notion.com/p/382baa9ca5ec808a8228e3c8c1feee6b`
 Follow-up confirmation: `https://app.notion.com/p/382baa9ca5ec8030b982c3825d57ab00`
 Second-level confirmation record: `https://app.notion.com/p/382baa9ca5ec8032ba7ee9450206c37a`
+Goal-002 immediate-mainline confirmation: `https://app.notion.com/p/383baa9ca5ec80788b78c18743db0888`
 
 ## Purpose
 
@@ -23,8 +24,8 @@ The second-level confirmation record verifies that commit `81cf29e docs(goals): 
 
 | Goal | Title | Primary WBS | Status | Recommended order |
 | --- | --- | --- | --- | --- |
-| Goal-001 | Official Data Import Pipeline | WBS-03.03, WBS-03.06, WBS-02.03, WBS-12.02 | Ready for execution | 1 |
-| Goal-002 | Recommendation Result Checking Domain Service | WBS-11.03, WBS-04.05, WBS-02.01, WBS-05.04 | Ready for execution | 2 |
+| Goal-001 | Official Data Import Pipeline | WBS-03.03, WBS-03.06, WBS-02.03, WBS-12.02 | Local auditable slice accepted; production hardening deferred | 1 |
+| Goal-002 | Recommendation Result Checking Domain Service | WBS-11.03, WBS-04.05, WBS-02.01, WBS-05.04 | In progress; domain-rule expansion complete, persistence/API deferred | 2 |
 | Goal-003 | Frontend Read-only Dashboard | WBS-06.04, WBS-06.05, WBS-06.07, WBS-10.03, WBS-14.03 | Ready for execution | 3 |
 | Goal-004 | Quality Gate Expansion | WBS-14.03, WBS-14.04, WBS-14.07, WBS-16.02, WBS-16.04 | Ready for execution | 4 |
 

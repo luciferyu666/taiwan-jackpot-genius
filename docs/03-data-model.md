@@ -197,6 +197,19 @@ Current implementation note:
 - `recommendation_results` persistence, unique result storage, batch checking,
   and API exposure remain future WBS work.
 
+Goal-002 schema assessment on 2026-06-18:
+
+- The planning schema covers `recommendation_id`, `draw_id`,
+  `main_hit_count`, `special_hit_count`, `prize_tier`, `checked_at`, and the
+  uniqueness boundary for `(recommendation_id, draw_id)`.
+- The planning schema is not sufficient for the future owner-scoped API slice
+  because it does not explicitly preserve `game_code`, `is_winning`,
+  `result_source`, matched-number snapshots, or model-version / audit context.
+- Migration unchanged: no `recommendation_results` migration was applied in the
+  Goal-002 domain-rule test expansion.
+- Next migration plan should extend the table before opening a public
+  `POST /api/recommendations/{id}/check` endpoint.
+
 ## Seed Data Requirements
 
 Initial seed data must include:

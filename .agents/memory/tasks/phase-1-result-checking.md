@@ -11,6 +11,11 @@ Date: 2026-06-17
 - Added tests covering special-number behavior for 大樂透, second-area behavior for 威力彩, fixed prize tiers for 今彩 539, no-prize cases, and validation errors.
 - Added Goal-002 strategy brief at `docs/goals/goal-002-recommendation-result-checking/strategy-brief.md`.
 - Added result-checking rule spec at `docs/domain/result-checking-rules.md`.
+- Added explicit `ResultCheckingService` wrapper while preserving `check_selection_against_draw`.
+- Added `ResultCheck.validation_warnings`; current MVP accepted inputs return an empty tuple, and invalid inputs still raise a domain validation error.
+- Expanded tests to cover 大樂透 0-hit no-prize, number-order invariance, 今彩 539 0/1-hit no-prize, and out-of-range rejection.
+- Assessed `recommendation_results` planning schema as insufficient for the future owner-scoped API because it lacks explicit `game_code`, `is_winning`, `result_source`, matched-number snapshots, and model-version / audit context.
+- Recorded verification evidence at `docs/verification/goal-002-result-checking.md`.
 
 ## Boundaries
 
@@ -23,8 +28,8 @@ Date: 2026-06-17
 ## Next Useful Work
 
 - Do not recreate the deterministic domain baseline; it already exists.
-- Review test gaps against `docs/domain/result-checking-rules.md`.
-- Assess whether `recommendation_results` schema is sufficient before applying migrations.
+- Do not reopen domain-rule coverage unless official rule assumptions or tests change.
+- Use the schema assessment in `docs/03-data-model.md` before applying migrations.
 - Add `recommendation_results` migration and repository only if the active Goal-002 scope approves persistence changes.
 - Add owner-scoped `POST /api/recommendations/{id}/check` only after persistence and API contract scope are confirmed.
 - Add batch result-checking job after official draw import.

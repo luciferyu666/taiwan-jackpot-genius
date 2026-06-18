@@ -6,6 +6,7 @@ Sources:
 
 - `https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
 - `https://app.notion.com/p/383baa9ca5ec80ec8af8dc8aeed64f7b`
+- `https://app.notion.com/p/383baa9ca5ec80788b78c18743db0888`
 
 Current strategy brief:
 
@@ -22,6 +23,7 @@ Current repo baseline:
 - Current tests: `apps/api/tests/test_result_checking.py`
 - Current verification: `docs/verification/2026-06-17-result-checking-domain.md`
 - Goal-002 should not recreate the pure domain baseline. The next implementation pass should advance only the approved Goal-002 increment, such as persistence/API owner boundary, after strategy/rule checks.
+- Goal-002 domain-rule test expansion added the explicit `ResultCheckingService` wrapper, `validation_warnings`, 0-hit / 0-1-hit no-prize tests, order-invariance coverage, and out-of-range rejection coverage. Persistence and API work remain deferred until the next approved increment.
 
 ## Goal Prompt
 
