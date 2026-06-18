@@ -213,6 +213,75 @@ def test_result_checking_rejects_game_mismatch_and_invalid_selection():
         )
 
 
+def test_result_checking_rejects_unsupported_game_code():
+    with pytest.raises(ResultCheckingValidationError, match="Unsupported game code"):
+        check_selection_against_draw(
+            game_code="unsupported-game",
+            selected_main_numbers=(1, 2, 3, 4, 5, 6),
+            selected_special_numbers=None,
+            draw=_draw("lotto649", main_numbers=(1, 2, 3, 4, 5, 6), special_numbers=(7,)),
+        )
+
+
+def test_result_checking_rejects_duplicate_draw_numbers():
+    with pytest.raises(ResultCheckingValidationError, match="cannot repeat"):
+        check_selection_against_draw(
+            game_code="lotto649",
+            selected_main_numbers=(1, 2, 3, 4, 5, 6),
+            selected_special_numbers=None,
+            draw=_draw(
+                "lotto649",
+                main_numbers=(1, 1, 2, 3, 4, 5),
+                special_numbers=(6,),
+            ),
+        )
+
+
+def test_lotto649_rejects_invalid_special_number_inputs():
+    draw = _draw("lotto649", main_numbers=(1, 2, 3, 4, 5, 6), special_numbers=(7,))
+
+    with pytest.raises(
+        ResultCheckingValidationError,
+        match="does not accept a player-selected special number",
+    ):
+        check_selection_against_draw(
+            game_code="lotto649",
+            selected_main_numbers=(1, 2, 3, 4, 5, 6),
+            selected_special_numbers=(7,),
+            draw=draw,
+        )
+
+    with pytest.raises(ResultCheckingValidationError, match="outside 1-49"):
+        check_selection_against_draw(
+            game_code="lotto649",
+            selected_main_numbers=(1, 2, 3, 4, 5, 6),
+            selected_special_numbers=None,
+            draw=_draw(
+                "lotto649",
+                main_numbers=(1, 2, 3, 4, 5, 6),
+                special_numbers=(50,),
+            ),
+        )
+
+
+def test_super_lotto638_rejects_invalid_second_area_numbers():
+    with pytest.raises(ResultCheckingValidationError, match="outside 1-8"):
+        check_selection_against_draw(
+            game_code="super-lotto638",
+            selected_main_numbers=(1, 2, 3, 4, 5, 6),
+            selected_special_numbers=(9,),
+            draw=_draw("super-lotto638", main_numbers=(1, 2, 3, 4, 5, 6), special_numbers=(8,)),
+        )
+
+    with pytest.raises(ResultCheckingValidationError, match="outside 1-8"):
+        check_selection_against_draw(
+            game_code="super-lotto638",
+            selected_main_numbers=(1, 2, 3, 4, 5, 6),
+            selected_special_numbers=(8,),
+            draw=_draw("super-lotto638", main_numbers=(1, 2, 3, 4, 5, 6), special_numbers=(9,)),
+        )
+
+
 def _draw(
     game_code: str,
     *,

@@ -104,7 +104,11 @@ def check_selection_against_draw(
     selected_special_numbers: Sequence[int] | None,
     draw: LotteryDraw,
 ) -> ResultCheck:
-    game = get_game_rule(game_code)
+    try:
+        game = get_game_rule(game_code)
+    except GameRuleValidationError as exc:
+        raise ResultCheckingValidationError(str(exc)) from exc
+
     if draw.game_code != game.code:
         raise ResultCheckingValidationError(
             f"Request game {game.code} does not match draw game {draw.game_code}."
