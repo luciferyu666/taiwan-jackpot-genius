@@ -1,5 +1,6 @@
 param(
-  [switch]$SkipInstall
+  [switch]$SkipInstall,
+  [switch]$IncludeE2E
 )
 
 $ErrorActionPreference = "Stop"
@@ -66,6 +67,16 @@ Invoke-Step "Type check" {
 if (Test-Path -LiteralPath "package.json") {
   Invoke-Step "TypeScript type check" {
     npm run typecheck
+  }
+}
+
+if ($IncludeE2E) {
+  if (-not (Test-Path -LiteralPath "apps/web/package.json")) {
+    throw "Frontend E2E requested, but apps/web/package.json was not found."
+  }
+
+  Invoke-Step "Frontend E2E smoke" {
+    npm run test:e2e -w @taiwan-jackpot-genius/web
   }
 }
 
