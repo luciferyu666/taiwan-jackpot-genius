@@ -8,6 +8,11 @@ const gameRoutes = [
 
 const responsiveRoutes = [
   { needsComplianceCopy: true, path: "/" },
+  { needsComplianceCopy: true, path: "/history" },
+  {
+    needsComplianceCopy: true,
+    path: "/history?game=not-a-game&limit=999&view=grid&q=abc",
+  },
   ...gameRoutes.map((game) => ({ needsComplianceCopy: true, path: game.path })),
   { needsComplianceCopy: false, path: "/games/not-a-game" },
 ] as const;
@@ -32,6 +37,10 @@ test("homepage renders the read-only dashboard route safely", async ({ page }) =
     await expect(link).toHaveAccessibleName(/查看遊戲詳情/);
   }
 
+  const historyLink = page.locator('a[href="/history"]').first();
+  await expect(historyLink).toBeVisible();
+  await expect(historyLink).toHaveAccessibleName("開啟歷史開獎查詢");
+
   await assertComplianceCopy(page);
   await assertStatusTextVisible(page);
   await assertForbiddenWordingAbsent(page);
@@ -54,6 +63,12 @@ for (const game of gameRoutes) {
     await expect(
       page.getByRole("heading", { name: "歷史頻率統計與遺漏期數觀察" }),
     ).toBeVisible();
+
+    const historyExplorerLink = page
+      .locator(`a[href="/history?game=${game.code}"]`)
+      .first();
+    await expect(historyExplorerLink).toBeVisible();
+    await expect(historyExplorerLink).toHaveAccessibleName(/開啟.+歷史開獎查詢/);
 
     await assertDrawHistoryControls(page);
     await assertTrendLabels(page);
@@ -141,6 +156,130 @@ test("unknown game route renders a safe not-found page", async ({ page }) => {
   await assertStackTraceAbsent(page);
 });
 
+test("history explorer route renders read-only controls and defaults safely", async ({
+  page,
+}) => {
+  await page.goto("/history");
+
+  await assertHistoryExplorer(page);
+  await expect(
+    page.getByText("目前檢視：大樂透 / 最近 20 期 / 詳細模式"),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: "大樂透" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  await expect(page.getByRole("link", { name: "20 期" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  await expect(page.getByRole("link", { name: "詳細模式" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  await assertHistoryExplorerSafeState(page);
+});
+
+test("history explorer query controls switch games, limits, and display mode", async ({
+  page,
+}) => {
+  await page.goto("/history");
+  await assertHistoryExplorer(page);
+
+  await page.getByRole("link", { name: "威力彩" }).click();
+  await expect(page).toHaveURL(/game=super-lotto638/);
+  await expect(
+    page.getByText(/目前檢視：威力彩 \/ 最近 20 期 \/ 詳細模式/),
+  ).toBeVisible();
+  await assertHistoryExplorerSafeState(page);
+
+  await page.getByRole("link", { name: "50 期" }).click();
+  await expect(page).toHaveURL(/limit=50/);
+  await expect(
+    page.getByText(/目前檢視：威力彩 \/ 最近 50 期 \/ 詳細模式/),
+  ).toBeVisible();
+  await assertHistoryExplorerSafeState(page);
+
+  const compactModeLink = page.getByRole("link", { name: "精簡模式" });
+  await compactModeLink.scrollIntoViewIfNeeded();
+  await compactModeLink.click();
+  await expect(page).toHaveURL(/view=compact/);
+  await expect(
+    page.getByText(/目前檢視：威力彩 \/ 最近 50 期 \/ 精簡模式/),
+  ).toBeVisible();
+  await assertHistoryExplorerSafeState(page);
+
+  await page.getByRole("link", { name: "10 期" }).click();
+  await expect(page).toHaveURL(/limit=10/);
+  await expect(page.getByText(/最近 10 期/).first()).toBeVisible();
+  await assertForbiddenWordingAbsent(page);
+  await assertStackTraceAbsent(page);
+});
+
+test("history explorer invalid query params fall back without stack traces", async ({
+  page,
+}) => {
+  await page.goto("/history?game=unsupported&limit=999&view=grid&q=test");
+
+  await assertHistoryExplorer(page);
+  await expect(
+    page.getByText("目前檢視：大樂透 / 最近 20 期 / 詳細模式"),
+  ).toBeVisible();
+  await expect(page.getByText("部分網址參數無效").first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "大樂透" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  await expect(page.getByRole("link", { name: "20 期" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  await expect(page.getByRole("link", { name: "詳細模式" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  await assertHistoryExplorerSafeState(page);
+  await assertForbiddenWordingAbsent(page);
+  await assertStackTraceAbsent(page);
+});
+
+test("history explorer client-side filter is limited to loaded rows", async ({
+  page,
+}) => {
+  await page.goto("/history?game=daily-cash&limit=50&view=compact");
+  await assertHistoryExplorer(page);
+
+  await page.getByLabel("篩選已載入資料").fill("2024");
+  await page.getByRole("button", { name: "套用" }).click();
+
+  await expect(page).toHaveURL(/q=2024/);
+  await expect(page.getByText("目前篩選的是已載入資料").first()).toBeVisible();
+  await expect(page.getByText(/符合 \d+ 筆/).first()).toBeVisible();
+  await assertHistoryExplorerSafeState(page);
+  await assertForbiddenWordingAbsent(page);
+  await assertStackTraceAbsent(page);
+});
+
+test("history explorer controls are usable on mobile", async ({ page }) => {
+  await page.setViewportSize({ height: 1200, width: 390 });
+  await page.goto("/history?game=super-lotto638&limit=50&view=detailed&q=01");
+
+  await assertHistoryExplorer(page);
+  await assertNoHorizontalOverflow(page);
+
+  const compactModeLink = page
+    .locator('a[href*="view=compact"]')
+    .filter({ hasText: "精簡模式" })
+    .first();
+  await compactModeLink.scrollIntoViewIfNeeded();
+  await compactModeLink.click();
+  await expect(page).toHaveURL(/view=compact/);
+  await assertHistoryExplorerSafeState(page);
+  await assertNoHorizontalOverflow(page);
+  await assertForbiddenWordingAbsent(page);
+  await assertStackTraceAbsent(page);
+});
+
 for (const viewport of [
   { height: 1100, name: "desktop", width: 1440 },
   { height: 1100, name: "mobile", width: 390 },
@@ -174,6 +313,11 @@ async function assertComplianceCopy(page: Page) {
 async function assertRouteReady(page: Page, path: string) {
   if (path === "/") {
     await expect(page.getByRole("heading", { level: 1, name: /三款遊戲/ })).toBeVisible();
+    return;
+  }
+
+  if (path.startsWith("/history")) {
+    await expect(page.getByRole("heading", { level: 1, name: "歷史開獎紀錄" })).toBeVisible();
     return;
   }
 
@@ -231,6 +375,38 @@ async function assertDrawHistorySafeState(page: Page) {
   await expect(
     page
       .getByText(/近期開獎已載入|近期開獎讀取失敗|尚無近期開獎|歷史紀錄/)
+      .first(),
+  ).toBeVisible();
+}
+
+async function assertHistoryExplorer(page: Page) {
+  await expect(page.getByRole("heading", { level: 1, name: "歷史開獎紀錄" })).toBeVisible();
+  await expect(page.locator("main").last()).toBeVisible();
+  await expect(page.getByLabel("歷史開獎查詢設定")).toBeVisible();
+  await expect(page.getByText("近期開獎資料").first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "大樂透" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "威力彩" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "今彩 539" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "10 期" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "20 期" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "50 期" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "詳細模式" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "精簡模式" })).toBeVisible();
+  await expect(page.getByLabel("篩選已載入資料")).toBeVisible();
+  await expect(page.getByText("目前篩選的是已載入資料").first()).toBeVisible();
+  await expect(page.getByLabel("歷史查詢摘要")).toBeVisible();
+  await expect(page.getByText(/只讀取公開歷史開獎端點/).first()).toBeVisible();
+  await assertComplianceCopy(page);
+  await assertForbiddenWordingAbsent(page);
+  await assertStackTraceAbsent(page);
+}
+
+async function assertHistoryExplorerSafeState(page: Page) {
+  await expect(
+    page
+      .getByText(
+        /近期開獎資料已載入|近期開獎讀取失敗|尚無近期開獎資料|沒有符合篩選的已載入資料|已套用安全預設值/,
+      )
       .first(),
   ).toBeVisible();
 }
