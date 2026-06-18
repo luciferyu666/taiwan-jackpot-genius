@@ -1735,6 +1735,13 @@ WBS-01 已完成目前階段的產品需求、功能規格與資訊架構驗收�
 
 Status: Partial
 
+Goal-002 slice status:
+
+- Slice 1 accepted as pure domain result-checking service only.
+- Goal-002 is not fully complete yet.
+- Persistence, public API, member integration, batch checking, and notifications remain deferred or pending explicit scope approval.
+- Slice 2 implementation commit: `f37ae5d feat(domain): harden result checking validation`.
+
 Canonical mapping:
 
 - WBS-02.01：資料模型。
@@ -2054,10 +2061,19 @@ Canonical mapping:
   - 大樂透號碼順序不影響命中數、匹配號碼與獎等。
   - 今彩 539 的 0/1 命中無獎。
   - 推薦或選號超出遊戲範圍時拒絕。
+- Goal-002 Slice 2 edge-case 補強：
+  - unsupported game code 需包成 `ResultCheckingValidationError`。
+  - duplicate recommendation numbers 需拒絕。
+  - duplicate draw numbers 需拒絕。
+  - invalid special number 需拒絕。
+  - invalid second-area number 需拒絕。
+  - cross-game draw / recommendation mismatch 需拒絕。
 - 完成 `recommendation_results` schema assessment；目前 planning schema 缺少 `game_code`、`is_winning`、`result_source`、matched-number snapshots、model-version / audit context，因此本切片未套用 migration。
 - 新增 result-checking 文件：
   - `docs/domain-result-checking.md`
   - `docs/domain/result-checking-rules.md`
+  - `docs/domain/recommendation-results-schema-assessment.md`
+  - `docs/goals/goal-002-recommendation-result-checking/slice-2-persistence-strategy-brief.md`
 - 新增 task memory：
   - `.agents/memory/tasks/phase-1-result-checking.md`
 - 新增 verification evidence：
@@ -2084,8 +2100,8 @@ Canonical mapping:
 目前結果：
 
 ```text
-Targeted result-checking tests: 8 passed
-Full Codex check: passed; 74 Python tests, 88% total coverage, result-checking domain coverage 95%, Alembic migration dry-run passed through 20260618_0003_import_jobs
+Targeted result-checking tests: 12 passed
+Full Codex check: passed; 78 Python tests, 88% total coverage, result-checking domain coverage 95%, Alembic migration dry-run passed through 20260618_0003_import_jobs
 Verification evidence: docs/verification/goal-002-result-checking.md
 ```
 

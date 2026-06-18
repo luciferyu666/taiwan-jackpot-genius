@@ -20,7 +20,8 @@ Current premise:
 - Acceptance-state commit: `71deee4 docs(state): record goal 001 acceptance status`.
 - The only immediate implementation mainline is Goal-002 Recommendation Result Checking Domain Service.
 - Do not start Goal-003, Goal-004, member UI, notifications, ML ranker, remote download, scheduled import, automation, or production deployment while Goal-002 remains active.
-- Goal-002 domain-rule expansion is complete for the current confirmation page; persistence/API owner-boundary work remains deferred until explicitly approved.
+- Goal-002 Slice 1 is accepted as pure domain result checking only.
+- Goal-002 Slice 2 records schema assessment and validation hardening; persistence/API owner-boundary work remains deferred until explicitly approved.
 
 ## Layer 1: Execute Immediately
 
@@ -32,7 +33,7 @@ Current repo note:
 
 - The pure result-checking domain baseline already exists in `apps/api/src/tjg_api/domain/result_checking.py`.
 - Domain tests already exist in `apps/api/tests/test_result_checking.py`.
-- Goal-002 should not recreate this baseline. The current domain-rule expansion added `ResultCheckingService`, `validation_warnings`, 0-hit/no-prize coverage, order-invariance coverage, Daily Cash 0/1-hit no-prize coverage, and out-of-range rejection coverage.
+- Goal-002 should not recreate this baseline. The current domain-rule expansion added `ResultCheckingService`, `validation_warnings`, 0-hit/no-prize coverage, order-invariance coverage, Daily Cash 0/1-hit no-prize coverage, out-of-range rejection coverage, unsupported-game rejection, duplicate draw-number rejection, invalid special-number rejection, and invalid second-area rejection.
 
 Created planning files:
 
@@ -71,7 +72,7 @@ Goal-002 suggested issue split:
 2. Prize Tier Rule Spec: done for MVP rules; unconfirmed rules remain out of scope.
 3. Result Checking Domain Tests: done for the current confirmed gaps.
 4. Result Checking Service: done for the current pure domain shape.
-5. Result Checking Persistence Planning: next; planned `recommendation_results` schema is insufficient and needs a migration plan before API work.
+5. Result Checking Persistence Planning: schema assessment exists at `docs/domain/recommendation-results-schema-assessment.md`; migration plan only, migration not applied.
 6. Owner-scoped API Planning: later; open API/member persistence only when the active Goal-002 scope confirms it.
 7. Verification Evidence: done for domain-rule expansion at `docs/verification/goal-002-result-checking.md`.
 
@@ -141,12 +142,11 @@ These tasks should wait until Goal-002 is stable or a separate Goal Contract is 
 
 ## Shortest Executable Path
 
-1. Use the schema assessment in `docs/03-data-model.md`.
-2. Draft the `recommendation_results` migration plan with `game_code`, `is_winning`, `result_source`, matched-number snapshots, and model-version / audit context.
-3. Ask for explicit approval before applying the migration or opening a public API.
-4. Add failing persistence / owner-boundary tests before implementation.
-5. Run targeted pytest and `.\scripts\codex-check.ps1 -SkipInstall`.
-6. Update verification evidence, Project State, WBS, and memory.
+1. Ask for explicit approval before applying a `recommendation_results` migration or opening a public API.
+2. If approved, start with failing persistence / owner-boundary tests.
+3. Implement only the approved migration/repository/API scope.
+4. Run targeted pytest and `.\scripts\codex-check.ps1 -SkipInstall`.
+5. Update verification evidence, Project State, WBS, and memory.
 
 Target MVP progression:
 

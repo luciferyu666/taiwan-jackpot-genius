@@ -16,6 +16,11 @@ Date: 2026-06-17
 - Expanded tests to cover 大樂透 0-hit no-prize, number-order invariance, 今彩 539 0/1-hit no-prize, and out-of-range rejection.
 - Assessed `recommendation_results` planning schema as insufficient for the future owner-scoped API because it lacks explicit `game_code`, `is_winning`, `result_source`, matched-number snapshots, and model-version / audit context.
 - Recorded verification evidence at `docs/verification/goal-002-result-checking.md`.
+- Accepted Goal-002 Slice 1 as pure domain result-checking only; Goal-002 remains incomplete until persistence/API/member integration are separately approved and implemented.
+- Added Slice 2 strategy brief at `docs/goals/goal-002-recommendation-result-checking/slice-2-persistence-strategy-brief.md`.
+- Added detailed schema assessment at `docs/domain/recommendation-results-schema-assessment.md`; migration plan only, migration not applied.
+- Expanded edge-case tests for unsupported game code, duplicate draw numbers, invalid special number inputs, and invalid Super Lotto second-area numbers.
+- Hardened result-checking validation so unsupported game codes are reported as `ResultCheckingValidationError`.
 
 ## Boundaries
 
@@ -29,7 +34,7 @@ Date: 2026-06-17
 
 - Do not recreate the deterministic domain baseline; it already exists.
 - Do not reopen domain-rule coverage unless official rule assumptions or tests change.
-- Use the schema assessment in `docs/03-data-model.md` before applying migrations.
+- Use the schema assessment in `docs/domain/recommendation-results-schema-assessment.md` before applying migrations.
 - Add `recommendation_results` migration and repository only if the active Goal-002 scope approves persistence changes.
 - Add owner-scoped `POST /api/recommendations/{id}/check` only after persistence and API contract scope are confirmed.
 - Add batch result-checking job after official draw import.

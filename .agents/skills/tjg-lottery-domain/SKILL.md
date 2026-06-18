@@ -27,9 +27,12 @@ Use this skill when touching lottery rules, recommendations, result checking, dr
 - Treat result checking as historical matching against an imported draw, not prediction.
 - Use `tjg_api.domain.result_checking.ResultCheckingService` or the pure domain helper in the same module for backend result-checking behavior.
 - Reject cross-game checking before returning a result.
-- Reject invalid count, out-of-range numbers, duplicate main numbers, invalid special numbers, and invalid second-area selections.
+- Reject unsupported game codes before returning a result.
+- Reject invalid count, out-of-range numbers, duplicate recommendation numbers, duplicate draw numbers, invalid special numbers, and invalid second-area selections.
 - Number ordering must not affect hit counts, matched-number output, or prize-tier matching.
+- Prize-tier mapping must have tests for all supported MVP games before it is relied on by API or persistence layers.
 - Keep `validation_warnings` empty for accepted MVP inputs; invalid inputs should fail with a domain validation error instead of returning a partial result.
+- Keep unconfirmed prize rules marked as `needs confirmation` or out of scope.
 - Do not encode unconfirmed promotional, payout, tax, redemption, or add-on prize behavior as formal rules.
 
 ## Operating System Gate
@@ -52,3 +55,4 @@ Any recommendation-facing copy must preserve this concept:
 - Do not imply official Taiwan Lottery affiliation.
 - Do not present historical statistics or model output as predictive certainty.
 - Do not remove responsible gaming, age 18+, or non-guarantee reminders from recommendation flows.
+- Do not use `必中`, `保證`, `精準預測`, `破解`, `穩賺`, or `補償效應`.

@@ -51,6 +51,15 @@ apps/api/tests/test_result_checking.py
 - 今彩 539 的 0/1 命中無獎。
 - 推薦或選號超出遊戲範圍時拒絕。
 - cross-game checking 與重複號碼仍需拒絕。
+- Unsupported game code、duplicate draw numbers、invalid special number、invalid second-area number 均需拒絕。
+
+Goal-002 Slice 2 schema assessment:
+
+```text
+docs/domain/recommendation-results-schema-assessment.md
+```
+
+狀態：migration plan only；migration not applied。
 
 ## 大樂透獎等
 

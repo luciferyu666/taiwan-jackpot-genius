@@ -78,7 +78,7 @@
 | `tjg-strategy-self-review` | project | active | `.agents/skills/tjg-strategy-self-review/SKILL.md` | Strategy Self-Review after non-trivial work | none | Text protocol only; requires validation evidence and deviation review. |
 | `tjg-goal-mode` | project | active | `.agents/skills/tjg-goal-mode/SKILL.md` | Goal Prompt, completion contract, rubric, iteration policy, stop conditions, human gates | none | Text protocol only; does not authorize unattended automation. |
 | `tjg-rubric-judge` | project | active | `.agents/skills/tjg-rubric-judge/SKILL.md` | Evidence-based judge report and Pass / Needs Revision / Blocked / Stop / Escalate decision | none | Text protocol only; requires concrete evidence. |
-| `tjg-lottery-domain` | project | active | `.agents/skills/tjg-lottery-domain/SKILL.md` | Lottery rules, validation, result checking, recommendation copy | none | Text protocol with operating-system and result-checking gates. |
+| `tjg-lottery-domain` | project | active | `.agents/skills/tjg-lottery-domain/SKILL.md` | Lottery rules, validation, result checking, recommendation copy | none | Text protocol with operating-system and expanded Goal-002 result-checking gates. |
 | `tjg-data-import-pipeline` | project | active | `.agents/skills/tjg-data-import-pipeline/SKILL.md` | Draw import, CSV/Excel normalization, data quality | none | Text protocol only. |
 | `tjg-api-tdd` | project | active | `.agents/skills/tjg-api-tdd/SKILL.md` | FastAPI endpoint TDD and API contract sync | none | Text protocol with operating-system gate. |
 | `tjg-ml-backtesting` | project | active | `.agents/skills/tjg-ml-backtesting/SKILL.md` | Recommendations, random baseline, backtesting, metrics | none | Text protocol with operating-system gate. |
