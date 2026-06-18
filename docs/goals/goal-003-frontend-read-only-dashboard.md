@@ -1,7 +1,7 @@
 # Goal-003: Frontend Read-only Dashboard
 
-Status: Slice 7 complete; full goal not complete
-Last updated: 2026-06-18
+Status: Slice 8 complete; full goal not complete
+Last updated: 2026-06-19
 Source: `https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
 Readiness gate: `docs/goals/goal-003-frontend-read-only-dashboard/readiness-from-goal-002.md`
 
@@ -19,10 +19,12 @@ Readiness note:
   wording. Goal-003 Slice 6 adds lightweight accessible trend visualization
   components to the existing game detail aggregate stats section. Goal-003
   Slice 7 adds the dedicated public read-only `/history` draw-history explorer
-  route with safe URL query state and loaded-row filtering. Draw-number/date
-  backend lookup, pagination, dedicated trend pages, chart-data APIs, heavy
-  charting, CI E2E provisioning, and frontend unit tests still require later
-  slices.
+  route with safe URL query state and loaded-row filtering. Goal-003 Slice 8
+  adds the dedicated public read-only `/trends` trend/statistics explorer route
+  with safe URL query state and no-dependency historical stat visualization.
+  Draw-number/date backend lookup, pagination, date-range trend filtering,
+  chart-data APIs, heavy charting, CI E2E provisioning, and frontend unit tests
+  still require later slices.
 
 Goal name:
 
@@ -260,6 +262,54 @@ slices:
 - CI/browser provisioning for E2E.
 - Adding E2E to `codex-check`.
 
+## Slice 8 Completion
+
+Completed scope:
+
+- Strategy brief:
+  `docs/goals/goal-003-frontend-read-only-dashboard/slice-8-trend-statistics-explorer-strategy-brief.md`.
+- Dedicated read-only trend/statistics adapter:
+  `apps/web/src/lib/trend-explorer-data.ts`.
+- Dedicated route:
+  `apps/web/app/trends/page.tsx`.
+- Trend explorer components:
+  - `apps/web/src/components/trends/TrendExplorerControls.tsx`
+  - `apps/web/src/components/trends/TrendExplorerSections.tsx`
+  - `apps/web/src/components/trends/TrendExplorerStatusPanel.tsx`
+- URL query state:
+  - `game=lotto649|super-lotto638|daily-cash`, default `lotto649`.
+  - `limit=30|60|100`, default `60`.
+  - `top=6|8|10`, default `8`.
+  - `view=summary|detailed`, default `summary`.
+- The route consumes only:
+  - `GET /api/games/{code}/stats?limit=...&top=...`
+- Homepage links to `/trends`.
+- Game detail pages link to `/trends?game=<code>`.
+- History explorer links to `/trends?game=<code>`.
+- The route reuses lightweight trend visualization components for historical
+  summary cards, hot/cold rankings, frequency ranking, and missing-period
+  observations.
+- Detailed mode adds a route-local main-number statistics table without adding
+  charting dependencies.
+- Playwright route smoke coverage now includes `/trends`, invalid trends query
+  fallback, game/limit/top/view switches, detailed mode, navigation links,
+  desktop/mobile no-horizontal-overflow, compliance copy, forbidden wording
+  absence, and stack-trace absence.
+- API consumption plan, smoke harness assessment, verification evidence,
+  project state, WBS, roadmap, and memory are updated.
+
+Slice 8 did not complete the full Goal-003 outcome. The following remain future
+slices:
+
+- Draw-number backend lookup.
+- Date-range filtering for trend/history views.
+- Pagination.
+- Full historical search across unloaded rows.
+- Chart-data API contract and charting dependency evaluation, if needed.
+- Frontend unit tests.
+- CI/browser provisioning for E2E.
+- Adding E2E to `codex-check`.
+
 Non-goals:
 
 - Do not add mutating user actions.
@@ -323,7 +373,7 @@ Verification plan:
 - `npm run lint -w @taiwan-jackpot-genius/web`
 - `npm run build -w @taiwan-jackpot-genius/web` when frontend runtime changes are substantial.
 - `npm run test:e2e -w @taiwan-jackpot-genius/web` for explicit route smoke
-  regression after Slice 4, Slice 5, Slice 6, and Slice 7.
+  regression after Slice 4, Slice 5, Slice 6, Slice 7, and Slice 8.
 - `.\scripts\codex-check.ps1 -SkipInstall`
 - Browser verification for desktop and mobile using the available local browser path.
 - Screenshot or DOM assertion evidence under `docs/verification/` or `logs/` as appropriate.
@@ -370,6 +420,6 @@ Completion evidence:
 
 Current judge decision:
 
-- Slice 1 through Slice 7 are accepted locally with residual risks documented
+- Slice 1 through Slice 8 are accepted locally with residual risks documented
   in `docs/verification/goal-003-frontend-read-only-dashboard.md`.
   Full Goal-003 remains open.

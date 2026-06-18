@@ -1,7 +1,7 @@
 # Next Engineering Task Layers
 
 Status: Active planning guide
-Last updated: 2026-06-18
+Last updated: 2026-06-19
 Sources:
 
 - `https://app.notion.com/p/383baa9ca5ec800fa726ca5ee65c803f`
@@ -19,8 +19,8 @@ Current premise:
 - Implementation commit: `cd266c9 feat(data): add official import job audit pipeline`.
 - Acceptance-state commit: `71deee4 docs(state): record goal 001 acceptance status`.
 - Goal-002 Recommendation Result Checking Domain Service is complete through Slice 8.
-- Goal-003 Slice 7 dedicated draw-history explorer is complete.
-- Do not start later Goal-003 draw-number/date backend lookup hardening, dedicated trend/statistics page, Goal-004, member result UI, notifications, ML ranker, remote download, scheduled import, automation, or production deployment without a new explicit slice request.
+- Goal-003 Slice 8 dedicated trend/statistics explorer is complete.
+- Do not start later Goal-003 draw-number/date backend lookup hardening, trend date-range/chart-data expansion, Goal-004, member result UI, notifications, ML ranker, remote download, scheduled import, automation, or production deployment without a new explicit slice request.
 - Goal-002 Slice 1 is accepted as pure domain result checking only.
 - Goal-002 Slice 2 records schema assessment and validation hardening.
 - Goal-002 Slice 3 records local/test `recommendation_results` migration and repository persistence; API/member/batch owner-boundary work remains deferred until explicitly approved.
@@ -45,15 +45,19 @@ Current premise:
   draw-history adapter, game/limit/view query allowlists, loaded-row `q`
   filtering, homepage/game-detail navigation, extended Playwright route smoke
   coverage, and verification/project-state/memory sync.
+- Goal-003 Slice 8 records strategy brief, dedicated `/trends` route, trend
+  explorer adapter, game/limit/top/view query allowlists, homepage/game-detail/
+  history navigation, extended Playwright route smoke coverage, and
+  verification/project-state/memory sync.
 
 ## Layer 1: Execute Immediately
 
-No exclusive immediate mainline is currently active after Goal-003 Slice 7.
+No exclusive immediate mainline is currently active after Goal-003 Slice 8.
 
 Next implementation must be selected explicitly from:
 
-- Later Goal-003 slice: draw-number/date backend lookup hardening or dedicated
-  trend/statistics exploration page.
+- Later Goal-003 slice: draw-number/date backend lookup hardening, trend
+  date-range filtering, chart-data API planning, or frontend quality-gate work.
 - Goal-004 Quality Gate Expansion.
 - A separately approved hardening slice from Layer 2.
 
@@ -221,6 +225,23 @@ Goal-003 Slice 7 completed:
 - Verification:
   `docs/verification/goal-003-frontend-read-only-dashboard.md`
 
+Goal-003 Slice 8 completed:
+
+- Strategy brief:
+  `docs/goals/goal-003-frontend-read-only-dashboard/slice-8-trend-statistics-explorer-strategy-brief.md`
+- Dedicated trend adapter:
+  `apps/web/src/lib/trend-explorer-data.ts`
+- Dedicated route:
+  `apps/web/app/trends/page.tsx`
+- Trend explorer components:
+  `apps/web/src/components/trends`
+- Extended Playwright route smoke coverage:
+  `apps/web/e2e/read-only-dashboard.spec.ts`
+- API consumption plan:
+  `docs/frontend/read-only-dashboard-api-consumption-plan.md`
+- Verification:
+  `docs/verification/goal-003-frontend-read-only-dashboard.md`
+
 ## Layer 2: Parallel Hardening
 
 These tasks can be prepared in parallel, but should not interrupt the selected
@@ -269,8 +290,8 @@ Possible future Goal splits:
 
 These tasks should wait until a separate Goal Contract or slice is approved.
 
-- Goal-003 draw-number/date backend lookup hardening and dedicated
-  trend/statistics exploration pages.
+- Goal-003 draw-number/date backend lookup hardening, trend date-range
+  filtering, chart-data API planning, or heavier charting evaluation.
 - Goal-004 Quality Gate Expansion, including possible CI/browser provisioning
   for the new frontend smoke/E2E harness.
 - Remote official download.
@@ -292,7 +313,7 @@ These tasks should wait until a separate Goal Contract or slice is approved.
 
 ## Shortest Executable Path
 
-1. Pick the next approved slice: a later Goal-003 draw-number/date backend lookup hardening, dedicated trend/statistics exploration page, or Goal-004.
+1. Pick the next approved slice: a later Goal-003 draw-number/date backend lookup hardening, trend date-range/chart-data expansion, or Goal-004.
 2. Start with strategy brief and the smallest relevant skill gates.
 3. Implement only the approved frontend or quality-gate scope.
 4. Run targeted checks and `.\scripts\codex-check.ps1 -SkipInstall`.

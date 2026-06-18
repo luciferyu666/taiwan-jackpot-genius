@@ -1,16 +1,16 @@
 # Task Memory: Phase 2 Goal-003 Read-only Dashboard
 
 狀態：Active
-最後更新：2026-06-18
+最後更新：2026-06-19
 
 ## Scope
 
-This memory covers Goal-003 Slice 1 through Slice 7: the public read-only
+This memory covers Goal-003 Slice 1 through Slice 8: the public read-only
 dashboard app shell, API consumption plan, homepage data integration, game
 detail route, draw-history display controls, trend copy refinement, UI state
 coverage, lightweight trend visualization, dedicated draw-history explorer,
-browser verification, and explicit Playwright route smoke regression for the
-existing `apps/web` Next.js frontend.
+dedicated trend/statistics explorer, browser verification, and explicit
+Playwright route smoke regression for the existing `apps/web` Next.js frontend.
 
 ## What Worked
 
@@ -37,6 +37,9 @@ existing `apps/web` Next.js frontend.
 | `goal-003-history-001` | The dedicated `/history` explorer should keep URL state server-rendered and allowlisted. Use `game=lotto649|super-lotto638|daily-cash`, `limit=10|20|50`, `view=compact|detailed`, and sanitized `q` only as a loaded-row filter. | `apps/web/src/lib/draw-history-data.ts`, `apps/web/app/history/page.tsx` |
 | `goal-003-history-002` | Do not turn `q` into a backend search until a later API contract slice exists. Slice 7 sends only `limit` to `GET /api/games/{code}/draws?limit=...`; `game` selects the route code after allowlist fallback, and `view` / `q` remain frontend presentation/filter state. | `docs/frontend/read-only-dashboard-api-consumption-plan.md`, `apps/web/src/lib/draw-history-data.ts` |
 | `goal-003-history-003` | History explorer regression needs navigation coverage from both homepage and game detail routes, plus invalid `/history` query and mobile no-overflow coverage. | `apps/web/e2e/read-only-dashboard.spec.ts` |
+| `goal-003-trends-004` | The dedicated `/trends` explorer should keep URL state server-rendered and allowlisted. Use `game=lotto649|super-lotto638|daily-cash`, `limit=30|60|100`, `top=6|8|10`, and `view=summary|detailed`; invalid values must fall back before the API call. | `apps/web/src/lib/trend-explorer-data.ts`, `apps/web/app/trends/page.tsx` |
+| `goal-003-trends-005` | Slice 8 sends only `limit` and `top` to `GET /api/games/{code}/stats?limit=...&top=...`; `game` selects the route code after allowlist fallback and `view` remains frontend presentation state only. | `docs/frontend/read-only-dashboard-api-consumption-plan.md`, `apps/web/src/lib/trend-explorer-data.ts` |
+| `goal-003-trends-006` | Trend explorer regression needs navigation coverage from homepage, game detail, and history routes, plus invalid `/trends` query and mobile no-overflow coverage. | `apps/web/e2e/read-only-dashboard.spec.ts` |
 
 ## Known Pitfalls
 
@@ -53,13 +56,16 @@ existing `apps/web` Next.js frontend.
 | `goal-003-pitfall-009` | Invalid `drawLimit` / `historyView` URL params can produce unsupported backend queries or confusing UI if they are not normalized before loading data. | Parse query values through whitelist helpers before calling `loadGameDetailData`; default to `20` and `detailed`. |
 | `goal-003-pitfall-010` | Mobile Playwright clicks on route-control links can flake when a selector is broad and the page has re-rendered after navigation. | Prefer the exact href-bearing link locator, call `scrollIntoViewIfNeeded()`, then click; avoid asserting exact live trend numbers. |
 | `goal-003-pitfall-011` | On `/history`, clicking display-mode links immediately after a prior query navigation can race with server-route re-rendering. | Wait for the visible `目前檢視：...` summary to reflect the previous query change before clicking the next control. |
+| `goal-003-pitfall-012` | Adding `/trends` navigation introduced multiple links with similar text, so broad Playwright link selectors can become ambiguous. | Use exact accessible names or href selectors such as `a[href^="/trends?game="]` for route-link assertions. |
+| `goal-003-pitfall-013` | On `/trends`, clicking detailed view immediately after a prior `top` or `limit` query navigation can race with App Router re-rendering. | Wait for the visible `目前檢視：... / Top ... / 摘要模式` summary before clicking the detailed-mode link. |
 
 ## Task Exit State
 
-- Goal-003 full goal is not complete; Slice 1, Slice 2, Slice 3, Slice 4, Slice 5, Slice 6, and Slice 7 are complete.
+- Goal-003 full goal is not complete; Slice 1, Slice 2, Slice 3, Slice 4, Slice 5, Slice 6, Slice 7, and Slice 8 are complete.
 - `/` is a public read-only dashboard app shell.
 - `/games/lotto649`, `/games/super-lotto638`, and `/games/daily-cash` are public read-only game detail routes.
 - `/history` is a public read-only draw-history explorer route.
+- `/trends` is a public read-only trend/statistics explorer route.
 - `/games/not-a-game` renders safe global not-found.
 - Public shell no longer promotes member, admin, recommendation, or mutation paths.
 - Homepage consumes existing public Games/Stats/latest Draws APIs and preserves fallback behavior when the data service is unavailable.
@@ -72,6 +78,8 @@ existing `apps/web` Next.js frontend.
 - History explorer validates `game=lotto649|super-lotto638|daily-cash`, `limit=10|20|50`, and `view=detailed|compact` with safe defaults.
 - History explorer supports sanitized `q` filtering over currently loaded rows only.
 - History explorer calls only the public draw-history endpoint with `limit` and does not send unsupported backend search params.
+- Trend explorer validates `game=lotto649|super-lotto638|daily-cash`, `limit=30|60|100`, `top=6|8|10`, and `view=summary|detailed` with safe defaults.
+- Trend explorer calls only the public stats endpoint with `limit` and `top`; `view` changes frontend presentation only.
 - Game detail trend section uses historical-only labels and shows the `最近 60 期` stats window.
 - Game detail trend section now uses reusable lightweight visualization
   components for summary cards, historical number badges, frequency ranking,
@@ -81,19 +89,23 @@ existing `apps/web` Next.js frontend.
 - Slice 7 did not add backend routes, shared API schema changes, migrations,
   charting dependencies, member/result/admin UI, automation, external tools,
   production deployment, or production DB writes.
+- Slice 8 did not add backend routes, shared API schema changes, migrations,
+  charting dependencies, member/result/admin UI, automation, external tools,
+  production deployment, or production DB writes.
 - Route loading plus ready/partial/empty/error/fallback states exist for homepage dashboard sections.
 - Route loading plus ready/partial/empty/error/fallback states exist for game detail sections.
 - Desktop and mobile CDP verification passed with no horizontal overflow.
 - Explicit Playwright route smoke/E2E coverage exists for `/`, the three known
-  game detail routes, `/history`, draw-history controls, invalid query
-  fallback, loaded-row history filtering, mobile control usability, lightweight
-  trend visualization labels, and unknown game route.
+  game detail routes, `/history`, `/trends`, draw-history controls, invalid
+  query fallback, loaded-row history filtering, mobile control usability,
+  lightweight trend visualization labels, trend explorer controls, and unknown
+  game route.
 - Frontend unit/component tests remain unimplemented.
 - E2E remains explicit-only and is not part of CI or `codex-check` yet.
 
 ## Next Useful Task Memories
 
 - `phase-2-frontend-history-page.md` for Slice 7 route-specific decisions and future draw-number/date lookup hardening.
-- `phase-2-frontend-analytics-page.md` after a trend analytics page is implemented.
+- `phase-2-frontend-trends-page.md` for Slice 8 route-specific decisions and future date-range/chart-data hardening.
 - `phase-2-frontend-quality-gates.md` after E2E is promoted into CI /
   `codex-check` or frontend unit/component tests are introduced.

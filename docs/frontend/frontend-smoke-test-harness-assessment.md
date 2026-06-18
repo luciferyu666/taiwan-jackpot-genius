@@ -1,7 +1,7 @@
 # Frontend Smoke Test Harness Assessment
 
-Status: Goal-003 Slice 7 coverage update
-Date: 2026-06-18
+Status: Goal-003 Slice 8 coverage update
+Date: 2026-06-19
 Timezone: Asia/Taipei
 
 ## Summary
@@ -11,7 +11,8 @@ Goal-003 Slice 4 added one lightweight browser-level smoke harness for
 read-only route regression. Goal-003 Slice 5 extends the same Playwright setup
 with draw-history control, invalid-query fallback, mobile-control usability,
 and trend-label coverage. Goal-003 Slice 6 extends trend visualization
-coverage, and Slice 7 extends the suite to the dedicated `/history` explorer
+coverage, Slice 7 extends the suite to the dedicated `/history` explorer route,
+and Slice 8 extends it to the dedicated `/trends` trend/statistics explorer
 route.
 
 The harness remains an explicit command in this slice. It is not added to
@@ -199,6 +200,37 @@ Current Slice 7 local result:
 15 passed
 ```
 
+## Slice 8 Coverage Extension
+
+Slice 8 keeps the same Playwright harness and adds route smoke assertions for:
+
+- `/trends` rendering as a public read-only trend/statistics explorer;
+- default trend state: `game=lotto649`, `limit=60`, `top=8`, `view=summary`;
+- game selector switching for 大樂透, 威力彩, and 今彩 539;
+- statistics window selector support for `30`, `60`, and `100`;
+- top-count selector support for `Top 6`, `Top 8`, and `Top 10`;
+- display mode switching between summary and detailed modes;
+- invalid `game`, `limit`, `top`, and `view` query params falling back safely;
+- frequency, gap, hot/cold, historical-only wording, disclaimer, 18+ reminder,
+  responsible-gaming copy, forbidden wording absence, and stack-trace absence;
+- homepage navigation to `/trends`;
+- game detail navigation to `/trends?game=<code>`;
+- history explorer navigation to `/trends?game=<code>`;
+- desktop and mobile no-horizontal-overflow coverage for `/trends` and an
+  invalid `/trends` query.
+
+The explicit command remains:
+
+```powershell
+npm run test:e2e -w @taiwan-jackpot-genius/web
+```
+
+Current Slice 8 local result:
+
+```text
+19 passed
+```
+
 ## Test Data / Mocking Strategy
 
 Do not introduce production network dependencies, external services, or fake
@@ -240,6 +272,14 @@ For Slice 7:
 - Continue using the same production `next build && next start` Playwright
   `webServer` path.
 - Treat `/history` as part of the public read-only route regression set.
+
+For Slice 8:
+
+- Keep E2E explicit-only.
+- Do not add E2E to `codex-check` or GitHub Actions yet.
+- Continue using the same production `next build && next start` Playwright
+  `webServer` path.
+- Treat `/trends` as part of the public read-only route regression set.
 
 Future Goal-004 / WBS-14 work should decide:
 

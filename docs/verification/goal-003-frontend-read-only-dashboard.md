@@ -1,7 +1,7 @@
 # Goal-003 Frontend Read-only Dashboard Verification
 
-Status: Slice 7 local verification passed
-Date: 2026-06-18
+Status: Slice 8 local verification passed
+Date: 2026-06-19
 Timezone: Asia/Taipei
 
 ## Scope
@@ -19,7 +19,9 @@ Goal-003 Slice 6 upgrades the existing game detail trend section with
 lightweight accessible HTML/CSS visualization components without adding a
 charting dependency or changing backend API contracts. Goal-003 Slice 7 adds a
 dedicated public read-only `/history` draw-history explorer with safe URL query
-state and loaded-row filtering.
+state and loaded-row filtering. Goal-003 Slice 8 adds a dedicated public
+read-only `/trends` statistics explorer using only the existing public stats
+endpoint with allowlisted query state.
 
 Included:
 
@@ -64,6 +66,15 @@ Included:
 - Playwright route smoke coverage for `/history`, invalid history query
   fallback, game/limit/view switches, loaded-row filtering, desktop/mobile
   no-horizontal-overflow, and required compliance copy.
+- Dedicated `/trends` trend/statistics explorer route.
+- Trend explorer adapter at `apps/web/src/lib/trend-explorer-data.ts`.
+- Trend explorer components under `apps/web/src/components/trends`.
+- URL query allowlist for `game`, `limit`, `top`, and `view`.
+- Summary and detailed trend views backed by the existing public stats API.
+- Homepage, game detail, and history route links to `/trends`.
+- Playwright route smoke coverage for `/trends`, invalid trend query fallback,
+  game/limit/top/view switches, desktop/mobile no-horizontal-overflow, and
+  required compliance copy.
 
 Excluded:
 
@@ -104,6 +115,9 @@ Excluded:
 | `4d20574` | Public read-only `/history` route, draw-history adapter, components, styles, and navigation links. |
 | `780f348` | Extended Playwright route smoke coverage for the history explorer. |
 | `f355081` | Frontend API consumption plan and smoke harness assessment update for Slice 7. |
+| `14756cf` | Slice 8 trend/statistics explorer strategy brief. |
+| `371c639` | Public read-only `/trends` route, trend adapter, components, styles, and navigation links. |
+| `ef65b2d` | Extended Playwright route smoke coverage for the trend explorer. |
 
 ## Runtime And Dependency Snapshot
 
@@ -122,8 +136,8 @@ Excluded:
 | `npm run typecheck:shared` | Passed |
 | `npm run lint -w @taiwan-jackpot-genius/web` | Passed |
 | `npm run typecheck -w @taiwan-jackpot-genius/web` | Passed |
-| `npm run build -w @taiwan-jackpot-genius/web` | Passed; Next.js build produced `/`, `/dashboard/recommendations`, dynamic `/games/[code]`, and dynamic `/history`. |
-| `npm run test:e2e -w @taiwan-jackpot-genius/web` | Passed; 15 Playwright tests covered homepage, three game detail routes, draw-history controls, count/mode changes, invalid query fallback, mobile control usability, trend visualization labels, `/history` defaults, game/limit/view switches, loaded-row filtering, invalid history query fallback, history navigation links, unknown game route, desktop/mobile overflow, compliance copy, forbidden wording, visible states, and stack-trace absence. |
+| `npm run build -w @taiwan-jackpot-genius/web` | Passed; Next.js build produced `/`, `/dashboard/recommendations`, dynamic `/games/[code]`, dynamic `/history`, and dynamic `/trends`. |
+| `npm run test:e2e -w @taiwan-jackpot-genius/web` | Passed; 19 Playwright tests covered homepage, three game detail routes, draw-history controls, count/mode changes, invalid query fallback, mobile control usability, trend visualization labels, `/history` defaults, game/limit/view switches, loaded-row filtering, invalid history query fallback, `/trends` defaults, trend game/limit/top/view switches, invalid trend query fallback, trend navigation links, unknown game route, desktop/mobile overflow, compliance copy, forbidden wording, visible states, and stack-trace absence. |
 | `git diff --check` | Passed. |
 | `rg -n "必中|保證|精準預測|破解|穩賺|補償效應" apps/web -S` | Reviewed; matches are required non-guarantee copy (`不保證中獎`) and the E2E forbidden-wording assertion pattern. |
 | Browser CDP desktop/mobile verification | Passed for Slice 3; details below. |
@@ -140,7 +154,7 @@ Excluded:
 | Hot/cold numbers | `GameStatsResponse.pools` | ready, empty, per-card error/fallback | Implemented |
 | Frequency | `NumberFrequencyResponse.hitRate/hitCount` | ready, empty, per-card error/fallback | Implemented |
 | Missing periods | `NumberFrequencyResponse.missingPeriods` | ready, empty, per-card error/fallback | Implemented |
-| Dedicated game/detail/history/trend pages | Existing public endpoints are candidates | Partially implemented after Slice 2 | Later slices added public game-detail routes and `/history`; dedicated trend exploration remains planned. |
+| Dedicated game/detail/history/trend pages | Existing public endpoints are candidates | Partially implemented after Slice 2 | Later slices added public game-detail routes, `/history`, and `/trends`; date-range trend filtering and chart-data API remain planned. |
 
 ## Slice 2 UI State Coverage
 
@@ -431,6 +445,67 @@ Deferred:
 - CI/browser provisioning for E2E,
 - adding E2E to `codex-check`.
 
+## Slice 8 Trend / Statistics Explorer
+
+Goal-003 Slice 8 adds the dedicated public read-only `/trends` route for
+historical statistics exploration. It stays frontend-only and consumes only the
+existing public stats endpoint with allowlisted `limit` and `top` values.
+
+Files:
+
+- `docs/goals/goal-003-frontend-read-only-dashboard/slice-8-trend-statistics-explorer-strategy-brief.md`
+- `apps/web/src/lib/trend-explorer-data.ts`
+- `apps/web/app/trends/page.tsx`
+- `apps/web/src/components/trends/TrendExplorerControls.tsx`
+- `apps/web/src/components/trends/TrendExplorerSections.tsx`
+- `apps/web/src/components/trends/TrendExplorerStatusPanel.tsx`
+- `apps/web/app/page.tsx`
+- `apps/web/app/games/[code]/page.tsx`
+- `apps/web/app/history/page.tsx`
+- `apps/web/app/globals.css`
+- `apps/web/e2e/read-only-dashboard.spec.ts`
+- `docs/frontend/read-only-dashboard-api-consumption-plan.md`
+- `docs/frontend/frontend-smoke-test-harness-assessment.md`
+
+Implemented behavior:
+
+| Area | Status |
+| --- | --- |
+| Route | `/trends` renders a public read-only trend/statistics explorer. |
+| API boundary | Uses only `GET /api/games/{code}/stats?limit=...&top=...`; no owner-scoped, member, admin, auth, scheduler, notification, result-checking, or mutation endpoints are consumed. |
+| Game selector | Supports `lotto649`, `super-lotto638`, and `daily-cash`; invalid `game` falls back to `lotto649` before the API call. |
+| Limit selector | Supports `30`, `60`, and `100`; invalid `limit` falls back to `60`. |
+| Top selector | Supports `6`, `8`, and `10`; invalid `top` falls back to `8`. |
+| Display mode | Supports `summary` and `detailed`; invalid `view` falls back to `summary`. |
+| Summary view | Reuses existing lightweight trend components for data window, hot/cold number groups, frequency ranking, and missing-period observations. |
+| Detailed view | Adds a read-only frequency detail table from the same loaded stats response; it does not request additional backend data. |
+| Empty/error/fallback states | State panels render when data is unavailable, empty, partial, or query values are invalid; no fake trend rows, bars, charts, or numbers are introduced. |
+| Navigation | Homepage links to `/trends`; game detail and history routes link to `/trends?game=<code>`. |
+| Compliance | Shows `推薦與統計僅供資料分析與娛樂參考，不保證中獎。`, 18+, responsible-gaming, no ticket sale/agency, no official affiliation, and historical-only wording. |
+
+Slice 8 Playwright coverage:
+
+| Area | Assertion status |
+| --- | --- |
+| Trend route | `/trends` renders heading, controls, safe state, historical stats sections, compliance copy, and stack-trace absence. |
+| Defaults | Default state renders as 大樂透 / 最近 60 期 / Top 8 / 摘要模式. |
+| Query controls | Game selector, 30/60/100 limit selector, 6/8/10 top selector, and summary/detailed display mode switch through URL state. |
+| Invalid query fallback | Unsupported `game`, invalid `limit`, invalid `top`, and invalid `view` fall back safely and expose no stack trace. |
+| Responsive | Desktop and mobile route checks include `/trends` and invalid `/trends` query with no horizontal overflow. |
+| Navigation | Homepage link to `/trends`, game detail links to `/trends?game=<code>`, and history links to `/trends?game=<code>` are asserted. |
+| Product boundary | Required compliance copy is visible and unsafe wording is absent. |
+
+Deferred:
+
+- trend date-range filtering,
+- chart-data API contract,
+- heavier charting dependency evaluation,
+- draw-number/date backend lookup,
+- pagination or full historical search across unloaded rows,
+- frontend unit/component tests,
+- CI/browser provisioning for E2E,
+- adding E2E to `codex-check`.
+
 ## Browser Verification
 
 Slice 1 verification used the already built frontend with `next start` on
@@ -578,6 +653,13 @@ sanitizes `q`, calls only `GET /api/games/{code}/draws?limit=...`, and filters
 only currently loaded rows. It does not change `apps/web/src/lib/read-only-api.ts`,
 shared TypeScript API schemas, backend routes, or backend query behavior.
 
+Slice 8 adds `apps/web/src/lib/trend-explorer-data.ts` as the adapter layer for
+the dedicated `/trends` explorer. It validates `game`, `limit`, `top`, and
+`view`, calls only `GET /api/games/{code}/stats?limit=...&top=...`, and keeps
+`view` as frontend presentation state. It does not change
+`apps/web/src/lib/read-only-api.ts`, shared TypeScript API schemas, backend
+routes, or backend query behavior.
+
 ## Product Boundary Evidence
 
 Homepage copy now uses product-facing Traditional Chinese terms:
@@ -608,26 +690,27 @@ copy.
 
 Strategy source:
 
-- `docs/goals/goal-003-frontend-read-only-dashboard/slice-7-draw-history-explorer-strategy-brief.md`
+- `docs/goals/goal-003-frontend-read-only-dashboard/slice-8-trend-statistics-explorer-strategy-brief.md`
 
 Was the Strategy Brief followed?
 
-- Yes. Implementation stayed inside the frontend-only public read-only history
+- Yes. Implementation stayed inside the frontend-only public read-only trend
   explorer scope and did not add backend routes, API schema changes, charting
   dependencies, member flows, result UI, admin flows, automation, deployment, or
   production data writes.
 
 Deviations:
 
-- None in implementation scope. One Playwright selector was tightened after the
-  first E2E run because it clicked compact-mode controls before the prior
-  `limit=50` navigation had fully stabilized.
+- None in implementation scope. Playwright selectors were tightened after
+  early route-smoke failures because new `/trends` links made broad link text
+  selectors ambiguous, and a detailed-mode click could race before the prior
+  `top=10` query navigation had visibly stabilized.
 
 Wasteful steps:
 
-- Initial E2E run failed 14/15 because the compact-mode assertion waited only
-  for URL state after the limit change. The test now waits for the visible
-  history summary before clicking the mode link.
+- Initial E2E runs exposed selector ambiguity and search-param navigation
+  timing. The tests now use href/exact selectors for the new navigation links
+  and wait for visible trend summaries before the next control click.
 
 Risky steps:
 
@@ -640,7 +723,7 @@ Validation evidence:
 - `npm run lint -w @taiwan-jackpot-genius/web`: passed.
 - `npm run typecheck -w @taiwan-jackpot-genius/web`: passed.
 - `npm run build -w @taiwan-jackpot-genius/web`: passed.
-- `npm run test:e2e -w @taiwan-jackpot-genius/web`: passed, 15 tests.
+- `npm run test:e2e -w @taiwan-jackpot-genius/web`: passed, 19 tests.
 - `.\scripts\codex-check.ps1 -SkipInstall`: passed with 120 Python tests and
   89% total coverage.
 
@@ -651,9 +734,9 @@ Strategy revision needed:
 Recommendation:
 
 - Keep this strategy for frontend-only read-only route slices. Use a new
-  strategy brief before draw-number/date backend search, pagination, dedicated
-  trend pages, chart-data APIs, charting dependencies, member result UI, or CI
-  quality-gate expansion.
+  strategy brief before draw-number/date backend search, pagination, trend
+  date-range filtering, chart-data APIs, charting dependencies, member result
+  UI, or CI quality-gate expansion.
 
 ## Rubric Judge
 
@@ -661,6 +744,12 @@ Rubric used: `docs/agent/rubrics/frontend-ui-rubric.md`.
 
 Evidence reviewed:
 
+- Goal-003 Slice 8 strategy brief.
+- `/trends` route implementation.
+- `apps/web/src/lib/trend-explorer-data.ts`.
+- Trend explorer components.
+- Homepage, game detail, and history navigation links to the trend explorer.
+- Extended Playwright route smoke coverage for `/trends`.
 - Goal-003 Slice 7 strategy brief.
 - `/history` route implementation.
 - `apps/web/src/lib/draw-history-data.ts`.
@@ -699,17 +788,17 @@ Scores:
 
 | Dimension | Score | Note |
 | --- | --- | --- |
-| Page job and workflow | 5 | `/history` lets users select supported games, 10/20/50 rows, detailed/compact display, and loaded-row filtering with explicit ready/empty/error/fallback states. Homepage and game detail routes link into the explorer. |
-| Design quality | 4 | Trustworthy data-product style and clear hierarchy; route uses a focused control surface, table/card modes, state panels, and number balls without gambling hype or generic chart-heavy UI. |
-| Compliance copy | 5 | Non-guarantee, historical-only, no-ticket-sale/agency, no official affiliation, 18+, and budget reminder are visible on `/history`, homepage, and known game detail routes. |
-| Responsiveness / accessibility | 5 | Playwright desktop/mobile route checks include `/history` and invalid history query routes with no horizontal overflow; controls have accessible names and visible current state. |
-| Verification | 5 | Shared typecheck, frontend lint/typecheck/build, explicit Playwright smoke/E2E with 15 tests, forbidden-copy checks, and full codex-check passed. |
+| Page job and workflow | 5 | `/trends` lets users select supported games, 30/60/100 stats windows, Top 6/8/10 rankings, and summary/detailed views with explicit ready/empty/error/fallback states. Homepage, game detail, and history routes link into the explorer. |
+| Design quality | 4 | Trustworthy data-product style and clear hierarchy; route uses a focused control surface, historical summary cards, ranked number groups, and detail tables without gambling hype or unsupported chart-heavy UI. |
+| Compliance copy | 5 | Non-guarantee, historical-only, no-ticket-sale/agency, no official affiliation, 18+, and budget reminder are visible on `/trends`, `/history`, homepage, and known game detail routes. |
+| Responsiveness / accessibility | 5 | Playwright desktop/mobile route checks include `/trends` and invalid trend query routes with no horizontal overflow; controls have accessible names and visible current state. |
+| Verification | 5 | Shared typecheck, frontend lint/typecheck/build, explicit Playwright smoke/E2E with 19 tests, forbidden-copy checks, and full codex-check passed. |
 
 Critical failures: none.
 
 Decision: Pass.
 
-Required revisions: none for Slice 7.
+Required revisions: none for Slice 8.
 
 Residual risks:
 
@@ -717,9 +806,10 @@ Residual risks:
 - E2E is explicit-only and not yet part of CI or `codex-check`.
 - E2E depends on local Chrome channel availability until CI/browser
   provisioning is documented.
-- Draw-number/date backend lookup, pagination, full historical search, and
-  dedicated trend/statistics exploration pages remain future slices; Slice 7 is
-  only the public read-only history explorer over currently loaded rows.
+- Draw-number/date backend lookup, pagination, full historical search, trend
+  date-range filtering, chart-data API, and heavier charting remain future
+  slices; Slice 8 is only the public read-only trend explorer over the existing
+  aggregate stats response.
 - Existing npm moderate Next/PostCSS advisory remains a pre-production review
   item under the current high-severity gate.
 
@@ -730,13 +820,13 @@ Residual risks:
   CI or `codex-check`.
 - Local E2E depends on the system Chrome channel; future CI adoption needs an
   explicit browser provisioning decision.
-- Manual CDP was not rerun for Slice 7 because Playwright route smoke covered
-  desktop/mobile no-horizontal-overflow for `/history` and invalid history
-  query routes;
+- Manual CDP was not rerun for Slice 8 because Playwright route smoke covered
+  desktop/mobile no-horizontal-overflow for `/trends` and invalid trend query
+  routes;
   prior CDP evidence remains recorded for Slice 1 through Slice 3.
 - Draw-number/date backend lookup, pagination, full historical search,
-  dedicated trend-analysis pages, and chart pages remain deferred to later
-  Goal-003 slices.
+  trend date-range filtering, chart-data API, and chart pages remain deferred
+  to later Goal-003 slices.
 - Existing member recommendation page still exists at
   `/dashboard/recommendations`, but the public app shell no longer promotes it.
 - Existing npm moderate Next/PostCSS advisories remain pre-production review
