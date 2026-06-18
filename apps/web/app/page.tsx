@@ -37,6 +37,11 @@ const dashboardPlanItems = [
     anchor: "#supported-games",
     detail: "每款支援遊戲可進入唯讀詳情頁，查看規則、近期開獎與統計摘要。",
   },
+  {
+    label: "趨勢探索",
+    anchor: "/trends",
+    detail: "進入公開歷史統計探索頁，比較頻率、遺漏期數與高低頻排行。",
+  },
 ] as const;
 
 const readOnlyScopeItems = [
@@ -51,6 +56,10 @@ const readOnlyScopeItems = [
   {
     label: "統計摘要",
     detail: "整理熱門號、冷門號、頻率與遺漏期數。",
+  },
+  {
+    label: "趨勢探索",
+    detail: "使用公開統計端點檢視歷史頻率、遺漏期數與高低頻排行。",
   },
   {
     label: "遊戲詳情專頁",
@@ -141,6 +150,9 @@ export default async function Home() {
           </p>
           <Link className="detail-link" href="/history" aria-label="開啟歷史開獎查詢">
             開啟歷史開獎查詢
+          </Link>
+          <Link className="detail-link" href="/trends" aria-label="開啟歷史統計趨勢探索">
+            開啟歷史統計趨勢
           </Link>
         </div>
         <ul>
@@ -388,6 +400,13 @@ function GameStatsCard({ item }: { readonly item: SupportedGameCardViewModel }) 
         <span>查看此遊戲的規則、近期開獎與歷史統計摘要。</span>
         <Link className="detail-link" href={`/games/${item.game.code}`}>
           查看遊戲詳情
+        </Link>
+        <Link
+          className="detail-link"
+          href={`/trends?game=${item.game.code}`}
+          aria-label={`開啟${item.game.name}歷史統計趨勢`}
+        >
+          查看統計趨勢
         </Link>
       </div>
     </article>

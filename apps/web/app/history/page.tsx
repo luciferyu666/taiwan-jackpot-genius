@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { DrawHistoryCards } from "@/src/components/draw-history/DrawHistoryCards";
 import { DrawHistoryControls } from "@/src/components/draw-history/DrawHistoryControls";
 import { DrawHistoryStatusPanel } from "@/src/components/draw-history/DrawHistoryStatusPanel";
@@ -79,6 +81,13 @@ export default async function HistoryPage({
             本頁不需要會員登入，也不讀取推薦紀錄、對獎結果、通知、匯入管理、
             管理員或任何寫入端點。關鍵字篩選只在已載入 rows 中進行。
           </p>
+          <Link
+            className="detail-link"
+            href={`/trends?game=${data.filter.gameCode}`}
+            aria-label={`開啟${data.filter.selectedGameName}歷史統計趨勢`}
+          >
+            查看歷史統計趨勢
+          </Link>
         </div>
         <ul>
           <li>

@@ -415,6 +415,13 @@ function GameTrendPanel({ data }: { readonly data: GameDetailViewModel }) {
           統計區塊使用 {trend.dataWindowLabel} 的公開統計資料服務結果，只整理已匯入的歷史開獎資料；
           它不是未來開獎判斷。
         </p>
+        <Link
+          className="detail-link"
+          href={`/trends?game=${data.game.code}`}
+          aria-label={`開啟${data.game.name}歷史統計趨勢`}
+        >
+          開啟趨勢探索
+        </Link>
       </div>
 
       <div className="trend-layout">
