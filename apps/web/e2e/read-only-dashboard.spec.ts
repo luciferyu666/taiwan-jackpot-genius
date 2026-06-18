@@ -52,15 +52,74 @@ for (const game of gameRoutes) {
     await expect(page.getByRole("heading", { name: "最新一期摘要" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "近期開獎紀錄" })).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: "熱門、冷門、頻率與遺漏期數" }),
+      page.getByRole("heading", { name: "歷史頻率統計與遺漏期數觀察" }),
     ).toBeVisible();
 
+    await assertDrawHistoryControls(page);
+    await assertTrendLabels(page);
     await assertComplianceCopy(page);
     await assertStatusTextVisible(page);
     await assertForbiddenWordingAbsent(page);
     await assertStackTraceAbsent(page);
   });
 }
+
+test("game detail draw history controls update read-only query state safely", async ({
+  page,
+}) => {
+  await page.goto("/games/lotto649");
+
+  await assertDrawHistoryControls(page);
+  await page.getByRole("link", { name: "10 期" }).click();
+  await expect(page).toHaveURL(/drawLimit=10/);
+  await expect(page.getByText("目前檢視：最近 10 期 / 詳細模式")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "近期開獎紀錄" })).toBeVisible();
+  await assertDrawHistorySafeState(page);
+
+  await page.getByRole("link", { name: "精簡模式" }).click();
+  await expect(page).toHaveURL(/historyView=compact/);
+  await expect(page.getByText("目前檢視：最近 10 期 / 精簡模式")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "近期開獎紀錄" })).toBeVisible();
+  await assertDrawHistorySafeState(page);
+  await assertForbiddenWordingAbsent(page);
+  await assertStackTraceAbsent(page);
+});
+
+test("game detail invalid query params fall back to safe defaults", async ({ page }) => {
+  await page.goto("/games/lotto649?drawLimit=abc&historyView=unknown");
+
+  await expect(page.getByRole("heading", { level: 1, name: "大樂透" })).toBeVisible();
+  await expect(page.getByText("目前檢視：最近 20 期 / 詳細模式")).toBeVisible();
+  await expect(page.getByRole("link", { name: "20 期" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  await expect(page.getByRole("link", { name: "詳細模式" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  await assertDrawHistorySafeState(page);
+  await assertTrendLabels(page);
+  await assertForbiddenWordingAbsent(page);
+  await assertStackTraceAbsent(page);
+});
+
+test("game detail draw history controls are usable on mobile", async ({ page }) => {
+  await page.setViewportSize({ height: 1100, width: 390 });
+  await page.goto("/games/daily-cash?drawLimit=50&historyView=detailed");
+
+  await expect(page.getByRole("heading", { level: 1, name: "今彩 539" })).toBeVisible();
+  await assertDrawHistoryControls(page);
+  await assertNoHorizontalOverflow(page);
+
+  await page.getByRole("link", { name: "精簡模式" }).click();
+  await expect(page).toHaveURL(/historyView=compact/);
+  await expect(page.getByText("目前檢視：最近 50 期 / 精簡模式")).toBeVisible();
+  await assertDrawHistorySafeState(page);
+  await assertNoHorizontalOverflow(page);
+  await assertForbiddenWordingAbsent(page);
+  await assertStackTraceAbsent(page);
+});
 
 test("unknown game route renders a safe not-found page", async ({ page }) => {
   await page.goto("/games/not-a-game");
@@ -145,6 +204,36 @@ async function assertNoHorizontalOverflow(page: Page) {
   );
 
   expect(widestContent).toBeLessThanOrEqual(dimensions.innerWidth + 1);
+}
+
+async function assertDrawHistoryControls(page: Page) {
+  await expect(page.locator('[aria-label="開獎紀錄顯示設定"]')).toBeVisible();
+  await expect(page.getByText("顯示期數")).toBeVisible();
+  await expect(page.getByRole("link", { name: "10 期" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "20 期" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "50 期" })).toBeVisible();
+  await expect(page.getByText("檢視模式")).toBeVisible();
+  await expect(page.getByRole("link", { name: "詳細模式" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "精簡模式" })).toBeVisible();
+}
+
+async function assertDrawHistorySafeState(page: Page) {
+  await expect(
+    page
+      .getByText(/近期開獎已載入|近期開獎讀取失敗|尚無近期開獎|歷史紀錄/)
+      .first(),
+  ).toBeVisible();
+}
+
+async function assertTrendLabels(page: Page) {
+  await expect(
+    page.getByRole("heading", { name: "歷史頻率統計與遺漏期數觀察" }),
+  ).toBeVisible();
+  await expect(page.getByText("最近 60 期").first()).toBeVisible();
+  await expect(page.getByText("歷史高頻號").first()).toBeVisible();
+  await expect(page.getByText("歷史低頻號").first()).toBeVisible();
+  await expect(page.getByText("遺漏期數觀察").first()).toBeVisible();
+  await expect(page.getByText("歷史頻率統計").first()).toBeVisible();
 }
 
 async function assertStackTraceAbsent(page: Page) {
