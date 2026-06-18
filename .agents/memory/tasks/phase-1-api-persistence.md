@@ -35,7 +35,8 @@ draw/stat API reads.
 - Draw persistence repository exists under `apps/api/src/tjg_api/persistence`.
 - `GET /api/games/{code}/draws` and `GET /api/games/{code}/stats` can use the DB repository when injected or when `TJG_DRAW_HISTORY_BACKEND=database`.
 - Development fixture remains the default source for local API startup.
-- Official-source import, users, recommendation records, result checks, import jobs, model versions, audit logs, rollback runbooks, and production migration policy are not implemented yet.
+- Users, recommendation records, and official import jobs are now implemented in later slices.
+- Result checks, model versions, general audit logs, rollback runbooks, and production migration policy are not implemented yet.
 
 ## Next Useful Task Memories
 

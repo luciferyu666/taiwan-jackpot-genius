@@ -4,9 +4,11 @@ This schema is the planning baseline. The first implemented persistence slice is
 captured by Alembic revision `20260617_0001_initial_persistence` for
 `lottery_games`, `lottery_draws`, and `draw_numbers`, and by revision
 `20260617_0002_auth_recommendation_records` for `users` and
-`recommendations`. Result checking, import jobs, audit logs, model versions, and
-ML/backtesting tables remain future migrations. A first result-checking domain
-service exists, but it does not persist `recommendation_results` yet.
+`recommendations`. Revision `20260618_0003_import_jobs` adds local official
+import job metadata and row audits. Result checking, general audit logs, model
+versions, and ML/backtesting tables remain future migrations. A first
+result-checking domain service exists, but it does not persist
+`recommendation_results` yet.
 
 ## `users`
 
@@ -131,6 +133,48 @@ Implemented recommendation persistence notes:
 - Current migration uses portable SQLAlchemy JSON for local/test compatibility;
   PostgreSQL JSONB hardening can be revisited before production migration
   policy is finalized.
+
+## `import_jobs`
+
+```sql
+CREATE TABLE import_jobs (
+  id UUID PRIMARY KEY,
+  source_id TEXT NOT NULL,
+  format_version TEXT NOT NULL,
+  mode TEXT NOT NULL,
+  source_checksum TEXT NOT NULL,
+  status TEXT NOT NULL,
+  total_rows INT NOT NULL,
+  accepted_rows INT NOT NULL,
+  rejected_rows INT NOT NULL,
+  started_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  finished_at TIMESTAMPTZ,
+  summary JSONB NOT NULL
+);
+```
+
+## `import_job_rows`
+
+```sql
+CREATE TABLE import_job_rows (
+  id UUID PRIMARY KEY,
+  import_job_id UUID NOT NULL REFERENCES import_jobs(id),
+  row_number INT NOT NULL,
+  status TEXT NOT NULL,
+  game_code TEXT,
+  draw_no TEXT,
+  reason TEXT
+);
+```
+
+Implemented import persistence notes:
+
+- `mode` starts with `dry-run` and `persist`.
+- `status` starts with `completed` and `failed`; the current CLI records
+  completed jobs after successful local parsing and optional local persistence.
+- `summary` currently stores duplicate-row count and deferred quality checks.
+- Row audits store enough context to explain accepted/rejected rows without raw
+  source row payloads.
 
 ## `recommendation_results`
 

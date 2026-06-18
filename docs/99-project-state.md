@@ -50,7 +50,7 @@ Last updated: 2026-06-18
 - Codex AI Agent Frontend Design Foundation documented in `docs/frontend-design-foundation.md`.
 - Codex AI Agent Content Creation Foundation documented in `docs/content-creation-foundation.md`.
 - Project check script created at `scripts/codex-check.ps1`.
-- Traceable verification evidence schema documented in `docs/verification/README.md`; local evidence skeleton generator created at `scripts/verification-evidence.ps1`; first local baseline evidence recorded in `docs/verification/2026-06-17-local-baseline.md`; StraTA methodology governance verification recorded in `docs/verification/2026-06-17-strata-methodology.md`; Goal-Oriented Agent Management verification recorded in `docs/verification/2026-06-17-goal-oriented-agent-management.md`; member recommendation frontend verification recorded in `docs/verification/2026-06-17-member-recommendations-frontend.md`; homepage Games/Stats API frontend verification recorded in `docs/verification/2026-06-17-homepage-games-stats.md`; engineering roadmap baseline verification recorded in `docs/verification/2026-06-18-engineering-development-blueprint.md`.
+- Traceable verification evidence schema documented in `docs/verification/README.md`; local evidence skeleton generator created at `scripts/verification-evidence.ps1`; first local baseline evidence recorded in `docs/verification/2026-06-17-local-baseline.md`; StraTA methodology governance verification recorded in `docs/verification/2026-06-17-strata-methodology.md`; Goal-Oriented Agent Management verification recorded in `docs/verification/2026-06-17-goal-oriented-agent-management.md`; member recommendation frontend verification recorded in `docs/verification/2026-06-17-member-recommendations-frontend.md`; homepage Games/Stats API frontend verification recorded in `docs/verification/2026-06-17-homepage-games-stats.md`; engineering roadmap baseline verification recorded in `docs/verification/2026-06-18-engineering-development-blueprint.md`; Goal-001 official import pipeline verification recorded in `docs/verification/2026-06-18-official-import-pipeline.md`.
 - Development environment configured with Node/Python version files, `.env.example`, Docker Compose, PostgreSQL, Redis, and local startup scripts.
 - MVP architecture decision: monorepo.
 - Shared TypeScript package created at `packages/shared`.
@@ -72,6 +72,7 @@ Last updated: 2026-06-18
 - Rule-based recommendation API has been scaffolded at `POST /api/recommendations`.
 - Initial Alembic / SQLAlchemy persistence slice exists for lottery games, draw history, and draw numbers.
 - Draw-history and draw-statistics APIs can use the database-backed repository when `TJG_DRAW_HISTORY_BACKEND=database`; fixture-backed mode remains the default.
+- Goal-001 Official Data Import Pipeline local slice exists with import job persistence, row-level accepted/rejected audit rows, source checksum capture, format version capture, dry-run/persist mode recording, and CLI JSON quality summary.
 - MVP auth/RBAC backend slice exists with register, login, current-user profile, bearer-token member boundary, and authenticated recommendation record save/list.
 - `apps/web` Next.js frontend scaffold has been created with TypeScript, Tailwind CSS, ESLint, API client helpers, loading/error states, an API-backed responsive home dashboard for Games/Stats, disclaimer copy, and the first member recommendation records page at `/dashboard/recommendations`.
 - Docker Compose local PostgreSQL and Redis services are configured and currently used for development checks.
@@ -116,8 +117,8 @@ Last updated: 2026-06-18
 - Tech radar baseline: external Agent infrastructure and tooling ideas are captured as methodology input under `docs/tech-radar/`, not adopted automatically as tools or dependencies; Headroom is tracked as a context compression / token-cost PoC candidate.
 - WBS-00 closure baseline: project initialization, local environment, monorepo structure, CI, Codex workflow, Agent governance, repo-local skills, release checks, CodeGraph Codex workflow priority-trial documentation, Agent operable tool layer candidate governance, Agent tool adoption priority matrix, Headroom context compression governance, Memory Layer repo-local project/task memory, Loop Engineering orchestration governance, Loop Engineering formal adoption ADR, StraTA-inspired Strategy-First Agent methodology, and Goal-Oriented Agent Management methodology are complete; frontend scaffold and initial DB persistence have since started under later WBS items. Official import, auth, backtesting, deployment, CodeGraph tooling activation, Headroom tooling activation, managed Dreaming / external memory store activation, active loop runner / heartbeat automation, CLI-Anything tooling activation, OpenHuman team adoption, Goal Mode PoC, and secrets-scan hardening remain under later WBS items.
 - WBS-01 closure baseline: PRD, user roles, core flows, feature specifications, information architecture, and UX sitemap are complete for the current planning baseline; implementation remains under later WBS vertical slices.
-- WBS-02 persistence baseline: Alembic scaffold, SQLAlchemy models, lottery game seed, draw-history persistence, users, recommendation records, and DB-backed draw reads are implemented for the first narrow slices. This does not yet include result checking tables, import jobs, model versions, audit logs, rollback runbooks, or production migration policy.
-- WBS-03 official import baseline: source registry, official draw format v1, local CSV normalization, Unicode/full-width cleanup, ROC date conversion, three-game mapping, rejected-row reporting, duplicate detection, and optional local DB persistence are implemented. Remote download, scheduled sync, import jobs, row-level audit logs, source checksums, missing-period quality reports, and admin review UI remain deferred.
+- WBS-02 persistence baseline: Alembic scaffold, SQLAlchemy models, lottery game seed, draw-history persistence, users, recommendation records, import jobs, import job row audits, and DB-backed draw reads are implemented for the first narrow slices. This does not yet include result checking tables, model versions, general audit logs, rollback runbooks, or production migration policy.
+- WBS-03 official import baseline: source registry, official draw format v1, local CSV normalization, Unicode/full-width cleanup, ROC date conversion, three-game mapping, rejected-row reporting, duplicate detection, optional local DB draw persistence, import job persistence, row-level audit logs, source checksums, and CLI quality summary are implemented. Remote download, scheduled sync, XLSX parsing, missing-period/future-date/yearly-completeness checks, and admin review UI remain deferred.
 - WBS-09 backtesting baseline: walk-forward evaluation with `uniform-random` baseline comparison exists for the current `balanced` strategy. Full feature engineering, model training, model registry, persisted backtest runs, and admin model review remain deferred.
 - WBS-07 / WBS-11 auth and recommendation record baseline: registration requires age and terms consent, passwords are stored as PBKDF2-HMAC hashes, bearer tokens are HMAC signed with expiration, `GET /api/me` returns current member profile, authenticated recommendation requests save records, guests remain unsaved, `/dashboard/recommendations` provides the first member-facing save/list UI, and result-checking domain logic exists. OAuth, email verification, refresh/logout revocation, password reset, rate limiting, result-checking persistence/API, account deletion/export, retention policy, production browser auth hardening, and full consent history remain deferred.
 
@@ -136,7 +137,7 @@ FastAPI backend vertical slices:
 - `GET /api/games/{code}/stats`
 - `POST /api/recommendations`
 - `GET /api/recommendations/me`
-- Domain validation, draw-history importer, official CSV importer, draw-statistics, recommendation, auth, member recommendation persistence, result checking, walk-forward backtesting, and API tests currently pass with 68 tests; release-quality evidence must include commit hash, CI/local status, command, runtime versions, dependency hashes, coverage summary, and residual-risk notes per `docs/verification/README.md`.
+- Domain validation, draw-history importer, official CSV importer, draw-statistics, recommendation, auth, member recommendation persistence, result checking, walk-forward backtesting, and API tests currently pass with 71 tests; release-quality evidence must include commit hash, CI/local status, command, runtime versions, dependency hashes, coverage summary, and residual-risk notes per `docs/verification/README.md`.
 
 Latest completed planning step:
 
@@ -147,7 +148,7 @@ Latest completed implementation step:
 - WBS-06.01 / WBS-06.03 Next.js frontend scaffold plus API-backed home dashboard consuming `GET /api/games` and `GET /api/games/{code}/stats` for game rules, latest draw state, hot/cold numbers, and frequency summaries.
 - WBS-06.06 / WBS-06.08 MVP member recommendation records page at `/dashboard/recommendations`, including login/register, saved recommendation generation, and current-member record listing.
 - WBS-02.03 initial Alembic / SQLAlchemy persistence slice for `lottery_games`, `lottery_draws`, and `draw_numbers`, plus opt-in DB-backed draw-history and stats repository.
-- WBS-03.01 / WBS-03.02 / WBS-03.03 local official CSV import pipeline baseline, including `taiwan-lottery-official-draws-v1` format definition and cleaning rules.
+- Goal-001 / WBS-03.03 / WBS-03.06 local official CSV import pipeline, including `taiwan-lottery-official-draws-v1` format definition, cleaning rules, source checksum, import job persistence, row-level audit rows, and CLI quality summary.
 - WBS-09.02 / WBS-09.05 / WBS-09.07 walk-forward backtesting baseline with uniform-random comparison.
 - WBS-07.01 / WBS-07.02 / WBS-07.04 MVP auth/RBAC and member recommendation record save/list backend slice.
 
@@ -155,7 +156,7 @@ Latest completed implementation step:
 
 Start with a narrow vertical slice:
 
-1. Execute Goal-001 Official Data Import Pipeline from `docs/goals/goal-001-official-data-import-pipeline.md`.
-2. Execute Goal-002 Recommendation Result Checking Domain Service from `docs/goals/goal-002-recommendation-result-checking-domain-service.md`.
-3. Execute Goal-003 Frontend Read-only Dashboard from `docs/goals/goal-003-frontend-read-only-dashboard.md`.
-4. Execute Goal-004 Quality Gate Expansion from `docs/goals/goal-004-quality-gate-expansion.md`.
+1. Execute Goal-002 Recommendation Result Checking Domain Service from `docs/goals/goal-002-recommendation-result-checking-domain-service.md`.
+2. Execute Goal-003 Frontend Read-only Dashboard from `docs/goals/goal-003-frontend-read-only-dashboard.md`.
+3. Execute Goal-004 Quality Gate Expansion from `docs/goals/goal-004-quality-gate-expansion.md`.
+4. Extend Goal-001 only after source terms, remote download, and admin review UI scope are separately approved.

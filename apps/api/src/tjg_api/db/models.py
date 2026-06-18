@@ -220,3 +220,55 @@ class RecommendationRecordModel(Base):
 
     user: Mapped[UserModel] = relationship(back_populates="recommendations")
     game: Mapped[LotteryGameModel] = relationship(back_populates="recommendations")
+
+
+class ImportJobModel(Base):
+    __tablename__ = "import_jobs"
+    __table_args__ = (
+        Index("ix_import_jobs_source_started_at", "source_id", "started_at"),
+        Index("ix_import_jobs_status", "status"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid4)
+    source_id: Mapped[str] = mapped_column(String(128), nullable=False)
+    format_version: Mapped[str] = mapped_column(String(128), nullable=False)
+    mode: Mapped[str] = mapped_column(String(32), nullable=False)
+    source_checksum: Mapped[str] = mapped_column(String(64), nullable=False)
+    status: Mapped[str] = mapped_column(String(32), nullable=False)
+    total_rows: Mapped[int] = mapped_column(Integer, nullable=False)
+    accepted_rows: Mapped[int] = mapped_column(Integer, nullable=False)
+    rejected_rows: Mapped[int] = mapped_column(Integer, nullable=False)
+    started_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=_utc_now,
+    )
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    summary: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False)
+
+    rows: Mapped[list[ImportJobRowModel]] = relationship(
+        back_populates="job",
+        cascade="all, delete-orphan",
+        order_by="ImportJobRowModel.row_number",
+    )
+
+
+class ImportJobRowModel(Base):
+    __tablename__ = "import_job_rows"
+    __table_args__ = (
+        Index("ix_import_job_rows_job_status", "import_job_id", "status"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid4)
+    import_job_id: Mapped[UUID] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("import_jobs.id"),
+        nullable=False,
+    )
+    row_number: Mapped[int] = mapped_column(Integer, nullable=False)
+    status: Mapped[str] = mapped_column(String(32), nullable=False)
+    game_code: Mapped[str | None] = mapped_column(String(64))
+    draw_no: Mapped[str | None] = mapped_column(String(64))
+    reason: Mapped[str | None] = mapped_column(String(512))
+
+    job: Mapped[ImportJobModel] = relationship(back_populates="rows")

@@ -42,7 +42,7 @@ Canonical split:
 | WBS-00 | 專案初始化與工程工作區建置 | Done + extended | `docs/10-wbs.md` WBS-00.01 到 WBS-00.32 |
 | WBS-01 | 產品需求、規格文件與資訊架構 | Done | PRD、roles、core flows、feature specs、information architecture done |
 | WBS-02 | 資料庫設計與建置任務 | Partial | Initial Alembic / SQLAlchemy persistence exists for lottery games, draws, users, and recommendation records |
-| WBS-03 | 彩券歷史資料蒐集、匯入與處理任務 | Partial | fixture-backed importer, official source registry, format-v1 cleaning/standardization, local CSV dry-run/persist importer, and tests exist；remote download/scheduled sync planned |
+| WBS-03 | 彩券歷史資料蒐集、匯入與處理任務 | Partial | fixture-backed importer, official source registry, format-v1 cleaning/standardization, local CSV dry-run/persist importer, import job persistence, row-level audit, checksum capture, and tests exist；remote download/scheduled sync planned |
 | WBS-04 | 後端系統開發任務 | Partial | FastAPI skeleton, games, draws, stats, recommendations done |
 | WBS-05 | API 設計與串接任務 | Partial | API contract and first endpoints done；auth/admin/backtest APIs planned |
 | WBS-06 | 前端系統開發任務 | Partial | `apps/web` Next.js scaffold, API-backed home stats dashboard, and first member recommendation records page done；dedicated game/history/trend pages planned |
@@ -98,10 +98,10 @@ Repo extension:
 | --- | --- | --- |
 | WBS-03.01 | 盤點台灣彩券官方資料、歷史查詢、政府開放資料、手動備援匯入。 | Partial |
 | WBS-03.02 | 建立資料匯入格式規格、標準化欄位、民國年轉西元年、不同遊戲欄位 mapping、缺漏值規則。 | Partial - format v1 + cleaning tests done |
-| WBS-03.03 | 建立資料下載／匯入工具、source config、批次匯入、single-file import、dry-run、報告、錯誤列、idempotent import。 | Partial |
+| WBS-03.03 | 建立資料下載／匯入工具、source config、批次匯入、single-file import、dry-run、報告、錯誤列、idempotent import。 | Partial - local single-file import, checksum, job persistence, row audit, and idempotent draw persistence done |
 | WBS-03.04 | 建立資料清理流程：空白、千分位、日期、遊戲名稱、號碼格式、主號/特別號/第二區拆分、原始資料保留。 | Partial |
 | WBS-03.05 | 建立資料驗證規則：數量、範圍、不可重複、不可未來日期、期別唯一、連續性與年度缺漏。 | Partial |
-| WBS-03.06 | 建立資料品質報告。 | Partial |
+| WBS-03.06 | 建立資料品質報告。 | Partial - row counts, duplicate-row count, checksum, and deferred-check summary done |
 | WBS-03.07 | 建立定期資料更新排程、匯入後統計重建、對獎、管理員通知、失敗告警。 | Planned |
 
 ## 8. WBS-04：後端系統開發任務
@@ -311,9 +311,9 @@ The first four slices are now captured as executable Goal Contracts under `docs/
 
 1. WBS-11.03 / WBS-04.05：推薦對獎服務 vertical slice。
 2. WBS-06.04 / WBS-06.05 / WBS-06.07：dedicated API-backed game detail, draw-history, and trend-analysis pages, plus frontend/E2E tests for the homepage and member records page.
-3. WBS-03.03 / WBS-03.06：import job persistence, row-level audit logs, source checksums, missing-period/future-date quality reports, and admin review UI.
+3. WBS-03.05 / WBS-03.06 / WBS-12.02：missing-period/future-date/yearly-completeness checks and admin import review UI.
 4. WBS-07.02 / WBS-08.02：auth hardening, rate limits, refresh/logout behavior, password reset, and email verification.
-5. WBS-02.01 / WBS-02.03：extend migrations to recommendation results, import jobs, model versions, and audit logs when those slices start.
+5. WBS-02.01 / WBS-02.03：extend migrations to recommendation results, model versions, and audit logs when those slices start.
 
 | Goal | Primary WBS | Execution contract |
 | --- | --- | --- |

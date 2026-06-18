@@ -84,12 +84,12 @@ Current validation covers:
 - duplicate main numbers
 - invalid special number or second-area number
 - duplicate game/draw number in one import batch
+- source checksum capture in the import report
+- import job persistence for local dry-run or persist mode when a database URL is provided
+- row-level accepted/rejected audit rows without storing raw source row payloads
 
 Deferred validation:
 
-- official source checksum
-- row-level audit table
-- import job table and status transitions
 - missing period continuity report
 - future-date policy
 - yearly completeness report

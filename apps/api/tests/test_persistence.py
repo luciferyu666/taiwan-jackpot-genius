@@ -4,14 +4,23 @@ from sqlalchemy import create_engine, func, select
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from tjg_api.db.models import Base, DrawNumberModel, LotteryDrawModel, LotteryGameModel
+from tjg_api.db.models import (
+    Base,
+    DrawNumberModel,
+    ImportJobModel,
+    ImportJobRowModel,
+    LotteryDrawModel,
+    LotteryGameModel,
+)
 from tjg_api.domain.draw_history import DRAW_HISTORY
+from tjg_api.domain.official_import import import_official_draw_csv_text
 from tjg_api.persistence.draw_repository import (
     DatabaseDrawHistoryRepository,
     list_persisted_draws,
     persist_draw_history,
     seed_lottery_games,
 )
+from tjg_api.persistence.import_job_repository import record_import_job
 
 
 def test_seed_lottery_games_is_idempotent_and_preserves_rule_metadata():
@@ -77,6 +86,56 @@ def test_database_repository_reads_with_fresh_sessions():
 
     assert [draw.draw_no for draw in draws] == ["113000002", "113000001"]
     assert draws[0].special_numbers == (8,)
+
+
+def test_record_import_job_persists_checksum_counts_and_row_audit():
+    report = import_official_draw_csv_text(
+        "\n".join(
+            [
+                "遊戲名稱,期別,開獎日期,獎號1,獎號2,獎號3,獎號4,獎號5,獎號6,特別號,第二區",
+                "大樂透,113000003,113/01/09,3,8,14,22,31,44,7,",
+                "今彩539,113000004,113/01/07,1,8,16,23,40,,,",
+            ]
+        ),
+        source_id="taiwanlottery-result-download",
+    )
+    session_factory = _session_factory()
+
+    with session_factory() as session:
+        job = record_import_job(session, report, mode="dry-run")
+        session.commit()
+        job_id = job.id
+
+    with session_factory() as session:
+        stored_job = session.get(ImportJobModel, job_id)
+        audit_rows = session.scalars(
+            select(ImportJobRowModel)
+            .where(ImportJobRowModel.import_job_id == job_id)
+            .order_by(ImportJobRowModel.row_number, ImportJobRowModel.status)
+        ).all()
+
+    assert stored_job is not None
+    assert stored_job.source_id == "taiwanlottery-result-download"
+    assert stored_job.format_version == "taiwan-lottery-official-draws-v1"
+    assert stored_job.mode == "dry-run"
+    assert stored_job.status == "completed"
+    assert len(stored_job.source_checksum) == 64
+    assert stored_job.total_rows == 2
+    assert stored_job.accepted_rows == 1
+    assert stored_job.rejected_rows == 1
+    assert stored_job.finished_at is not None
+    assert stored_job.summary["duplicateRows"] == 0
+    assert stored_job.summary["deferredChecks"]
+    assert [(row.row_number, row.status) for row in audit_rows] == [
+        (2, "accepted"),
+        (3, "rejected"),
+    ]
+    assert audit_rows[0].game_code == "lotto649"
+    assert audit_rows[0].draw_no == "113000003"
+    assert audit_rows[0].reason is None
+    assert audit_rows[1].game_code == "daily-cash"
+    assert "outside 1-39" in (audit_rows[1].reason or "")
+    assert not hasattr(audit_rows[0], "raw_payload")
 
 
 def _seeded_session_factory() -> sessionmaker[Session]:

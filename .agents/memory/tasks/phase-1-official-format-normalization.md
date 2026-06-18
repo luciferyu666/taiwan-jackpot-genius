@@ -32,13 +32,11 @@ This memory covers the WBS-03.02 official draw source format and cleaning increm
 
 - Remote official download is still not enabled.
 - Scheduled sync is still not enabled.
-- No import job table or row-level audit table exists yet.
-- No source checksum capture exists yet.
+- Import job table, row-level audit table, and source checksum capture now exist in the Goal-001 local slice.
 - No XLSX parser exists yet.
 - No missing-period, future-date, or yearly completeness report exists yet.
 
 ## Next Useful Work
 
-- WBS-03.03: import job persistence, source checksum capture, and row-level audit rows.
 - WBS-03.05 / WBS-03.06: future-date, missing-period, and yearly completeness quality reports.
 - WBS-12.02: admin dry-run/review/persist UI.

@@ -66,6 +66,6 @@ The roadmap baseline preserves the current next-slice sequence:
 
 1. WBS-11.03 / WBS-04.05 / WBS-02.03: persist recommendation result checks and expose owner-scoped result-checking API.
 2. WBS-06.04 / WBS-06.05 / WBS-06.07: dedicated game detail, draw-history, and trend-analysis pages.
-3. WBS-03.03 / WBS-03.06 / WBS-12.02: import job persistence, row-level audit logs, source checksums, data-quality reports, and admin import review UI.
+3. WBS-03.05 / WBS-03.06 / WBS-12.02: missing-period/future-date/yearly-completeness checks and admin import review UI.
 4. WBS-07.02 / WBS-08.02: auth hardening, rate limits, refresh/logout revocation, password reset, and email verification.
 5. WBS-14 / WBS-16: frontend/E2E coverage, release evidence, GitHub issue/milestone templates, and dependency advisory review.

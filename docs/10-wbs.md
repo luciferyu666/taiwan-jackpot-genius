@@ -1854,6 +1854,18 @@ Canonical mapping:
   - missing required column。
   - unsupported game。
   - duplicate `gameCode + drawNo`。
+- 建立 import report provenance：
+  - format version。
+  - SHA-256 source checksum。
+  - total / accepted / rejected row counts。
+  - deferred data-quality checks。
+- 建立 import job persistence：
+  - `import_jobs`
+  - `import_job_rows`
+  - dry-run / persist mode。
+  - started / finished timestamps。
+  - accepted / rejected row audit。
+  - 不保存 raw row payload。
 - 接上既有 DB persistence boundary：
   - `persist_draw_history`
   - 重複匯入不重複新增。
@@ -1882,8 +1894,8 @@ Canonical mapping:
 
 - 尚未啟用遠端官方下載。
 - 尚未啟用排程同步。
-- 尚未建立 import jobs、row-level audit logs、source checksums。
-- 尚未建立 missing period / future-date / yearly completeness data-quality report。
+- 尚未建立 XLSX parser。
+- 尚未實作 missing period / future-date / yearly completeness data-quality checks；目前只在 quality report 中標示 deferred。
 - 尚未建立 admin data import UI。
 - 尚未建立 model version table 或 persisted backtest run table。
 - 尚未建立完整 ML feature engineering / training pipeline。
@@ -1892,6 +1904,7 @@ Canonical mapping:
 
 ```powershell
 .\.venv\Scripts\python -m pytest apps/api/tests/test_official_import.py apps/api/tests/test_backtesting.py -q
+.\.venv\Scripts\python -m pytest apps/api/tests/test_official_import.py apps/api/tests/test_persistence.py
 .\scripts\import-official-draws.ps1 -Path apps\api\tests\fixtures\official-lottery-sample.csv
 .\scripts\run-backtest.ps1 -GameCode lotto649
 .\scripts\codex-check.ps1 -SkipInstall
@@ -1901,10 +1914,12 @@ Canonical mapping:
 
 ```text
 Targeted official import/backtesting tests: 7 passed
+Targeted official import/persistence tests: 12 passed
 Import CLI smoke: 3 accepted rows, 1 rejected row, persisted=false
 Backtest CLI smoke: uniform-random baseline and trainingDrawNos returned
-Full Codex check: passed; 68 Python tests, 86% total coverage, Alembic migration dry-run passed
+Full Codex check: passed; 71 Python tests, 88% total coverage, Alembic migration dry-run passed through 20260618_0003
 Verification evidence: docs/verification/2026-06-17-official-format-normalization.md
+Goal-001 verification evidence: docs/verification/2026-06-18-official-import-pipeline.md
 ```
 
 ## WBS-07：會員系統開發任務

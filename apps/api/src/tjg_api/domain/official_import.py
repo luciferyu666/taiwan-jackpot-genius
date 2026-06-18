@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import re
 import unicodedata
@@ -25,14 +26,37 @@ class RejectedDrawRow:
 
 
 @dataclass(frozen=True)
+class AcceptedDrawRow:
+    row_number: int
+    draw: LotteryDraw
+
+
+@dataclass(frozen=True)
+class OfficialDrawImportQualityReport:
+    total_rows: int
+    accepted_rows: int
+    rejected_rows: int
+    duplicate_rows: int
+    deferred_checks: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class OfficialDrawImportReport:
     source_id: str
-    accepted_draws: tuple[LotteryDraw, ...]
+    format_version: str
+    source_checksum: str
+    total_rows: int
+    accepted_rows: tuple[AcceptedDrawRow, ...]
     rejected_rows: tuple[RejectedDrawRow, ...]
+    quality_report: OfficialDrawImportQualityReport
+
+    @property
+    def accepted_draws(self) -> tuple[LotteryDraw, ...]:
+        return tuple(row.draw for row in self.accepted_rows)
 
     @property
     def accepted_count(self) -> int:
-        return len(self.accepted_draws)
+        return len(self.accepted_rows)
 
     @property
     def rejected_count(self) -> int:
@@ -90,17 +114,21 @@ def import_official_draw_csv_text(
     csv_text: str,
     *,
     source_id: str,
+    source_checksum: str | None = None,
 ) -> OfficialDrawImportReport:
     normalized_source_id = _normalize_required_text(source_id, "source_id")
+    normalized_source_checksum = _source_checksum(csv_text, source_checksum)
     reader = csv.DictReader(io.StringIO(csv_text), skipinitialspace=True)
     if reader.fieldnames is None:
         raise OfficialDrawImportValidationError("Official draw CSV must include a header row.")
 
-    accepted_draws: list[LotteryDraw] = []
+    accepted_rows: list[AcceptedDrawRow] = []
     rejected_rows: list[RejectedDrawRow] = []
     seen_keys: set[tuple[str, str]] = set()
+    total_rows = 0
 
     for row in reader:
+        total_rows += 1
         row_number = reader.line_num
         normalized_row = _normalize_row(row)
         game_code: str | None = None
@@ -122,7 +150,7 @@ def import_official_draw_csv_text(
                 )
 
             seen_keys.add(key)
-            accepted_draws.append(draw)
+            accepted_rows.append(AcceptedDrawRow(row_number=row_number, draw=draw))
         except (KeyError, TypeError, ValueError, GameRuleValidationError) as exc:
             rejected_rows.append(
                 RejectedDrawRow(
@@ -133,12 +161,39 @@ def import_official_draw_csv_text(
                 )
             )
 
+    sorted_accepted_rows = tuple(
+        sorted(
+            accepted_rows,
+            key=lambda accepted_row: (
+                accepted_row.draw.draw_date,
+                accepted_row.draw.draw_no,
+            ),
+            reverse=True,
+        )
+    )
+    rejected_row_tuple = tuple(rejected_rows)
     return OfficialDrawImportReport(
         source_id=normalized_source_id,
-        accepted_draws=tuple(
-            sorted(accepted_draws, key=lambda draw: (draw.draw_date, draw.draw_no), reverse=True)
+        format_version=OFFICIAL_DRAW_FORMAT.format_version,
+        source_checksum=normalized_source_checksum,
+        total_rows=total_rows,
+        accepted_rows=sorted_accepted_rows,
+        rejected_rows=rejected_row_tuple,
+        quality_report=OfficialDrawImportQualityReport(
+            total_rows=total_rows,
+            accepted_rows=len(sorted_accepted_rows),
+            rejected_rows=len(rejected_row_tuple),
+            duplicate_rows=sum(
+                1
+                for rejected_row in rejected_row_tuple
+                if "duplicate game/drawNo" in rejected_row.reason
+            ),
+            deferred_checks=(
+                "future-date policy",
+                "missing-period continuity",
+                "yearly completeness",
+            ),
         ),
-        rejected_rows=tuple(rejected_rows),
     )
 
 
@@ -359,6 +414,16 @@ def _normalize_required_text(value: str, field_name: str) -> str:
     normalized = _normalize_cell(value)
     if not normalized:
         raise OfficialDrawImportValidationError(f"{field_name} cannot be empty.")
+    return normalized
+
+
+def _source_checksum(csv_text: str, source_checksum: str | None) -> str:
+    if source_checksum is None:
+        return hashlib.sha256(csv_text.encode("utf-8")).hexdigest()
+
+    normalized = _normalize_required_text(source_checksum, "source_checksum").lower()
+    if not re.fullmatch(r"[0-9a-f]{64}", normalized):
+        raise OfficialDrawImportValidationError("source_checksum must be a SHA-256 hex digest.")
     return normalized
 
 

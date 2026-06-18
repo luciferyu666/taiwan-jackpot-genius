@@ -1,8 +1,9 @@
 # Goal-001: Official Data Import Pipeline
 
-Status: Ready for execution
+Status: Completed local slice
 Last updated: 2026-06-18
 Source: `https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
+Execution trigger: `https://app.notion.com/p/382baa9ca5ec803bad40d6bca14bfe37`
 
 ## Goal Prompt
 
@@ -107,18 +108,18 @@ Human approval gates:
 
 Progress checkpoints:
 
-- Checkpoint 1: Failing tests define import job and audit behavior.
-- Checkpoint 2: Minimal persistence/domain implementation passes focused tests.
-- Checkpoint 3: Full codex check and verification evidence recorded.
+- Checkpoint 1: Failing tests define import job and audit behavior. Done.
+- Checkpoint 2: Minimal persistence/domain implementation passes focused tests. Done.
+- Checkpoint 3: Full codex check and verification evidence recorded. Done after local verification.
 
 Completion evidence:
 
-- Files changed.
-- Tests/checks run.
-- Migration IDs, if any.
-- Verification evidence path.
-- Residual risks and deferred WBS items.
+- Domain importer now records format version, SHA-256 source checksum, total rows, accepted row numbers, rejected rows, and quality summary.
+- Persistence now includes Alembic revision `20260618_0003_import_jobs`, `import_jobs`, and `import_job_rows`.
+- CLI now records dry-run jobs when `--database-url` is provided and records persist jobs when `--persist` is used.
+- Verification evidence path: `docs/verification/2026-06-18-official-import-pipeline.md`.
+- Residual risks: remote official download, scheduled sync, XLSX parsing, missing-period/future-date/yearly-completeness checks, production DB writes, and admin review UI remain deferred.
 
 Judge decision:
 
-- Pending until execution.
+- Local slice accepted after focused tests and full project check.
