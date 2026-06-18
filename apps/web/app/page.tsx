@@ -8,6 +8,8 @@ import type {
   SupportedGameCardViewModel,
 } from "@/src/lib/dashboard-data";
 
+import Link from "next/link";
+
 import { loadHomeDashboardData } from "@/src/lib/dashboard-data";
 
 import { SiteHeader } from "./components/site-header";
@@ -31,9 +33,9 @@ const dashboardPlanItems = [
     detail: "各區塊以 ready、partial、empty、error 或 fallback 呈現目前狀態。",
   },
   {
-    label: "後續專頁",
-    anchor: "#api-plan",
-    detail: "遊戲詳情、歷史查詢與趨勢頁面需在後續階段逐步實作。",
+    label: "遊戲詳情",
+    anchor: "#supported-games",
+    detail: "每款支援遊戲可進入唯讀詳情頁，查看規則、近期開獎與統計摘要。",
   },
 ] as const;
 
@@ -51,8 +53,8 @@ const readOnlyScopeItems = [
     detail: "整理熱門號、冷門號、頻率與遺漏期數。",
   },
   {
-    label: "歷史查詢專頁",
-    detail: "完整期別查詢與趨勢探索留待後續切片。",
+    label: "遊戲詳情專頁",
+    detail: "從遊戲卡片進入近期開獎與統計摘要頁面。",
   },
 ] as const;
 
@@ -380,7 +382,10 @@ function GameStatsCard({ item }: { readonly item: SupportedGameCardViewModel }) 
 
       <div className="readonly-note">
         <strong>讀取型入口</strong>
-        <span>遊戲詳情與歷史查詢將在後續階段拆成專頁。</span>
+        <span>查看此遊戲的規則、近期開獎與歷史統計摘要。</span>
+        <Link className="detail-link" href={`/games/${item.game.code}`}>
+          查看遊戲詳情
+        </Link>
       </div>
     </article>
   );

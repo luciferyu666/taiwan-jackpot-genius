@@ -11,6 +11,10 @@ export function getReadOnlyGames(init: RequestInit = {}) {
   return apiGetJson<GameRuleResponse[]>("/api/games", readOnlyInit(init));
 }
 
+export function getReadOnlyGame(gameCode: LotteryGameCode, init: RequestInit = {}) {
+  return apiGetJson<GameRuleResponse>(`/api/games/${gameCode}`, readOnlyInit(init));
+}
+
 export function getReadOnlyGameStats(
   gameCode: LotteryGameCode,
   query: { readonly limit?: number; readonly top?: number } = {},
