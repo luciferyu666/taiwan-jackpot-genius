@@ -35,6 +35,8 @@ Update note: this snapshot was later amended on 2026-06-17 to record WBS-00.31 S
 
 Update note: this snapshot was amended on 2026-06-18 to record Goal-001 Official Data Import Pipeline local implementation: import job persistence, source checksum/provenance capture, row-level accepted/rejected audit rows, CLI quality summary, and Alembic revision `20260618_0003_import_jobs`.
 
+Update note: this snapshot was amended on 2026-06-18 from Notion Project State update `https://app.notion.com/p/383baa9ca5ec806c8dfdc567406d61c4` to mark Goal-001 as `Accepted for local auditable vertical slice` at commit `cd266c9 feat(data): add official import job audit pipeline`, while keeping production official sync open. Remote official download, scheduled synchronization, XLSX parser, missing-period check, future-date check, yearly completeness check, and admin import review UI remain deferred. The next recommended implementation line is Goal-002 Recommendation Result Checking Domain Service.
+
 ## 3. Completed WBS
 
 | WBS / Slice | Status | Evidence |
