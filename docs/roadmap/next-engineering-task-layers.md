@@ -19,8 +19,8 @@ Current premise:
 - Implementation commit: `cd266c9 feat(data): add official import job audit pipeline`.
 - Acceptance-state commit: `71deee4 docs(state): record goal 001 acceptance status`.
 - Goal-002 Recommendation Result Checking Domain Service is complete through Slice 8.
-- Goal-003 Slice 2 read-only dashboard data integration / UI states are complete.
-- Do not start Goal-003 dedicated pages, Goal-004, member result UI, notifications, ML ranker, remote download, scheduled import, automation, or production deployment without a new explicit slice request.
+- Goal-003 Slice 3 read-only game detail / recent draw history route is complete.
+- Do not start later Goal-003 draw-history query/search or richer trend pages, Goal-004, member result UI, notifications, ML ranker, remote download, scheduled import, automation, or production deployment without a new explicit slice request.
 - Goal-002 Slice 1 is accepted as pure domain result checking only.
 - Goal-002 Slice 2 records schema assessment and validation hardening.
 - Goal-002 Slice 3 records local/test `recommendation_results` migration and repository persistence; API/member/batch owner-boundary work remains deferred until explicitly approved.
@@ -31,14 +31,15 @@ Current premise:
 - Goal-002 Slice 8 records API polish / error contract hardening / Goal-003 readiness gate.
 - Goal-003 Slice 1 records strategy brief, app-shell assessment, read-only API plan, public read-only homepage shell, read-only API helper, browser verification, and project-state/memory sync.
 - Goal-003 Slice 2 records strategy brief, dashboard data adapter, public Games/Stats/latest Draws consumption, route loading copy, ready/partial/empty/error/fallback states, browser verification, and project-state/memory sync.
+- Goal-003 Slice 3 records strategy brief, game-detail data adapter, public `/games/{code}` route, homepage detail links, recent draw table, aggregate stats/trend section, unknown-code not-found behavior, browser verification, and project-state/memory sync.
 
 ## Layer 1: Execute Immediately
 
-No exclusive immediate mainline is currently active after Goal-003 Slice 2.
+No exclusive immediate mainline is currently active after Goal-003 Slice 3.
 
 Next implementation must be selected explicitly from:
 
-- Goal-003 Slice 3: dedicated read-only game detail / draw-history / trend page.
+- Later Goal-003 slice: draw-history query/search or richer trend/statistics page.
 - Goal-004 Quality Gate Expansion.
 - A separately approved hardening slice from Layer 2.
 
@@ -120,6 +121,23 @@ Goal-003 Slice 2 completed:
 - Verification:
   `docs/verification/goal-003-frontend-read-only-dashboard.md`
 
+Goal-003 Slice 3 completed:
+
+- Strategy brief:
+  `docs/goals/goal-003-frontend-read-only-dashboard/slice-3-game-detail-draw-history-strategy-brief.md`
+- Game detail data adapter:
+  `apps/web/src/lib/game-detail-data.ts`
+- Read-only game detail route:
+  `apps/web/app/games/[code]/page.tsx`
+- Route loading:
+  `apps/web/app/games/[code]/loading.tsx`
+- Homepage links:
+  `apps/web/app/page.tsx`
+- API consumption plan:
+  `docs/frontend/read-only-dashboard-api-consumption-plan.md`
+- Verification:
+  `docs/verification/goal-003-frontend-read-only-dashboard.md`
+
 ## Layer 2: Parallel Hardening
 
 These tasks can be prepared in parallel, but should not interrupt the selected
@@ -166,7 +184,7 @@ Possible future Goal splits:
 
 These tasks should wait until a separate Goal Contract or slice is approved.
 
-- Goal-003 dedicated game detail, draw-history, and trend/statistics pages.
+- Goal-003 draw-history query/search page and richer trend/statistics pages.
 - Goal-004 Quality Gate Expansion.
 - Remote official download.
 - Monthly scheduled official import.
@@ -187,7 +205,7 @@ These tasks should wait until a separate Goal Contract or slice is approved.
 
 ## Shortest Executable Path
 
-1. Pick the next approved slice: Goal-003 Slice 2 or Goal-004.
+1. Pick the next approved slice: a later Goal-003 draw-history query / richer trend slice or Goal-004.
 2. Start with strategy brief and the smallest relevant skill gates.
 3. Implement only the approved frontend or quality-gate scope.
 4. Run targeted checks and `.\scripts\codex-check.ps1 -SkipInstall`.

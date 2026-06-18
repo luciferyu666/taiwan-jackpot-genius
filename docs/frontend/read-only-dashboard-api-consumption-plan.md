@@ -1,6 +1,6 @@
 # Read-only Dashboard API Consumption Plan
 
-Status: Goal-003 Slice 2 implemented for public homepage data states
+Status: Goal-003 Slice 3 implemented for public homepage and game detail data states
 Date: 2026-06-18
 
 ## Purpose
@@ -34,10 +34,10 @@ No auth token is required for public read-only candidates in this plan.
 | Endpoint | Use | Expected response shape | Loading state | Error state | Empty state | Shared type | Frontend status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `GET /api/games` | Supported game list and rules. | `GameRuleResponse[]` | Route-level skeleton through `app/loading.tsx`. | Show API unavailable message and fallback game config without stale stats. | Show no supported games message if API returns empty. | Yes | Implemented in Slice 2 homepage. |
-| `GET /api/games/{code}` | Dedicated game detail page. | `GameRuleResponse` | Page-level loading panel. | Safe not-found/API error message. | Not applicable if game missing. | Yes | Candidate for later slice. |
-| `GET /api/games/{code}/draws?limit=...` | Latest and historical draw list. | `LotteryDrawResponse[]` | Route-level skeleton for homepage; later pages need table/list skeleton. | Draw-history unavailable message, or partial latest period/date from stats if available. | Show "尚無開獎資料" without fake numbers. | Yes | `limit=1` implemented in Slice 2 homepage for latest draw summaries; full list remains later slice. |
+| `GET /api/games/{code}` | Dedicated game detail page. | `GameRuleResponse` | Route-level loading panel. | Fallback to shared game config for known route code; unknown route renders not-found. | Not applicable if game missing. | Yes | Implemented in Slice 3 game detail route. |
+| `GET /api/games/{code}/draws?limit=...` | Latest and historical draw list. | `LotteryDrawResponse[]` | Route-level skeleton for homepage and game detail. | Draw-history unavailable message, or partial latest period/date from stats if available. | Show "尚無開獎資料" without fake numbers. | Yes | `limit=1` implemented in Slice 2 homepage; `limit=20` implemented in Slice 3 game detail route. |
 | `GET /api/games/{code}/draws?drawNo=...` | Draw number lookup. | `LotteryDrawResponse[]` | Inline search pending state. | Invalid/missing draw safe message. | Show no matching draw state. | Yes | Candidate for later slice. |
-| `GET /api/games/{code}/stats?limit=...&top=...` | Hot/cold numbers, frequencies, missing periods. | `GameStatsResponse` | Route-level skeleton through `app/loading.tsx`. | Per-game stats unavailable panel. | Show "等待統計資料" without stale rankings. | Yes | Implemented in Slice 2 homepage. |
+| `GET /api/games/{code}/stats?limit=...&top=...` | Hot/cold numbers, frequencies, missing periods. | `GameStatsResponse` | Route-level skeleton through `app/loading.tsx` or route segment loading. | Per-game stats unavailable panel. | Show "等待統計資料" without stale rankings. | Yes | Implemented in Slice 2 homepage and Slice 3 game detail route. |
 
 Slice 1 implementation consumed only:
 
@@ -50,9 +50,26 @@ Slice 2 homepage implementation consumes:
 - `GET /api/games/{code}/stats?limit=30&top=6`
 - `GET /api/games/{code}/draws?limit=1`
 
-The draw-history helper is now used only for latest-draw summaries on the
-public homepage. Full draw-history browsing, draw-number lookup, pagination, and
-trend exploration remain later Goal-003 slices.
+Slice 3 game detail implementation consumes:
+
+- `GET /api/games/{code}`
+- `GET /api/games/{code}/draws?limit=20`
+- `GET /api/games/{code}/stats?limit=60&top=8`
+
+Route-code mapping:
+
+| Route | Game | Shared/API code |
+| --- | --- | --- |
+| `/games/lotto649` | 大樂透 | `lotto649` |
+| `/games/super-lotto638` | 威力彩 | `super-lotto638` |
+| `/games/daily-cash` | 今彩 539 | `daily-cash` |
+
+Unknown codes such as `/games/not-a-game` render the global safe not-found
+page. They do not call owner-scoped APIs or create member/session flows.
+
+The draw-history helper is used for latest-draw summaries on the public
+homepage and recent draw tables on game detail routes. Draw-number lookup,
+pagination, and dedicated trend exploration remain later Goal-003 slices.
 
 ## Slice 2 Dashboard Section Matrix
 
@@ -65,9 +82,21 @@ trend exploration remain later Goal-003 slices.
 | Hot/cold numbers | stats response `pools[].hotNumbers/coldNumbers` | Stable public read-only | ready, empty, error/fallback through card state | no number balls shown when arrays are empty/unavailable | Implemented |
 | Frequency | stats response `pools[].frequencies` | Stable public read-only | ready, empty, error/fallback through card state | no bar chart shown when data is unavailable | Implemented |
 | Missing periods | stats response `frequencies[].missingPeriods` | Stable public read-only | ready, empty, error/fallback through card state | no due-number implication; only historical missing periods | Implemented |
-| Dedicated game detail page | candidate endpoints above | Not yet implemented as a route | Deferred | Not applicable | Deferred |
-| Dedicated draw-history query page | `GET /api/games/{code}/draws?...` | Stable public read-only but page absent | Deferred | Not applicable | Deferred |
+| Dedicated game detail page | `GET /api/games/{code}`, draws, stats | Stable public read-only | route loading, ready, partial, empty, error, fallback | fallback only for known-code game rule summary | Implemented in Slice 3 |
+| Dedicated draw-history query page | `GET /api/games/{code}/draws?...` | Stable public read-only but query UI absent | Deferred | Not applicable | Deferred |
 | Dedicated trend/statistics page | existing stats plus future confirmed fields | Needs page design and likely chart evaluation | Deferred | Not applicable | Deferred |
+
+## Slice 3 Game Detail / Draw History Matrix
+
+| Game detail section | Endpoint used | Endpoint status | UI state support | Fallback behavior | Slice 3 status |
+| --- | --- | --- | --- | --- | --- |
+| Game rule summary | `GET /api/games/{code}` | Stable public read-only | route loading, ready, fallback, not-found for unknown route code | known codes fall back to shared game config only for rule summary | Implemented |
+| Latest draw summary | `GET /api/games/{code}/draws?limit=20`; stats latest period/date as partial fallback | Stable public read-only | route loading, ready, partial, error, empty | show only confirmed period/date if draw numbers are unavailable | Implemented |
+| Recent draw history | `GET /api/games/{code}/draws?limit=20` | Stable public read-only | route loading, ready, error, empty | no fake rows; table hidden when rows are unavailable | Implemented |
+| Trend/stat summary | `GET /api/games/{code}/stats?limit=60&top=8` | Stable public read-only | route loading, ready, partial, error, empty | no fake bars or ranks; state panel explains unavailable data | Implemented |
+| Route navigation | homepage game card links | Stable route mapping | desktop/mobile browser verified | unknown route uses not-found | Implemented |
+| Draw-number lookup | `GET /api/games/{code}/draws?drawNo=...` | Stable public read-only but no search UI yet | Deferred | Not applicable | Deferred |
+| Dedicated chart page | future chart contract | Needs page design and chart evaluation | Deferred | Not applicable | Deferred |
 
 ## Available Stats Fields
 
@@ -152,9 +181,10 @@ flows in Goal-003.
 
 ## Read-only Client Boundary
 
-Allowed frontend helper functions for the public dashboard:
+Allowed frontend helper functions for the public dashboard and game detail pages:
 
 - `getReadOnlyGames`
+- `getReadOnlyGame`
 - `getReadOnlyGameStats`
 - `getReadOnlyGameDraws`
 
@@ -170,7 +200,13 @@ Slice 2 adapter file:
 apps/web/src/lib/dashboard-data.ts
 ```
 
-The adapter maps API responses into UI-facing view models and catches API /
+Slice 3 adapter file:
+
+```text
+apps/web/src/lib/game-detail-data.ts
+```
+
+These adapters map API responses into UI-facing view models and catch API /
 network failures before they reach React components.
 
 Forbidden in this slice:

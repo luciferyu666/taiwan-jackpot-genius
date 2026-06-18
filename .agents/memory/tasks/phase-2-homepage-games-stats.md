@@ -24,7 +24,7 @@ This memory covers the first API-backed homepage visualization slice for WBS-06.
 | --- | --- | --- |
 | `homepage-stats-pitfall-001` | `npm run build -w @taiwan-jackpot-genius/web` failed when the homepage imported the shared package runtime `LOTTERY_GAMES` constant because the emitted shared package expected `./lottery-games.js`. | Use typed API response imports from shared, but import the JSON config directly for fallback metadata until shared package build/export behavior is revisited. |
 | `homepage-stats-pitfall-002` | Playwright is not currently installed as a repo dependency, and the default Playwright browser cache may be missing on this Windows host. | Use system Chrome CDP for local layout verification, or add a deliberate WBS-14 task before introducing frontend E2E dependencies. |
-| `homepage-stats-pitfall-003` | Homepage links to dedicated game, history, analytics, and recommendation pages may still hit future or not-found routes. | Treat dedicated game detail, draw-history, trend-analysis, and recommendation UI routes as separate WBS-06 follow-up slices. |
+| `homepage-stats-pitfall-003` | Homepage links to dedicated history, analytics, and recommendation pages may still hit future or not-found routes; game detail routes now exist for the three MVP game codes. | Treat draw-history query, trend-analysis, and recommendation UI routes as separate WBS-06 follow-up slices. |
 | `homepage-stats-pitfall-004` | `next dev` may serve stale bundles if an old dev server is already running and blocks a fresh server for the same app. | For final local evidence, verify the latest production build with `next start` on a free port, or explicitly restart the existing dev server with approval. |
 
 ## Task Exit State
@@ -39,6 +39,5 @@ This memory covers the first API-backed homepage visualization slice for WBS-06.
 
 ## Next Useful Task Memories
 
-- `phase-2-frontend-game-page.md` after a dedicated game detail page is implemented.
 - `phase-2-frontend-history-page.md` after a draw-history query page is implemented.
 - `phase-2-frontend-analytics-page.md` after a trend analytics page is implemented.

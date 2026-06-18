@@ -2660,6 +2660,85 @@ Rubric Judge: Pass using docs/agent/rubrics/frontend-ui-rubric.md
 Verification evidence: docs/verification/goal-003-frontend-read-only-dashboard.md
 ```
 
+### WBS-06.04 / Goal-003 Slice 3 建立 Read-only Game Detail / Draw History Route
+
+Status: Partial
+
+Canonical mapping:
+
+- WBS-05.01 / WBS-05.02 / WBS-05.03：frontend consumes existing public read-only Games / Draws / Stats API contracts。
+- WBS-06.01：existing Next.js frontend scaffold and route loading。
+- WBS-06.03：homepage game cards link to read-only detail routes。
+- WBS-06.04：first public game detail page vertical slice。
+- WBS-06.05：recent draw history is shown as a read-only table; dedicated query/search page remains pending。
+- WBS-06.07 / WBS-10.01 / WBS-10.03：basic aggregate stats and trend summary are shown; richer charts remain pending。
+- WBS-13.01 / WBS-13.05：non-guarantee, no-ticket-sale, no-ticket-agency, no-official-affiliation, 18+ and responsible-gaming copy。
+- WBS-14.03 / WBS-14.04：frontend lint/type/build and browser CDP verification recorded; frontend unit/E2E tests remain pending。
+
+已完成項目：
+
+- 建立 Goal-003 Slice 3 strategy brief：
+  - `docs/goals/goal-003-frontend-read-only-dashboard/slice-3-game-detail-draw-history-strategy-brief.md`
+- 新增 game detail data adapter：
+  - `apps/web/src/lib/game-detail-data.ts`
+- 新增 public read-only dynamic route：
+  - `apps/web/app/games/[code]/page.tsx`
+  - `apps/web/app/games/[code]/loading.tsx`
+- 支援 route-code mapping：
+  - `/games/lotto649`：大樂透。
+  - `/games/super-lotto638`：威力彩。
+  - `/games/daily-cash`：今彩 539。
+- 未知 game code 使用 safe global not-found。
+- 更新 read-only API helper：
+  - `getReadOnlyGame`
+  - existing `getReadOnlyGameDraws`
+  - existing `getReadOnlyGameStats`
+- Game detail page 讀取：
+  - `GET /api/games/{code}`
+  - `GET /api/games/{code}/draws?limit=20`
+  - `GET /api/games/{code}/stats?limit=60&top=8`
+- Game detail page 顯示：
+  - game display name。
+  - game rule summary。
+  - latest draw summary。
+  - recent draw history table。
+  - hot/cold/frequency/missing-period trend summary。
+  - route/page/widget ready, partial, empty, error, fallback states。
+- Homepage game cards link to the detail route。
+- 更新 read-only dashboard API consumption plan、Goal Contract、Project State、Master WBS、Roadmap、Task Memory 和 verification evidence。
+
+未包含項目：
+
+- 尚未建立 dedicated draw-history query/search page。
+- 尚未建立 richer trend/statistics exploration page。
+- 尚未建立 frontend unit tests or E2E tests。
+- 尚未新增 charting dependency。
+- 尚未新增 member result UI、notifications、ML ranker UI、admin/import/scheduler UI。
+- 尚未修改 backend route、backend behavior、recommendation generator、migration、production DB、deployment 或 external tools。
+
+驗證指令：
+
+```powershell
+npm run typecheck:shared
+npm run lint -w @taiwan-jackpot-genius/web
+npm run typecheck -w @taiwan-jackpot-genius/web
+npm run build -w @taiwan-jackpot-genius/web
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+目前結果：
+
+```text
+Shared TypeScript typecheck: passed
+Frontend lint: passed
+Frontend TypeScript type check: passed
+Frontend Next.js build: passed
+Browser CDP verification: passed through production next start; homepage desktop/mobile, three game detail routes desktop/mobile, and unknown game route mobile had no horizontal overflow; required game detail sections rendered; compliance copy visible on known routes
+Full Codex check: passed; 120 backend tests, 89% total coverage, Alembic migration dry-run passed through 20260618_0004_recommendation_results, Bandit and pip-audit passed, npm audit high-severity gate completed with existing moderate PostCSS advisory tracked as residual risk
+Rubric Judge: Pass using docs/agent/rubrics/frontend-ui-rubric.md
+Verification evidence: docs/verification/goal-003-frontend-read-only-dashboard.md
+```
+
 ### WBS-06.06 / WBS-06.08 建立會員推薦紀錄 Frontend Vertical Slice
 
 Status: Partial

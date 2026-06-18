@@ -1,6 +1,6 @@
 # Goal-003: Frontend Read-only Dashboard
 
-Status: Slice 2 complete; full goal not complete
+Status: Slice 3 complete; full goal not complete
 Last updated: 2026-06-18
 Source: `https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
 Readiness gate: `docs/goals/goal-003-frontend-read-only-dashboard/readiness-from-goal-002.md`
@@ -12,8 +12,10 @@ Readiness note:
 - Goal-002 Slice 8 created a backend readiness gate for Goal-003 planning.
   Goal-003 Slice 1 created the bounded read-only app shell and API consumption
   plan. Goal-003 Slice 2 wires the homepage shell to public read-only data and
-  explicit UI states. Dedicated game detail, draw-history lookup, and trend
-  pages still require later slices.
+  explicit UI states. Goal-003 Slice 3 adds the first read-only game detail
+  route with recent draw history and basic trend/stat sections. Dedicated
+  draw-history lookup, richer trend pages, and frontend tests still require
+  later slices.
 
 Goal name:
 
@@ -69,12 +71,43 @@ Completed scope:
 - Browser CDP desktop/mobile verification is recorded in
   `docs/verification/goal-003-frontend-read-only-dashboard.md`.
 
-Slice 2 did not complete the full Goal-003 outcome. The following remain future
+## Slice 3 Completion
+
+Completed scope:
+
+- Strategy brief:
+  `docs/goals/goal-003-frontend-read-only-dashboard/slice-3-game-detail-draw-history-strategy-brief.md`.
+- Read-only game detail adapter:
+  `apps/web/src/lib/game-detail-data.ts`.
+- Dynamic route:
+  `apps/web/app/games/[code]/page.tsx`.
+- Route loading:
+  `apps/web/app/games/[code]/loading.tsx`.
+- Read-only API helper now includes:
+  - `getReadOnlyGame`
+  - existing `getReadOnlyGameDraws`
+  - existing `getReadOnlyGameStats`
+- Homepage game cards link to:
+  - `/games/lotto649`
+  - `/games/super-lotto638`
+  - `/games/daily-cash`
+- Game detail pages render:
+  - game display name,
+  - game rule summary,
+  - latest draw summary,
+  - recent draw history table,
+  - hot/cold/frequency/missing-period trend summary,
+  - non-guarantee, 18+, and responsible-gaming copy.
+- Unknown route code renders safe not-found.
+- Browser CDP desktop/mobile verification is recorded in
+  `docs/verification/goal-003-frontend-read-only-dashboard.md`.
+
+Slice 3 did not complete the full Goal-003 outcome. The following remain future
 slices:
 
-- Dedicated game detail page.
-- Dedicated draw-history query page.
-- Dedicated trend/statistics exploration page.
+- Dedicated draw-history query page with filters or lookup.
+- Dedicated trend/statistics exploration page beyond the current aggregate
+  section.
 - Frontend unit tests or E2E tests.
 - Charting dependency evaluation, if needed.
 

@@ -45,7 +45,7 @@ Canonical split:
 | WBS-03 | 彩券歷史資料蒐集、匯入與處理任務 | Partial | fixture-backed importer, official source registry, format-v1 cleaning/standardization, local CSV dry-run/persist importer, import job persistence, row-level audit, checksum capture, and tests exist；remote download/scheduled sync planned |
 | WBS-04 | 後端系統開發任務 | Partial | FastAPI skeleton, games, draws, stats, recommendations done |
 | WBS-05 | API 設計與串接任務 | Partial | API contract and first endpoints done；recommendation result-checking `POST /check` and `GET /result` local/test APIs implemented；auth/admin/backtest/frontend consumption APIs planned |
-| WBS-06 | 前端系統開發任務 | Partial | `apps/web` Next.js scaffold, API-backed public read-only home stats dashboard/app shell, read-only API helper, and first member recommendation records page done；dedicated game/history/trend pages planned |
+| WBS-06 | 前端系統開發任務 | Partial | `apps/web` Next.js scaffold, API-backed public read-only home stats dashboard/app shell, read-only API helper, first read-only game detail / recent draw history route, and first member recommendation records page done；draw-history query and richer trend pages planned |
 | WBS-07 | 會員系統開發任務 | Partial | MVP register/login/me and member recommendation record save/list implemented |
 | WBS-08 | 安全、權限與隱私保護任務 | Partial | security checklist, scans, MVP auth/RBAC boundary done；production hardening planned |
 | WBS-09 | AI／機器學習模型開發任務 | Partial | deterministic rule-based recommendation and walk-forward backtesting baseline with uniform-random comparison exist；full ML runtime/model registry planned |
@@ -136,7 +136,7 @@ Repo extension:
 | WBS-06.01 | 建立 Next.js / React frontend skeleton、TypeScript、Tailwind、lint/format、routing、API client、env、error/loading/responsive layout。 | Done |
 | WBS-06.02 | 建立 design system：tokens、inputs、modal、tabs、table、chart container、number ball、ticket、alert/disclaimer。 | Partial |
 | WBS-06.03 | 首頁開發。 | Partial - Games/Stats/Latest Draw API-backed read-only dashboard app shell and UI states done |
-| WBS-06.04 | 遊戲詳情頁開發。 | Planned |
+| WBS-06.04 | 遊戲詳情頁開發。 | Partial - public read-only `/games/{code}` route with game rules, latest draw, recent draw history, and aggregate stats done |
 | WBS-06.05 | 歷史查詢頁開發。 | Planned |
 | WBS-06.06 | AI 推薦頁開發。 | Partial |
 | WBS-06.07 | 趨勢分析頁開發。 | Planned |
@@ -309,10 +309,10 @@ Given the current repo state, the next narrow implementation slices should follo
 
 The first four slices are now captured as executable Goal Contracts under `docs/goals/`.
 
-1. Latest completed mainline: WBS-11.03 / WBS-04.05 / WBS-02.01 / WBS-05.04 - Goal-002 Recommendation Result Checking Domain Service is complete through Slice 8; WBS-06 / WBS-05 / WBS-10 - Goal-003 Slice 2 read-only dashboard data integration and UI states are complete. Do not treat this as full Goal-003 completion.
+1. Latest completed mainline: WBS-11.03 / WBS-04.05 / WBS-02.01 / WBS-05.04 - Goal-002 Recommendation Result Checking Domain Service is complete through Slice 8; WBS-06 / WBS-05 / WBS-10 - Goal-003 Slice 3 read-only game detail / recent draw history route is complete. Do not treat this as full Goal-003 completion.
 2. Parallel hardening: WBS-03.05 / WBS-03.06 / WBS-12.02 - Goal-001 data-quality, parser, admin-review, and import hardening backlog.
 3. Parallel hardening: WBS-02.01 / WBS-02.03 / WBS-14 - import-job schema review, repository tests, migration policy, and quality-gate preparation.
-4. Next explicit implementation choice: WBS-06.04 / WBS-06.05 / WBS-06.07 - Goal-003 Slice 3 dedicated read-only game/detail/history/trend pages, or WBS-14 / WBS-16 - Goal-004 Quality Gate Expansion.
+4. Next explicit implementation choice: WBS-06.05 / WBS-06.07 - a later Goal-003 draw-history query / richer trend slice, or WBS-14 / WBS-16 - Goal-004 Quality Gate Expansion.
 5. Later start: release evidence expansion, issue/milestone templates, dependency advisory review, and frontend E2E/unit tests.
 6. Deferred until separate approval: remote official download, scheduled import, member result-checking UI, notifications, ML ranker, unattended automation, and production deployment.
 
@@ -320,7 +320,7 @@ The first four slices are now captured as executable Goal Contracts under `docs/
 | --- | --- | --- |
 | Goal-001 Official Data Import Pipeline | WBS-03.03 / WBS-03.06 / WBS-02.03 / WBS-12.02 | `docs/goals/goal-001-official-data-import-pipeline.md` |
 | Goal-002 Recommendation Result Checking Domain Service | WBS-11.03 / WBS-04.05 / WBS-02.01 / WBS-05.04 | `docs/goals/goal-002-recommendation-result-checking-domain-service.md` |
-| Goal-003 Frontend Read-only Dashboard | WBS-06.04 / WBS-06.05 / WBS-06.07 / WBS-10.03 / WBS-14.03 | `docs/goals/goal-003-frontend-read-only-dashboard.md`；Slice 1 app shell complete; Slice 2 homepage data states complete |
+| Goal-003 Frontend Read-only Dashboard | WBS-06.04 / WBS-06.05 / WBS-06.07 / WBS-10.03 / WBS-14.03 | `docs/goals/goal-003-frontend-read-only-dashboard.md`；Slice 1 app shell complete; Slice 2 homepage data states complete; Slice 3 game detail / recent draw history route complete |
 | Goal-004 Quality Gate Expansion | WBS-14.03 / WBS-14.04 / WBS-14.07 / WBS-16.02 / WBS-16.04 | `docs/goals/goal-004-quality-gate-expansion.md` |
 
 ## 23. Source
