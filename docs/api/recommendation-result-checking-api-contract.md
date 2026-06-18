@@ -3,6 +3,7 @@
 Status: Local/test API vertical slice implemented
 Implementation: `POST /api/recommendations/{recommendation_id}/check` and `GET /api/recommendations/{recommendation_id}/result` implemented for local/test use
 Owner-boundary tests: Implemented for `POST /check` and `GET /result`
+Error contract tests: Hardened in Goal-002 Slice 8
 Last updated: 2026-06-18
 
 ## Scope
@@ -11,6 +12,8 @@ This document defines the owner-scoped recommendation result-checking API
 contract for Goal-002. Slice 5 drafted the contract and owner-boundary plan.
 Slice 6 implemented the local/test `POST /check` vertical slice.
 Slice 7 implemented the local/test `GET /result` read slice.
+Slice 8 hardened the local/test response/error contract before Goal-003
+frontend planning.
 
 This document now describes two working local/test HTTP endpoints. It does not
 connect to a member UI, does not send notifications, does not enable automation,
@@ -97,7 +100,7 @@ Rejected request body fields:
 
 ### Duplicate / Idempotency Policy
 
-Current Slice 7 policy:
+Current Slice 8 policy:
 
 - `POST` is not idempotent by default.
 - If a result already exists for `(recommendation_id, draw_id)`, return `409
@@ -106,7 +109,7 @@ Current Slice 7 policy:
   prove that the existing result belongs to the authenticated owner and matches
   the requested draw.
 
-No `Idempotency-Key` header is required for Slice 7. If idempotent behavior is
+No `Idempotency-Key` header is required for Slice 8. If idempotent behavior is
 adopted later, the API contract and tests must be updated first.
 
 ### Success Response
@@ -166,26 +169,62 @@ Additional audit fields:
   result responses traceable even though the local/test result row currently
   inherits model version through the recommendation join.
 
+### Error Response Shape
+
+Project-raised errors use the existing FastAPI `HTTPException` JSON shape:
+
+```json
+{
+  "detail": "Recommendation not found."
+}
+```
+
+FastAPI/Pydantic validation errors, such as an invalid UUID in the path or
+query string, use the framework validation shape:
+
+```json
+{
+  "detail": [
+    {
+      "type": "uuid_parsing",
+      "loc": ["path", "recommendation_id"],
+      "msg": "Input should be a valid UUID",
+      "input": "not-a-uuid"
+    }
+  ]
+}
+```
+
+Slice 8 does not add a global error-handler rewrite. Future frontend code must
+handle both `detail: string` and `detail: [...]` responses. Shared TypeScript
+contracts model both shapes as `ApiErrorResponse` and
+`ApiValidationErrorResponse`.
+
 ### Error Responses
 
 | Status | Case | External detail policy |
 | --- | --- | --- |
-| `400` | Invalid `gameCode` format or unsupported game code in request body | Safe field-specific message. |
+| `400` | `drawId` and `drawNo` both missing | `drawId or drawNo is required.` |
+| `400` | Unsupported `gameCode` in request body | Safe unsupported-game message from game-rule validation. |
 | `400` | Invalid number payload or attempt to override recommendation numbers | Safe field-specific message; do not echo submitted numbers. |
 | `401` | Missing, malformed, invalid, or expired bearer token | Generic authentication message. |
 | `403` | Authenticated role is not allowed to use member result checking, or a future approved policy chooses explicit owner-denied semantics | Do not include target recommendation metadata. |
 | `404` | Recommendation not found for current user | Preferred response for direct-ID cross-user access to reduce enumeration risk. |
 | `404` | Draw result not found | Do not expose private recommendation metadata. |
+| `404` | Read result does not exist for the current user's recommendation/draw | `Recommendation result not found.` |
 | `409` | Result already exists for this recommendation/draw under current duplicate policy | Include no other user's data. |
+| `422` | Invalid UUID path/query value | FastAPI/Pydantic validation detail list. |
+| `422` | `drawId` and `drawNo` point to different draws | `drawNo does not match drawId.` |
 | `422` | Rule mismatch, wrong game draw, future draw, or uncheckable recommendation | Safe reason only; do not expose other-user data. |
 | `500` | Unexpected server error | Generic internal error. |
 
 Owner-boundary note:
 
-- Direct-ID cross-user access returns a generic `404` in Slice 7 for both check
-  and read paths, even though the internal classification is an authorization
-  failure. A `403` response for "recommendation not owned" may be used only if
-  the project later accepts the enumeration tradeoff and adds explicit tests.
+- Direct-ID cross-user access returns a generic `404` in the current local/test
+  implementation for both check and read paths, even though the internal
+  classification is an authorization failure. A `403` response for
+  "recommendation not owned" may be used only if the project later accepts the
+  enumeration tradeoff and adds explicit tests.
 
 ## Endpoint: Read Recommendation Result
 
@@ -241,7 +280,7 @@ GET side-effect policy:
 - Logs must not include tokens, full emails, submitted payloads, or other
   sensitive member identifiers.
 
-## Slice 6 And Slice 7 Implementation Status
+## Slice 6 To Slice 8 Implementation Status
 
 Implemented:
 
@@ -272,6 +311,13 @@ Implemented:
    create, mutate, notify, or call external tools.
 14. Owner can use `GET /result` after duplicate `POST /check` returns `409` to
    retrieve the existing result.
+15. Slice 8 regression tests cover invalid recommendation id format,
+   recommendation not found, draw not found, missing draw selector,
+   `drawId`/`drawNo` conflict, unsupported game code, wrong-game draw mismatch,
+   duplicate `409`, owner read before result exists, read-after-duplicate, role
+   denial, and cross-user non-enumeration.
+16. Shared TypeScript contract includes both project-raised string-detail
+   errors and FastAPI validation-detail list errors.
 
 Still deferred:
 
@@ -286,8 +332,11 @@ Before production release or frontend consumption:
 
 1. Add or extend owner-boundary API tests for any new behavior.
 2. Confirm auth/RBAC readiness again.
-3. Add frontend client helpers only if the frontend consumes the endpoints.
-4. Run the full project check script before claiming implementation complete.
+3. Future frontend code must handle `401`, `403`, generic `404`,
+   draw-not-found `404`, result-not-found `404`, duplicate `409`, and
+   validation `422` states.
+4. Add frontend client helpers only if the frontend consumes the endpoints.
+5. Run the full project check script before claiming implementation complete.
 
 ## Out Of Scope
 
