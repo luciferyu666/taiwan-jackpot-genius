@@ -1,6 +1,6 @@
 # Goal-003 Frontend Read-only Dashboard Verification
 
-Status: Slice 6 local verification passed
+Status: Slice 7 local verification passed
 Date: 2026-06-18
 Timezone: Asia/Taipei
 
@@ -17,7 +17,9 @@ Goal-003 Slice 5 refines game detail draw-history controls and historical-only
 trend/stat wording while preserving the same public read-only API boundary.
 Goal-003 Slice 6 upgrades the existing game detail trend section with
 lightweight accessible HTML/CSS visualization components without adding a
-charting dependency or changing backend API contracts.
+charting dependency or changing backend API contracts. Goal-003 Slice 7 adds a
+dedicated public read-only `/history` draw-history explorer with safe URL query
+state and loaded-row filtering.
 
 Included:
 
@@ -50,6 +52,18 @@ Included:
 - Lightweight trend visualization components for historical summary cards,
   hot/cold number groups, frequency ranking, missing-period observations, and
   `最近 60 期` data-window labels.
+- Dedicated `/history` draw-history explorer route.
+- Draw-history explorer adapter at `apps/web/src/lib/draw-history-data.ts`.
+- Draw-history explorer components under
+  `apps/web/src/components/draw-history`.
+- URL query allowlist for `game`, `limit`, `view`, and sanitized `q`.
+- Client-side loaded-row filtering for draw number, date text, number text, and
+  source text.
+- Homepage link to `/history`.
+- Game detail route links to `/history?game=<code>`.
+- Playwright route smoke coverage for `/history`, invalid history query
+  fallback, game/limit/view switches, loaded-row filtering, desktop/mobile
+  no-horizontal-overflow, and required compliance copy.
 
 Excluded:
 
@@ -86,6 +100,10 @@ Excluded:
 | `4d77dc5` | Slice 6 lightweight trend visualization strategy brief. |
 | `a6273b3` | Lightweight game detail trend stat components and route integration. |
 | `eda8624` | Extended Playwright route smoke coverage for trend visualization labels and stable compact-mode navigation. |
+| `91c17fa` | Slice 7 draw-history explorer strategy brief. |
+| `4d20574` | Public read-only `/history` route, draw-history adapter, components, styles, and navigation links. |
+| `780f348` | Extended Playwright route smoke coverage for the history explorer. |
+| `f355081` | Frontend API consumption plan and smoke harness assessment update for Slice 7. |
 
 ## Runtime And Dependency Snapshot
 
@@ -104,8 +122,8 @@ Excluded:
 | `npm run typecheck:shared` | Passed |
 | `npm run lint -w @taiwan-jackpot-genius/web` | Passed |
 | `npm run typecheck -w @taiwan-jackpot-genius/web` | Passed |
-| `npm run build -w @taiwan-jackpot-genius/web` | Passed; Next.js build produced `/`, `/dashboard/recommendations`, and dynamic `/games/[code]`. |
-| `npm run test:e2e -w @taiwan-jackpot-genius/web` | Passed; 10 Playwright tests covered homepage, three game detail routes, draw-history controls, count/mode changes, invalid query fallback, mobile control usability, trend visualization labels, accessible data-window label, unknown game route, desktop/mobile overflow, compliance copy, forbidden wording, visible states, and stack-trace absence. |
+| `npm run build -w @taiwan-jackpot-genius/web` | Passed; Next.js build produced `/`, `/dashboard/recommendations`, dynamic `/games/[code]`, and dynamic `/history`. |
+| `npm run test:e2e -w @taiwan-jackpot-genius/web` | Passed; 15 Playwright tests covered homepage, three game detail routes, draw-history controls, count/mode changes, invalid query fallback, mobile control usability, trend visualization labels, `/history` defaults, game/limit/view switches, loaded-row filtering, invalid history query fallback, history navigation links, unknown game route, desktop/mobile overflow, compliance copy, forbidden wording, visible states, and stack-trace absence. |
 | `git diff --check` | Passed. |
 | `rg -n "必中|保證|精準預測|破解|穩賺|補償效應" apps/web -S` | Reviewed; matches are required non-guarantee copy (`不保證中獎`) and the E2E forbidden-wording assertion pattern. |
 | Browser CDP desktop/mobile verification | Passed for Slice 3; details below. |
@@ -122,7 +140,7 @@ Excluded:
 | Hot/cold numbers | `GameStatsResponse.pools` | ready, empty, per-card error/fallback | Implemented |
 | Frequency | `NumberFrequencyResponse.hitRate/hitCount` | ready, empty, per-card error/fallback | Implemented |
 | Missing periods | `NumberFrequencyResponse.missingPeriods` | ready, empty, per-card error/fallback | Implemented |
-| Dedicated game/detail/history/trend pages | Existing public endpoints are candidates | Deferred | Not implemented |
+| Dedicated game/detail/history/trend pages | Existing public endpoints are candidates | Partially implemented after Slice 2 | Later slices added public game-detail routes and `/history`; dedicated trend exploration remains planned. |
 
 ## Slice 2 UI State Coverage
 
@@ -351,6 +369,68 @@ Deferred:
 - CI/browser provisioning for E2E,
 - adding E2E to `codex-check`.
 
+## Slice 7 Draw History Explorer
+
+Goal-003 Slice 7 adds the dedicated public read-only `/history` route for
+recent draw-history exploration. It stays frontend-only and consumes only the
+existing public draw-history endpoint with an allowlisted `limit` value.
+
+Files:
+
+- `docs/goals/goal-003-frontend-read-only-dashboard/slice-7-draw-history-explorer-strategy-brief.md`
+- `apps/web/src/lib/draw-history-data.ts`
+- `apps/web/app/history/page.tsx`
+- `apps/web/src/components/draw-history/DrawHistoryControls.tsx`
+- `apps/web/src/components/draw-history/DrawHistoryTable.tsx`
+- `apps/web/src/components/draw-history/DrawHistoryCards.tsx`
+- `apps/web/src/components/draw-history/DrawHistoryStatusPanel.tsx`
+- `apps/web/src/components/draw-history/DrawHistoryNumberSet.tsx`
+- `apps/web/app/page.tsx`
+- `apps/web/app/games/[code]/page.tsx`
+- `apps/web/app/globals.css`
+- `apps/web/e2e/read-only-dashboard.spec.ts`
+- `docs/frontend/read-only-dashboard-api-consumption-plan.md`
+- `docs/frontend/frontend-smoke-test-harness-assessment.md`
+
+Implemented behavior:
+
+| Area | Status |
+| --- | --- |
+| Route | `/history` renders a public read-only draw-history explorer. |
+| API boundary | Uses only `GET /api/games/{code}/draws?limit=...`; no owner-scoped, member, admin, auth, scheduler, notification, result-checking, or mutation endpoints are consumed. |
+| Game selector | Supports `lotto649`, `super-lotto638`, and `daily-cash`; invalid `game` falls back to `lotto649` before the API call. |
+| Limit selector | Supports `10`, `20`, and `50`; invalid `limit` falls back to `20`. |
+| Display mode | Supports `detailed` and `compact`; invalid `view` falls back to `detailed`. |
+| Keyword filter | Sanitized `q` filters only currently loaded rows by draw number, date text, number text, and source label. |
+| Empty/error/fallback states | State panels render when data is unavailable, empty, filtered out, or query values are invalid; no fake rows are introduced. |
+| Navigation | Homepage links to `/history`; game detail routes link to `/history?game=<code>`. |
+| Compliance | Shows `推薦與統計僅供資料分析與娛樂參考，不保證中獎。`, 18+, responsible-gaming, no ticket sale/agency, no official affiliation, and historical-only wording. |
+
+Slice 7 Playwright coverage:
+
+| Area | Assertion status |
+| --- | --- |
+| History route | `/history` renders heading, controls, result summary, safe state, compliance copy, and stack-trace absence. |
+| Defaults | Default state renders as 大樂透 / 最近 20 期 / 詳細模式. |
+| Query controls | Game selector, 10/20/50 limit selector, and compact/detailed display mode switch through URL state. |
+| Invalid query fallback | Unsupported `game`, invalid `limit`, and invalid `view` fall back safely and expose no stack trace. |
+| Loaded-row filter | `q` filter is visible as currently-loaded-row filtering and does not call unsupported backend params. |
+| Responsive | Desktop and mobile route checks include `/history` and invalid `/history` query with no horizontal overflow. |
+| Navigation | Homepage link to `/history` and game detail links to `/history?game=<code>` are asserted. |
+| Product boundary | Required compliance copy is visible and unsafe wording is absent. |
+
+Deferred:
+
+- draw-number backend lookup,
+- date-range filtering,
+- pagination,
+- full historical search across unloaded rows,
+- dedicated trend/statistics exploration page,
+- chart-data API contract,
+- frontend unit/component tests,
+- CI/browser provisioning for E2E,
+- adding E2E to `codex-check`.
+
 ## Browser Verification
 
 Slice 1 verification used the already built frontend with `next start` on
@@ -492,6 +572,12 @@ Slice 6 adds presentation components only. It does not change
 shared TypeScript API schemas, backend routes, or stats endpoint parameters.
 The trend section still reads only the existing aggregate stats view model.
 
+Slice 7 adds `apps/web/src/lib/draw-history-data.ts` as the adapter layer for
+the dedicated `/history` explorer. It validates `game`, `limit`, and `view`,
+sanitizes `q`, calls only `GET /api/games/{code}/draws?limit=...`, and filters
+only currently loaded rows. It does not change `apps/web/src/lib/read-only-api.ts`,
+shared TypeScript API schemas, backend routes, or backend query behavior.
+
 ## Product Boundary Evidence
 
 Homepage copy now uses product-facing Traditional Chinese terms:
@@ -522,32 +608,31 @@ copy.
 
 Strategy source:
 
-- `docs/goals/goal-003-frontend-read-only-dashboard/slice-6-trend-visualization-strategy-brief.md`
+- `docs/goals/goal-003-frontend-read-only-dashboard/slice-7-draw-history-explorer-strategy-brief.md`
 
 Was the Strategy Brief followed?
 
-- Yes. Implementation stayed inside the existing game detail aggregate trend
-  section and did not add backend routes, API schema changes, charting
-  dependencies, member flows, admin flows, automation, deployment, or production
-  data writes.
+- Yes. Implementation stayed inside the frontend-only public read-only history
+  explorer scope and did not add backend routes, API schema changes, charting
+  dependencies, member flows, result UI, admin flows, automation, deployment, or
+  production data writes.
 
 Deviations:
 
-- None in scope. One Playwright assertion was corrected from an overly narrow
-  state-label regex to visible user-facing trend-state copy, and compact-mode
-  link clicks were made more stable by targeting the `historyView=compact`
-  link.
+- None in implementation scope. One Playwright selector was tightened after the
+  first E2E run because it clicked compact-mode controls before the prior
+  `limit=50` navigation had fully stabilized.
 
 Wasteful steps:
 
-- Initial E2E run failed because the new trend-state assertion did not match
-  the API-backed ready-state copy. Future trend smoke assertions should prefer
-  visible section text and accessibility labels over internal state labels.
+- Initial E2E run failed 14/15 because the compact-mode assertion waited only
+  for URL state after the limit change. The test now waits for the visible
+  history summary before clicking the mode link.
 
 Risky steps:
 
-- None. No external tools, dependencies, auth/member data, backend behavior, or
-  production-impacting actions were introduced.
+- None. No external tools, dependencies, auth/member data, backend behavior,
+  migrations, automation, or production-impacting actions were introduced.
 
 Validation evidence:
 
@@ -555,7 +640,7 @@ Validation evidence:
 - `npm run lint -w @taiwan-jackpot-genius/web`: passed.
 - `npm run typecheck -w @taiwan-jackpot-genius/web`: passed.
 - `npm run build -w @taiwan-jackpot-genius/web`: passed.
-- `npm run test:e2e -w @taiwan-jackpot-genius/web`: passed, 10 tests.
+- `npm run test:e2e -w @taiwan-jackpot-genius/web`: passed, 15 tests.
 - `.\scripts\codex-check.ps1 -SkipInstall`: passed with 120 Python tests and
   89% total coverage.
 
@@ -565,9 +650,10 @@ Strategy revision needed:
 
 Recommendation:
 
-- Keep this strategy for narrow game-detail visualization slices; use a new
-  strategy brief before any dedicated trend page, chart-data API, charting
-  dependency, or CI quality-gate expansion.
+- Keep this strategy for frontend-only read-only route slices. Use a new
+  strategy brief before draw-number/date backend search, pagination, dedicated
+  trend pages, chart-data APIs, charting dependencies, member result UI, or CI
+  quality-gate expansion.
 
 ## Rubric Judge
 
@@ -575,6 +661,13 @@ Rubric used: `docs/agent/rubrics/frontend-ui-rubric.md`.
 
 Evidence reviewed:
 
+- Goal-003 Slice 7 strategy brief.
+- `/history` route implementation.
+- `apps/web/src/lib/draw-history-data.ts`.
+- Draw-history explorer components.
+- Homepage and game detail navigation links to the history explorer.
+- Extended Playwright route smoke coverage for `/history`.
+- API consumption plan and smoke harness assessment updates.
 - Goal-003 Slice 6 strategy brief.
 - Lightweight trend visualization components.
 - Game detail route integration for summary cards, historical number badges,
@@ -606,17 +699,17 @@ Scores:
 
 | Dimension | Score | Note |
 | --- | --- | --- |
-| Page job and workflow | 5 | Homepage links to the supported game detail routes; each known route shows rules, latest draw, recent history, controls for draw-history display, and lightweight historical stats/trend visualization with explicit states. |
-| Design quality | 4 | Trustworthy data-product style and clear hierarchy; route uses restrained panels, table/list modes, summary cards, number badges, frequency rankings, missing-period lists, and section states without adding generic chart-heavy UI. Local Windows screenshots can render high-contrast, so DOM/source CSS and Playwright layout assertions remain primary evidence. |
-| Compliance copy | 5 | Non-guarantee, random-draw, no-ticket-sale/agency, no official affiliation, 18+, and budget reminder are visible on homepage and known game detail routes. |
-| Responsiveness / accessibility | 5 | Playwright desktop/mobile route checks show no horizontal overflow; Slice 6 asserts accessible data-window labels and stable trend visualization text; unknown route is safe. |
-| Verification | 5 | Shared typecheck, frontend lint/typecheck/build, explicit Playwright smoke/E2E, browser CDP history, forbidden-copy search, and full codex-check passed. |
+| Page job and workflow | 5 | `/history` lets users select supported games, 10/20/50 rows, detailed/compact display, and loaded-row filtering with explicit ready/empty/error/fallback states. Homepage and game detail routes link into the explorer. |
+| Design quality | 4 | Trustworthy data-product style and clear hierarchy; route uses a focused control surface, table/card modes, state panels, and number balls without gambling hype or generic chart-heavy UI. |
+| Compliance copy | 5 | Non-guarantee, historical-only, no-ticket-sale/agency, no official affiliation, 18+, and budget reminder are visible on `/history`, homepage, and known game detail routes. |
+| Responsiveness / accessibility | 5 | Playwright desktop/mobile route checks include `/history` and invalid history query routes with no horizontal overflow; controls have accessible names and visible current state. |
+| Verification | 5 | Shared typecheck, frontend lint/typecheck/build, explicit Playwright smoke/E2E with 15 tests, forbidden-copy checks, and full codex-check passed. |
 
 Critical failures: none.
 
 Decision: Pass.
 
-Required revisions: none for Slice 6.
+Required revisions: none for Slice 7.
 
 Residual risks:
 
@@ -624,9 +717,9 @@ Residual risks:
 - E2E is explicit-only and not yet part of CI or `codex-check`.
 - E2E depends on local Chrome channel availability until CI/browser
   provisioning is documented.
-- Draw-history query/search and dedicated trend/statistics exploration pages
-  remain future slices; Slice 6 is only the current game detail aggregate trend
-  visualization.
+- Draw-number/date backend lookup, pagination, full historical search, and
+  dedicated trend/statistics exploration pages remain future slices; Slice 7 is
+  only the public read-only history explorer over currently loaded rows.
 - Existing npm moderate Next/PostCSS advisory remains a pre-production review
   item under the current high-severity gate.
 
@@ -637,11 +730,13 @@ Residual risks:
   CI or `codex-check`.
 - Local E2E depends on the system Chrome channel; future CI adoption needs an
   explicit browser provisioning decision.
-- Manual CDP was not rerun for Slice 6 because Playwright route smoke covered
-  desktop/mobile no-horizontal-overflow and the new trend visualization labels;
+- Manual CDP was not rerun for Slice 7 because Playwright route smoke covered
+  desktop/mobile no-horizontal-overflow for `/history` and invalid history
+  query routes;
   prior CDP evidence remains recorded for Slice 1 through Slice 3.
-- Draw-history query/search, dedicated trend-analysis, and chart pages remain
-  deferred to later Goal-003 slices.
+- Draw-number/date backend lookup, pagination, full historical search,
+  dedicated trend-analysis pages, and chart pages remain deferred to later
+  Goal-003 slices.
 - Existing member recommendation page still exists at
   `/dashboard/recommendations`, but the public app shell no longer promotes it.
 - Existing npm moderate Next/PostCSS advisories remain pre-production review

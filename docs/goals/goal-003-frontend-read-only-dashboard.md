@@ -1,6 +1,6 @@
 # Goal-003: Frontend Read-only Dashboard
 
-Status: Slice 6 complete; full goal not complete
+Status: Slice 7 complete; full goal not complete
 Last updated: 2026-06-18
 Source: `https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
 Readiness gate: `docs/goals/goal-003-frontend-read-only-dashboard/readiness-from-goal-002.md`
@@ -17,10 +17,12 @@ Readiness note:
   4 adds explicit Playwright smoke / E2E route regression coverage. Goal-003
   Slice 5 refines game detail draw-history controls and historical-only trend
   wording. Goal-003 Slice 6 adds lightweight accessible trend visualization
-  components to the existing game detail aggregate stats section. Dedicated
-  draw-history lookup/search page, dedicated trend pages, chart-data APIs,
-  heavy charting, CI E2E provisioning, and frontend unit tests still require
-  later slices.
+  components to the existing game detail aggregate stats section. Goal-003
+  Slice 7 adds the dedicated public read-only `/history` draw-history explorer
+  route with safe URL query state and loaded-row filtering. Draw-number/date
+  backend lookup, pagination, dedicated trend pages, chart-data APIs, heavy
+  charting, CI E2E provisioning, and frontend unit tests still require later
+  slices.
 
 Goal name:
 
@@ -213,6 +215,51 @@ slices:
 - CI/browser provisioning for E2E.
 - Adding E2E to `codex-check`.
 
+## Slice 7 Completion
+
+Completed scope:
+
+- Strategy brief:
+  `docs/goals/goal-003-frontend-read-only-dashboard/slice-7-draw-history-explorer-strategy-brief.md`.
+- Dedicated read-only history adapter:
+  `apps/web/src/lib/draw-history-data.ts`.
+- Dedicated route:
+  `apps/web/app/history/page.tsx`.
+- Draw-history explorer components:
+  - `apps/web/src/components/draw-history/DrawHistoryControls.tsx`
+  - `apps/web/src/components/draw-history/DrawHistoryTable.tsx`
+  - `apps/web/src/components/draw-history/DrawHistoryCards.tsx`
+  - `apps/web/src/components/draw-history/DrawHistoryStatusPanel.tsx`
+  - `apps/web/src/components/draw-history/DrawHistoryNumberSet.tsx`
+- URL query state:
+  - `game=lotto649|super-lotto638|daily-cash`, default `lotto649`.
+  - `limit=10|20|50`, default `20`.
+  - `view=compact|detailed`, default `detailed`.
+  - sanitized `q`, applied only to currently loaded rows.
+- The route consumes only:
+  - `GET /api/games/{code}/draws?limit=...`
+- Homepage links to `/history`.
+- Game detail pages link to `/history?game=<code>`.
+- Playwright route smoke coverage now includes `/history`, invalid history
+  query fallback, game/limit/view switches, loaded-row filtering, navigation
+  links, desktop/mobile no-horizontal-overflow, compliance copy, forbidden
+  wording absence, and stack-trace absence.
+- API consumption plan, smoke harness assessment, verification evidence,
+  project state, WBS, roadmap, and memory are updated.
+
+Slice 7 did not complete the full Goal-003 outcome. The following remain future
+slices:
+
+- Draw-number backend lookup.
+- Date-range filtering.
+- Pagination.
+- Full historical search across unloaded rows.
+- Dedicated trend/statistics exploration page.
+- Chart-data API contract and charting dependency evaluation, if needed.
+- Frontend unit tests.
+- CI/browser provisioning for E2E.
+- Adding E2E to `codex-check`.
+
 Non-goals:
 
 - Do not add mutating user actions.
@@ -276,7 +323,7 @@ Verification plan:
 - `npm run lint -w @taiwan-jackpot-genius/web`
 - `npm run build -w @taiwan-jackpot-genius/web` when frontend runtime changes are substantial.
 - `npm run test:e2e -w @taiwan-jackpot-genius/web` for explicit route smoke
-  regression after Slice 4, Slice 5, and Slice 6.
+  regression after Slice 4, Slice 5, Slice 6, and Slice 7.
 - `.\scripts\codex-check.ps1 -SkipInstall`
 - Browser verification for desktop and mobile using the available local browser path.
 - Screenshot or DOM assertion evidence under `docs/verification/` or `logs/` as appropriate.
@@ -323,6 +370,6 @@ Completion evidence:
 
 Current judge decision:
 
-- Slice 1 through Slice 6 are accepted locally with residual risks documented
+- Slice 1 through Slice 7 are accepted locally with residual risks documented
   in `docs/verification/goal-003-frontend-read-only-dashboard.md`.
   Full Goal-003 remains open.

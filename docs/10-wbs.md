@@ -2965,6 +2965,93 @@ Full Codex check: passed; 120 backend tests, 89% total coverage, Alembic migrati
 Verification evidence: docs/verification/goal-003-frontend-read-only-dashboard.md
 ```
 
+### WBS-06.05 / WBS-05.02 / WBS-14.03 / WBS-14.04 / Goal-003 Slice 7 建立 Dedicated Draw History Explorer
+
+Status: Partial
+
+Canonical mapping:
+
+- WBS-05.02：frontend consumes existing public draw-history API `limit` query only。
+- WBS-06.05：dedicated public read-only `/history` explorer route。
+- WBS-13.01 / WBS-13.05：non-guarantee, historical-only, 18+, responsible-gaming, no-ticket-sale, no-ticket-agency, and no-official-affiliation copy。
+- WBS-14.03 / WBS-14.04：Playwright route smoke coverage extended for the history explorer。
+
+已完成項目：
+
+- 建立 Goal-003 Slice 7 strategy brief：
+  - `docs/goals/goal-003-frontend-read-only-dashboard/slice-7-draw-history-explorer-strategy-brief.md`
+- 新增 dedicated draw-history data adapter：
+  - `apps/web/src/lib/draw-history-data.ts`
+- 新增 public read-only route：
+  - `apps/web/app/history/page.tsx`
+- 新增 draw-history explorer components：
+  - `apps/web/src/components/draw-history/DrawHistoryControls.tsx`
+  - `apps/web/src/components/draw-history/DrawHistoryTable.tsx`
+  - `apps/web/src/components/draw-history/DrawHistoryCards.tsx`
+  - `apps/web/src/components/draw-history/DrawHistoryStatusPanel.tsx`
+  - `apps/web/src/components/draw-history/DrawHistoryNumberSet.tsx`
+- `/history` 支援 safe URL query state：
+  - `game=lotto649|super-lotto638|daily-cash`，default `lotto649`。
+  - `limit=10|20|50`，default `20`。
+  - `view=compact|detailed`，default `detailed`。
+  - sanitized `q`，只篩選目前已載入 rows。
+- `/history` 只呼叫：
+  - `GET /api/games/{code}/draws?limit=...`
+- Invalid query params fall back to safe defaults before unsupported API calls。
+- Homepage 新增 `/history` navigation。
+- Game detail routes 新增 `/history?game=<code>` navigation。
+- Playwright smoke coverage 擴充到：
+  - `/history` route rendering。
+  - default game / limit / view。
+  - supported game selector。
+  - 10 / 20 / 50 limit selector。
+  - compact / detailed display mode selector。
+  - invalid query fallback。
+  - loaded-row `q` filter。
+  - homepage and game-detail history links。
+  - desktop/mobile no-horizontal-overflow。
+  - compliance copy, forbidden wording absence, and stack-trace absence。
+- 更新 API consumption plan、frontend smoke assessment、Goal Contract、
+  Project State、Master WBS、Roadmap、Task Memory 和 verification evidence。
+
+未包含項目：
+
+- 尚未建立 draw-number backend lookup。
+- 尚未建立 date-range filtering。
+- 尚未建立 pagination。
+- 尚未建立 full historical search across unloaded rows。
+- 尚未建立 dedicated trend/statistics exploration page。
+- 尚未建立 chart-data API contract。
+- 尚未新增 charting dependency。
+- 尚未建立 frontend unit/component tests。
+- 尚未將 E2E 納入 CI 或 `.\scripts\codex-check.ps1`。
+- 尚未新增 member result UI、notifications、ML ranker UI、admin/import/scheduler UI。
+- 尚未修改 backend route、backend behavior、migration、production DB、deployment、
+  automation 或 external product tools。
+
+驗證指令：
+
+```powershell
+npm run typecheck:shared
+npm run lint -w @taiwan-jackpot-genius/web
+npm run typecheck -w @taiwan-jackpot-genius/web
+npm run build -w @taiwan-jackpot-genius/web
+npm run test:e2e -w @taiwan-jackpot-genius/web
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+目前結果：
+
+```text
+Shared TypeScript typecheck: passed
+Frontend lint: passed
+Frontend TypeScript type check: passed
+Frontend Next.js build: passed; route output includes /history
+Playwright E2E: passed; 15 tests covered homepage, three game detail routes, draw-history controls, history explorer defaults, game/limit/view switching, invalid history query fallback, loaded-row q filter, unknown game route, desktop/mobile overflow, compliance copy, forbidden wording, visible states, and stack-trace absence
+Full Codex check: passed; 120 Python tests, 89% total coverage, Alembic migration dry-run passed through 20260618_0004_recommendation_results, Bandit and pip-audit passed, npm audit high-severity gate completed with existing moderate PostCSS advisory tracked as residual risk
+Verification evidence: docs/verification/goal-003-frontend-read-only-dashboard.md
+```
+
 ### WBS-06.06 / WBS-06.08 建立會員推薦紀錄 Frontend Vertical Slice
 
 Status: Partial
