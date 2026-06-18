@@ -371,7 +371,12 @@ def create_app(
                         detail="Recommendation not found.",
                     )
 
-                draw = _resolve_result_check_draw(session, recommendation, payload)
+                draw = _resolve_result_check_draw(
+                    session,
+                    recommendation,
+                    draw_id=payload.draw_id,
+                    draw_no=payload.draw_no,
+                )
                 _validate_result_check_game_code(payload, recommendation, draw)
                 _reject_future_draw(draw)
                 main_numbers, special_numbers = _recommendation_numbers(recommendation)
@@ -423,6 +428,64 @@ def create_app(
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail=detail,
+            ) from exc
+
+    @app.get(
+        "/api/recommendations/{recommendation_id}/result",
+        response_model=RecommendationResultCheckResponse,
+    )
+    def get_recommendation_result(
+        recommendation_id: UUID,
+        authorization: Annotated[str | None, Header(alias="Authorization")] = None,
+        draw_id: Annotated[UUID | None, Query(alias="drawId")] = None,
+        draw_no: Annotated[str | None, Query(alias="drawNo", min_length=1)] = None,
+    ) -> RecommendationResultCheckResponse:
+        try:
+            user = _require_user(authorization)
+            if not user_has_role(user, ("member", "admin")):
+                raise HTTPException(
+                    status_code=status.HTTP_403_FORBIDDEN,
+                    detail="Current role cannot read recommendation results.",
+                )
+            with auth_session_factory() as session:
+                recommendation = _get_owned_recommendation(
+                    session,
+                    recommendation_id=recommendation_id,
+                    user_id=user.id,
+                )
+                if recommendation is None:
+                    raise HTTPException(
+                        status_code=status.HTTP_404_NOT_FOUND,
+                        detail="Recommendation not found.",
+                    )
+
+                draw = _resolve_result_check_draw(
+                    session,
+                    recommendation,
+                    draw_id=draw_id,
+                    draw_no=draw_no,
+                )
+                result = RecommendationResultsRepository(
+                    session
+                ).get_by_recommendation_and_draw(
+                    recommendation_id=recommendation.id,
+                    draw_id=draw.id,
+                )
+                if result is None:
+                    raise HTTPException(
+                        status_code=status.HTTP_404_NOT_FOUND,
+                        detail="Recommendation result not found.",
+                    )
+                return _recommendation_result_to_schema(
+                    result,
+                    model_version=recommendation.model_version,
+                )
+        except HTTPException:
+            raise
+        except AuthError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail=str(exc),
             ) from exc
 
     @app.post(
@@ -504,9 +567,11 @@ def create_app(
     def _resolve_result_check_draw(
         session: Session,
         recommendation: RecommendationRecordModel,
-        payload: RecommendationResultCheckRequest,
+        *,
+        draw_id: UUID | None,
+        draw_no: str | None,
     ) -> LotteryDrawModel:
-        if payload.draw_id is None and payload.draw_no is None:
+        if draw_id is None and draw_no is None:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="drawId or drawNo is required.",
@@ -519,13 +584,13 @@ def create_app(
                 selectinload(LotteryDrawModel.numbers),
             )
         )
-        if payload.draw_id is not None:
-            statement = statement.where(LotteryDrawModel.id == payload.draw_id)
+        if draw_id is not None:
+            statement = statement.where(LotteryDrawModel.id == draw_id)
         else:
             statement = (
                 statement.join(LotteryDrawModel.game)
                 .where(LotteryGameModel.code == recommendation.game.code)
-                .where(LotteryDrawModel.draw_no == payload.draw_no)
+                .where(LotteryDrawModel.draw_no == draw_no)
             )
 
         draw = session.scalar(statement)
@@ -534,10 +599,15 @@ def create_app(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="Draw result not found.",
             )
-        if payload.draw_no is not None and draw.draw_no != payload.draw_no:
+        if draw_no is not None and draw.draw_no != draw_no:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail="drawNo does not match drawId.",
+            )
+        if draw.game.code != recommendation.game.code:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                detail="Draw game does not match recommendation game.",
             )
         return draw
 
