@@ -7,6 +7,7 @@ from sqlalchemy import (
     JSON,
     BigInteger,
     Boolean,
+    CheckConstraint,
     Date,
     DateTime,
     Float,
@@ -155,6 +156,10 @@ class LotteryDrawModel(Base):
         cascade="all, delete-orphan",
         order_by="DrawNumberModel.display_order",
     )
+    recommendation_results: Mapped[list[RecommendationResultModel]] = relationship(
+        back_populates="draw",
+        cascade="all, delete-orphan",
+    )
 
 
 class DrawNumberModel(Base):
@@ -220,6 +225,110 @@ class RecommendationRecordModel(Base):
 
     user: Mapped[UserModel] = relationship(back_populates="recommendations")
     game: Mapped[LotteryGameModel] = relationship(back_populates="recommendations")
+    results: Mapped[list[RecommendationResultModel]] = relationship(
+        back_populates="recommendation",
+        cascade="all, delete-orphan",
+    )
+
+
+class RecommendationResultModel(Base):
+    __tablename__ = "recommendation_results"
+    __table_args__ = (
+        UniqueConstraint(
+            "recommendation_id",
+            "draw_id",
+            name="uq_recommendation_results_recommendation_draw",
+        ),
+        CheckConstraint(
+            "main_hit_count >= 0",
+            name="ck_recommendation_results_main_hit_count_nonnegative",
+        ),
+        CheckConstraint(
+            "special_hit_count >= 0",
+            name="ck_recommendation_results_special_hit_count_nonnegative",
+        ),
+        CheckConstraint(
+            "game_code <> ''",
+            name="ck_recommendation_results_game_code_not_empty",
+        ),
+        CheckConstraint(
+            "result_source <> ''",
+            name="ck_recommendation_results_result_source_not_empty",
+        ),
+        Index(
+            "ix_recommendation_results_recommendation_id",
+            "recommendation_id",
+        ),
+        Index("ix_recommendation_results_draw_id", "draw_id"),
+        Index("ix_recommendation_results_game_code", "game_code"),
+        Index(
+            "ix_recommendation_results_is_winning_checked_at",
+            "is_winning",
+            "checked_at",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid4)
+    recommendation_id: Mapped[UUID] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("recommendations.id"),
+        nullable=False,
+    )
+    draw_id: Mapped[UUID] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("lottery_draws.id"),
+        nullable=False,
+    )
+    game_code: Mapped[str] = mapped_column(String(64), nullable=False)
+    main_hit_count: Mapped[int] = mapped_column(
+        Integer,
+        nullable=False,
+        default=0,
+        server_default=text("0"),
+    )
+    special_hit_count: Mapped[int] = mapped_column(
+        Integer,
+        nullable=False,
+        default=0,
+        server_default=text("0"),
+    )
+    special_hit: Mapped[bool] = mapped_column(
+        Boolean,
+        nullable=False,
+        default=False,
+        server_default=false(),
+    )
+    second_area_hit: Mapped[bool] = mapped_column(
+        Boolean,
+        nullable=False,
+        default=False,
+        server_default=false(),
+    )
+    prize_tier: Mapped[str | None] = mapped_column(String(64))
+    is_winning: Mapped[bool] = mapped_column(
+        Boolean,
+        nullable=False,
+        default=False,
+        server_default=false(),
+    )
+    matched_main_numbers: Mapped[list[int]] = mapped_column(JSON, nullable=False)
+    matched_special_numbers: Mapped[list[int]] = mapped_column(JSON, nullable=False)
+    result_source: Mapped[str] = mapped_column(String(64), nullable=False)
+    checked_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=_utc_now,
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=_utc_now,
+    )
+
+    recommendation: Mapped[RecommendationRecordModel] = relationship(
+        back_populates="results"
+    )
+    draw: Mapped[LotteryDrawModel] = relationship(back_populates="recommendation_results")
 
 
 class ImportJobModel(Base):
