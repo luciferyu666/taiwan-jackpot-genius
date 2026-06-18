@@ -1,6 +1,6 @@
 # Goal-003: Frontend Read-only Dashboard
 
-Status: Slice 1 complete; full goal not complete
+Status: Slice 2 complete; full goal not complete
 Last updated: 2026-06-18
 Source: `https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
 Readiness gate: `docs/goals/goal-003-frontend-read-only-dashboard/readiness-from-goal-002.md`
@@ -10,9 +10,10 @@ Readiness gate: `docs/goals/goal-003-frontend-read-only-dashboard/readiness-from
 Readiness note:
 
 - Goal-002 Slice 8 created a backend readiness gate for Goal-003 planning.
-  Goal-003 Slice 1 then created the bounded read-only app shell and API
-  consumption plan. Dedicated game detail, draw-history lookup, and trend pages
-  still require later slices.
+  Goal-003 Slice 1 created the bounded read-only app shell and API consumption
+  plan. Goal-003 Slice 2 wires the homepage shell to public read-only data and
+  explicit UI states. Dedicated game detail, draw-history lookup, and trend
+  pages still require later slices.
 
 Goal name:
 
@@ -40,6 +41,36 @@ Completed scope:
 
 Slice 1 did not complete the full Goal-003 outcome. The following remain
 future slices:
+
+- Dedicated game detail page.
+- Dedicated draw-history query page.
+- Dedicated trend/statistics exploration page.
+- Frontend unit tests or E2E tests.
+- Charting dependency evaluation, if needed.
+
+## Slice 2 Completion
+
+Completed scope:
+
+- Strategy brief:
+  `docs/goals/goal-003-frontend-read-only-dashboard/slice-2-data-integration-strategy-brief.md`.
+- Dashboard data adapter:
+  `apps/web/src/lib/dashboard-data.ts`.
+- Homepage consumes the adapter rather than raw API response shapes.
+- Public homepage reads:
+  - `GET /api/games`
+  - `GET /api/games/{code}/stats?limit=30&top=6`
+  - `GET /api/games/{code}/draws?limit=1`
+- Homepage sections now include overview stats, latest draw summaries,
+  supported game cards, hot/cold numbers, frequency bars, missing periods, and
+  explicit state panels.
+- UI state coverage includes route loading, ready, partial, empty, error, and
+  fallback states.
+- Browser CDP desktop/mobile verification is recorded in
+  `docs/verification/goal-003-frontend-read-only-dashboard.md`.
+
+Slice 2 did not complete the full Goal-003 outcome. The following remain future
+slices:
 
 - Dedicated game detail page.
 - Dedicated draw-history query page.

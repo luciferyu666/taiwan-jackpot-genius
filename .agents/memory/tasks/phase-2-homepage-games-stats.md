@@ -16,6 +16,7 @@ This memory covers the first API-backed homepage visualization slice for WBS-06.
 | `homepage-stats-003` | Browser verification can use system Chrome through Chrome DevTools Protocol without adding Playwright as a project dependency. Capture desktop/mobile DOM assertions, scroll width, console messages, and screenshots under `logs/`. | `docs/verification/2026-06-17-homepage-games-stats.md` |
 | `homepage-stats-004` | Product-facing homepage copy should describe historical-data state and non-guarantee boundaries, not WBS numbers or endpoint mechanics. Keep endpoint details in docs and verification evidence. | `apps/web/app/page.tsx`, `docs/10-wbs.md` |
 | `homepage-stats-005` | Goal-003 Slice 1 confirms the public homepage should remain read-only and avoid promoting member, admin, recommendation, result-checking, or mutation flows from the app shell. | `apps/web/app/page.tsx`, `docs/verification/goal-003-frontend-read-only-dashboard.md` |
+| `homepage-stats-006` | Goal-003 Slice 2 confirms homepage data mapping should live in `apps/web/src/lib/dashboard-data.ts`, with UI rendering ready/partial/empty/error/fallback view models instead of raw API shapes. | `apps/web/src/lib/dashboard-data.ts`, `apps/web/app/page.tsx` |
 
 ## Known Pitfalls
 
@@ -32,6 +33,7 @@ This memory covers the first API-backed homepage visualization slice for WBS-06.
 - Homepage shows API status, game rules, latest draw state, hot numbers, cold numbers, frequency bars, and secondary pool hot numbers when present.
 - API unavailable state falls back to shared game config and does not render stale statistics.
 - Goal-003 Slice 1 repositions `/` as the public read-only dashboard app shell and adds a read-only API helper boundary.
+- Goal-003 Slice 2 adds homepage public data integration for Games, Stats, and latest Draws with explicit UI states.
 - Desktop and mobile Chrome CDP checks passed with no horizontal overflow or console warnings.
 - Frontend unit tests and E2E tests are still not implemented.
 

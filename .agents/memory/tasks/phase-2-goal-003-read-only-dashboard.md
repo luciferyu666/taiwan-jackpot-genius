@@ -5,9 +5,9 @@
 
 ## Scope
 
-This memory covers Goal-003 Slice 1: the public read-only dashboard app shell,
-API consumption plan, and browser verification for the existing `apps/web`
-Next.js frontend.
+This memory covers Goal-003 Slice 1 and Slice 2: the public read-only dashboard
+app shell, API consumption plan, homepage data integration, UI state coverage,
+and browser verification for the existing `apps/web` Next.js frontend.
 
 ## What Worked
 
@@ -17,6 +17,9 @@ Next.js frontend.
 | `goal-003-shell-002` | Use a dedicated read-only API helper wrapper so the public dashboard has a narrow import surface for `GET /api/games`, `GET /api/games/{code}/stats`, and future `GET /api/games/{code}/draws`. | `apps/web/src/lib/read-only-api.ts` |
 | `goal-003-shell-003` | Product UI should say `資料服務`, `資料範圍`, and `讀取型儀表板`; endpoint names and owner-boundary terms belong in docs, not the public dashboard. | `apps/web/app/page.tsx`, `docs/verification/goal-003-frontend-read-only-dashboard.md` |
 | `goal-003-shell-004` | For final browser evidence, `next start` on a separate free port can verify the production build without touching an already-running Next dev server. | `docs/verification/goal-003-frontend-read-only-dashboard.md` |
+| `goal-003-data-001` | Keep API response mapping in `apps/web/src/lib/dashboard-data.ts`; page components should render view models and state panels rather than catch API errors directly. | `apps/web/src/lib/dashboard-data.ts`, `apps/web/app/page.tsx` |
+| `goal-003-data-002` | Latest draw summaries can safely use `GET /api/games/{code}/draws?limit=1`; if numbers are unavailable, show only confirmed period/date from stats or an explicit state message. | `apps/web/src/lib/dashboard-data.ts`, `docs/frontend/read-only-dashboard-api-consumption-plan.md` |
+| `goal-003-data-003` | State vocabulary for public homepage sections is `ready`, `partial`, `empty`, `error`, and `fallback`; do not display fake numbers to fill any state. | `apps/web/src/lib/dashboard-data.ts`, `docs/verification/goal-003-frontend-read-only-dashboard.md` |
 
 ## Known Pitfalls
 
@@ -26,14 +29,17 @@ Next.js frontend.
 | `goal-003-pitfall-002` | `chrome --screenshot --window-size=390,...` can crop a page without guaranteeing a true 390px layout viewport. | Use Chrome DevTools Protocol `Emulation.setDeviceMetricsOverride` and record `documentElement.scrollWidth` / `body.scrollWidth` against `window.innerWidth`. |
 | `goal-003-pitfall-003` | Four small nav buttons in one mobile row are fragile even when `scrollWidth` remains acceptable. | At `max-width: 520px`, render public nav as a two-column grid and keep link text short. |
 | `goal-003-pitfall-004` | The local Windows Chrome environment may render screenshots dark/high-contrast even when repo CSS is light-oriented. | Treat screenshots as visual evidence, but rely on DOM metrics, text content, and source CSS checks for final layout evidence. |
+| `goal-003-pitfall-005` | Stopping the parent `cmd.exe` process for `next start` may leave the Next child process listening on the chosen port. | After browser verification, check the port with `Get-NetTCPConnection` and stop the child `OwningProcess` if needed. |
 
 ## Task Exit State
 
-- Goal-003 full goal is not complete; Slice 1 is complete.
+- Goal-003 full goal is not complete; Slice 1 and Slice 2 are complete.
 - `/` is a public read-only dashboard app shell.
 - Public shell no longer promotes member, admin, recommendation, or mutation paths.
-- Homepage consumes existing public Games/Stats APIs and preserves fallback behavior when the data service is unavailable.
+- Homepage consumes existing public Games/Stats/latest Draws APIs and preserves fallback behavior when the data service is unavailable.
 - Read-only client helper exists without bearer-token, owner-scoped, admin, scheduler, or mutation endpoints.
+- Dashboard data adapter exists and shields UI components from raw API/network exceptions.
+- Route loading plus ready/partial/empty/error/fallback states exist for homepage dashboard sections.
 - Desktop and mobile CDP verification passed with no horizontal overflow.
 - Frontend unit and E2E tests remain unimplemented.
 

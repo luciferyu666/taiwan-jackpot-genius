@@ -19,7 +19,7 @@ Current premise:
 - Implementation commit: `cd266c9 feat(data): add official import job audit pipeline`.
 - Acceptance-state commit: `71deee4 docs(state): record goal 001 acceptance status`.
 - Goal-002 Recommendation Result Checking Domain Service is complete through Slice 8.
-- Goal-003 Slice 1 read-only app shell / API consumption plan is complete.
+- Goal-003 Slice 2 read-only dashboard data integration / UI states are complete.
 - Do not start Goal-003 dedicated pages, Goal-004, member result UI, notifications, ML ranker, remote download, scheduled import, automation, or production deployment without a new explicit slice request.
 - Goal-002 Slice 1 is accepted as pure domain result checking only.
 - Goal-002 Slice 2 records schema assessment and validation hardening.
@@ -30,14 +30,15 @@ Current premise:
 - Goal-002 Slice 7 records local/test owner-scoped `GET /api/recommendations/{recommendation_id}/result` implementation with read owner-boundary API tests; member UI, batch checking, notifications, production auth/RBAC hardening, frontend code, and production release remain deferred until explicitly approved.
 - Goal-002 Slice 8 records API polish / error contract hardening / Goal-003 readiness gate.
 - Goal-003 Slice 1 records strategy brief, app-shell assessment, read-only API plan, public read-only homepage shell, read-only API helper, browser verification, and project-state/memory sync.
+- Goal-003 Slice 2 records strategy brief, dashboard data adapter, public Games/Stats/latest Draws consumption, route loading copy, ready/partial/empty/error/fallback states, browser verification, and project-state/memory sync.
 
 ## Layer 1: Execute Immediately
 
-No exclusive immediate mainline is currently active after Goal-003 Slice 1.
+No exclusive immediate mainline is currently active after Goal-003 Slice 2.
 
 Next implementation must be selected explicitly from:
 
-- Goal-003 Slice 2: dedicated read-only game detail / draw-history / trend page.
+- Goal-003 Slice 3: dedicated read-only game detail / draw-history / trend page.
 - Goal-004 Quality Gate Expansion.
 - A separately approved hardening slice from Layer 2.
 
@@ -106,9 +107,23 @@ Goal-003 Slice 1 completed:
 - Verification:
   `docs/verification/goal-003-frontend-read-only-dashboard.md`
 
+Goal-003 Slice 2 completed:
+
+- Strategy brief:
+  `docs/goals/goal-003-frontend-read-only-dashboard/slice-2-data-integration-strategy-brief.md`
+- Dashboard data adapter:
+  `apps/web/src/lib/dashboard-data.ts`
+- Homepage data-state implementation:
+  `apps/web/app/page.tsx`, `apps/web/app/loading.tsx`, `apps/web/app/globals.css`
+- API consumption plan:
+  `docs/frontend/read-only-dashboard-api-consumption-plan.md`
+- Verification:
+  `docs/verification/goal-003-frontend-read-only-dashboard.md`
+
 ## Layer 2: Parallel Hardening
 
-These tasks can be prepared in parallel, but should not interrupt Goal-002 unless they are prerequisites.
+These tasks can be prepared in parallel, but should not interrupt the selected
+next mainline unless they are prerequisites.
 
 ### Goal-001 Production-Hardening Backlog
 

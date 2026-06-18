@@ -1,6 +1,6 @@
 # Frontend App Shell Assessment
 
-Status: Goal-003 Slice 1 assessment; implemented
+Status: Goal-003 Slice 2 assessment; homepage data states implemented
 Date: 2026-06-18
 
 ## Summary
@@ -151,3 +151,29 @@ Still deferred:
 - Dedicated trend/statistics page.
 - Frontend unit tests.
 - Frontend E2E tests.
+
+## Slice 2 Result
+
+Implemented in Goal-003 Slice 2:
+
+- `apps/web/src/lib/dashboard-data.ts` maps public API responses to UI-facing
+  dashboard view models.
+- The public homepage now consumes:
+  - `GET /api/games`
+  - `GET /api/games/{code}/stats?limit=30&top=6`
+  - `GET /api/games/{code}/draws?limit=1`
+- Route loading copy is aligned with the read-only dashboard.
+- Homepage sections render overview stats, latest draw summaries, per-game
+  cards, hot/cold numbers, frequency bars, missing periods, and state panels.
+- State coverage includes ready, partial, empty, error, and fallback states.
+- Desktop and mobile browser verification evidence is recorded in
+  `docs/verification/goal-003-frontend-read-only-dashboard.md`.
+
+Still deferred:
+
+- Dedicated game detail page.
+- Dedicated draw-history query page.
+- Dedicated trend/statistics page.
+- Frontend unit tests.
+- Frontend E2E tests.
+- Charting dependency evaluation, if needed.

@@ -1,6 +1,6 @@
 # Read-only Dashboard API Consumption Plan
 
-Status: Goal-003 Slice 1 plan; public shell implemented
+Status: Goal-003 Slice 2 implemented for public homepage data states
 Date: 2026-06-18
 
 ## Purpose
@@ -33,19 +33,41 @@ No auth token is required for public read-only candidates in this plan.
 
 | Endpoint | Use | Expected response shape | Loading state | Error state | Empty state | Shared type | Frontend status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `GET /api/games` | Supported game list and rules. | `GameRuleResponse[]` | Show shell skeleton or fallback game config. | Show API unavailable message without stale stats. | Show no supported games message if empty. | Yes | Can use now. |
+| `GET /api/games` | Supported game list and rules. | `GameRuleResponse[]` | Route-level skeleton through `app/loading.tsx`. | Show API unavailable message and fallback game config without stale stats. | Show no supported games message if API returns empty. | Yes | Implemented in Slice 2 homepage. |
 | `GET /api/games/{code}` | Dedicated game detail page. | `GameRuleResponse` | Page-level loading panel. | Safe not-found/API error message. | Not applicable if game missing. | Yes | Candidate for later slice. |
-| `GET /api/games/{code}/draws?limit=...` | Latest and historical draw list. | `LotteryDrawResponse[]` | Table/list skeleton. | Draw-history unavailable message. | Show "尚無開獎資料" without fake numbers. | Yes | Candidate for later slice. |
+| `GET /api/games/{code}/draws?limit=...` | Latest and historical draw list. | `LotteryDrawResponse[]` | Route-level skeleton for homepage; later pages need table/list skeleton. | Draw-history unavailable message, or partial latest period/date from stats if available. | Show "尚無開獎資料" without fake numbers. | Yes | `limit=1` implemented in Slice 2 homepage for latest draw summaries; full list remains later slice. |
 | `GET /api/games/{code}/draws?drawNo=...` | Draw number lookup. | `LotteryDrawResponse[]` | Inline search pending state. | Invalid/missing draw safe message. | Show no matching draw state. | Yes | Candidate for later slice. |
-| `GET /api/games/{code}/stats?limit=...&top=...` | Hot/cold numbers, frequencies, missing periods. | `GameStatsResponse` | Stat-card skeleton. | Show stats unavailable message. | Show "等待統計資料" without stale rankings. | Yes | Can use now. |
+| `GET /api/games/{code}/stats?limit=...&top=...` | Hot/cold numbers, frequencies, missing periods. | `GameStatsResponse` | Route-level skeleton through `app/loading.tsx`. | Per-game stats unavailable panel. | Show "等待統計資料" without stale rankings. | Yes | Implemented in Slice 2 homepage. |
 
-Slice 1 implementation consumes only:
+Slice 1 implementation consumed only:
 
 - `GET /api/games`
 - `GET /api/games/{code}/stats?limit=30&top=6`
 
-The draw-history helper is present for the future read-only page but is not
-called by the public app shell in Slice 1.
+Slice 2 homepage implementation consumes:
+
+- `GET /api/games`
+- `GET /api/games/{code}/stats?limit=30&top=6`
+- `GET /api/games/{code}/draws?limit=1`
+
+The draw-history helper is now used only for latest-draw summaries on the
+public homepage. Full draw-history browsing, draw-number lookup, pagination, and
+trend exploration remain later Goal-003 slices.
+
+## Slice 2 Dashboard Section Matrix
+
+| Dashboard section | Endpoint used | Endpoint status | UI state support | Fallback behavior | Slice 2 status |
+| --- | --- | --- | --- | --- | --- |
+| Supported games | `GET /api/games` | Stable public read-only | route loading, ready, error/fallback, empty | fallback to shared game config only when API unavailable | Implemented |
+| Overview stats | `GET /api/games`, per-game stats/draws | Stable public read-only | route loading, ready, partial, empty, fallback | show counts and latest date only from confirmed responses | Implemented |
+| Latest draw summaries | `GET /api/games/{code}/draws?limit=1`; stats latest period/date as partial fallback | Stable for latest draw list; full list deferred | route loading, ready, partial, error, empty | show only confirmed period/date if draw numbers unavailable | Implemented for homepage summaries |
+| Basic stats | `GET /api/games/{code}/stats?limit=30&top=6` | Stable public read-only | route loading, ready, error, empty, fallback | per-card state panel without stale rankings | Implemented |
+| Hot/cold numbers | stats response `pools[].hotNumbers/coldNumbers` | Stable public read-only | ready, empty, error/fallback through card state | no number balls shown when arrays are empty/unavailable | Implemented |
+| Frequency | stats response `pools[].frequencies` | Stable public read-only | ready, empty, error/fallback through card state | no bar chart shown when data is unavailable | Implemented |
+| Missing periods | stats response `frequencies[].missingPeriods` | Stable public read-only | ready, empty, error/fallback through card state | no due-number implication; only historical missing periods | Implemented |
+| Dedicated game detail page | candidate endpoints above | Not yet implemented as a route | Deferred | Not applicable | Deferred |
+| Dedicated draw-history query page | `GET /api/games/{code}/draws?...` | Stable public read-only but page absent | Deferred | Not applicable | Deferred |
+| Dedicated trend/statistics page | existing stats plus future confirmed fields | Needs page design and likely chart evaluation | Deferred | Not applicable | Deferred |
 
 ## Available Stats Fields
 
@@ -78,7 +100,7 @@ Each `NumberFrequencyResponse` supports:
 - `missingPeriods`
 
 This is enough for latest draw state, basic statistics, hot/cold numbers,
-frequency display, and gap/missing-count placeholders.
+frequency display, and gap/missing-count display on the homepage.
 
 ## Needs API Confirmation
 
@@ -126,21 +148,30 @@ Future member or owner-scoped UI must separately handle:
 - FastAPI validation `422`.
 
 Those states are documented in Goal-002 Slice 8 but are not public-dashboard
-flows in Goal-003 Slice 1.
+flows in Goal-003.
 
 ## Read-only Client Boundary
 
-Allowed frontend helper functions for this slice:
+Allowed frontend helper functions for the public dashboard:
 
 - `getReadOnlyGames`
 - `getReadOnlyGameStats`
-- future `getReadOnlyGameDraws`
+- `getReadOnlyGameDraws`
 
 Implemented helper file:
 
 ```text
 apps/web/src/lib/read-only-api.ts
 ```
+
+Slice 2 adapter file:
+
+```text
+apps/web/src/lib/dashboard-data.ts
+```
+
+The adapter maps API responses into UI-facing view models and catches API /
+network failures before they reach React components.
 
 Forbidden in this slice:
 

@@ -208,7 +208,7 @@ Required gates:
 | --- | --- | --- | --- | --- |
 | M1 | Project Foundation | Monorepo, local env, basic CI, Codex workflow, initial frontend/backend skeleton | WBS-00, WBS-01, WBS-16 | Mostly done |
 | M2 | Lottery Data Core | Data model, official import baseline, draw query APIs, data validation | WBS-02, WBS-03, WBS-04, WBS-05, WBS-14 | Partial |
-| M3 | Analytics Dashboard | Statistics services and trend visualization pages | WBS-04, WBS-05, WBS-06, WBS-10, WBS-14 | Partial; read-only dashboard app shell complete |
+| M3 | Analytics Dashboard | Statistics services and trend visualization pages | WBS-04, WBS-05, WBS-06, WBS-10, WBS-14 | Partial; read-only dashboard app shell and homepage data-state integration complete |
 | M4 | Recommendation MVP | Baseline recommendation strategies, explanation, recommendation UI, disclaimer flow | WBS-04, WBS-05, WBS-06, WBS-09, WBS-13, WBS-14 | Partial |
 | M5 | Member System | Auth, member dashboard, saved recommendations, result checking | WBS-02, WBS-04, WBS-05, WBS-06, WBS-07, WBS-08, WBS-11, WBS-14 | Partial |
 | M6 | Backtesting & Model Versioning | Walk-forward backtesting, model/version management, strategy comparison center | WBS-02, WBS-04, WBS-05, WBS-09, WBS-12, WBS-14 | Planned / partial baseline |
@@ -222,9 +222,9 @@ Given the current repo state, use `docs/roadmap/next-engineering-task-layers.md`
 
 The first executable contracts for these slices now live under `docs/goals/`. Use the Goal Contract files as the execution layer before starting implementation.
 
-1. Latest completed frontend slice: Goal-003 Slice 1 read-only dashboard app shell / API consumption plan. It does not complete dedicated game detail, draw-history, or trend pages.
+1. Latest completed frontend slice: Goal-003 Slice 2 read-only dashboard data integration / UI states. It does not complete dedicated game detail, draw-history, or trend pages.
 2. Parallel hardening: Goal-001 production-hardening backlog, import data-quality specs, parser planning, DB/migration quality, and security boundary checklist.
-3. Next explicit implementation choice: Goal-003 Slice 2 dedicated read-only page work, or Goal-004 Quality Gate Expansion.
+3. Next explicit implementation choice: Goal-003 Slice 3 dedicated read-only page work, or Goal-004 Quality Gate Expansion.
 4. Deferred until separate approval: remote official download, scheduled import, member result-checking UI, notifications, ML ranker, unattended automation, and production deployment.
 
 ## 8. Acceptance Criteria for Roadmap Use
