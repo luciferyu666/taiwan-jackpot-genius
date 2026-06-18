@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type {
   GameRuleResponse,
   GameStatsResponse,
@@ -9,8 +8,8 @@ import type {
   NumberPoolStatsResponse,
 } from "@taiwan-jackpot-genius/shared";
 
-import { apiGetJson } from "@/src/lib/api-client";
 import { apiBaseUrl } from "@/src/lib/env";
+import { getReadOnlyGames, getReadOnlyGameStats } from "@/src/lib/read-only-api";
 import lotteryGamesJson from "../../../packages/shared/config/lottery-games.json";
 
 import { SiteHeader } from "./components/site-header";
@@ -50,22 +49,33 @@ const GAME_META: Readonly<
 
 const FALLBACK_GAMES = lotteryGamesJson as readonly LotteryGameConfig[];
 
-const workflowItems = [
+const dashboardPlanItems = [
   {
-    label: "歷史開獎",
-    href: "/history",
-    detail: "查詢已匯入的開獎資料，確認期別、日期與號碼來源。",
+    label: "最新開獎",
+    anchor: "#supported-games",
+    detail: "以各遊戲最新期別與資料日作為首頁入口，不補造未匯入資料。",
   },
   {
-    label: "趨勢分析",
-    href: "/analytics",
-    detail: "檢視熱門號、冷門號、頻率與遺漏期數，避免把統計視為預測。",
+    label: "統計摘要",
+    anchor: "#supported-games",
+    detail: "先呈現期數、熱門號、冷門號與命中頻率，後續再拆成專頁。",
   },
   {
-    label: "會員紀錄",
-    href: "/dashboard/recommendations",
-    detail: "登入後保存推薦紀錄，等待後續對獎與結果追蹤流程。",
+    label: "遺漏期數",
+    anchor: "#supported-games",
+    detail: "顯示目前資料中的 missing periods，僅作歷史分布參考。",
   },
+  {
+    label: "後續專頁",
+    anchor: "#api-plan",
+    detail: "遊戲詳情、歷史查詢與趨勢頁面需在後續 slice 逐步實作。",
+  },
+] as const;
+
+const readOnlyApiItems = [
+  "GET /api/games",
+  "GET /api/games/{code}/stats",
+  "Future: GET /api/games/{code}/draws",
 ] as const;
 
 export default async function Home() {
@@ -77,15 +87,16 @@ export default async function Home() {
 
       <section className="hero-band data-hero" aria-labelledby="home-title">
         <div className="hero-copy">
-          <p className="eyebrow">歷史資料快照</p>
+          <p className="eyebrow">Read-only dashboard</p>
           <h1 id="home-title">
-            <span>三款遊戲的</span>
-            <span>開獎統計</span>
-            <span>集中檢視</span>
+            <span>三款遊戲</span>
+            <span>歷史資料</span>
+            <span>讀取總覽</span>
           </h1>
           <p>
-            以已匯入資料呈現支援遊戲、最新期別、熱門號、冷門號與資料覆蓋狀態。
-            所有統計只代表歷史資料特徵，不代表未來開獎預測。
+            以本機 API 與 shared game config 建立公開讀取型入口，先呈現支援遊戲、
+            最新期別、熱門號、冷門號、頻率與遺漏期數。所有統計只代表歷史資料特徵，
+            不代表未來開獎預測。
           </p>
         </div>
         <ApiStatusPanel
@@ -95,46 +106,74 @@ export default async function Home() {
         />
       </section>
 
-      <section className="live-section" aria-labelledby="live-stats-title">
+      <section
+        className="live-section"
+        id="read-only-overview"
+        aria-labelledby="live-stats-title"
+      >
         <div className="section-heading">
           <div>
             <p className="eyebrow">資料更新狀態</p>
-            <h2 id="live-stats-title">遊戲規則與統計摘要</h2>
+            <h2 id="live-stats-title">讀取型首頁骨架</h2>
           </div>
           <p>
-            資料暫時不可用時，頁面會保留狀態訊息並避免顯示過期統計。
-            熱門與冷門排序只用於理解歷史分布。
+            資料暫時不可用時，頁面會保留狀態訊息並避免顯示過期統計。此頁不登入、
+            不保存推薦、不呼叫 owner-scoped 對獎 API。
           </p>
         </div>
 
-        <div className="game-grid api-game-grid" aria-label="API-backed 支援遊戲">
+        <div
+          className="game-grid api-game-grid"
+          id="supported-games"
+          aria-label="API-backed 支援遊戲"
+        >
           {dashboardData.games.map((item) => (
             <GameStatsCard item={item} key={item.game.code} />
           ))}
         </div>
       </section>
 
-      <section className="workflow-band" aria-label="核心流程">
+      <section className="workflow-band" id="api-plan" aria-label="讀取型儀表板規劃">
         <div>
-          <p className="eyebrow">MVP workflow</p>
-          <h2>從資料查詢到負責任推薦</h2>
+          <p className="eyebrow">Slice 1 scope</p>
+          <h2>公開儀表板只讀基礎</h2>
         </div>
         <div className="workflow-list">
-          {workflowItems.map((item) => (
-            <Link className="workflow-item" href={item.href} key={item.href}>
+          {dashboardPlanItems.map((item) => (
+            <a className="workflow-item" href={item.anchor} key={item.label}>
               <span>{item.label}</span>
               <p>{item.detail}</p>
-            </Link>
+            </a>
           ))}
         </div>
       </section>
 
-      <section className="disclaimer-banner" aria-label="重要提醒">
+      <section className="api-boundary-panel" aria-label="API 消費邊界">
+        <div>
+          <p className="eyebrow">API consumption</p>
+          <h2>目前只讀取公開資料端點</h2>
+          <p>
+            本頁僅消費遊戲規則與統計資料。會員推薦紀錄、對獎結果、通知、匯入管理與
+            任何 mutation API 均不屬於本 slice。
+          </p>
+        </div>
+        <ul>
+          {readOnlyApiItems.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section
+        className="disclaimer-banner"
+        id="responsible-gaming"
+        aria-label="重要提醒"
+      >
         <strong>重要提醒</strong>
         <p>
-          熱門號、冷門號、頻率與遺漏期數只描述已匯入的歷史資料。彩券開獎具有隨機性，
-          不保證中獎、不構成投資報酬承諾。本服務不販售彩券、不代購彩券，
-          也不代表台灣彩券官方。請年滿 18 歲並量力而為。
+          推薦與統計僅供資料分析與娛樂參考，不保證中獎。熱門號、冷門號、頻率與
+          遺漏期數只描述已匯入的歷史資料；彩券開獎具有隨機性，不構成投資報酬承諾。
+          本服務不販售彩券、不代購彩券，也不代表台灣彩券官方。請年滿 18 歲並量力而為。
         </p>
       </section>
     </main>
@@ -143,7 +182,7 @@ export default async function Home() {
 
 async function loadHomeDashboardData(): Promise<HomeDashboardData> {
   try {
-    const games = await apiGetJson<GameRuleResponse[]>("/api/games", {
+    const games = await getReadOnlyGames({
       cache: "no-store",
     });
     const statsResults = await Promise.all(
@@ -151,8 +190,12 @@ async function loadHomeDashboardData(): Promise<HomeDashboardData> {
         try {
           return {
             game,
-            stats: await apiGetJson<GameStatsResponse>(
-              `/api/games/${game.code}/stats?limit=30&top=6`,
+            stats: await getReadOnlyGameStats(
+              game.code,
+              {
+                limit: 30,
+                top: 6,
+              },
               { cache: "no-store" },
             ),
             statsError: null,
@@ -263,7 +306,10 @@ function GameStatsCard({ item }: { readonly item: GameDashboardItem }) {
       : "等待資料";
 
   return (
-    <article className={`game-card api-game-card accent-${item.accent}`}>
+    <article
+      className={`game-card api-game-card accent-${item.accent}`}
+      id={`game-${item.game.code}`}
+    >
       <div className="game-card-header">
         <div>
           <p className="eyebrow">{item.game.code}</p>
@@ -294,6 +340,7 @@ function GameStatsCard({ item }: { readonly item: GameDashboardItem }) {
         <div className="pool-visuals">
           <NumberRank title="熱門號" numbers={mainPool.hotNumbers.slice(0, 6)} />
           <NumberRank title="冷門號" numbers={mainPool.coldNumbers.slice(0, 6)} />
+          <MissingPeriodsRank numbers={mainPool.frequencies} />
           <FrequencyBars pool={mainPool} />
         </div>
       ) : (
@@ -313,9 +360,9 @@ function GameStatsCard({ item }: { readonly item: GameDashboardItem }) {
         </div>
       ) : null}
 
-      <div className="card-actions">
-        <Link href={`/games/${item.game.code}`}>查看遊戲</Link>
-        <Link href={`/recommend?game=${item.game.code}`}>產生推薦</Link>
+      <div className="readonly-note">
+        <strong>讀取型入口</strong>
+        <span>遊戲詳情與歷史查詢將在後續 slice 拆成專頁。</span>
       </div>
     </article>
   );
@@ -332,6 +379,33 @@ function NumberRank({
     <div className="number-rank">
       <span>{title}</span>
       <NumberSet numbers={numbers.map((number) => number.number)} />
+    </div>
+  );
+}
+
+function MissingPeriodsRank({
+  numbers,
+}: {
+  readonly numbers: readonly NumberFrequencyResponse[];
+}) {
+  const ranked = [...numbers]
+    .sort(
+      (left, right) =>
+        right.missingPeriods - left.missingPeriods || left.number - right.number,
+    )
+    .slice(0, 5);
+
+  return (
+    <div className="missing-periods" aria-label="遺漏期數排行">
+      <span>遺漏期數</span>
+      <div>
+        {ranked.map((item) => (
+          <p key={item.number}>
+            <strong>{item.number.toString().padStart(2, "0")}</strong>
+            <span>{item.missingPeriods} 期</span>
+          </p>
+        ))}
+      </div>
     </div>
   );
 }

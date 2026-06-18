@@ -464,6 +464,45 @@ a {
   gap: 8px;
 }
 
+.missing-periods {
+  display: grid;
+  gap: 8px;
+}
+
+.missing-periods > span {
+  color: #43534d;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.missing-periods > div {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.missing-periods p {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid #e0e8e4;
+  border-radius: 8px;
+  padding: 8px;
+  background: #fbfdfc;
+}
+
+.missing-periods strong {
+  color: #14211d;
+  font-variant-numeric: tabular-nums;
+}
+
+.missing-periods span {
+  color: #5c6b65;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
 .frequency-row {
   display: grid;
   grid-template-columns: 34px minmax(0, 1fr) 42px;
@@ -503,6 +542,23 @@ a {
   gap: 8px;
   border-top: 1px solid #e2e9e5;
   padding-top: 12px;
+}
+
+.readonly-note {
+  display: grid;
+  gap: 5px;
+  margin-top: auto;
+  border-top: 1px solid #e2e9e5;
+  padding-top: 12px;
+}
+
+.readonly-note strong {
+  color: #174e3e;
+}
+
+.readonly-note span {
+  color: #5c6b65;
+  line-height: 1.55;
 }
 
 .api-empty-state {
@@ -637,6 +693,49 @@ a {
   margin: 0;
   color: #5c6b65;
   line-height: 1.6;
+}
+
+.api-boundary-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.7fr);
+  gap: 18px;
+  align-items: start;
+  margin-top: 18px;
+  border: 1px solid #d9e2dc;
+  border-radius: 8px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.api-boundary-panel h2 {
+  margin: 0;
+  color: #14211d;
+  font-size: 1.65rem;
+}
+
+.api-boundary-panel p {
+  margin: 10px 0 0;
+  color: #5c6b65;
+  line-height: 1.7;
+}
+
+.api-boundary-panel ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.api-boundary-panel li {
+  border: 1px solid #e0e8e4;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fbfdfc;
+  color: #24352f;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  overflow-wrap: anywhere;
 }
 
 .disclaimer-banner {
@@ -1043,6 +1142,7 @@ a {
   .hero-band,
   .workflow-band,
   .section-heading,
+  .api-boundary-panel,
   .member-title-band,
   .member-grid {
     grid-template-columns: 1fr;
@@ -1100,7 +1200,7 @@ a {
   .nav-links {
     display: grid;
     width: 100%;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 4px;
   }
 
@@ -1146,6 +1246,7 @@ a {
 
   .game-card-header,
   .stat-strip,
+  .missing-periods > div,
   .card-actions {
     grid-template-columns: 1fr;
   }

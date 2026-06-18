@@ -15,11 +15,10 @@ export function SiteHeader() {
         </span>
       </Link>
       <nav className="nav-links" aria-label="主要功能">
-        <Link href="/history">歷史</Link>
-        <Link href="/analytics">分析</Link>
-        <Link href="/recommend">推薦</Link>
-        <Link href="/dashboard/recommendations">會員</Link>
-        <Link href="/admin">管理</Link>
+        <Link href="/#read-only-overview">總覽</Link>
+        <Link href="/#supported-games">遊戲</Link>
+        <Link href="/#api-plan">API 規劃</Link>
+        <Link href="/#responsible-gaming">提醒</Link>
       </nav>
     </header>
   );

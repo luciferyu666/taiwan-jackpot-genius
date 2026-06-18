@@ -1,13 +1,20 @@
-import type { ApiErrorResponse, ApiResponse } from "@taiwan-jackpot-genius/shared";
+import type {
+  ApiErrorResponse,
+  ApiResponse,
+  ApiValidationErrorResponse,
+} from "@taiwan-jackpot-genius/shared";
 
 import { apiBaseUrl } from "./env";
 
 export class ApiClientError extends Error {
   readonly status: number;
-  readonly payload: ApiErrorResponse | null;
+  readonly payload: ApiErrorResponse | ApiValidationErrorResponse | null;
 
-  constructor(status: number, payload: ApiErrorResponse | null) {
-    super(payload?.detail ?? `API request failed with status ${status}`);
+  constructor(
+    status: number,
+    payload: ApiErrorResponse | ApiValidationErrorResponse | null,
+  ) {
+    super(errorMessageFromPayload(status, payload));
     this.name = "ApiClientError";
     this.status = status;
     this.payload = payload;
@@ -68,10 +75,23 @@ async function parseJsonResponse<T>(response: Response): Promise<T> {
   if (!response.ok) {
     const errorPayload =
       typeof payload === "object" && payload !== null && "detail" in payload
-        ? (payload as ApiErrorResponse)
+        ? (payload as ApiErrorResponse | ApiValidationErrorResponse)
         : null;
     throw new ApiClientError(response.status, errorPayload);
   }
 
   return payload as T;
+}
+
+function errorMessageFromPayload(
+  status: number,
+  payload: ApiErrorResponse | ApiValidationErrorResponse | null,
+): string {
+  if (payload === null) {
+    return `API request failed with status ${status}`;
+  }
+  if (typeof payload.detail === "string") {
+    return payload.detail;
+  }
+  return payload.detail.map((item) => item.msg).join("；") || "API validation failed.";
 }
