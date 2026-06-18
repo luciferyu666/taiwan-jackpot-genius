@@ -1,19 +1,20 @@
 # Recommendation Result Owner-Boundary Test Plan
 
-Status: Implemented for Slice 6 `POST /check`; still required for future read/batch/production changes
-Goal: Goal-002 Slice 5 planning, Slice 6 implementation
+Status: Implemented for Slice 6 `POST /check` and Slice 7 `GET /result`; still required for future batch/production changes
+Goal: Goal-002 Slice 5 planning, Slice 6 and Slice 7 implementation
 Last updated: 2026-06-18
 
 ## Scope
 
 This plan defines the owner-boundary tests for the owner-scoped recommendation
 result-checking API. Slice 6 implemented the local/test `POST /check` endpoint
-and its first executable coverage.
+and its first executable coverage. Slice 7 implemented the local/test
+`GET /result` read endpoint and owner-boundary coverage.
 
 Covered draft endpoints:
 
 - `POST /api/recommendations/{recommendation_id}/check`
-- `GET /api/recommendations/{recommendation_id}/result` (draft/deferred)
+- `GET /api/recommendations/{recommendation_id}/result`
 
 This plan does not authorize member UI, notifications, batch checking,
 Auth/RBAC changes, automation, external tool calls, production release, or
@@ -31,7 +32,6 @@ Implemented owner-boundary/API cases:
 - Authenticated member can check their own recommendation.
 - User A cannot check User B's recommendation; the response is generic `404`
   and no result row is created.
-- `GET /api/recommendations/{recommendation_id}/result` remains unavailable.
 - Operator role cannot use member result checking.
 - Wrong-game draw is rejected before persistence.
 - Unsupported `gameCode` is rejected before persistence.
@@ -39,6 +39,25 @@ Implemented owner-boundary/API cases:
 - Future draw is rejected before persistence.
 - Duplicate recommendation/draw result returns `409`.
 - Batch checking endpoint remains unavailable.
+- Tests use a provided local test session and do not depend on production
+  database state.
+
+## Slice 7 Coverage
+
+Implemented read-result owner-boundary/API cases:
+
+- Authenticated member can read their own persisted recommendation result.
+- Unauthenticated `GET /result` is rejected.
+- User A cannot read User B's result; the response is generic `404` and does
+  not leak other-user metadata.
+- Result not found returns `404` for the owner.
+- Recommendation not found returns generic `404`.
+- `GET /result` does not create a result.
+- `GET /result` does not recompute result checking.
+- `GET /result` does not mutate an existing result.
+- Duplicate `POST /check` remains `409`, and the owner can retrieve the
+  existing result with `GET /result`.
+- Cross-user duplicate probing cannot read another user's existing result.
 - Tests use a provided local test session and do not depend on production
   database state.
 
@@ -62,7 +81,8 @@ database connections or raw official data dumps.
 
 ## Authentication Tests
 
-Implemented for Slice 6 `POST /check`; still required for future `GET /result`:
+Implemented for Slice 6 `POST /check` and Slice 7 `GET /result`; extend before
+production changes:
 
 | Test | Expected result |
 | --- | --- |
@@ -75,8 +95,8 @@ Implemented for Slice 6 `POST /check`; still required for future `GET /result`:
 
 ## Authorization Tests
 
-Implemented for Slice 6 `POST /check`; still required for future `GET /result`
-and admin/service-account policy changes:
+Implemented for Slice 6 `POST /check` and Slice 7 `GET /result`; extend before
+admin/service-account policy changes:
 
 | Test | Expected result |
 | --- | --- |
@@ -98,8 +118,8 @@ Service account policy:
 
 ## Data Integrity Tests
 
-Implemented for Slice 6 `POST /check` where applicable; extend before future
-read, batch, or production changes:
+Implemented for Slice 6 `POST /check` and Slice 7 `GET /result` where
+applicable; extend before future batch or production changes:
 
 | Test | Expected result |
 | --- | --- |
@@ -110,14 +130,14 @@ read, batch, or production changes:
 | Request body cannot override `mainNumbers`. | `400`; no submitted numbers are echoed. |
 | Request body cannot override `specialNumbers` or second-area numbers. | `400`; no submitted numbers are echoed. |
 | Draw selector must resolve to one draw. | `404` for missing draw, `422` for ambiguous selector if applicable. |
-| Duplicate result for same recommendation/draw follows current policy. | Slice 6 policy is `409`; no overwrite. |
+| Duplicate result for same recommendation/draw follows current policy. | Slice 7 policy remains `409`; no overwrite. |
 | Existing result cannot be overwritten without explicit policy. | No update to existing row. |
 | Result source is controlled by server-side import/checking policy. | Client cannot choose an arbitrary `resultSource`. |
 
 ## Privacy Tests
 
-Covered for the Slice 6 `POST /check` boundary where applicable; extend before
-future read, batch, logging, or production changes:
+Covered for the Slice 6 `POST /check` and Slice 7 `GET /result` boundaries
+where applicable; extend before future batch, logging, or production changes:
 
 | Test | Expected result |
 | --- | --- |
@@ -149,7 +169,8 @@ Rate limit policy proposal:
 
 ## Error-Response Policy Tests
 
-Slice 6 selected and tested one cross-user response policy:
+Slice 6 selected and tested one cross-user response policy for `POST /check`;
+Slice 7 uses the same policy for `GET /result`:
 
 Preferred policy:
 

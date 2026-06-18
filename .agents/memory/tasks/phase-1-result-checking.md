@@ -38,14 +38,20 @@ Date: 2026-06-17
 - Added request/response schemas for the local/test result-checking API surface.
 - Added shared TypeScript request/response types for the local/test result-checking API surface.
 - Verified Slice 6 with targeted API, orchestration, persistence, domain tests, and full `.\scripts\codex-check.ps1 -SkipInstall` with 103 Python tests passing.
+- Added Slice 7 strategy brief at `docs/goals/goal-002-recommendation-result-checking/slice-7-read-result-api-strategy-brief.md`.
+- Added read owner-boundary API tests to `apps/api/tests/test_recommendation_result_checking_api.py`.
+- Implemented local/test `GET /api/recommendations/{recommendation_id}/result`.
+- Confirmed duplicate `POST /check` remains `409 Conflict`, and owner can retrieve the existing result with `GET /result`.
+- Verified Slice 7 with targeted API, orchestration, persistence, domain tests, shared typecheck, and full `.\scripts\codex-check.ps1 -SkipInstall` with 110 Python tests passing.
 
 ## Boundaries
 
 - Local/test `POST /api/recommendations/{recommendation_id}/check` exists and enforces owner-boundary lookup by current user id before draw resolution or persistence.
+- Local/test `GET /api/recommendations/{recommendation_id}/result` exists and enforces owner-boundary lookup by current user id before draw resolution or result read.
 - Local/test `recommendation_results` persistence exists, but no production DB write or production result-checking API release exists yet.
 - Local/test check-and-persist orchestration exists and is composed by the API route.
-- Draft owner-scoped result-checking API contract exists; only `POST /check` is implemented locally, while `GET /result` remains deferred.
-- Owner-boundary tests are implemented for `POST /check`; read/batch/production owner-boundary tests remain future work.
+- Owner-scoped result-checking API contract exists; `POST /check` and `GET /result` are implemented locally.
+- Owner-boundary tests are implemented for `POST /check` and `GET /result`; batch/production owner-boundary tests remain future work.
 - No batch job scans member recommendation records yet.
 - No user notification flow exists yet.
 - No member result UI exists yet.
@@ -61,6 +67,7 @@ Date: 2026-06-17
 - Do not recreate local/test check-and-persist orchestration; Slice 4 already implemented it.
 - Do not recreate Slice 5 API contract or owner-boundary planning; Slice 5 already defines the draft contract and required test plan.
 - Do not recreate Slice 6 `POST /api/recommendations/{recommendation_id}/check`; it already exists for local/test use.
-- Before adding `GET /api/recommendations/{recommendation_id}/result`, member UI, batch checking, production auth hardening, or notifications, start a new approved slice and extend owner-boundary tests first.
+- Do not recreate Slice 7 `GET /api/recommendations/{recommendation_id}/result`; it already exists for local/test use.
+- Before adding member UI, batch checking, production auth hardening, or notifications, start a new approved slice and extend owner-boundary tests first.
 - Add batch result-checking job after official draw import.
 - Add dashboard display of pending/checked result states.

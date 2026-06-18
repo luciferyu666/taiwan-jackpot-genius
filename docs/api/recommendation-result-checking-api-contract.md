@@ -1,8 +1,8 @@
 # Recommendation Result Checking API Contract
 
 Status: Local/test API vertical slice implemented
-Implementation: `POST /api/recommendations/{recommendation_id}/check` implemented for local/test use
-Owner-boundary tests: Implemented for the `POST /check` endpoint
+Implementation: `POST /api/recommendations/{recommendation_id}/check` and `GET /api/recommendations/{recommendation_id}/result` implemented for local/test use
+Owner-boundary tests: Implemented for `POST /check` and `GET /result`
 Last updated: 2026-06-18
 
 ## Scope
@@ -10,8 +10,9 @@ Last updated: 2026-06-18
 This document defines the owner-scoped recommendation result-checking API
 contract for Goal-002. Slice 5 drafted the contract and owner-boundary plan.
 Slice 6 implemented the local/test `POST /check` vertical slice.
+Slice 7 implemented the local/test `GET /result` read slice.
 
-This document now describes one working local/test HTTP endpoint. It does not
+This document now describes two working local/test HTTP endpoints. It does not
 connect to a member UI, does not send notifications, does not enable automation,
 does not authorize production release, and does not authorize production
 database writes.
@@ -20,7 +21,7 @@ database writes.
 
 - Result checking is historical matching against an imported draw, not
   prediction.
-- The check endpoint must require bearer authentication.
+- The check and read endpoints must require bearer authentication.
 - The current user must own the recommendation before the application computes,
   reads, or persists any result.
 - The endpoint must use the persisted recommendation record as the source of
@@ -96,7 +97,7 @@ Rejected request body fields:
 
 ### Duplicate / Idempotency Policy
 
-Current Slice 6 policy:
+Current Slice 7 policy:
 
 - `POST` is not idempotent by default.
 - If a result already exists for `(recommendation_id, draw_id)`, return `409
@@ -105,7 +106,7 @@ Current Slice 6 policy:
   prove that the existing result belongs to the authenticated owner and matches
   the requested draw.
 
-No `Idempotency-Key` header is required for Slice 6. If idempotent behavior is
+No `Idempotency-Key` header is required for Slice 7. If idempotent behavior is
 adopted later, the API contract and tests must be updated first.
 
 ### Success Response
@@ -181,10 +182,10 @@ Additional audit fields:
 
 Owner-boundary note:
 
-- Direct-ID cross-user access returns a generic `404` in Slice 6, even though
-  the internal classification is an authorization failure. A `403` response for
-  "recommendation not owned" may be used only if the project later accepts the
-  enumeration tradeoff and adds explicit tests.
+- Direct-ID cross-user access returns a generic `404` in Slice 7 for both check
+  and read paths, even though the internal classification is an authorization
+  failure. A `403` response for "recommendation not owned" may be used only if
+  the project later accepts the enumeration tradeoff and adds explicit tests.
 
 ## Endpoint: Read Recommendation Result
 
@@ -193,8 +194,7 @@ GET /api/recommendations/{recommendation_id}/result?drawId=<uuid>
 Authorization: Bearer <accessToken>
 ```
 
-Status: Draft contract only. Route implementation is deferred and was not
-implemented in Slice 6.
+Status: Implemented for local/test use in Goal-002 Slice 7.
 
 Purpose:
 
@@ -205,21 +205,27 @@ Query parameters:
 
 | Parameter | Type | Required | Rules |
 | --- | --- | --- | --- |
-| `drawId` | UUID | No | If supplied, return result for that draw only. |
-| `drawNo` | string | No | Alternate selector; must resolve within the recommendation game. |
+| `drawId` | UUID | Conditional | Preferred draw selector. Must point to an imported draw. |
+| `drawNo` | string | Conditional | Alternate selector. Must resolve within the recommendation game. |
 
-If neither `drawId` nor `drawNo` is supplied, a future slice must choose one of:
+At least one of `drawId` or `drawNo` is required.
 
-- Return the latest checked result for the recommendation.
-- Return `400` and require a draw selector.
-
-Current draft preference: require a draw selector to avoid ambiguous reads.
+If both are supplied, they must identify the same draw. This avoids ambiguous
+latest-result reads and keeps the first read slice deterministic.
 
 Response shape:
 
 - Same JSON shape as the `POST` success response.
 - `200 OK` for an existing result.
 - `404` if the recommendation/result is not found for the current user.
+
+GET side-effect policy:
+
+- Must not recompute result checking.
+- Must not create a result.
+- Must not mutate an existing result.
+- Must not send notifications.
+- Must not call external tools.
 
 ## Security Requirements
 
@@ -235,7 +241,7 @@ Response shape:
 - Logs must not include tokens, full emails, submitted payloads, or other
   sensitive member identifiers.
 
-## Slice 6 Implementation Status
+## Slice 6 And Slice 7 Implementation Status
 
 Implemented:
 
@@ -254,24 +260,34 @@ Implemented:
 7. Future draws and wrong-game draws are rejected before persistence.
 8. Response JSON uses camelCase and includes `modelVersion` inherited from the
    saved recommendation record.
+9. `GET /api/recommendations/{recommendation_id}/result` requires bearer
+   authentication.
+10. The read route resolves the saved recommendation by
+   `(recommendation_id, current_user.id)` before draw lookup or result read.
+11. Direct-ID cross-user read access returns generic `404` with no other-user
+   result metadata.
+12. `GET /result` requires `drawId` or `drawNo`; if both are supplied, they must
+   refer to the same draw.
+13. `GET /result` returns the persisted result only and does not recompute,
+   create, mutate, notify, or call external tools.
+14. Owner can use `GET /result` after duplicate `POST /check` returns `409` to
+   retrieve the existing result.
 
 Still deferred:
 
-1. `GET /api/recommendations/{recommendation_id}/result`.
-2. Production release of result checking.
-3. Admin/service-account access policies.
-4. Batch checking.
-5. Member UI and notifications.
-6. Production auth/RBAC hardening, rate limiting, and audit logging.
-7. Frontend client consumption for this endpoint.
+1. Production release of result checking.
+2. Admin/service-account access policies.
+3. Batch checking.
+4. Member UI and notifications.
+5. Production auth/RBAC hardening, rate limiting, and audit logging.
+6. Frontend client consumption for these endpoints.
 
-Before implementing the deferred read endpoint or production release:
+Before production release or frontend consumption:
 
-1. Add or extend owner-boundary API tests for the new behavior.
+1. Add or extend owner-boundary API tests for any new behavior.
 2. Confirm auth/RBAC readiness again.
-3. Decide whether read behavior requires `drawId`, `drawNo`, or latest result.
-4. Add frontend client helpers only if the frontend consumes the endpoint.
-5. Run the full project check script before claiming implementation complete.
+3. Add frontend client helpers only if the frontend consumes the endpoints.
+4. Run the full project check script before claiming implementation complete.
 
 ## Out Of Scope
 

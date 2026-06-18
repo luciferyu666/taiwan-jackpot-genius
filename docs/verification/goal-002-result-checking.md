@@ -15,6 +15,9 @@ Date: 2026-06-18
   readiness assessment in Slice 5.
 - Added local/test owner-scoped `POST /api/recommendations/{id}/check` API,
   owner-boundary API tests, and FastAPI schemas in Slice 6.
+- Added local/test owner-scoped
+  `GET /api/recommendations/{id}/result` API and read owner-boundary API tests
+  in Slice 7.
 
 ## Traceability
 
@@ -83,8 +86,8 @@ Current planning schema is insufficient for a future owner-scoped result-checkin
 ## Residual Risks
 
 - Local/test `POST /api/recommendations/{id}/check` endpoint exists.
+- Local/test `GET /api/recommendations/{id}/result` endpoint exists.
 - No production result-checking API release yet.
-- No `GET /api/recommendations/{id}/result` endpoint yet.
 - Local/test `recommendation_results` migration and repository exist.
 - Local/test check-and-persist orchestration service exists.
 - No batch member recommendation result-checking job yet.
@@ -1028,7 +1031,7 @@ written.
 
 ### Residual Risks
 
-- `GET /api/recommendations/{recommendation_id}/result` remains deferred.
+- Slice 6 closed before the read API; Slice 7 below adds it.
 - Member UI and notifications remain deferred.
 - Batch checking remains deferred.
 - Admin and service-account result-checking policies remain deferred.
@@ -1073,7 +1076,7 @@ Forbidden-scope confirmation:
 - Notifications: not started.
 - ML Ranker: not started.
 - Batch checking: not started.
-- `GET /api/recommendations/{recommendation_id}/result`: not added.
+- Read API: not added in Slice 6; added in Slice 7 below.
 - Remote official download: not started.
 - Scheduled import: not started.
 - Automation / unattended runner: not enabled.
@@ -1117,17 +1120,282 @@ Assumptions changed:
 
 - Goal-002 now has a local/test owner-scoped result-checking API endpoint for
   `POST /check`.
-- Goal-002 still does not have a read endpoint, member UI, notifications,
-  batch checking, production auth hardening, or production release.
+- At Slice 6 close, only `POST /check` existed; Slice 7 extends this baseline
+  with `GET /result`.
+- Member UI, notifications, batch checking, production auth hardening, and
+  production release are still deferred.
 
 Strategy revision needed:
 
-- No for Slice 6. Future work must start a new approved slice before read
-  endpoint, production auth hardening, member UI, batch checking, or
-  notifications.
+- No for Slice 6. Slice 7 was the next approved slice for the read API; future
+  work must start a new approved slice before production auth hardening, member
+  UI, batch checking, or notifications.
 
 Recommendation:
 
-- Next bounded slice should be either production auth hardening, the deferred
-  read endpoint contract/tests, or a member UI consumer only after explicit
-  approval and updated owner-boundary tests.
+- Historical Slice 6 recommendation: consider production auth hardening, read
+  API contract/tests, or member UI consumer only after explicit approval and
+  updated owner-boundary tests. Slice 7 resolves the read API portion below.
+
+## Slice 7: Read Result API And Owner-Boundary Stabilization
+
+Date: 2026-06-18
+
+### Scope
+
+- Created Slice 7 strategy brief for read-result API stabilization.
+- Added failing `GET /result` owner-boundary API tests before route
+  implementation.
+- Implemented `GET /api/recommendations/{recommendation_id}/result` as a
+  local/test FastAPI read slice.
+- Stabilized duplicate behavior by keeping repeated `POST /check` as explicit
+  `409 Conflict` and proving the owner can retrieve the existing result through
+  `GET /result`.
+- Preserved existing service boundaries:
+  - `ResultCheckingService` remains pure domain logic.
+  - `RecommendationResultsRepository` remains persistence-only.
+  - `RecommendationResultCheckingService` remains compute-and-persist
+    orchestration for POST only.
+  - GET handles HTTP auth, owner lookup, draw lookup, result read, and response
+    mapping only.
+- Kept member UI, notifications, ML Ranker, batch checking, remote download,
+  scheduled import, automation, Auth/RBAC hardening, frontend code, production
+  release, production DB writes, external tools, and recommendation generation
+  changes out of scope.
+
+### Traceability
+
+| Field | Value |
+| --- | --- |
+| Slice 7 base commit | `6e00aafa7308f4691f48af8c485e8d5547a409a4` |
+| Slice 7 strategy commit | `12c97303c700c80785c54c9f2e3473183a9d92f5` |
+| Slice 7 red-test commit | `96fc5eab0a6b8921aa58b6e988266700ed2de298` |
+| Slice 7 API implementation commit | `934e1871129ed5eec8dbd0096dae825cc8ce53f9` |
+| CI run URL | Not available / local verification only |
+| Python version | `Python 3.12.10` |
+| Node version | `v22.22.3` |
+| npm version | `10.9.8` |
+| `package-lock.json` SHA-256 | `785C531F4DAC359EC68A20ED68AC05EF3D09F334EBC858C88F0E55041A4AFEF3` |
+| `apps/api/pyproject.toml` SHA-256 | `EED27950B1F5DE41FA3420EE7ADF3E6AABFD891EDA932944AF13686A99861238` |
+
+### Files
+
+- `docs/goals/goal-002-recommendation-result-checking/slice-7-read-result-api-strategy-brief.md`
+- `apps/api/tests/test_recommendation_result_checking_api.py`
+- `apps/api/src/tjg_api/main.py`
+- `docs/api/recommendation-result-checking-api-contract.md`
+- `docs/security/recommendation-result-owner-boundary-test-plan.md`
+- `docs/security/auth-rbac-readiness-for-result-checking.md`
+- `docs/verification/goal-002-result-checking.md`
+- `docs/99-project-state.md`
+- `docs/wbs-master-backlog.md`
+- `docs/10-wbs.md`
+- `docs/domain-result-checking.md`
+- `.agents/memory/project.md`
+- `.agents/memory/tasks/phase-1-result-checking.md`
+
+### TDD Red Evidence
+
+Command:
+
+```powershell
+.\.venv\Scripts\python -m pytest apps/api/tests/test_recommendation_result_checking_api.py -q
+```
+
+Result before implementation:
+
+- `9 failed, 10 passed`.
+- Failures were expected because
+  `GET /api/recommendations/{recommendation_id}/result` did not exist yet.
+- Representative failure mode: route returned FastAPI `404 Not Found` instead
+  of the expected auth, owner-boundary, result-not-found, duplicate/read, and
+  persisted-result responses.
+
+### Implemented API Behavior
+
+- `GET /result` requires bearer authentication.
+- The read route loads the saved recommendation by
+  `(recommendation_id, current_user.id)` before draw lookup or result read.
+- Cross-user direct-ID read returns generic `404 Recommendation not found.`
+- `drawId` or `drawNo` is required to avoid ambiguous latest-result reads.
+- If both `drawId` and `drawNo` are supplied, they must identify the same draw.
+- GET reads the persisted result only.
+- GET does not recompute result checking.
+- GET does not create or mutate result rows.
+- GET does not send notifications or call external tools.
+- Repeated `POST /check` remains explicit `409 Conflict`.
+- Owner can retrieve the existing result with `GET /result` after duplicate
+  POST returns `409`.
+
+### Commands
+
+```powershell
+.\.venv\Scripts\python -m pytest apps/api/tests/test_recommendation_result_checking_api.py -q
+.\.venv\Scripts\python -m pytest apps/api/tests/test_recommendation_result_checking_service.py -q
+.\.venv\Scripts\python -m pytest apps/api/tests/test_recommendation_results_persistence.py -q
+.\.venv\Scripts\python -m pytest apps/api/tests/test_result_checking.py -q
+npm run typecheck:shared
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+### Results
+
+| Check | Result |
+| --- | --- |
+| Targeted API tests | Passed; 19 tests |
+| Targeted orchestration tests | Passed; 8 tests |
+| Targeted persistence tests | Passed; 5 tests |
+| Targeted result-checking tests | Passed; 12 tests |
+| Shared TypeScript type check | Passed; `npm run typecheck:shared` |
+| Lint | Passed; Ruff all checks passed |
+| Frontend lint | Passed |
+| Python type check | Passed; mypy no issues in 25 source files |
+| TypeScript type check | Passed for web and shared workspaces |
+| Unit tests with coverage | Passed; 110 Python tests, 2 warnings |
+| Coverage summary | Total 88%; 1,816 statements, 152 missed, 352 branches, 88 partial branches |
+| FastAPI route coverage | `apps/api/src/tjg_api/main.py` 86% |
+| Result-checking domain coverage | `apps/api/src/tjg_api/domain/result_checking.py` 95% |
+| Recommendation results repository coverage | `apps/api/src/tjg_api/persistence/recommendation_results.py` 85% |
+| Migration check | Passed; Alembic SQL dry-run through `20260618_0004_recommendation_results` |
+| Security scan | Passed; Bandit gate completed |
+| Python dependency scan | Passed; no known vulnerabilities found |
+| Node dependency scan | Gate completed with existing moderate Next/PostCSS advisory |
+
+Warnings:
+
+- Existing Starlette/httpx TestClient deprecation warning.
+- Alembic config deprecation warning for missing `path_separator`; migration
+  succeeded.
+
+### Migration Status
+
+No new migration added in Slice 7.
+
+Alembic migration dry-run still passes through
+`20260618_0004_recommendation_results`. No production database was accessed or
+written.
+
+### Duplicate / Idempotency Policy
+
+- `POST /check` remains non-idempotent.
+- Duplicate `(recommendation_id, draw_id)` returns `409 Conflict`.
+- The existing result can be read by the owner through `GET /result`.
+- Cross-user duplicate probing returns generic `404` and does not expose result
+  id, result source, game code, model version, or recommendation metadata.
+
+### Auth / RBAC Readiness
+
+- Existing bearer-token auth and current-user lookup are sufficient for the
+  local/test owner-boundary read API slice.
+- Route-level owner lookup by `(recommendation_id, current_user.id)` prevents
+  cross-user result reads before draw lookup or result retrieval.
+- The endpoints are not production-ready until JWT secret gate, refresh/logout
+  revocation or reviewed auth provider, password reset/email verification
+  policy, rate limiting, audit logging, account deletion/export, and browser
+  auth hardening are addressed.
+
+### Residual Risks
+
+- Member result UI remains deferred.
+- Notifications remain deferred.
+- Batch checking remains deferred.
+- Admin and service-account result-checking policies remain deferred.
+- Production auth/RBAC hardening remains deferred.
+- Frontend client helper and UI consumption remain deferred until a frontend
+  consumer is approved.
+- Existing moderate Next/PostCSS advisory remains a tracked pre-production
+  dependency risk; `npm audit fix --force` suggests a breaking downgrade and was
+  not applied.
+- Alembic `path_separator` warning is non-blocking but should be cleaned up in a
+  future migration-quality pass.
+
+### Rubric Judge Verdict
+
+Pass for Goal-002 Slice 7 local/test read API implementation.
+
+Rubrics used:
+
+- `docs/agent/rubrics/backend-feature-rubric.md`
+- `docs/agent/rubrics/security-review-rubric.md`
+
+Scores:
+
+- Requirement fit: 5
+- Domain correctness: 5
+- API / contract quality: 5
+- Tests / test planning: 5
+- Verification / release readiness: 4, because production release is
+  intentionally deferred
+- Security scope and threat model: 5
+- Data protection: 5
+- Access control: 5 for local/test owner-boundary behavior
+- Supply-chain / tooling: 5
+
+Critical failures: none.
+
+Forbidden-scope confirmation:
+
+- Goal-003: not started.
+- Goal-004: not started.
+- Member UI: not started.
+- Notifications: not started.
+- ML Ranker: not started.
+- Batch checking: not started.
+- Remote official download: not started.
+- Scheduled import: not started.
+- Automation / unattended runner: not enabled.
+- Production DB write: not performed.
+- External tool execution: not performed.
+- Auth/RBAC hardening: not added.
+- Frontend code: not added.
+- Recommendation generation logic: not changed.
+- Migration: not added.
+
+### Strategy Self-Review
+
+Strategy followed:
+
+- Yes. Slice 7 followed TDD, implemented only the approved local/test
+  owner-boundary `GET /result` vertical slice, and preserved service
+  boundaries.
+
+Deviations:
+
+- None requiring strategy revision.
+
+Wasteful steps:
+
+- None significant.
+
+Risky steps:
+
+- Runtime risk is bounded to local/test API behavior. No production auth
+  hardening, migration, frontend, automation, external tool, notification, or
+  production write occurred.
+
+Validation evidence:
+
+- Red API tests failed for the expected missing-route reason.
+- Targeted API, orchestration, persistence, and domain tests passed.
+- Shared TypeScript typecheck passed.
+- Full `.\scripts\codex-check.ps1 -SkipInstall` passed.
+- Migration dry-run passed with no new migration.
+
+Assumptions changed:
+
+- Goal-002 now has local/test owner-scoped result-checking endpoints for both
+  `POST /check` and `GET /result`.
+- Goal-002 still does not have member UI, notifications, batch checking,
+  production auth hardening, or production release.
+
+Strategy revision needed:
+
+- No for Slice 7. Future work must start a new approved slice before member UI,
+  production auth hardening, batch checking, notifications, or production
+  release.
+
+Recommendation:
+
+- Next bounded slice should be either member result UI consumption, production
+  auth hardening, batch-check planning, or notification planning only after
+  explicit approval and updated owner-boundary/security tests.

@@ -25,7 +25,8 @@ Current premise:
 - Goal-002 Slice 3 records local/test `recommendation_results` migration and repository persistence; API/member/batch owner-boundary work remains deferred until explicitly approved.
 - Goal-002 Slice 4 records local/test check-and-persist orchestration; API/member/batch owner-boundary work remains deferred until explicitly approved.
 - Goal-002 Slice 5 records draft-only API contract, owner-boundary test plan, and Auth/RBAC readiness assessment.
-- Goal-002 Slice 6 records local/test owner-scoped `POST /api/recommendations/{recommendation_id}/check` implementation with owner-boundary API tests; result read endpoint, member UI, batch checking, notifications, production auth/RBAC hardening, frontend code, and production release remain deferred until explicitly approved.
+- Goal-002 Slice 6 records local/test owner-scoped `POST /api/recommendations/{recommendation_id}/check` implementation with owner-boundary API tests.
+- Goal-002 Slice 7 records local/test owner-scoped `GET /api/recommendations/{recommendation_id}/result` implementation with read owner-boundary API tests; member UI, batch checking, notifications, production auth/RBAC hardening, frontend code, and production release remain deferred until explicitly approved.
 
 ## Layer 1: Execute Immediately
 
@@ -37,7 +38,7 @@ Current repo note:
 
 - The pure result-checking domain baseline already exists in `apps/api/src/tjg_api/domain/result_checking.py`.
 - Domain tests already exist in `apps/api/tests/test_result_checking.py`.
-- Goal-002 should not recreate this baseline. The current domain-rule expansion added `ResultCheckingService`, `validation_warnings`, 0-hit/no-prize coverage, order-invariance coverage, Daily Cash 0/1-hit no-prize coverage, out-of-range rejection coverage, unsupported-game rejection, duplicate draw-number rejection, invalid special-number rejection, invalid second-area rejection, local/test recommendation-result persistence, local/test check-and-persist orchestration, draft-only API/owner-boundary planning, and local/test owner-scoped `POST /check` API behavior.
+- Goal-002 should not recreate this baseline. The current domain-rule expansion added `ResultCheckingService`, `validation_warnings`, 0-hit/no-prize coverage, order-invariance coverage, Daily Cash 0/1-hit no-prize coverage, out-of-range rejection coverage, unsupported-game rejection, duplicate draw-number rejection, invalid special-number rejection, invalid second-area rejection, local/test recommendation-result persistence, local/test check-and-persist orchestration, draft-only API/owner-boundary planning, local/test owner-scoped `POST /check`, and local/test owner-scoped `GET /result` API behavior.
 
 Created planning files:
 
@@ -81,8 +82,9 @@ Goal-002 suggested issue split:
 7. Local/test Check-And-Persist Orchestration: done by Slice 4; service/test evidence is recorded at `docs/verification/goal-002-result-checking.md`.
 8. Owner-scoped API Planning: done by Slice 5.
 9. Owner-scoped API Tests + Route Implementation: done for local/test `POST /check` by Slice 6.
-10. Verification Evidence: done for domain-rule expansion, validation hardening, local/test persistence, local/test orchestration, Slice 5 contract planning, and Slice 6 local/test API implementation at `docs/verification/goal-002-result-checking.md`.
-11. Deferred API/Product Expansion: result read endpoint, member result UI, batch checking, notifications, production auth/RBAC hardening, frontend code, and production release require a new approved slice.
+10. Owner-scoped Read API Tests + Route Implementation: done for local/test `GET /result` by Slice 7.
+11. Verification Evidence: done for domain-rule expansion, validation hardening, local/test persistence, local/test orchestration, Slice 5 contract planning, Slice 6 local/test POST API implementation, and Slice 7 local/test read API implementation at `docs/verification/goal-002-result-checking.md`.
+12. Deferred API/Product Expansion: member result UI, batch checking, notifications, production auth/RBAC hardening, frontend code, and production release require a new approved slice.
 
 ## Layer 2: Parallel Hardening
 

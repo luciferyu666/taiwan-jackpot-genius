@@ -1,7 +1,7 @@
 # Auth / RBAC Readiness For Recommendation Result Checking
 
-Status: Assessment plus Slice 6 local/test implementation note
-Goal: Goal-002 Slice 5 planning, Slice 6 implementation
+Status: Assessment plus Slice 6/7 local/test implementation note
+Goal: Goal-002 Slice 5 planning, Slice 6 and Slice 7 implementation
 Last updated: 2026-06-18
 
 ## Scope
@@ -11,7 +11,9 @@ recommendation ownership, and result persistence model is ready for
 owner-scoped recommendation result-checking API work.
 
 Slice 6 implemented the local/test `POST /api/recommendations/{id}/check`
-route without changing Auth/RBAC. This document still does not implement
+route without changing Auth/RBAC. Slice 7 implemented the local/test
+`GET /api/recommendations/{id}/result` route with the same owner boundary.
+This document still does not implement
 migrations, frontend code, notifications, automation, external tools,
 production release, or production database writes.
 
@@ -46,9 +48,9 @@ Readiness conclusion:
 
 - The current auth layer is sufficient to design and locally test an
   owner-scoped API contract.
-- The current auth layer is sufficient for the Slice 6 local/test owner-scoped
-  `POST /check` endpoint when combined with route-level owner lookup by
-  `(recommendation_id, current_user.id)`.
+- The current auth layer is sufficient for the Slice 6/7 local/test
+  owner-scoped `POST /check` and `GET /result` endpoints when combined with
+  route-level owner lookup by `(recommendation_id, current_user.id)`.
 - It is not production-ready for a public member result-checking release without
   auth hardening.
 
@@ -165,13 +167,13 @@ Readiness conclusion:
 - Future implementation should add an owner-aware application function or route
   helper that loads the recommendation by `(recommendation_id, current_user.id)`.
 
-## Slice 6 Local/Test API Boundary
+## Slice 6 And Slice 7 Local/Test API Boundary
 
-Slice 6 uses the existing bearer token and active-user lookup. The route allows
-members and admins through the same local role gate used elsewhere, but it does
-not grant an admin owner bypass; the recommendation is still loaded by current
-user id. Operator and content-reviewer roles are rejected for member result
-checking.
+Slice 6 and Slice 7 use the existing bearer token and active-user lookup. The
+routes allow members and admins through the same local role gate used elsewhere,
+but they do not grant an admin owner bypass; the recommendation is still loaded
+by current user id. Operator and content-reviewer roles are rejected for member
+result checking.
 
 Owner boundary remains an API/application concern:
 
@@ -179,6 +181,7 @@ Owner boundary remains an API/application concern:
 - Resolve draw only after ownership is confirmed.
 - Use saved recommendation numbers only.
 - Persist through `RecommendationResultCheckingService`.
+- Read existing persisted results through `RecommendationResultsRepository`.
 - Return generic `404` for direct-ID cross-user access.
 
 ## Remaining Prerequisites For Production Owner-Scoped API
@@ -187,7 +190,7 @@ Required before production release or broader API expansion can be accepted:
 
 - API tests for malformed token and expired/invalid token requests beyond the
   current unauthenticated coverage, if production auth behavior changes.
-- API tests for the future read endpoint when approved.
+- API tests for future endpoint or policy expansion.
 - Admin/service-account policy if either role should read or check member
   results.
 - Safe error-message policy that avoids user enumeration.
@@ -206,7 +209,8 @@ Production prerequisites:
 
 ## Implementation Recommendation
 
-Slice 6 implemented the first local/test owner-scoped `POST /check` route after
+Slice 6 implemented the first local/test owner-scoped `POST /check` route and
+Slice 7 implemented the local/test owner-scoped `GET /result` route after
 locking:
 
 - Authentication behavior: bearer token required.
@@ -215,6 +219,9 @@ locking:
 - Duplicate result policy: `409 Conflict`.
 - Draw selector policy: `drawId` or `drawNo`, with mismatch rejection.
 - Future-draw policy: reject before persistence.
+- Read policy: `GET /result` requires `drawId` or `drawNo`, reads only persisted
+  results, and does not recompute, create, mutate, notify, or call external
+  tools.
 
 Production release should remain deferred until auth hardening and abuse
 controls are completed.
@@ -224,7 +231,6 @@ controls are completed.
 This assessment does not authorize:
 
 - Production release of result-checking APIs.
-- `GET /api/recommendations/{recommendation_id}/result`.
 - Auth/RBAC implementation changes.
 - Production database writes.
 - Direct `user_id` denormalization into `recommendation_results`.

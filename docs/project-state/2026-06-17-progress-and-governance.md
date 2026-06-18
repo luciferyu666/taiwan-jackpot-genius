@@ -51,7 +51,9 @@ Update note: this snapshot was amended on 2026-06-18 for Goal-002 Slice 4 to rec
 
 Update note: this snapshot was amended on 2026-06-18 for Goal-002 Slice 5 to record draft-only API contract, owner-boundary test plan, and Auth/RBAC readiness assessment. API implementation, owner-boundary API tests, Auth/RBAC implementation, member UI, batch checking, notifications, automation, scheduled import, remote download, external tools, frontend code, migration changes, and production DB writes remain deferred.
 
-Update note: this snapshot was amended on 2026-06-18 for Goal-002 Slice 6 to record local/test owner-scoped `POST /api/recommendations/{recommendation_id}/check` implementation at commit `1dd2150 feat(api): add recommendation result checking endpoint`, owner-boundary API tests at commit `651b058 test(api): add recommendation result owner-boundary coverage`, no new migration, 103 passing Python tests, and migration dry-run through `20260618_0004_recommendation_results`. Result read endpoint, member UI, batch checking, notifications, automation, scheduled import, remote download, external tools, frontend code, production auth/RBAC hardening, production release, and production DB writes remain deferred.
+Update note: this snapshot was amended on 2026-06-18 for Goal-002 Slice 6 to record local/test owner-scoped `POST /api/recommendations/{recommendation_id}/check` implementation at commit `1dd2150 feat(api): add recommendation result checking endpoint`, owner-boundary API tests at commit `651b058 test(api): add recommendation result owner-boundary coverage`, no new migration, 103 passing Python tests, and migration dry-run through `20260618_0004_recommendation_results`. Slice 6 covered `POST /check` only; Slice 7 below supersedes that boundary with the owner-scoped read API.
+
+Update note: this snapshot was amended on 2026-06-18 for Goal-002 Slice 7 to record local/test owner-scoped `GET /api/recommendations/{recommendation_id}/result` implementation at commit `934e187 feat(api): add recommendation result read endpoint`, read owner-boundary API tests at commit `96fc5ea test(api): add recommendation result read owner-boundary coverage`, no new migration, 110 passing Python tests, and migration dry-run through `20260618_0004_recommendation_results`. Member UI, batch checking, notifications, automation, scheduled import, remote download, external tools, frontend code, production auth/RBAC hardening, production release, and production DB writes remain deferred.
 
 ## 3. Completed WBS
 
@@ -71,7 +73,7 @@ Update note: this snapshot was amended on 2026-06-18 for Goal-002 Slice 6 to rec
 | WBS-03.03 / WBS-03.06 | Partial | Goal-001 local official import pipeline adds import jobs, row-level accepted/rejected audit rows, source checksum, format version, dry-run/persist mode, and CLI quality summary |
 | WBS-07.01 / WBS-07.02 / WBS-07.04 | Partial | Register, login, bearer auth, current-user profile, and member recommendation record save/list |
 | WBS-11.01 / WBS-11.02 | Partial | Authenticated recommendation generation persists member records; current member can list records |
-| WBS-11.03 / WBS-04.05 | Partial | Goal-002 Slice 1 accepted as pure domain only; Slice 2 schema assessment and validation hardening done; Slice 3 local/test persistence done; Slice 4 local/test orchestration done; Slice 5 API contract / owner-boundary planning done; Slice 6 local/test owner-scoped `POST /check` API done; read endpoint/batch/notification/member UI remain pending |
+| WBS-11.03 / WBS-04.05 | Partial | Goal-002 Slice 1 accepted as pure domain only; Slice 2 schema assessment and validation hardening done; Slice 3 local/test persistence done; Slice 4 local/test orchestration done; Slice 5 API contract / owner-boundary planning done; Slice 6 local/test owner-scoped `POST /check` API done; Slice 7 local/test owner-scoped `GET /result` API done; batch/notification/member UI remain pending |
 | WBS-06.01 | Done | Initial Next.js frontend scaffold, API client helper, loading/error states, disclaimer banner |
 | WBS-06.03 | Partial | Homepage dashboard consumes Games and Stats APIs for game rules, latest draw state, hot/cold numbers, frequency summaries, fallback states, and responsive visualization |
 | WBS-06.06 / WBS-06.08 | Partial | `/dashboard/recommendations` member recommendation records page with login/register, saved recommendation generation, and current-member record listing |
@@ -88,15 +90,15 @@ Canonical WBS numbering rule:
 
 | WBS | Current Status | Notes |
 | --- | --- | --- |
-| WBS-02 Database & Persistence | Partial | Initial Alembic / SQLAlchemy persistence exists for lottery games, draws, users, recommendation records, import jobs, and local/test recommendation results; local/test owner-scoped `POST /check` uses existing persistence; read endpoint/model versions/general audit logs remain pending |
+| WBS-02 Database & Persistence | Partial | Initial Alembic / SQLAlchemy persistence exists for lottery games, draws, users, recommendation records, import jobs, and local/test recommendation results; local/test owner-scoped `POST /check` and `GET /result` use existing persistence; model versions/general audit logs remain pending |
 | WBS-03 Data Import Pipeline | Partial | Fixture importer, official draw format v1, reviewed local official CSV dry-run/persist importer, import jobs, source checksums, row-level audit, and quality summary exist; remote download, scheduled sync, XLSX parsing, missing-period/future-date/yearly-completeness checks, and admin review UI remain pending |
-| WBS-04 Backend Core API | Partial | Games, draws, stats, recommendation, auth, current-user, recommendation-record endpoints, result-checking domain service, and local/test owner-scoped `POST /check` result-checking API exist; read endpoint and production release pending |
+| WBS-04 Backend Core API | Partial | Games, draws, stats, recommendation, auth, current-user, recommendation-record endpoints, result-checking domain service, local/test owner-scoped `POST /check`, and local/test owner-scoped `GET /result` result-checking APIs exist; production release pending |
 | WBS-05 API Contract & Integration | Partial | First contracts exist; must stay synchronized with shared TypeScript schemas |
 | WBS-06 Frontend System | Partial | Scaffold, API-backed homepage stats dashboard, and member recommendation records page exist; dedicated game/history/trend pages and E2E coverage are pending |
 | WBS-08 Security / Privacy | Partial | Security checklist, scans, MVP bearer auth/RBAC/member-data boundary exist; production hardening pending |
 | WBS-09 AI / ML | Partial | Deterministic rule-based recommendation and walk-forward backtesting baseline with uniform-random comparison exist; full ML runtime/model registry remains pending |
-| WBS-11 Recommendation Records / Result Checking | Partial | Authenticated save/list, Goal-002 domain-rule expanded result-checking service, local/test result persistence, local/test check-and-persist orchestration, and local/test owner-scoped `POST /check` API exist; read endpoint, batch checking, member UI, production release, and notification flows not implemented |
-| WBS-14 Test & QA | Partial | 103 backend tests, 88% total coverage, frontend lint/typecheck, and browser layout verification exist; frontend unit/E2E and broader ML tests pending |
+| WBS-11 Recommendation Records / Result Checking | Partial | Authenticated save/list, Goal-002 domain-rule expanded result-checking service, local/test result persistence, local/test check-and-persist orchestration, local/test owner-scoped `POST /check`, and local/test owner-scoped `GET /result` APIs exist; batch checking, member UI, production release, and notification flows not implemented |
+| WBS-14 Test & QA | Partial | 110 backend tests, 88% total coverage, frontend lint/typecheck, and browser layout verification exist; frontend unit/E2E and broader ML tests pending |
 | WBS-15 Deployment / DevOps | Partial | Local Docker Compose and CI exist; staging/production deployment not configured |
 | WBS-16 Documentation / Delivery | Partial | Core docs exist; release, runbook, acceptance, and issue/milestone templates remain incomplete |
 
@@ -105,7 +107,7 @@ Canonical WBS numbering rule:
 - Build dedicated frontend game detail, draw-history, and trend-analysis pages beyond the API-backed homepage and member records page.
 - Extend DB migrations beyond lottery game/draw/user/recommendation-record/import-job schema to result checks, model versions, and general audit logs.
 - Extend local official CSV import into XLSX parsing, missing-period/future-date/yearly-completeness checks, admin review UI, remote download review, and scheduled sync.
-- Add result read endpoint, member result UI, production result-checking release, or batch job only after a separate approved slice extends the owner-boundary tests; batch job remains later.
+- Add member result UI, production result-checking release, or batch job only after a separate approved slice extends the owner-boundary tests; batch job remains later.
 - Harden auth/RBAC: email verification, refresh/logout revocation, password reset, production rate limiting, consent history, privacy controls, and account deletion/export flows.
 - Extend ML/backtesting beyond the first walk-forward baseline into dataset versioning, multi-seed summaries, persisted model versions, and admin review artifacts.
 - Add frontend unit tests, E2E tests, ML tests, and minimum coverage thresholds.
@@ -201,7 +203,7 @@ Recommended narrow implementation sequence:
 
 Use `docs/roadmap/next-engineering-task-layers.md` as the current task routing guide.
 
-1. Immediate execution：Goal-002 Recommendation Result Checking Domain Service remains the only immediate mainline. Slice 6 local/test owner-scoped `POST /check` API is complete; continue only with explicit approval before result read endpoint, member integration, batch checking, notifications, automation, auth/RBAC hardening, frontend code, production release, or production DB write.
+1. Immediate execution：Goal-002 Recommendation Result Checking Domain Service remains the only immediate mainline. Slice 7 local/test owner-scoped `GET /result` API is complete; continue only with explicit approval before member integration, batch checking, notifications, automation, auth/RBAC hardening, frontend code, production release, or production DB write.
 2. Parallel hardening：Goal-001 production-hardening backlog, import quality specs, parser planning, DB/migration quality, security boundary checklist, and quality-gate preparation.
 3. Later start：Goal-003 Frontend Read-only Dashboard and Goal-004 Quality Gate Expansion.
 4. Deferred until separate approval：remote official download, scheduled import, member result-checking UI, notifications, ML ranker, unattended automation, and production deployment.

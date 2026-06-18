@@ -1,6 +1,6 @@
 # 對獎網域服務
 
-Status: Goal-002 domain service with local/test persistence, orchestration, and owner-scoped POST API slice
+Status: Goal-002 domain service with local/test persistence, orchestration, owner-scoped POST API, and owner-scoped read API slices
 
 ## 目標
 
@@ -97,6 +97,15 @@ POST /api/recommendations/{recommendation_id}/check
 
 狀態：local/test owner-scoped POST endpoint 已實作並有 API owner-boundary tests；`GET /api/recommendations/{recommendation_id}/result`、member UI、batch checking、notifications、production auth/RBAC hardening、frontend code、production release 與 production DB writes 仍未啟用。
 
+Goal-002 Slice 7 local/test read-result API:
+
+```text
+apps/api/tests/test_recommendation_result_checking_api.py
+GET /api/recommendations/{recommendation_id}/result
+```
+
+狀態：local/test owner-scoped read endpoint 已實作並有 API owner-boundary tests；GET 只讀 persisted result，不重新對獎、不建立 result、不修改既有 result、不發通知、不呼叫 external tools；member UI、batch checking、notifications、production auth/RBAC hardening、frontend code、production release 與 production DB writes 仍未啟用。
+
 ## 大樂透獎等
 
 | Code | 獎等 | 條件 | 固定獎金 |
@@ -139,7 +148,8 @@ POST /api/recommendations/{recommendation_id}/check
 ## 邊界
 
 - 已有 local/test `POST /api/recommendations/{recommendation_id}/check` endpoint。
-- 已有 local/test `recommendation_results` repository 與 check-and-persist orchestration；尚未開放 read endpoint、production release 或 production write 流程。
+- 已有 local/test `GET /api/recommendations/{recommendation_id}/result` endpoint。
+- 已有 local/test `recommendation_results` repository 與 check-and-persist orchestration；尚未開放 production release 或 production write 流程。
 - 目前沒有批次掃描會員推薦紀錄。
 - 目前沒有通知系統。
 - 目前不處理大樂透加碼獎、樂合彩、實際獎金分配、稅務、兌獎期限或兌獎地點。

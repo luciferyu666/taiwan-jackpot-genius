@@ -1743,11 +1743,13 @@ Goal-002 slice status:
 - Local/test check-and-persist orchestration is implemented in Slice 4.
 - Draft-only API contract and owner-boundary planning are implemented in Slice 5.
 - Local/test owner-scoped `POST /api/recommendations/{recommendation_id}/check` is implemented in Slice 6.
-- Result read endpoint, member integration, batch checking, notifications, automation, auth/RBAC hardening, frontend code, production release, and production DB writes remain deferred or pending explicit scope approval.
+- Local/test owner-scoped `GET /api/recommendations/{recommendation_id}/result` is implemented in Slice 7.
+- Member integration, batch checking, notifications, automation, auth/RBAC hardening, frontend code, production release, and production DB writes remain deferred or pending explicit scope approval.
 - Slice 2 implementation commit: `f37ae5d feat(domain): harden result checking validation`.
 - Slice 3 implementation commit: `7da38e3 feat(db): add recommendation results persistence`.
 - Slice 4 implementation commit: `d96a8dc feat(service): add recommendation result check-and-persist service`.
 - Slice 6 implementation commit: `1dd2150 feat(api): add recommendation result checking endpoint`.
+- Slice 7 implementation commit: `934e187 feat(api): add recommendation result read endpoint`.
 
 Canonical mapping:
 
@@ -2102,6 +2104,15 @@ Canonical mapping:
   - Owner-boundary lookup 以 `(recommendation_id, current_user.id)` 執行，cross-user direct ID 回傳 generic `404`。
   - 支援 `drawId` 或 `drawNo` draw selector，reject wrong-game draw、future draw、duplicate result、unsupported `gameCode` 與 number override payload。
   - 不新增 `GET /api/recommendations/{recommendation_id}/result`、member UI、batch checking、notifications、auth/RBAC hardening、frontend code、migration 或 production DB write。
+- Goal-002 Slice 7 新增 local/test read-result API vertical slice：
+  - Strategy brief `docs/goals/goal-002-recommendation-result-checking/slice-7-read-result-api-strategy-brief.md`。
+  - API tests `apps/api/tests/test_recommendation_result_checking_api.py`。
+  - Endpoint `GET /api/recommendations/{recommendation_id}/result`。
+  - Owner-boundary lookup 以 `(recommendation_id, current_user.id)` 執行，cross-user direct ID 回傳 generic `404`。
+  - `drawId` 或 `drawNo` 必填；若兩者同時提供，必須指向同一 draw。
+  - GET 只讀 persisted result，不重新對獎、不建立 result、不修改既有 result、不發通知、不呼叫 external tools。
+  - Duplicate `POST /check` 維持 `409 Conflict`；owner 可用 `GET /result` 讀回已存在結果。
+  - 不新增 member UI、batch checking、notifications、auth/RBAC hardening、frontend code、migration 或 production DB write。
 - 新增 result-checking 文件：
   - `docs/domain-result-checking.md`
   - `docs/domain/result-checking-rules.md`
@@ -2111,6 +2122,7 @@ Canonical mapping:
   - `docs/goals/goal-002-recommendation-result-checking/slice-4-check-and-persist-strategy-brief.md`
   - `docs/goals/goal-002-recommendation-result-checking/slice-5-api-contract-owner-boundary-strategy-brief.md`
   - `docs/goals/goal-002-recommendation-result-checking/slice-6-owner-boundary-api-strategy-brief.md`
+  - `docs/goals/goal-002-recommendation-result-checking/slice-7-read-result-api-strategy-brief.md`
   - `docs/api/recommendation-result-checking-api-contract.md`
   - `docs/security/recommendation-result-owner-boundary-test-plan.md`
   - `docs/security/auth-rbac-readiness-for-result-checking.md`
@@ -2127,7 +2139,6 @@ Canonical mapping:
 
 未包含項目：
 
-- 尚未新增 result read endpoint。
 - 尚未將 result-checking API 升級為 production release。
 - 尚未批次掃描會員推薦紀錄。
 - 尚未建立通知流程。
@@ -2154,10 +2165,10 @@ git diff --check
 Targeted result-checking tests: 12 passed
 Targeted recommendation-result persistence tests: 5 passed
 Targeted recommendation-result orchestration tests: 8 passed
-Targeted recommendation-result API tests: 12 passed
+Targeted recommendation-result API tests: 19 passed
 Shared TypeScript typecheck: passed
-Slice 6 documentation validation: git diff --check passed
-Full Codex check: passed; 103 Python tests, 88% total coverage, FastAPI route coverage 87%, result-checking domain coverage 95%, recommendation-results repository coverage 85%, Alembic migration dry-run passed through 20260618_0004_recommendation_results
+Slice 7 documentation validation: git diff --check passed
+Full Codex check: passed; 110 Python tests, 88% total coverage, FastAPI route coverage 86%, result-checking domain coverage 95%, recommendation-results repository coverage 85%, Alembic migration dry-run passed through 20260618_0004_recommendation_results
 Verification evidence: docs/verification/goal-002-result-checking.md
 ```
 
