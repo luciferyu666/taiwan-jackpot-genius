@@ -229,6 +229,7 @@ For security-sensitive work:
 - `git log --oneline --decorate --max-count=5`
 - `.\scripts\codex-check.ps1`
 - `.\scripts\codex-check.ps1 -SkipInstall`
+- `.\scripts\codex-check.ps1 -SkipInstall -IncludeE2E`
 - `.\scripts\dev-infra.ps1`
 - `.\scripts\dev-infra.ps1 -CreateEnv`
 - `.\scripts\stop-infra.ps1`
@@ -272,6 +273,7 @@ Additional completion requirements:
 
 - Backend tests must pass when backend behavior changes.
 - Frontend type check must pass when frontend or shared TypeScript behavior changes.
+- Frontend E2E should run through `.\scripts\codex-check.ps1 -SkipInstall -IncludeE2E` when a task explicitly requests browser/E2E gate coverage; it is opt-in and not part of the default gate yet.
 - Data import changes must include fixture tests.
 - Security-sensitive changes must include review notes or residual-risk notes.
 

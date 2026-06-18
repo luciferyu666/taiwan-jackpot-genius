@@ -1,0 +1,44 @@
+# Task Memory: Phase 2 Frontend Quality Gates
+
+狀態：Active
+最後更新：2026-06-19
+
+## Scope
+
+This memory covers Goal-004 Slice 1: frontend E2E / Playwright gate readiness
+and local quality-gate expansion.
+
+## Accepted Behavior
+
+| id | memory | evidence |
+| --- | --- | --- |
+| `frontend-quality-gate-001` | The default completion command remains `.\scripts\codex-check.ps1 -SkipInstall`; it must not run Playwright unless requested. | `scripts/codex-check.ps1`, `docs/verification/goal-004-quality-gate-expansion.md` |
+| `frontend-quality-gate-002` | `.\scripts\codex-check.ps1 -SkipInstall -IncludeE2E` is the local opt-in blocking E2E gate. It runs `npm run test:e2e -w @taiwan-jackpot-genius/web`. | `scripts/codex-check.ps1`, `docs/quality/playwright-gate-readiness-plan.md` |
+| `frontend-quality-gate-003` | Playwright is not in GitHub Actions CI yet. CI promotion requires browser provisioning, failure artifacts, runtime budget, flake policy, and repeated-pass evidence. | `docs/quality/current-quality-gates-assessment.md`, `.github/workflows/ci.yml` |
+| `frontend-quality-gate-004` | Existing moderate npm advisory remains residual pre-production risk; do not force dependency fixes that downgrade or break Next.js without a separate approved dependency review. | `docs/verification/goal-004-quality-gate-expansion.md` |
+
+## Known Pitfalls
+
+| id | pitfall | mitigation |
+| --- | --- | --- |
+| `frontend-quality-gate-pitfall-001` | Treating opt-in E2E as default CI readiness overstates the project state. | Say "local opt-in only" until CI browser provisioning and artifacts are implemented. |
+| `frontend-quality-gate-pitfall-002` | Playwright can pass locally while CI fails if browser dependencies are missing. | Use official Playwright CI setup guidance before promoting CI E2E. |
+| `frontend-quality-gate-pitfall-003` | E2E adds runtime and can slow the everyday Codex completion loop. | Keep E2E behind `-IncludeE2E` until the runtime budget is accepted. |
+| `frontend-quality-gate-pitfall-004` | A one-off pass is not enough to call a browser suite non-flaky. | Require repeated passes and a flake triage policy before default promotion. |
+
+## Exit State
+
+- Goal-004 Slice 1 is complete as local quality-gate readiness.
+- `scripts/codex-check.ps1` has an opt-in `-IncludeE2E` flag.
+- Default `codex-check` does not run E2E.
+- CI does not run E2E.
+- Playwright remains explicit and local until the next Goal-004 slice.
+
+## Deferred Work
+
+- Goal-004 CI Playwright browser provisioning.
+- Playwright failure artifact retention.
+- Default local E2E gate decision.
+- Frontend unit/component test evaluation.
+- Full WCAG accessibility audit.
+- Production canonical URL policy.

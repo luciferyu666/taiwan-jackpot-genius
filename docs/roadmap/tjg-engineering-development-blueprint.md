@@ -222,9 +222,9 @@ Given the current repo state, use `docs/roadmap/next-engineering-task-layers.md`
 
 The first executable contracts for these slices now live under `docs/goals/`. Use the Goal Contract files as the execution layer before starting implementation.
 
-1. Latest completed frontend slice: Goal-003 Slice 9 SEO / metadata / sitemap / accessibility readiness. It does not complete draw-number/date backend lookup, pagination, full historical search, trend date-range filtering, chart-data APIs, production canonical URL policy, full WCAG audit, frontend unit tests, CI E2E provisioning, or adding E2E to `codex-check`.
+1. Latest completed frontend/governance slice: Goal-003 Slice 9 SEO / metadata / sitemap / accessibility readiness, followed by Goal-004 Slice 1 frontend E2E gate readiness as local opt-in only. This does not complete draw-number/date backend lookup, pagination, full historical search, trend date-range filtering, chart-data APIs, production canonical URL policy, full WCAG audit, frontend unit tests, CI E2E provisioning, or default E2E gate promotion.
 2. Parallel hardening: Goal-001 production-hardening backlog, import data-quality specs, parser planning, DB/migration quality, and security boundary checklist.
-3. Next explicit implementation choice: Goal-003 draw-number/date backend lookup hardening, trend date-range filtering / chart-data contract planning, production SEO/a11y hardening, or Goal-004 Quality Gate Expansion.
+3. Next explicit implementation choice: Goal-003 draw-number/date backend lookup hardening, trend date-range filtering / chart-data contract planning, production SEO/a11y hardening, or Goal-004 CI Playwright provisioning / artifact policy.
 4. Deferred until separate approval: remote official download, scheduled import, member result-checking UI, notifications, ML ranker, unattended automation, and production deployment.
 
 ## 8. Acceptance Criteria for Roadmap Use
