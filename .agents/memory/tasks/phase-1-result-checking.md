@@ -43,6 +43,11 @@ Date: 2026-06-17
 - Implemented local/test `GET /api/recommendations/{recommendation_id}/result`.
 - Confirmed duplicate `POST /check` remains `409 Conflict`, and owner can retrieve the existing result with `GET /result`.
 - Verified Slice 7 with targeted API, orchestration, persistence, domain tests, shared typecheck, and full `.\scripts\codex-check.ps1 -SkipInstall` with 110 Python tests passing.
+- Added Slice 8 strategy brief at `docs/goals/goal-002-recommendation-result-checking/slice-8-api-polish-readiness-strategy-brief.md`.
+- Hardened API error contract regression tests for invalid recommendation id format, recommendation/draw not found, missing/conflicting draw selectors, unsupported game code, wrong-game draw mismatch, duplicate `409`, role denial, owner read before result exists, read-after-duplicate, cross-user non-enumeration, and no production DB dependency.
+- Added shared `ApiValidationErrorDetail` / `ApiValidationErrorResponse` TypeScript contract for FastAPI/Pydantic validation errors.
+- Added Goal-003 readiness gate at `docs/goals/goal-003-frontend-read-only-dashboard/readiness-from-goal-002.md`; Goal-003 is ready for planning with conditions, but frontend implementation has not started.
+- Verified Slice 8 with targeted API, orchestration, persistence, domain tests, shared typecheck, and full `.\scripts\codex-check.ps1 -SkipInstall` with 120 Python tests passing.
 
 ## Boundaries
 
@@ -52,6 +57,8 @@ Date: 2026-06-17
 - Local/test check-and-persist orchestration exists and is composed by the API route.
 - Owner-scoped result-checking API contract exists; `POST /check` and `GET /result` are implemented locally.
 - Owner-boundary tests are implemented for `POST /check` and `GET /result`; batch/production owner-boundary tests remain future work.
+- API error contract tests are hardened for local/test result-checking endpoints; project-raised errors use `detail: string`, while FastAPI validation errors use `detail: [...]`.
+- Goal-003 readiness gate exists for planning only; no frontend implementation has started.
 - No batch job scans member recommendation records yet.
 - No user notification flow exists yet.
 - No member result UI exists yet.
@@ -68,6 +75,7 @@ Date: 2026-06-17
 - Do not recreate Slice 5 API contract or owner-boundary planning; Slice 5 already defines the draft contract and required test plan.
 - Do not recreate Slice 6 `POST /api/recommendations/{recommendation_id}/check`; it already exists for local/test use.
 - Do not recreate Slice 7 `GET /api/recommendations/{recommendation_id}/result`; it already exists for local/test use.
+- Do not recreate Slice 8 API polish/readiness work; it already hardened the error contract and created the Goal-003 readiness gate.
 - Before adding member UI, batch checking, production auth hardening, or notifications, start a new approved slice and extend owner-boundary tests first.
 - Add batch result-checking job after official draw import.
 - Add dashboard display of pending/checked result states.

@@ -1399,3 +1399,299 @@ Recommendation:
 - Next bounded slice should be either member result UI consumption, production
   auth hardening, batch-check planning, or notification planning only after
   explicit approval and updated owner-boundary/security tests.
+
+## Slice 8: API Polish, Error Contract Hardening, And Goal-003 Readiness Gate
+
+Date: 2026-06-18
+
+### Scope
+
+- Created Slice 8 strategy brief for backend API polish and readiness.
+- Hardened local/test recommendation result API error contract regression
+  coverage.
+- Preserved existing runtime behavior for `POST /check` and `GET /result`.
+- Added shared TypeScript contract coverage for FastAPI/Pydantic validation
+  error responses.
+- Updated API contract documentation.
+- Created Goal-003 readiness gate for read-only dashboard planning.
+- Kept frontend implementation, member UI, notifications, ML Ranker, batch
+  checking, remote download, scheduled import, automation, production auth
+  hardening, production release, production DB writes, external tools,
+  recommendation generation changes, and migrations out of scope.
+
+### Traceability
+
+| Field | Value |
+| --- | --- |
+| Slice 8 base commit | `024171380ce51f7a3fa849f920f3a4b5f7cd3374` |
+| Slice 8 strategy commit | `76d008a459de062636f4d26303540b6c9c792710` |
+| Slice 8 error contract test commit | `8e680ba425afabf1222bf1fb1b89abf21df7ae94` |
+| Slice 8 shared type contract commit | `8154bf93ab0e5df61beddc255319fdfa112f6150` |
+| Slice 8 readiness/API docs commit | `a36236f62fb095ec6c4e715ecfa8e36fb962995e` |
+| CI run URL | Not available / local verification only |
+| Python version | `.venv` `Python 3.12.10` |
+| Node version | `v22.22.3` |
+| npm version | `10.9.8` |
+| `package-lock.json` SHA-256 | `785C531F4DAC359EC68A20ED68AC05EF3D09F334EBC858C88F0E55041A4AFEF3` |
+| `apps/api/pyproject.toml` SHA-256 | `EED27950B1F5DE41FA3420EE7ADF3E6AABFD891EDA932944AF13686A99861238` |
+
+### Files
+
+- `docs/goals/goal-002-recommendation-result-checking/slice-8-api-polish-readiness-strategy-brief.md`
+- `apps/api/tests/test_recommendation_result_checking_api.py`
+- `packages/shared/src/api-schemas.ts`
+- `packages/shared/src/index.ts`
+- `docs/api/recommendation-result-checking-api-contract.md`
+- `docs/goals/goal-003-frontend-read-only-dashboard/readiness-from-goal-002.md`
+- `docs/goals/README.md`
+- `docs/goals/goal-002-recommendation-result-checking-domain-service.md`
+- `docs/99-project-state.md`
+- `docs/wbs-master-backlog.md`
+- `docs/10-wbs.md`
+- `.agents/memory/project.md`
+- `.agents/memory/tasks/phase-1-result-checking.md`
+- `docs/verification/goal-002-result-checking.md`
+
+### Error Contract Coverage
+
+Slice 8 regression tests cover:
+
+- unauthenticated `POST /check` returns documented `401`.
+- unauthenticated `GET /result` returns documented `401`.
+- invalid `recommendation_id` format returns FastAPI validation `422` with a
+  validation-detail list.
+- cross-user `POST /check` returns generic `404 Recommendation not found.`
+- cross-user `GET /result` returns generic `404 Recommendation not found.`
+- cross-user result-state probing returns the same generic response whether a
+  result exists or does not exist.
+- POST recommendation not found returns generic `404` before draw lookup.
+- GET recommendation not found returns generic `404`.
+- POST/GET draw not found returns `404 Draw result not found.`
+- POST/GET missing draw selector returns `400 drawId or drawNo is required.`
+- POST/GET conflicting `drawId` and `drawNo` returns `422`.
+- unsupported `gameCode` returns `400`.
+- wrong-game recommendation/draw mismatch returns `422`.
+- duplicate `POST /check` returns `409 Conflict`.
+- owner `GET /result` before result exists returns
+  `404 Recommendation result not found.`
+- owner can read the existing result after duplicate POST returns `409`.
+- operator role cannot check or read member recommendation results.
+- GET does not recompute, create, mutate, notify, call external tools, or depend
+  on production database configuration.
+
+### Runtime API Changes
+
+No FastAPI route implementation change was required in Slice 8.
+
+The only contract code change was in shared TypeScript:
+
+- Added `ApiValidationErrorDetail`.
+- Added `ApiValidationErrorResponse`.
+- Expanded `ApiResponse<T>` to include FastAPI/Pydantic validation error shape.
+
+`RecommendationResultCheckResponse` remains unchanged and still covers both
+`POST /check` and `GET /result` successful responses.
+
+### Commands
+
+```powershell
+.\.venv\Scripts\python -m pytest apps/api/tests/test_recommendation_result_checking_api.py -q
+.\.venv\Scripts\python -m pytest apps/api/tests/test_recommendation_result_checking_service.py -q
+.\.venv\Scripts\python -m pytest apps/api/tests/test_recommendation_results_persistence.py -q
+.\.venv\Scripts\python -m pytest apps/api/tests/test_result_checking.py -q
+npm run typecheck:shared
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+### Results
+
+| Check | Result |
+| --- | --- |
+| Targeted API tests | Passed; 29 tests |
+| Targeted orchestration tests | Passed; 8 tests |
+| Targeted persistence tests | Passed; 5 tests |
+| Targeted result-checking tests | Passed; 12 tests |
+| Shared TypeScript type check | Passed; `npm run typecheck:shared` |
+| Lint | Passed; Ruff all checks passed |
+| Frontend lint | Passed |
+| Python type check | Passed; mypy no issues in 25 source files |
+| TypeScript type check | Passed for web and shared workspaces |
+| Unit tests with coverage | Passed; 120 Python tests, 2 warnings |
+| Coverage summary | Total 89%; 1,816 statements, 148 missed, 352 branches, 84 partial branches |
+| FastAPI route coverage | `apps/api/src/tjg_api/main.py` 89% |
+| Result-checking domain coverage | `apps/api/src/tjg_api/domain/result_checking.py` 95% |
+| Recommendation results repository coverage | `apps/api/src/tjg_api/persistence/recommendation_results.py` 85% |
+| Migration check | Passed; Alembic SQL dry-run through `20260618_0004_recommendation_results` |
+| Security scan | Passed; Bandit gate completed |
+| Python dependency scan | Passed; no known vulnerabilities found |
+| Node dependency scan | Gate completed with existing moderate Next/PostCSS advisory |
+
+Warnings:
+
+- Existing Starlette/httpx TestClient deprecation warning.
+- Existing Alembic config `path_separator` deprecation warning; migration
+  dry-run still passed.
+
+### Migration Status
+
+No new migration added in Slice 8.
+
+Alembic migration dry-run still passes through
+`20260618_0004_recommendation_results`. No production database was accessed or
+written.
+
+### Duplicate / Idempotency Policy
+
+- `POST /check` remains non-idempotent.
+- Duplicate `(recommendation_id, draw_id)` returns `409 Conflict`.
+- Owner can retrieve the existing result with `GET /result`.
+- Cross-user duplicate/result probing returns generic `404` and does not expose
+  result id, result source, model version, game code, recommendation id, email,
+  or result state.
+
+### Goal-003 Readiness Gate
+
+Readiness gate:
+
+- `docs/goals/goal-003-frontend-read-only-dashboard/readiness-from-goal-002.md`
+
+Verdict:
+
+- Ready for Goal-003 read-only dashboard planning: yes, with conditions.
+- Goal-003 implementation has not started.
+
+Conditions before frontend implementation:
+
+- Keep Goal-003 limited to read-only dashboard scope unless explicitly expanded.
+- Do not call `POST /check` from frontend without a later approved workflow
+  slice.
+- Treat result-checking endpoints as local/test only until production auth,
+  rate limiting, audit logging, and deployment readiness are approved.
+- Handle documented `401`, `403`, `404`, `409`, and `422` states.
+- Preserve non-guarantee, historical-matching lottery wording.
+- Run frontend typecheck and browser/screenshot verification when frontend work
+  actually starts.
+
+### Residual Risks
+
+- Production auth hardening remains deferred.
+- JWT secret gate remains deferred.
+- Refresh/logout revocation remains deferred.
+- Password reset and email verification policy remain deferred.
+- Rate limiting and audit logging remain deferred.
+- Member result UI remains deferred.
+- Notifications remain deferred.
+- Batch checking remains deferred.
+- Admin/service-account result-checking policy remains deferred.
+- Production release remains deferred.
+- Existing moderate Next/PostCSS advisory remains a tracked pre-production
+  dependency risk; `npm audit fix --force` suggests a breaking downgrade and was
+  not applied.
+- Alembic `path_separator` warning remains a non-blocking migration-quality
+  cleanup item.
+
+### Rubric Judge Verdict
+
+Judge report:
+
+- Rubrics used:
+  - `docs/agent/rubrics/backend-feature-rubric.md`
+  - `docs/agent/rubrics/security-review-rubric.md`
+- Evidence reviewed:
+  - Strategy brief.
+  - API regression tests.
+  - Shared TypeScript contract.
+  - API contract docs.
+  - Goal-003 readiness gate.
+  - Targeted test results.
+  - Full `codex-check` result.
+  - Project state, WBS, and memory updates.
+- Scores:
+  - Requirement fit: 5
+  - Domain correctness: 5
+  - API / contract quality: 5
+  - Tests / test planning: 5
+  - Verification / release readiness: 4, because production release is
+    intentionally deferred
+  - Security scope and threat model: 5
+  - Data protection: 5
+  - Access control: 5
+  - Supply-chain / tooling: 5
+- Critical failures: none.
+- Decision: Pass.
+- Required revisions: none.
+- Residual risks: production hardening, member UI, notifications, batch
+  checking, dependency advisory, and Alembic warning remain deferred/tracked.
+
+### Forbidden-Scope Confirmation
+
+- Goal-003 implementation: not started.
+- Goal-004: not started.
+- Member UI: not started.
+- Notifications: not started.
+- ML Ranker: not started.
+- Batch checking: not started.
+- Remote official download: not started.
+- Scheduled import: not started.
+- Codex automation / unattended runner: not enabled.
+- Production DB write: not performed.
+- External tool execution: not performed.
+- Production auth hardening: not added.
+- Frontend code: not added.
+- Recommendation generation logic: not changed.
+- Unconfirmed prize rules: not added.
+- Migration: not added.
+
+### Strategy Self-Review
+
+Strategy source:
+
+- `docs/goals/goal-002-recommendation-result-checking/slice-8-api-polish-readiness-strategy-brief.md`
+
+Was the Strategy Brief followed?
+
+- Yes. Slice 8 stayed inside backend API polish, shared API contract,
+  readiness-gate, verification, project-state, WBS, and memory scope.
+
+Deviations:
+
+- No runtime route implementation was required after tests confirmed the
+  intended behavior. One initial test assertion was revised to document the
+  existing FastAPI validation-error list shape rather than forcing a broad
+  global error-handler rewrite.
+
+Wasteful steps:
+
+- None significant.
+
+Risky steps:
+
+- Runtime risk is low because no route implementation, migration, frontend,
+  production auth, automation, external tool, notification, or production write
+  occurred.
+
+Validation evidence:
+
+- Targeted API, orchestration, persistence, and domain tests passed.
+- Shared TypeScript typecheck passed.
+- Full `.\scripts\codex-check.ps1 -SkipInstall` passed.
+- Migration dry-run passed with no new migration.
+
+Assumptions changed:
+
+- Goal-002 now has a hardened local/test API error contract.
+- Shared API contracts now explicitly model FastAPI/Pydantic validation error
+  responses.
+- Goal-003 is ready for read-only dashboard planning with conditions, but
+  implementation has not started.
+
+Strategy revision needed:
+
+- No for Slice 8.
+
+Recommendation:
+
+- Next bounded work should be explicitly selected as either Goal-003 planning /
+  implementation, production auth hardening, batch-check planning, notification
+  planning, or Goal-004 quality-gate expansion. Do not start any of those
+  without a new strategy brief and approval scope.

@@ -1,10 +1,17 @@
 # Goal-003: Frontend Read-only Dashboard
 
-Status: Ready for execution
+Status: Ready for planning with conditions; implementation not started
 Last updated: 2026-06-18
 Source: `https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
+Readiness gate: `docs/goals/goal-003-frontend-read-only-dashboard/readiness-from-goal-002.md`
 
 ## Goal Prompt
+
+Readiness note:
+
+- Goal-002 Slice 8 created a backend readiness gate for Goal-003 planning.
+  Frontend implementation still requires an explicit execution request and a
+  new strategy brief before editing `apps/web`.
 
 Goal name:
 

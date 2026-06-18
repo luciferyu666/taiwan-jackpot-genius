@@ -2113,6 +2113,14 @@ Canonical mapping:
   - GET 只讀 persisted result，不重新對獎、不建立 result、不修改既有 result、不發通知、不呼叫 external tools。
   - Duplicate `POST /check` 維持 `409 Conflict`；owner 可用 `GET /result` 讀回已存在結果。
   - 不新增 member UI、batch checking、notifications、auth/RBAC hardening、frontend code、migration 或 production DB write。
+- Goal-002 Slice 8 新增 API polish / error contract hardening / Goal-003 readiness gate：
+  - Strategy brief `docs/goals/goal-002-recommendation-result-checking/slice-8-api-polish-readiness-strategy-brief.md`。
+  - API error contract regression tests 擴充於 `apps/api/tests/test_recommendation_result_checking_api.py`。
+  - Shared TypeScript 新增 `ApiValidationErrorDetail` / `ApiValidationErrorResponse`，以表示 FastAPI/Pydantic validation error shape。
+  - API contract 更新於 `docs/api/recommendation-result-checking-api-contract.md`。
+  - Goal-003 readiness gate 建立於 `docs/goals/goal-003-frontend-read-only-dashboard/readiness-from-goal-002.md`。
+  - 未修改 route implementation；POST /check、GET /result、duplicate 409、generic cross-user 404 均維持不變。
+  - 不新增 frontend code、member UI、batch checking、notifications、auth/RBAC hardening、migration、automation、external tools 或 production DB write。
 - 新增 result-checking 文件：
   - `docs/domain-result-checking.md`
   - `docs/domain/result-checking-rules.md`
@@ -2123,6 +2131,8 @@ Canonical mapping:
   - `docs/goals/goal-002-recommendation-result-checking/slice-5-api-contract-owner-boundary-strategy-brief.md`
   - `docs/goals/goal-002-recommendation-result-checking/slice-6-owner-boundary-api-strategy-brief.md`
   - `docs/goals/goal-002-recommendation-result-checking/slice-7-read-result-api-strategy-brief.md`
+  - `docs/goals/goal-002-recommendation-result-checking/slice-8-api-polish-readiness-strategy-brief.md`
+  - `docs/goals/goal-003-frontend-read-only-dashboard/readiness-from-goal-002.md`
   - `docs/api/recommendation-result-checking-api-contract.md`
   - `docs/security/recommendation-result-owner-boundary-test-plan.md`
   - `docs/security/auth-rbac-readiness-for-result-checking.md`
@@ -2165,10 +2175,10 @@ git diff --check
 Targeted result-checking tests: 12 passed
 Targeted recommendation-result persistence tests: 5 passed
 Targeted recommendation-result orchestration tests: 8 passed
-Targeted recommendation-result API tests: 19 passed
+Targeted recommendation-result API tests: 29 passed
 Shared TypeScript typecheck: passed
-Slice 7 documentation validation: git diff --check passed
-Full Codex check: passed; 110 Python tests, 88% total coverage, FastAPI route coverage 86%, result-checking domain coverage 95%, recommendation-results repository coverage 85%, Alembic migration dry-run passed through 20260618_0004_recommendation_results
+Slice 8 documentation validation: git diff --check passed
+Full Codex check: passed; 120 Python tests, 89% total coverage, FastAPI route coverage 89%, result-checking domain coverage 95%, recommendation-results repository coverage 85%, Alembic migration dry-run passed through 20260618_0004_recommendation_results
 Verification evidence: docs/verification/goal-002-result-checking.md
 ```
 
