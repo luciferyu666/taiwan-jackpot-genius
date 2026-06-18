@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from datetime import date
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, func, select
@@ -99,23 +99,184 @@ def test_member_cannot_check_another_members_recommendation_without_enumeration(
     assert _result_count(session_factory) == 0
 
 
-def test_member_cannot_read_another_members_result_endpoint_remains_deferred():
+def test_member_can_read_own_persisted_recommendation_result_matches_contract():
+    client, session_factory = _client_and_session_factory()
+    user_id, token = _seed_user(session_factory, email="result-owner@example.test")
+    recommendation_id, draw_id = _seed_lotto_recommendation_for_user(
+        session_factory,
+        user_id=user_id,
+    )
+    result_id = _seed_recommendation_result(
+        session_factory,
+        recommendation_id=recommendation_id,
+        draw_id=draw_id,
+        main_hit_count=4,
+        special_hit_count=0,
+        special_hit=False,
+        second_area_hit=False,
+        prize_tier="lotto649-5",
+        is_winning=True,
+        matched_main_numbers=[1, 2, 3, 4],
+        matched_special_numbers=[],
+        result_source="stored-fixture",
+    )
+
+    response = client.get(
+        f"/api/recommendations/{recommendation_id}/result",
+        headers=_auth_header(token),
+        params={"drawId": str(draw_id)},
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["id"] == str(result_id)
+    assert body["recommendationId"] == str(recommendation_id)
+    assert body["drawId"] == str(draw_id)
+    assert body["gameCode"] == "lotto649"
+    assert body["mainHitCount"] == 4
+    assert body["specialHitCount"] == 0
+    assert body["specialHit"] is False
+    assert body["secondAreaHit"] is False
+    assert body["prizeTier"] == "lotto649-5"
+    assert body["isWinning"] is True
+    assert body["matchedMainNumbers"] == [1, 2, 3, 4]
+    assert body["matchedSpecialNumbers"] == []
+    assert body["resultSource"] == "stored-fixture"
+    assert body["modelVersion"] == "rules-v0.1.0"
+    assert body["validationWarnings"] == []
+    assert "checkedAt" in body
+    assert "createdAt" in body
+    assert "userId" not in body
+    assert "email" not in body
+    assert _result_count(session_factory) == 1
+
+
+def test_read_recommendation_result_requires_authentication():
+    client, session_factory = _client_and_session_factory()
+    recommendation_id, draw_id = _seed_owned_lotto_recommendation(session_factory)
+
+    response = client.get(
+        f"/api/recommendations/{recommendation_id}/result",
+        params={"drawId": str(draw_id)},
+    )
+
+    assert response.status_code == 401
+    assert "Authorization bearer token is required" in response.json()["detail"]
+    assert _result_count(session_factory) == 0
+
+
+def test_member_cannot_read_another_members_result_without_enumeration():
     client, session_factory = _client_and_session_factory()
     _, user_a_token = _seed_user(session_factory, email="reader-a@example.test")
     user_b_id, _ = _seed_user(session_factory, email="reader-b@example.test")
-    recommendation_id, _ = _seed_lotto_recommendation_for_user(
+    recommendation_id, draw_id = _seed_lotto_recommendation_for_user(
         session_factory,
         user_id=user_b_id,
+    )
+    _seed_recommendation_result(
+        session_factory,
+        recommendation_id=recommendation_id,
+        draw_id=draw_id,
+        result_source="other-user-result",
     )
 
     response = client.get(
         f"/api/recommendations/{recommendation_id}/result",
         headers=_auth_header(user_a_token),
+        params={"drawId": str(draw_id)},
     )
 
-    assert response.status_code in {404, 405}
+    assert response.status_code == 404
+    detail = response.json()["detail"]
+    assert detail == "Recommendation not found."
     assert str(recommendation_id) not in response.text
+    assert "other-user-result" not in response.text
+    assert "lotto649" not in response.text
+    assert "rules-v0.1.0" not in response.text
     assert "reader-b@example.test" not in response.text
+
+
+def test_read_recommendation_result_not_found_returns_404_for_owner():
+    client, session_factory = _client_and_session_factory()
+    user_id, token = _seed_user(session_factory, email="missing-result@example.test")
+    recommendation_id, draw_id = _seed_lotto_recommendation_for_user(
+        session_factory,
+        user_id=user_id,
+    )
+
+    response = client.get(
+        f"/api/recommendations/{recommendation_id}/result",
+        headers=_auth_header(token),
+        params={"drawId": str(draw_id)},
+    )
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Recommendation result not found."
+    assert _result_count(session_factory) == 0
+
+
+def test_read_recommendation_not_found_returns_generic_404():
+    client, session_factory = _client_and_session_factory()
+    _, token = _seed_user(session_factory, email="missing-recommendation@example.test")
+    _, draw_id = _seed_owned_lotto_recommendation(session_factory)
+    unknown_recommendation_id = uuid4()
+
+    response = client.get(
+        f"/api/recommendations/{unknown_recommendation_id}/result",
+        headers=_auth_header(token),
+        params={"drawId": str(draw_id)},
+    )
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Recommendation not found."
+    assert str(unknown_recommendation_id) not in response.text
+
+
+def test_read_result_does_not_create_recompute_or_mutate_existing_result(monkeypatch):
+    client, session_factory = _client_and_session_factory()
+    user_id, token = _seed_user(session_factory, email="read-only@example.test")
+    recommendation_id, draw_id = _seed_lotto_recommendation_for_user(
+        session_factory,
+        user_id=user_id,
+    )
+    result_id = _seed_recommendation_result(
+        session_factory,
+        recommendation_id=recommendation_id,
+        draw_id=draw_id,
+        main_hit_count=0,
+        special_hit_count=0,
+        special_hit=False,
+        second_area_hit=False,
+        prize_tier=None,
+        is_winning=False,
+        matched_main_numbers=[],
+        matched_special_numbers=[],
+        result_source="persisted-only",
+    )
+    before = _result_snapshot(session_factory, result_id)
+
+    class RecomputeForbidden:
+        def __init__(self) -> None:
+            raise AssertionError("GET /result must not recompute result checking.")
+
+    monkeypatch.setattr(
+        "tjg_api.main.RecommendationResultCheckingService",
+        RecomputeForbidden,
+    )
+
+    response = client.get(
+        f"/api/recommendations/{recommendation_id}/result",
+        headers=_auth_header(token),
+        params={"drawId": str(draw_id)},
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["mainHitCount"] == 0
+    assert body["isWinning"] is False
+    assert body["resultSource"] == "persisted-only"
+    assert _result_count(session_factory) == 1
+    assert _result_snapshot(session_factory, result_id) == before
 
 
 def test_operator_role_cannot_check_member_result():
@@ -269,6 +430,42 @@ def test_duplicate_recommendation_draw_result_returns_conflict():
     assert "already exists" in second.json()["detail"]
     assert _result_count(session_factory) == 1
 
+    read_response = client.get(
+        f"/api/recommendations/{recommendation_id}/result",
+        headers=_auth_header(token),
+        params={"drawId": str(draw_id)},
+    )
+
+    assert read_response.status_code == 200
+    assert read_response.json()["id"] == first.json()["id"]
+
+
+def test_cross_user_duplicate_probing_cannot_read_existing_result():
+    client, session_factory = _client_and_session_factory()
+    _, user_a_token = _seed_user(session_factory, email="probe-a@example.test")
+    user_b_id, user_b_token = _seed_user(session_factory, email="probe-b@example.test")
+    recommendation_id, draw_id = _seed_lotto_recommendation_for_user(
+        session_factory,
+        user_id=user_b_id,
+    )
+    first = client.post(
+        f"/api/recommendations/{recommendation_id}/check",
+        headers=_auth_header(user_b_token),
+        json={"drawId": str(draw_id), "gameCode": "lotto649"},
+    )
+    assert first.status_code == 201
+
+    response = client.get(
+        f"/api/recommendations/{recommendation_id}/result",
+        headers=_auth_header(user_a_token),
+        params={"drawId": str(draw_id)},
+    )
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Recommendation not found."
+    assert first.json()["id"] not in response.text
+    assert "test-fixture" not in response.text
+
 
 def test_batch_checking_endpoint_remains_unavailable():
     client, _ = _client_and_session_factory()
@@ -303,6 +500,37 @@ def test_check_uses_provided_session_without_production_database_dependency(
 
     assert response.status_code == 201
     assert response.json()["recommendationId"] == str(recommendation_id)
+
+
+def test_read_result_uses_provided_session_without_production_database_dependency(
+    monkeypatch,
+):
+    monkeypatch.setenv(
+        "DATABASE_URL",
+        "postgresql+psycopg://forbidden:forbidden@production.invalid/tjg",
+    )
+    client, session_factory = _client_and_session_factory()
+    user_id, token = _seed_user(session_factory, email="read-local-only@example.test")
+    recommendation_id, draw_id = _seed_lotto_recommendation_for_user(
+        session_factory,
+        user_id=user_id,
+    )
+    _seed_recommendation_result(
+        session_factory,
+        recommendation_id=recommendation_id,
+        draw_id=draw_id,
+        result_source="local-only",
+    )
+
+    response = client.get(
+        f"/api/recommendations/{recommendation_id}/result",
+        headers=_auth_header(token),
+        params={"drawId": str(draw_id)},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["recommendationId"] == str(recommendation_id)
+    assert response.json()["resultSource"] == "local-only"
 
 
 def _client_and_session_factory() -> tuple[TestClient, sessionmaker[Session]]:
@@ -440,6 +668,72 @@ def _seed_draw(
         assert draw_model is not None
         session.commit()
         return draw_model.id
+
+
+def _seed_recommendation_result(
+    session_factory: sessionmaker[Session],
+    *,
+    recommendation_id: UUID,
+    draw_id: UUID,
+    game_code: str = "lotto649",
+    main_hit_count: int = 5,
+    special_hit_count: int = 1,
+    special_hit: bool = True,
+    second_area_hit: bool = False,
+    prize_tier: str | None = "lotto649-2",
+    is_winning: bool = True,
+    matched_main_numbers: list[int] | None = None,
+    matched_special_numbers: list[int] | None = None,
+    result_source: str = "stored-fixture",
+) -> UUID:
+    with session_factory() as session:
+        result = RecommendationResultModel(
+            recommendation_id=recommendation_id,
+            draw_id=draw_id,
+            game_code=game_code,
+            main_hit_count=main_hit_count,
+            special_hit_count=special_hit_count,
+            special_hit=special_hit,
+            second_area_hit=second_area_hit,
+            prize_tier=prize_tier,
+            is_winning=is_winning,
+            matched_main_numbers=(
+                matched_main_numbers if matched_main_numbers is not None else [1, 2, 3, 4, 5]
+            ),
+            matched_special_numbers=(
+                matched_special_numbers if matched_special_numbers is not None else [7]
+            ),
+            result_source=result_source,
+        )
+        session.add(result)
+        session.commit()
+        return result.id
+
+
+def _result_snapshot(
+    session_factory: sessionmaker[Session],
+    result_id: UUID,
+) -> tuple[object, ...]:
+    with session_factory() as session:
+        result = session.get(RecommendationResultModel, result_id)
+        assert result is not None
+        return (
+            result.id,
+            result.recommendation_id,
+            result.draw_id,
+            result.game_code,
+            result.main_hit_count,
+            result.special_hit_count,
+            result.special_hit,
+            result.second_area_hit,
+            result.prize_tier,
+            result.is_winning,
+            tuple(result.matched_main_numbers),
+            tuple(result.matched_special_numbers),
+            result.result_source,
+            result.checked_at,
+            result.created_at,
+        )
 
 
 def _result_count(session_factory: sessionmaker[Session]) -> int:
