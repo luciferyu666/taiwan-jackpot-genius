@@ -2,7 +2,10 @@
 
 Status: Active planning guide
 Last updated: 2026-06-18
-Source: `https://app.notion.com/p/383baa9ca5ec800fa726ca5ee65c803f`
+Sources:
+
+- `https://app.notion.com/p/383baa9ca5ec800fa726ca5ee65c803f`
+- `https://app.notion.com/p/383baa9ca5ec80ec8af8dc8aeed64f7b`
 
 ## Purpose
 
@@ -14,21 +17,29 @@ Current premise:
 - Goal-001 is not accepted as production official sync.
 - Implementation commit: `cd266c9 feat(data): add official import job audit pipeline`.
 - Acceptance-state commit: `71deee4 docs(state): record goal 001 acceptance status`.
-- The next primary implementation line is Goal-002 Recommendation Result Checking Domain Service.
+- The only immediate implementation mainline is Goal-002 Recommendation Result Checking Domain Service.
+- Do not start Goal-003, Goal-004, member UI, notifications, ML ranker, remote download, scheduled import, automation, or production deployment while Goal-002 remains active.
 
 ## Layer 1: Execute Immediately
 
-Primary task:
+Only immediate mainline:
 
 - Goal-002 Recommendation Result Checking Domain Service.
 
-Recommended first issue:
+Current repo note:
 
-- Create `docs/goals/goal-002-strategy-brief.md`.
+- The pure result-checking domain baseline already exists in `apps/api/src/tjg_api/domain/result_checking.py`.
+- Domain tests already exist in `apps/api/tests/test_result_checking.py`.
+- Goal-002 should not recreate this baseline. The next work is to formalize strategy/rules and then advance only the approved Goal-002 vertical slice.
+
+Created planning files:
+
+- `docs/goals/goal-002-recommendation-result-checking/strategy-brief.md`
+- `docs/domain/result-checking-rules.md`
 
 Goal-002 mission:
 
-- Implement the recommendation result-checking domain service that compares recommendation numbers with official draw results.
+- Advance recommendation result checking from the existing deterministic domain baseline toward a verified, owner-scoped result-checking vertical slice.
 
 Goal-002 non-goals:
 
@@ -36,6 +47,7 @@ Goal-002 non-goals:
 - Do not build notification flows.
 - Do not write to production databases.
 - Do not modify the recommendation generator.
+- Do not introduce an ML ranker.
 - Do not enable unattended automation.
 - Do not start remote official data download.
 
@@ -53,12 +65,13 @@ Goal-002 acceptance criteria:
 
 Goal-002 suggested issue split:
 
-1. Goal-002 Strategy Brief: define mission, non-goals, allowed files, forbidden files, validation commands, stop conditions, and human approval gates.
-2. Prize Tier Rule Spec: create `docs/domain/result-checking-rules.md` and mark any rule that needs official-source confirmation.
-3. Result Checking Domain Tests: add or extend `apps/api/tests/test_result_checking.py` before implementation.
-4. Result Checking Service: implement the pure domain service first, without member persistence or API expansion unless the Goal Contract explicitly allows it.
+1. Goal-002 Strategy Brief: maintain `docs/goals/goal-002-recommendation-result-checking/strategy-brief.md`.
+2. Prize Tier Rule Spec: maintain `docs/domain/result-checking-rules.md` and mark any unconfirmed rule as out of scope or needs confirmation.
+3. Result Checking Domain Tests: extend `apps/api/tests/test_result_checking.py` only for uncovered gaps.
+4. Result Checking Service: refine the pure domain service only if tests or rule spec expose gaps.
 5. Result Checking Persistence Planning: review whether the planned `recommendation_results` schema is enough before adding migration work.
-6. Verification Evidence: record targeted pytest, full check status, coverage, residual risk, WBS update, and memory update.
+6. Owner-scoped API Planning: open API/member persistence only when the active Goal-002 scope confirms it.
+7. Verification Evidence: record targeted pytest, full check status, coverage, migration status, residual risk, WBS update, and memory update.
 
 ## Layer 2: Parallel Hardening
 
@@ -127,11 +140,12 @@ These tasks should wait until Goal-002 is stable or a separate Goal Contract is 
 ## Shortest Executable Path
 
 1. Create Goal-002 Strategy Brief.
-2. Write failing result-checking tests.
-3. Implement the pure domain Result Checking Service.
-4. Run targeted pytest.
-5. Run `.\scripts\codex-check.ps1 -SkipInstall`.
-6. Record verification evidence, Rubric Judge result, Project State update, and memory update.
+2. Maintain the result-checking rule spec.
+3. Extend failing result-checking tests only for confirmed gaps.
+4. Implement the approved Goal-002 increment.
+5. Run targeted pytest.
+6. Run `.\scripts\codex-check.ps1 -SkipInstall`.
+7. Record verification evidence, Rubric Judge result, Project State update, and memory update.
 
 Target MVP progression:
 

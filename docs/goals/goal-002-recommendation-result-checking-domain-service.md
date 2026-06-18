@@ -1,8 +1,27 @@
 # Goal-002: Recommendation Result Checking Domain Service
 
-Status: Ready for execution
+Status: Immediate mainline
 Last updated: 2026-06-18
-Source: `https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
+Sources:
+
+- `https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
+- `https://app.notion.com/p/383baa9ca5ec80ec8af8dc8aeed64f7b`
+
+Current strategy brief:
+
+- `docs/goals/goal-002-recommendation-result-checking/strategy-brief.md`
+
+Current rule spec:
+
+- `docs/domain/result-checking-rules.md`
+
+Current repo baseline:
+
+- The deterministic result-checking domain service already exists.
+- Current implementation: `apps/api/src/tjg_api/domain/result_checking.py`
+- Current tests: `apps/api/tests/test_result_checking.py`
+- Current verification: `docs/verification/2026-06-17-result-checking-domain.md`
+- Goal-002 should not recreate the pure domain baseline. The next implementation pass should advance only the approved Goal-002 increment, such as persistence/API owner boundary, after strategy/rule checks.
 
 ## Goal Prompt
 

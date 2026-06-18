@@ -12,6 +12,12 @@ Status: first executable domain slice
 - 固定獎金欄位。
 - 非保證與官方公告優先聲明。
 
+Goal-002 rule specification:
+
+```text
+docs/domain/result-checking-rules.md
+```
+
 ## 目前支援範圍
 
 程式位置：

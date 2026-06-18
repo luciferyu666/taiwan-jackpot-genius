@@ -34,6 +34,7 @@ Last updated: 2026-06-18
 - TJG System Design Specification v0.1 documented as a proposed baseline in `docs/architecture/tjg-system-design-spec.md`, with adoption decision tracked in `docs/adr/ADR-System-001-tjg-system-design-specification.md`.
 - TJG Engineering Development Blueprint v0.1 documented as the accepted Engineering Roadmap / WBS schedule baseline in `docs/roadmap/tjg-engineering-development-blueprint.md`, with adoption decision tracked in `docs/adr/ADR-Plan-001-tjg-engineering-development-blueprint.md`.
 - Next engineering task layers documented in `docs/roadmap/next-engineering-task-layers.md`, dividing follow-up work into immediate execution, parallel hardening, and later-start layers.
+- Goal-002 is the only immediate engineering mainline, documented in `docs/goals/goal-002-recommendation-result-checking/strategy-brief.md` and `docs/domain/result-checking-rules.md`.
 - Codex AI Agent Productivity Stack documented in `docs/agent-productivity-stack.md`.
 - Taiwan Jackpot Genius Agent Operating System documented in `docs/tjg-agent-operating-system.md`.
 - Tech radar intake started under `docs/tech-radar`, beginning with `docs/tech-radar/2026-week115-agent-infra.md`.
@@ -160,6 +161,6 @@ Start with a narrow vertical slice:
 
 Use `docs/roadmap/next-engineering-task-layers.md` as the current task routing guide.
 
-1. Immediate execution: Goal-002 Recommendation Result Checking Domain Service from `docs/goals/goal-002-recommendation-result-checking-domain-service.md`; start with a Strategy Brief, prize-tier rule spec, failing result-checking tests, and pure domain service before API/member persistence expansion.
+1. Immediate execution: Goal-002 Recommendation Result Checking Domain Service from `docs/goals/goal-002-recommendation-result-checking-domain-service.md` is the only immediate mainline. The existing pure domain service and tests already exist, so continue from the Strategy Brief, result-checking rule spec, test-gap review, and approved persistence/API owner-boundary increment.
 2. Parallel hardening: Goal-001 production-hardening backlog, database/migration quality, security boundary checklist, and future quality gates.
 3. Later start: Goal-003 Frontend Read-only Dashboard, Goal-004 Quality Gate Expansion, remote official download, scheduling, member result-checking UI, notifications, ML ranker, unattended automations, and production deployment.

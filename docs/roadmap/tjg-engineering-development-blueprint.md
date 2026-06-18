@@ -222,7 +222,7 @@ Given the current repo state, use `docs/roadmap/next-engineering-task-layers.md`
 
 The first executable contracts for these slices now live under `docs/goals/`. Use the Goal Contract files as the execution layer before starting implementation.
 
-1. Immediate execution: Goal-002 Recommendation Result Checking Domain Service, starting with strategy brief, prize-tier spec, TDD tests, and pure domain service.
+1. Immediate exclusive mainline: Goal-002 Recommendation Result Checking Domain Service. The pure domain baseline already exists; continue from strategy brief, result-checking rule spec, test-gap review, and the approved persistence/API owner-boundary increment.
 2. Parallel hardening: Goal-001 production-hardening backlog, import data-quality specs, parser planning, DB/migration quality, and security boundary checklist.
 3. Later start: Goal-003 Frontend Read-only Dashboard and Goal-004 Quality Gate Expansion.
 4. Deferred until separate approval: remote official download, scheduled import, member result-checking UI, notifications, ML ranker, unattended automation, and production deployment.

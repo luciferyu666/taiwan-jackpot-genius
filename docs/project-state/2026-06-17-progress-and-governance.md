@@ -39,6 +39,8 @@ Update note: this snapshot was amended on 2026-06-18 from Notion Project State u
 
 Update note: this snapshot was amended on 2026-06-18 from Notion next-task layering source `https://app.notion.com/p/383baa9ca5ec800fa726ca5ee65c803f` to route follow-up engineering work into immediate execution, parallel hardening, and later-start layers. The repo-local routing guide is `docs/roadmap/next-engineering-task-layers.md`.
 
+Update note: this snapshot was amended on 2026-06-18 from Notion Goal-002 mainline source `https://app.notion.com/p/383baa9ca5ec80ec8af8dc8aeed64f7b` to mark Goal-002 as the only immediate engineering mainline. Strategy and rule specs are `docs/goals/goal-002-recommendation-result-checking/strategy-brief.md` and `docs/domain/result-checking-rules.md`.
+
 ## 3. Completed WBS
 
 | WBS / Slice | Status | Evidence |
@@ -185,7 +187,7 @@ Recommended narrow implementation sequence:
 
 Use `docs/roadmap/next-engineering-task-layers.md` as the current task routing guide.
 
-1. Immediate execution：Goal-002 Recommendation Result Checking Domain Service; start with Strategy Brief, prize-tier spec, failing tests, and pure domain service.
+1. Immediate execution：Goal-002 Recommendation Result Checking Domain Service is the only immediate mainline. The pure domain baseline already exists, so continue from Strategy Brief, result-checking rule spec, test-gap review, and the approved persistence/API owner-boundary increment.
 2. Parallel hardening：Goal-001 production-hardening backlog, import quality specs, parser planning, DB/migration quality, security boundary checklist, and quality-gate preparation.
 3. Later start：Goal-003 Frontend Read-only Dashboard and Goal-004 Quality Gate Expansion.
 4. Deferred until separate approval：remote official download, scheduled import, member result-checking UI, notifications, ML ranker, unattended automation, and production deployment.
