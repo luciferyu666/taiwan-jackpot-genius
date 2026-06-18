@@ -1,4 +1,6 @@
 
+from uuid import UUID
+
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -150,6 +152,36 @@ class RecommendationRecordSchema(BaseModel):
     disclaimer: str
     disclaimer_accepted: bool = Field(alias="disclaimerAccepted")
     created_at: str = Field(alias="createdAt")
+
+
+class RecommendationResultCheckRequest(BaseModel):
+    model_config = ConfigDict(populate_by_name=True, extra="allow")
+
+    draw_id: UUID | None = Field(default=None, alias="drawId")
+    draw_no: str | None = Field(default=None, alias="drawNo", min_length=1)
+    game_code: str | None = Field(default=None, alias="gameCode", min_length=1)
+
+
+class RecommendationResultCheckResponse(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    id: str
+    recommendation_id: str = Field(alias="recommendationId")
+    draw_id: str = Field(alias="drawId")
+    game_code: str = Field(alias="gameCode")
+    main_hit_count: int = Field(alias="mainHitCount")
+    special_hit_count: int = Field(alias="specialHitCount")
+    special_hit: bool = Field(alias="specialHit")
+    second_area_hit: bool = Field(alias="secondAreaHit")
+    prize_tier: str | None = Field(default=None, alias="prizeTier")
+    is_winning: bool = Field(alias="isWinning")
+    matched_main_numbers: list[int] = Field(alias="matchedMainNumbers")
+    matched_special_numbers: list[int] = Field(alias="matchedSpecialNumbers")
+    result_source: str = Field(alias="resultSource")
+    model_version: str = Field(alias="modelVersion")
+    checked_at: str = Field(alias="checkedAt")
+    created_at: str = Field(alias="createdAt")
+    validation_warnings: list[str] = Field(alias="validationWarnings")
 
 
 class SelectionValidationRequest(BaseModel):

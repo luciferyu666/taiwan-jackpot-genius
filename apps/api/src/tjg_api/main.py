@@ -1,9 +1,12 @@
 from datetime import date
 from typing import Annotated, Protocol
+from uuid import UUID
 
 from fastapi import FastAPI, Header, HTTPException, Query, status
-from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy import select
+from sqlalchemy.orm import Session, selectinload, sessionmaker
 
+from tjg_api.db.models import LotteryDrawModel, LotteryGameModel, RecommendationRecordModel
 from tjg_api.db.session import create_session_factory
 from tjg_api.domain.auth import (
     DEFAULT_TOKEN_TTL_SECONDS,
@@ -37,6 +40,7 @@ from tjg_api.domain.recommendations import (
     RecommendationValidationError,
     generate_recommendations,
 )
+from tjg_api.domain.result_checking import ResultCheckingValidationError
 from tjg_api.persistence.draw_repository import build_draw_history_repository_from_env
 from tjg_api.persistence.member_repository import (
     AuthenticatedUser,
@@ -48,6 +52,11 @@ from tjg_api.persistence.member_repository import (
     register_member,
     save_recommendation_batch,
     user_has_role,
+)
+from tjg_api.persistence.recommendation_results import (
+    RecommendationResultPersistenceError,
+    RecommendationResultRecord,
+    RecommendationResultsRepository,
 )
 from tjg_api.schemas import (
     AuthLoginRequest,
@@ -63,9 +72,14 @@ from tjg_api.schemas import (
     RecommendationRecordSchema,
     RecommendationRequest,
     RecommendationResponse,
+    RecommendationResultCheckRequest,
+    RecommendationResultCheckResponse,
     SelectionValidationRequest,
     SelectionValidationResponse,
     UserProfileSchema,
+)
+from tjg_api.services.recommendation_result_checking import (
+    RecommendationResultCheckingService,
 )
 
 
@@ -328,6 +342,90 @@ def create_app(
             ) from exc
 
     @app.post(
+        "/api/recommendations/{recommendation_id}/check",
+        response_model=RecommendationResultCheckResponse,
+        status_code=status.HTTP_201_CREATED,
+    )
+    def check_recommendation_result(
+        recommendation_id: UUID,
+        payload: RecommendationResultCheckRequest,
+        authorization: Annotated[str | None, Header(alias="Authorization")] = None,
+    ) -> RecommendationResultCheckResponse:
+        try:
+            user = _require_user(authorization)
+            if not user_has_role(user, ("member", "admin")):
+                raise HTTPException(
+                    status_code=status.HTTP_403_FORBIDDEN,
+                    detail="Current role cannot check recommendation results.",
+                )
+            _reject_result_check_override_fields(payload)
+            with auth_session_factory() as session:
+                recommendation = _get_owned_recommendation(
+                    session,
+                    recommendation_id=recommendation_id,
+                    user_id=user.id,
+                )
+                if recommendation is None:
+                    raise HTTPException(
+                        status_code=status.HTTP_404_NOT_FOUND,
+                        detail="Recommendation not found.",
+                    )
+
+                draw = _resolve_result_check_draw(session, recommendation, payload)
+                _validate_result_check_game_code(payload, recommendation, draw)
+                _reject_future_draw(draw)
+                main_numbers, special_numbers = _recommendation_numbers(recommendation)
+
+                result = RecommendationResultCheckingService().check_and_persist(
+                    repository=RecommendationResultsRepository(session),
+                    recommendation_id=recommendation.id,
+                    draw_id=draw.id,
+                    game_code=recommendation.game.code,
+                    recommendation_main_numbers=main_numbers,
+                    recommendation_special_numbers=special_numbers,
+                    draw_no=draw.draw_no,
+                    draw_date=draw.draw_date,
+                    draw_main_numbers=_draw_numbers(draw, number_type="main"),
+                    draw_special_numbers=_draw_special_numbers(draw),
+                    draw_source=draw.source,
+                    result_source=draw.source,
+                )
+                response = _recommendation_result_to_schema(
+                    result,
+                    model_version=recommendation.model_version,
+                )
+                session.commit()
+                return response
+        except HTTPException:
+            raise
+        except AuthError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail=str(exc),
+            ) from exc
+        except ResultCheckingValidationError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                detail=str(exc),
+            ) from exc
+        except RecommendationResultPersistenceError as exc:
+            detail = str(exc)
+            if "already exists" in detail:
+                raise HTTPException(
+                    status_code=status.HTTP_409_CONFLICT,
+                    detail=detail,
+                ) from exc
+            if "not found" in detail:
+                raise HTTPException(
+                    status_code=status.HTTP_404_NOT_FOUND,
+                    detail=detail,
+                ) from exc
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                detail=detail,
+            ) from exc
+
+    @app.post(
         "/api/games/{code}/validate-selection",
         response_model=SelectionValidationResponse,
     )
@@ -375,6 +473,150 @@ def create_app(
                 disclaimer_accepted=disclaimer_accepted,
             )
             session.commit()
+
+    def _get_owned_recommendation(
+        session: Session,
+        *,
+        recommendation_id: UUID,
+        user_id: UUID,
+    ) -> RecommendationRecordModel | None:
+        statement = (
+            select(RecommendationRecordModel)
+            .where(
+                RecommendationRecordModel.id == recommendation_id,
+                RecommendationRecordModel.user_id == user_id,
+            )
+            .options(selectinload(RecommendationRecordModel.game))
+        )
+        return session.scalar(statement)
+
+    def _reject_result_check_override_fields(
+        payload: RecommendationResultCheckRequest,
+    ) -> None:
+        extra_fields = set(payload.model_extra or {})
+        if not extra_fields:
+            return
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Request body cannot override saved recommendation fields.",
+        )
+
+    def _resolve_result_check_draw(
+        session: Session,
+        recommendation: RecommendationRecordModel,
+        payload: RecommendationResultCheckRequest,
+    ) -> LotteryDrawModel:
+        if payload.draw_id is None and payload.draw_no is None:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="drawId or drawNo is required.",
+            )
+
+        statement = (
+            select(LotteryDrawModel)
+            .options(
+                selectinload(LotteryDrawModel.game),
+                selectinload(LotteryDrawModel.numbers),
+            )
+        )
+        if payload.draw_id is not None:
+            statement = statement.where(LotteryDrawModel.id == payload.draw_id)
+        else:
+            statement = (
+                statement.join(LotteryDrawModel.game)
+                .where(LotteryGameModel.code == recommendation.game.code)
+                .where(LotteryDrawModel.draw_no == payload.draw_no)
+            )
+
+        draw = session.scalar(statement)
+        if draw is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Draw result not found.",
+            )
+        if payload.draw_no is not None and draw.draw_no != payload.draw_no:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                detail="drawNo does not match drawId.",
+            )
+        return draw
+
+    def _validate_result_check_game_code(
+        payload: RecommendationResultCheckRequest,
+        recommendation: RecommendationRecordModel,
+        draw: LotteryDrawModel,
+    ) -> None:
+        if payload.game_code is not None:
+            try:
+                get_game_rule(payload.game_code)
+            except GameRuleValidationError as exc:
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail=str(exc),
+                ) from exc
+            if payload.game_code != recommendation.game.code:
+                raise HTTPException(
+                    status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                    detail="gameCode does not match recommendation game.",
+                )
+        if draw.game.code != recommendation.game.code:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                detail="Draw game does not match recommendation game.",
+            )
+
+    def _reject_future_draw(draw: LotteryDrawModel) -> None:
+        if draw.draw_date > date.today():
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                detail="Future draws cannot be checked.",
+            )
+
+    def _recommendation_numbers(
+        recommendation: RecommendationRecordModel,
+    ) -> tuple[tuple[int, ...], tuple[int, ...] | None]:
+        numbers = recommendation.numbers
+        if not isinstance(numbers, dict):
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                detail="Saved recommendation numbers are invalid.",
+            )
+
+        main_numbers = _numbers_from_payload_value(numbers.get("mainNumbers"))
+        special_value = numbers.get("specialNumbers")
+        special_numbers = (
+            None
+            if special_value is None
+            else _numbers_from_payload_value(special_value)
+        )
+        return main_numbers, special_numbers
+
+    def _numbers_from_payload_value(value: object) -> tuple[int, ...]:
+        if not isinstance(value, list):
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                detail="Saved recommendation numbers are invalid.",
+            )
+        return tuple(int(item) for item in value)
+
+    def _draw_numbers(
+        draw: LotteryDrawModel,
+        *,
+        number_type: str,
+    ) -> tuple[int, ...]:
+        return tuple(
+            number.number_value
+            for number in draw.numbers
+            if number.number_type == number_type
+        )
+
+    def _draw_special_numbers(draw: LotteryDrawModel) -> tuple[int, ...] | None:
+        special_numbers = tuple(
+            number.number_value
+            for number in draw.numbers
+            if number.number_type != "main"
+        )
+        return special_numbers or None
 
     return app
 
@@ -557,6 +799,32 @@ def _recommendation_record_to_schema(
         disclaimer=record.disclaimer,
         disclaimerAccepted=record.disclaimer_accepted,
         createdAt=record.created_at.isoformat(),
+    )
+
+
+def _recommendation_result_to_schema(
+    record: RecommendationResultRecord,
+    *,
+    model_version: str,
+) -> RecommendationResultCheckResponse:
+    return RecommendationResultCheckResponse(
+        id=str(record.id),
+        recommendationId=str(record.recommendation_id),
+        drawId=str(record.draw_id),
+        gameCode=record.game_code,
+        mainHitCount=record.main_hit_count,
+        specialHitCount=record.special_hit_count,
+        specialHit=record.special_hit,
+        secondAreaHit=record.second_area_hit,
+        prizeTier=record.prize_tier,
+        isWinning=record.is_winning,
+        matchedMainNumbers=list(record.matched_main_numbers),
+        matchedSpecialNumbers=list(record.matched_special_numbers),
+        resultSource=record.result_source,
+        modelVersion=model_version,
+        checkedAt=record.checked_at.isoformat(),
+        createdAt=record.created_at.isoformat(),
+        validationWarnings=[],
     )
 
 
