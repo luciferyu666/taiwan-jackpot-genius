@@ -6,6 +6,29 @@ const gameRoutes = [
   { code: "daily-cash", name: "今彩 539", path: "/games/daily-cash" },
 ] as const;
 
+const publicRouteMetadata = [
+  {
+    description: /台灣彩券歷史資料分析.*不保證中獎/,
+    path: "/",
+    title: /台灣彩券歷史資料分析.*Taiwan Jackpot Genius/,
+  },
+  ...gameRoutes.map((game) => ({
+    description: new RegExp(`${game.name}.*歷史開獎資料.*不保證中獎`),
+    path: game.path,
+    title: new RegExp(`${game.name}歷史資料.*Taiwan Jackpot Genius`),
+  })),
+  {
+    description: /歷史開獎資料.*理性投注提醒.*不保證中獎/,
+    path: "/history",
+    title: /歷史開獎資料.*Taiwan Jackpot Genius/,
+  },
+  {
+    description: /統計趨勢.*歷史資料.*不保證中獎/,
+    path: "/trends",
+    title: /統計趨勢.*Taiwan Jackpot Genius/,
+  },
+] as const;
+
 const responsiveRoutes = [
   { needsComplianceCopy: true, path: "/" },
   { needsComplianceCopy: true, path: "/history" },
@@ -54,6 +77,88 @@ test("homepage renders the read-only dashboard route safely", async ({ page }) =
   await assertStatusTextVisible(page);
   await assertForbiddenWordingAbsent(page);
   await assertStackTraceAbsent(page);
+});
+
+test("public read-only routes expose safe metadata and accessibility basics", async ({
+  page,
+}) => {
+  for (const route of publicRouteMetadata) {
+    await page.goto(route.path);
+    await assertRouteReady(page, route.path);
+
+    await expect(page).toHaveTitle(route.title);
+    await expect(page.locator('head meta[name="description"]')).toHaveAttribute(
+      "content",
+      route.description,
+    );
+
+    expect(await page.locator("h1").count()).toBeGreaterThanOrEqual(1);
+    await expect(page.locator("main").last()).toBeVisible();
+    await assertSiteNavigationAccessible(page);
+    await assertComplianceCopy(page);
+    await assertSafeMetadata(page);
+    await assertForbiddenWordingAbsent(page);
+    await assertStackTraceAbsent(page);
+  }
+});
+
+test("sitemap exposes only public read-only routes", async ({ request }) => {
+  const response = await request.get("/sitemap.xml");
+  expect(response.ok()).toBeTruthy();
+
+  const sitemap = await response.text();
+  const expectedPaths = [
+    "/",
+    "/games/lotto649",
+    "/games/super-lotto638",
+    "/games/daily-cash",
+    "/history",
+    "/trends",
+  ];
+
+  for (const path of expectedPaths) {
+    expect(sitemap).toContain(path);
+  }
+
+  for (const forbiddenPath of [
+    "/dashboard",
+    "/api",
+    "/admin",
+    "/member",
+    "/recommendations/",
+    "/check",
+    "/result",
+  ]) {
+    expect(sitemap).not.toContain(forbiddenPath);
+  }
+
+  assertSafeText(sitemap);
+});
+
+test("robots keeps non-public and owner-scoped paths out of crawl scope", async ({
+  request,
+}) => {
+  const response = await request.get("/robots.txt");
+  expect(response.ok()).toBeTruthy();
+
+  const robots = await response.text();
+
+  for (const allowedPath of ["/", "/games/", "/history", "/trends"]) {
+    expect(robots).toContain(`Allow: ${allowedPath}`);
+  }
+
+  for (const disallowedPath of [
+    "/dashboard/",
+    "/api/",
+    "/admin/",
+    "/member/",
+    "/recommendations/",
+  ]) {
+    expect(robots).toContain(`Disallow: ${disallowedPath}`);
+  }
+
+  expect(robots).toContain("Sitemap:");
+  assertSafeText(robots);
 });
 
 for (const game of gameRoutes) {
@@ -354,9 +459,12 @@ test("trend explorer query controls switch games, windows, top count, and mode",
     page.getByText(/目前檢視：威力彩 \/ 最近 100 期 \/ Top 10 \/ 摘要模式/),
   ).toBeVisible();
   const detailedModeLink = page
+    .locator('[aria-label="歷史統計查詢設定"]')
+    .last()
     .locator('a[href*="view=detailed"]')
     .filter({ hasText: "詳細模式" })
     .first();
+  await expect(detailedModeLink).toHaveAttribute("href", /view=detailed/);
   await detailedModeLink.scrollIntoViewIfNeeded();
   await detailedModeLink.click();
   await expect(page).toHaveURL(/view=detailed/);
@@ -451,6 +559,29 @@ async function assertComplianceCopy(page: Page) {
   await expect(page.getByText(/量力而為/).last()).toBeVisible();
 }
 
+async function assertSiteNavigationAccessible(page: Page) {
+  await expect(page.locator('header[aria-label="主導覽"]')).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Taiwan Jackpot Genius 首頁" }),
+  ).toBeVisible();
+  const primaryNav = page.getByRole("navigation", { name: "主要功能" });
+  await expect(primaryNav).toBeVisible();
+
+  for (const linkName of ["總覽", "遊戲", "資料", "提醒"]) {
+    await expect(
+      primaryNav.getByRole("link", { exact: true, name: linkName }),
+    ).toBeVisible();
+  }
+}
+
+async function assertSafeMetadata(page: Page) {
+  const title = await page.title();
+  const description =
+    (await page.locator('head meta[name="description"]').getAttribute("content")) ?? "";
+
+  assertSafeText(`${title}\n${description}`);
+}
+
 async function assertRouteReady(page: Page, path: string) {
   if (path === "/") {
     await expect(page.getByRole("heading", { level: 1, name: /三款遊戲/ })).toBeVisible();
@@ -479,7 +610,12 @@ async function assertRouteReady(page: Page, path: string) {
 
 async function assertForbiddenWordingAbsent(page: Page) {
   const pageText = await page.locator("body").innerText();
-  const normalizedText = pageText
+
+  assertSafeText(pageText);
+}
+
+function assertSafeText(text: string) {
+  const normalizedText = text
     .replaceAll("不保證中獎", "")
     .replaceAll("不保證", "");
 
