@@ -13,6 +13,11 @@ const responsiveRoutes = [
     needsComplianceCopy: true,
     path: "/history?game=not-a-game&limit=999&view=grid&q=abc",
   },
+  { needsComplianceCopy: true, path: "/trends" },
+  {
+    needsComplianceCopy: true,
+    path: "/trends?game=not-a-game&limit=999&top=999&view=grid",
+  },
   ...gameRoutes.map((game) => ({ needsComplianceCopy: true, path: game.path })),
   { needsComplianceCopy: false, path: "/games/not-a-game" },
 ] as const;
@@ -40,6 +45,10 @@ test("homepage renders the read-only dashboard route safely", async ({ page }) =
   const historyLink = page.locator('a[href="/history"]').first();
   await expect(historyLink).toBeVisible();
   await expect(historyLink).toHaveAccessibleName("開啟歷史開獎查詢");
+
+  const trendsLink = page.locator('a[aria-label="開啟歷史統計趨勢探索"]').first();
+  await expect(trendsLink).toBeVisible();
+  await expect(trendsLink).toHaveAccessibleName("開啟歷史統計趨勢探索");
 
   await assertComplianceCopy(page);
   await assertStatusTextVisible(page);
@@ -69,6 +78,12 @@ for (const game of gameRoutes) {
       .first();
     await expect(historyExplorerLink).toBeVisible();
     await expect(historyExplorerLink).toHaveAccessibleName(/開啟.+歷史開獎查詢/);
+
+    const trendExplorerLink = page
+      .locator(`a[href="/trends?game=${game.code}"]`)
+      .first();
+    await expect(trendExplorerLink).toBeVisible();
+    await expect(trendExplorerLink).toHaveAccessibleName(/開啟.+歷史統計趨勢/);
 
     await assertDrawHistoryControls(page);
     await assertTrendLabels(page);
@@ -165,7 +180,7 @@ test("history explorer route renders read-only controls and defaults safely", as
   await expect(
     page.getByText("目前檢視：大樂透 / 最近 20 期 / 詳細模式"),
   ).toBeVisible();
-  await expect(page.getByRole("link", { name: "大樂透" })).toHaveAttribute(
+  await expect(page.getByRole("link", { exact: true, name: "大樂透" })).toHaveAttribute(
     "aria-current",
     "true",
   );
@@ -186,7 +201,7 @@ test("history explorer query controls switch games, limits, and display mode", a
   await page.goto("/history");
   await assertHistoryExplorer(page);
 
-  await page.getByRole("link", { name: "威力彩" }).click();
+  await page.getByRole("link", { exact: true, name: "威力彩" }).click();
   await expect(page).toHaveURL(/game=super-lotto638/);
   await expect(
     page.getByText(/目前檢視：威力彩 \/ 最近 20 期 \/ 詳細模式/),
@@ -226,7 +241,7 @@ test("history explorer invalid query params fall back without stack traces", asy
     page.getByText("目前檢視：大樂透 / 最近 20 期 / 詳細模式"),
   ).toBeVisible();
   await expect(page.getByText("部分網址參數無效").first()).toBeVisible();
-  await expect(page.getByRole("link", { name: "大樂透" })).toHaveAttribute(
+  await expect(page.getByRole("link", { exact: true, name: "大樂透" })).toHaveAttribute(
     "aria-current",
     "true",
   );
@@ -280,6 +295,132 @@ test("history explorer controls are usable on mobile", async ({ page }) => {
   await assertStackTraceAbsent(page);
 });
 
+test("trend explorer route renders read-only controls and defaults safely", async ({
+  page,
+}) => {
+  await page.goto("/trends");
+
+  await assertTrendExplorer(page);
+  await expect(
+    page.getByText("目前檢視：大樂透 / 最近 60 期 / Top 8 / 摘要模式"),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { exact: true, name: "大樂透" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  await expect(page.getByRole("link", { name: "60 期" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  await expect(page.getByRole("link", { name: "Top 8" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  await expect(page.getByRole("link", { name: "摘要模式" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  await assertTrendExplorerSafeState(page);
+});
+
+test("trend explorer query controls switch games, windows, top count, and mode", async ({
+  page,
+}) => {
+  await page.goto("/trends");
+  await assertTrendExplorer(page);
+
+  await page.getByRole("link", { exact: true, name: "威力彩" }).click();
+  await expect(page).toHaveURL(/game=super-lotto638/);
+  await expect(
+    page.getByText(/目前檢視：威力彩 \/ 最近 60 期 \/ Top 8 \/ 摘要模式/),
+  ).toBeVisible();
+  await assertTrendExplorerSafeState(page);
+
+  await page.getByRole("link", { name: "100 期" }).click();
+  await expect(page).toHaveURL(/limit=100/);
+  await expect(
+    page.getByText(/目前檢視：威力彩 \/ 最近 100 期 \/ Top 8 \/ 摘要模式/),
+  ).toBeVisible();
+  await assertTrendExplorerSafeState(page);
+
+  await page.getByRole("link", { name: "Top 10" }).click();
+  await expect(page).toHaveURL(/top=10/);
+  await expect(
+    page.getByText(/目前檢視：威力彩 \/ 最近 100 期 \/ Top 10 \/ 摘要模式/),
+  ).toBeVisible();
+  await assertTrendExplorerSafeState(page);
+
+  await expect(
+    page.getByText(/目前檢視：威力彩 \/ 最近 100 期 \/ Top 10 \/ 摘要模式/),
+  ).toBeVisible();
+  const detailedModeLink = page
+    .locator('a[href*="view=detailed"]')
+    .filter({ hasText: "詳細模式" })
+    .first();
+  await detailedModeLink.scrollIntoViewIfNeeded();
+  await detailedModeLink.click();
+  await expect(page).toHaveURL(/view=detailed/);
+  await expect(
+    page.getByText(/目前檢視：威力彩 \/ 最近 100 期 \/ Top 10 \/ 詳細模式/),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "主號統計明細" })).toBeVisible();
+  await expect(page.getByLabel("主號統計明細表")).toBeVisible();
+  await assertForbiddenWordingAbsent(page);
+  await assertStackTraceAbsent(page);
+});
+
+test("trend explorer invalid query params fall back without stack traces", async ({
+  page,
+}) => {
+  await page.goto("/trends?game=unsupported&limit=999&top=99&view=chart");
+
+  await assertTrendExplorer(page);
+  await expect(
+    page.getByText("目前檢視：大樂透 / 最近 60 期 / Top 8 / 摘要模式"),
+  ).toBeVisible();
+  await expect(page.getByText("部分網址參數無效").first()).toBeVisible();
+  await expect(page.getByRole("link", { exact: true, name: "大樂透" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  await expect(page.getByRole("link", { name: "60 期" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  await expect(page.getByRole("link", { name: "Top 8" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  await expect(page.getByRole("link", { name: "摘要模式" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  await assertTrendExplorerSafeState(page);
+  await assertForbiddenWordingAbsent(page);
+  await assertStackTraceAbsent(page);
+});
+
+test("trend explorer controls are usable on mobile", async ({ page }) => {
+  await page.setViewportSize({ height: 1200, width: 390 });
+  await page.goto("/trends?game=daily-cash&limit=30&top=6&view=summary");
+
+  await assertTrendExplorer(page);
+  await assertNoHorizontalOverflow(page);
+
+  const detailedModeLink = page.getByRole("link", { name: "詳細模式" });
+  await detailedModeLink.scrollIntoViewIfNeeded();
+  await detailedModeLink.click();
+  await expect(page).toHaveURL(/view=detailed/);
+  await expect(
+    page.getByText(/目前檢視：今彩 539 \/ 最近 30 期 \/ Top 6 \/ 詳細模式/),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "主號統計明細" })).toBeVisible();
+  await assertTrendExplorerSafeState(page);
+  await assertNoHorizontalOverflow(page);
+  await assertForbiddenWordingAbsent(page);
+  await assertStackTraceAbsent(page);
+});
+
 for (const viewport of [
   { height: 1100, name: "desktop", width: 1440 },
   { height: 1100, name: "mobile", width: 390 },
@@ -318,6 +459,11 @@ async function assertRouteReady(page: Page, path: string) {
 
   if (path.startsWith("/history")) {
     await expect(page.getByRole("heading", { level: 1, name: "歷史開獎紀錄" })).toBeVisible();
+    return;
+  }
+
+  if (path.startsWith("/trends")) {
+    await expect(page.getByRole("heading", { level: 1, name: "歷史統計趨勢" })).toBeVisible();
     return;
   }
 
@@ -384,9 +530,9 @@ async function assertHistoryExplorer(page: Page) {
   await expect(page.locator("main").last()).toBeVisible();
   await expect(page.getByLabel("歷史開獎查詢設定")).toBeVisible();
   await expect(page.getByText("近期開獎資料").first()).toBeVisible();
-  await expect(page.getByRole("link", { name: "大樂透" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "威力彩" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "今彩 539" })).toBeVisible();
+  await expect(page.getByRole("link", { exact: true, name: "大樂透" })).toBeVisible();
+  await expect(page.getByRole("link", { exact: true, name: "威力彩" })).toBeVisible();
+  await expect(page.getByRole("link", { exact: true, name: "今彩 539" })).toBeVisible();
   await expect(page.getByRole("link", { name: "10 期" })).toBeVisible();
   await expect(page.getByRole("link", { name: "20 期" })).toBeVisible();
   await expect(page.getByRole("link", { name: "50 期" })).toBeVisible();
@@ -395,6 +541,7 @@ async function assertHistoryExplorer(page: Page) {
   await expect(page.getByLabel("篩選已載入資料")).toBeVisible();
   await expect(page.getByText("目前篩選的是已載入資料").first()).toBeVisible();
   await expect(page.getByLabel("歷史查詢摘要")).toBeVisible();
+  await expect(page.locator('a[href^="/trends?game="]').first()).toBeVisible();
   await expect(page.getByText(/只讀取公開歷史開獎端點/).first()).toBeVisible();
   await assertComplianceCopy(page);
   await assertForbiddenWordingAbsent(page);
@@ -406,6 +553,52 @@ async function assertHistoryExplorerSafeState(page: Page) {
     page
       .getByText(
         /近期開獎資料已載入|近期開獎讀取失敗|尚無近期開獎資料|沒有符合篩選的已載入資料|已套用安全預設值/,
+      )
+      .first(),
+  ).toBeVisible();
+}
+
+async function assertTrendExplorer(page: Page) {
+  await expect(page.getByRole("heading", { level: 1, name: "歷史統計趨勢" })).toBeVisible();
+  await expect(page.locator("main").last()).toBeVisible();
+  await expect(page.getByLabel("歷史統計查詢設定")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "歷史頻率統計與遺漏期數觀察" }),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { exact: true, name: "大樂透" })).toBeVisible();
+  await expect(page.getByRole("link", { exact: true, name: "威力彩" })).toBeVisible();
+  await expect(page.getByRole("link", { exact: true, name: "今彩 539" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "30 期" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "60 期" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "100 期" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Top 6" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Top 8" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Top 10" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "摘要模式" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "詳細模式" })).toBeVisible();
+  await expect(page.getByLabel("趨勢查詢摘要")).toBeVisible();
+  await expect(page.getByLabel("趨勢探索主號歷史統計視覺化")).toBeVisible();
+  await expect(page.getByLabel("歷史統計資料摘要")).toBeVisible();
+  await expect(page.getByText("歷史高頻號").first()).toBeVisible();
+  await expect(page.getByText("歷史低頻號").first()).toBeVisible();
+  await expect(page.getByText("遺漏期數觀察").first()).toBeVisible();
+  await expect(page.getByText("歷史頻率統計").first()).toBeVisible();
+  await expect(page.getByText("出現次數").first()).toBeVisible();
+  await expect(page.getByText("出現率").first()).toBeVisible();
+  await expect(page.getByText(/最近 (30|60|100) 期/).first()).toBeVisible();
+  await expect(page.locator('[aria-label^="資料視窗：最近 "]').first()).toBeVisible();
+  await expect(page.getByText(/只讀取公開統計端點/).first()).toBeVisible();
+  await expect(page.getByText(/統計只描述已匯入的歷史資料|不代表未來開獎判斷/).first()).toBeVisible();
+  await assertComplianceCopy(page);
+  await assertForbiddenWordingAbsent(page);
+  await assertStackTraceAbsent(page);
+}
+
+async function assertTrendExplorerSafeState(page: Page) {
+  await expect(
+    page
+      .getByText(
+        /統計摘要已載入|統計讀取失敗|尚無統計資料|統計摘要部分可用|已套用安全預設值/,
       )
       .first(),
   ).toBeVisible();
