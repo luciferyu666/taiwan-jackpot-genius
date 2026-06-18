@@ -8,7 +8,6 @@ import type {
   NumberPoolStatsResponse,
 } from "@taiwan-jackpot-genius/shared";
 
-import { apiBaseUrl } from "@/src/lib/env";
 import { getReadOnlyGames, getReadOnlyGameStats } from "@/src/lib/read-only-api";
 import lotteryGamesJson from "../../../packages/shared/config/lottery-games.json";
 
@@ -68,14 +67,23 @@ const dashboardPlanItems = [
   {
     label: "後續專頁",
     anchor: "#api-plan",
-    detail: "遊戲詳情、歷史查詢與趨勢頁面需在後續 slice 逐步實作。",
+    detail: "遊戲詳情、歷史查詢與趨勢頁面需在後續階段逐步實作。",
   },
 ] as const;
 
-const readOnlyApiItems = [
-  "GET /api/games",
-  "GET /api/games/{code}/stats",
-  "Future: GET /api/games/{code}/draws",
+const readOnlyScopeItems = [
+  {
+    label: "支援遊戲",
+    detail: "顯示目前開放查詢的遊戲規則與號碼範圍。",
+  },
+  {
+    label: "統計摘要",
+    detail: "整理熱門號、冷門號、頻率與遺漏期數。",
+  },
+  {
+    label: "歷史開獎",
+    detail: "後續階段再補上完整期別查詢頁面。",
+  },
 ] as const;
 
 export default async function Home() {
@@ -87,14 +95,14 @@ export default async function Home() {
 
       <section className="hero-band data-hero" aria-labelledby="home-title">
         <div className="hero-copy">
-          <p className="eyebrow">Read-only dashboard</p>
+          <p className="eyebrow">讀取型儀表板</p>
           <h1 id="home-title">
             <span>三款遊戲</span>
             <span>歷史資料</span>
             <span>讀取總覽</span>
           </h1>
           <p>
-            以本機 API 與 shared game config 建立公開讀取型入口，先呈現支援遊戲、
+            以本機資料服務與遊戲設定建立公開讀取型入口，先呈現支援遊戲、
             最新期別、熱門號、冷門號、頻率與遺漏期數。所有統計只代表歷史資料特徵，
             不代表未來開獎預測。
           </p>
@@ -118,14 +126,14 @@ export default async function Home() {
           </div>
           <p>
             資料暫時不可用時，頁面會保留狀態訊息並避免顯示過期統計。此頁不登入、
-            不保存推薦、不呼叫 owner-scoped 對獎 API。
+            不保存推薦、不執行會員專屬對獎流程。
           </p>
         </div>
 
         <div
           className="game-grid api-game-grid"
           id="supported-games"
-          aria-label="API-backed 支援遊戲"
+          aria-label="資料服務支援遊戲"
         >
           {dashboardData.games.map((item) => (
             <GameStatsCard item={item} key={item.game.code} />
@@ -135,7 +143,7 @@ export default async function Home() {
 
       <section className="workflow-band" id="api-plan" aria-label="讀取型儀表板規劃">
         <div>
-          <p className="eyebrow">Slice 1 scope</p>
+          <p className="eyebrow">儀表板骨架</p>
           <h2>公開儀表板只讀基礎</h2>
         </div>
         <div className="workflow-list">
@@ -148,18 +156,21 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="api-boundary-panel" aria-label="API 消費邊界">
+      <section className="api-boundary-panel" aria-label="資料讀取邊界">
         <div>
-          <p className="eyebrow">API consumption</p>
+          <p className="eyebrow">資料範圍</p>
           <h2>目前只讀取公開資料端點</h2>
           <p>
             本頁僅消費遊戲規則與統計資料。會員推薦紀錄、對獎結果、通知、匯入管理與
-            任何 mutation API 均不屬於本 slice。
+            任何寫入或會員專屬操作均不屬於本階段。
           </p>
         </div>
         <ul>
-          {readOnlyApiItems.map((item) => (
-            <li key={item}>{item}</li>
+          {readOnlyScopeItems.map((item) => (
+            <li key={item.label}>
+              <span>{item.label}</span>
+              <p>{item.detail}</p>
+            </li>
           ))}
         </ul>
       </section>
@@ -233,7 +244,7 @@ async function loadHomeDashboardData(): Promise<HomeDashboardData> {
           playerSelectedNumberTypes: playerSelectedNumberTypesFor(game),
         },
         stats: null,
-        statsError: "本機 API 尚未回應，暫以 shared game config 顯示遊戲規則。",
+        statsError: "本機資料服務尚未回應，暫以本機遊戲設定顯示遊戲規則。",
         ...GAME_META[game.code],
       })),
       apiConnected: false,
@@ -267,20 +278,18 @@ function ApiStatusPanel({
   const latestDate = latestDates.sort().at(-1) ?? null;
 
   return (
-    <div className="status-panel api-status-panel" aria-label="本機 API 狀態">
+    <div className="status-panel api-status-panel" aria-label="本機資料服務狀態">
       <div>
         <span
           className={`status-dot ${apiConnected ? "" : "status-dot-warning"}`}
           aria-hidden="true"
         />
-        <span>{apiConnected ? "API 已連線" : "API 未連線"}</span>
+        <span>{apiConnected ? "資料服務已連線" : "資料服務未連線"}</span>
       </div>
       <dl>
         <div>
-          <dt>API Base URL</dt>
-          <dd>
-            <code>{apiBaseUrl}</code>
-          </dd>
+          <dt>資料來源</dt>
+          <dd>本機資料服務</dd>
         </div>
         <div>
           <dt>遊戲數</dt>
@@ -346,7 +355,7 @@ function GameStatsCard({ item }: { readonly item: GameDashboardItem }) {
       ) : (
         <div className="api-empty-state">
           <strong>{item.statsError ? "統計讀取失敗" : "等待統計資料"}</strong>
-          <p>{item.statsError ?? "請確認本機 API 已啟動，並已匯入開獎資料。"}</p>
+          <p>{item.statsError ?? "請確認本機資料服務已啟動，並已匯入開獎資料。"}</p>
         </div>
       )}
 
@@ -362,7 +371,7 @@ function GameStatsCard({ item }: { readonly item: GameDashboardItem }) {
 
       <div className="readonly-note">
         <strong>讀取型入口</strong>
-        <span>遊戲詳情與歷史查詢將在後續 slice 拆成專頁。</span>
+        <span>遊戲詳情與歷史查詢將在後續階段拆成專頁。</span>
       </div>
     </article>
   );

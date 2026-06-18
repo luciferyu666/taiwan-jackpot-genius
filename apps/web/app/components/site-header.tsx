@@ -17,7 +17,7 @@ export function SiteHeader() {
       <nav className="nav-links" aria-label="主要功能">
         <Link href="/#read-only-overview">總覽</Link>
         <Link href="/#supported-games">遊戲</Link>
-        <Link href="/#api-plan">API 規劃</Link>
+        <Link href="/#api-plan">資料</Link>
         <Link href="/#responsible-gaming">提醒</Link>
       </nav>
     </header>

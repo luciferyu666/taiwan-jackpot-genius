@@ -69,6 +69,7 @@ a {
 
 .topbar {
   display: flex;
+  min-width: 0;
   min-height: 64px;
   align-items: center;
   justify-content: space-between;
@@ -184,6 +185,7 @@ a {
 }
 
 .hero-copy {
+  min-width: 0;
   max-width: 760px;
 }
 
@@ -216,11 +218,13 @@ a {
 }
 
 .hero-copy p {
+  min-width: 0;
   max-width: 720px;
   margin: 18px 0 0;
   color: #43534d;
   font-size: 1.05rem;
   line-height: 1.8;
+  overflow-wrap: anywhere;
 }
 
 .status-panel,
@@ -342,6 +346,7 @@ a {
   margin: 0;
   color: #5c6b65;
   line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
 .game-grid {
@@ -693,6 +698,7 @@ a {
   margin: 0;
   color: #5c6b65;
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .api-boundary-panel {
@@ -717,6 +723,7 @@ a {
   margin: 10px 0 0;
   color: #5c6b65;
   line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
 .api-boundary-panel ul {
@@ -733,9 +740,20 @@ a {
   padding: 10px 12px;
   background: #fbfdfc;
   color: #24352f;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.84rem;
   overflow-wrap: anywhere;
+}
+
+.api-boundary-panel li span {
+  display: block;
+  color: #14211d;
+  font-size: 0.92rem;
+  font-weight: 900;
+}
+
+.api-boundary-panel li p {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
 }
 
 .disclaimer-banner {
@@ -755,6 +773,7 @@ a {
 .disclaimer-banner p {
   margin: 0;
   line-height: 1.75;
+  overflow-wrap: anywhere;
 }
 
 .member-page {
@@ -1200,14 +1219,16 @@ a {
   .nav-links {
     display: grid;
     width: 100%;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 4px;
   }
 
   .nav-links a {
     min-width: 0;
+    width: 100%;
     justify-content: center;
     padding: 0 8px;
+    font-size: 0.88rem;
   }
 
   .hero-copy h1 {
@@ -1219,7 +1240,7 @@ a {
   .hero-copy p {
     font-size: 0.98rem;
     overflow-wrap: anywhere;
-    word-break: break-all;
+    word-break: break-word;
   }
 
   .workflow-band h2 {
