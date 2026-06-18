@@ -173,6 +173,11 @@ Before adding or changing `recommendation_results`, confirm whether the schema c
 
 If the schema is insufficient, create a migration plan first and do not apply it unless the active Goal-002 scope allows schema changes.
 
+Current Slice 2 assessment:
+
+- `docs/domain/recommendation-results-schema-assessment.md`
+- Status: migration plan only; migration not applied.
+
 ## API Readiness Checklist
 
 Before opening a public endpoint, confirm:

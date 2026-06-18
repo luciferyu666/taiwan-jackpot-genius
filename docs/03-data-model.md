@@ -199,6 +199,7 @@ Current implementation note:
 
 Goal-002 schema assessment on 2026-06-18:
 
+- Detailed assessment: `docs/domain/recommendation-results-schema-assessment.md`.
 - The planning schema covers `recommendation_id`, `draw_id`,
   `main_hit_count`, `special_hit_count`, `prize_tier`, `checked_at`, and the
   uniqueness boundary for `(recommendation_id, draw_id)`.

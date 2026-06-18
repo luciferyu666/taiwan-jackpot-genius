@@ -16,6 +16,14 @@ Current rule spec:
 
 - `docs/domain/result-checking-rules.md`
 
+Current Slice 2 strategy brief:
+
+- `docs/goals/goal-002-recommendation-result-checking/slice-2-persistence-strategy-brief.md`
+
+Current schema assessment:
+
+- `docs/domain/recommendation-results-schema-assessment.md`
+
 Current repo baseline:
 
 - The deterministic result-checking domain service already exists.
@@ -24,6 +32,8 @@ Current repo baseline:
 - Current verification: `docs/verification/2026-06-17-result-checking-domain.md`
 - Goal-002 should not recreate the pure domain baseline. The next implementation pass should advance only the approved Goal-002 increment, such as persistence/API owner boundary, after strategy/rule checks.
 - Goal-002 domain-rule test expansion added the explicit `ResultCheckingService` wrapper, `validation_warnings`, 0-hit / 0-1-hit no-prize tests, order-invariance coverage, and out-of-range rejection coverage. Persistence and API work remain deferred until the next approved increment.
+- Goal-002 Slice 1 is accepted as a pure domain result-checking service only. Goal-002 is not fully complete; persistence, API, member integration, notifications, and batch checking remain deferred.
+- Goal-002 Slice 2 records the `recommendation_results` migration plan only; migration is not applied in this slice.
 
 ## Goal Prompt
 
