@@ -37,6 +37,8 @@ Update note: this snapshot was amended on 2026-06-18 to record Goal-001 Official
 
 Update note: this snapshot was amended on 2026-06-18 from Notion Project State update `https://app.notion.com/p/383baa9ca5ec806c8dfdc567406d61c4` to mark Goal-001 as `Accepted for local auditable vertical slice` at commit `cd266c9 feat(data): add official import job audit pipeline`, while keeping production official sync open. Remote official download, scheduled synchronization, XLSX parser, missing-period check, future-date check, yearly completeness check, and admin import review UI remain deferred. The next recommended implementation line is Goal-002 Recommendation Result Checking Domain Service.
 
+Update note: this snapshot was amended on 2026-06-18 from Notion next-task layering source `https://app.notion.com/p/383baa9ca5ec800fa726ca5ee65c803f` to route follow-up engineering work into immediate execution, parallel hardening, and later-start layers. The repo-local routing guide is `docs/roadmap/next-engineering-task-layers.md`.
+
 ## 3. Completed WBS
 
 | WBS / Slice | Status | Evidence |
@@ -181,11 +183,12 @@ Proposed loops include CI failure triage, lottery data import quality, docs drif
 
 Recommended narrow implementation sequence:
 
-1. WBS-11.03 / WBS-04.05 / WBS-02.03：persist result checks and expose owner-scoped recommendation result-checking API.
-2. WBS-06.04 / WBS-06.05 / WBS-06.07：dedicated data-driven game detail, draw-history, and trend-analysis pages using existing API contracts.
-3. WBS-03.05 / WBS-03.06 / WBS-12.02：missing-period/future-date/yearly-completeness checks and admin import review UI.
-4. WBS-07.02 / WBS-08.02：auth hardening, rate limits, refresh/logout revocation, password reset, and email verification.
-5. WBS-02.01 / WBS-02.03：extend migrations to result checks, model versions, and general audit logs as those slices start.
+Use `docs/roadmap/next-engineering-task-layers.md` as the current task routing guide.
+
+1. Immediate execution：Goal-002 Recommendation Result Checking Domain Service; start with Strategy Brief, prize-tier spec, failing tests, and pure domain service.
+2. Parallel hardening：Goal-001 production-hardening backlog, import quality specs, parser planning, DB/migration quality, security boundary checklist, and quality-gate preparation.
+3. Later start：Goal-003 Frontend Read-only Dashboard and Goal-004 Quality Gate Expansion.
+4. Deferred until separate approval：remote official download, scheduled import, member result-checking UI, notifications, ML ranker, unattended automation, and production deployment.
 
 Recommended governance / quality tasks:
 

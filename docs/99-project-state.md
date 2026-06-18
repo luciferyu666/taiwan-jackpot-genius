@@ -33,6 +33,7 @@ Last updated: 2026-06-18
 - First executable Goal Contracts documented under `docs/goals/`, converting the accepted roadmap into Goal-001 Official Data Import Pipeline, Goal-002 Recommendation Result Checking Domain Service, Goal-003 Frontend Read-only Dashboard, and Goal-004 Quality Gate Expansion.
 - TJG System Design Specification v0.1 documented as a proposed baseline in `docs/architecture/tjg-system-design-spec.md`, with adoption decision tracked in `docs/adr/ADR-System-001-tjg-system-design-specification.md`.
 - TJG Engineering Development Blueprint v0.1 documented as the accepted Engineering Roadmap / WBS schedule baseline in `docs/roadmap/tjg-engineering-development-blueprint.md`, with adoption decision tracked in `docs/adr/ADR-Plan-001-tjg-engineering-development-blueprint.md`.
+- Next engineering task layers documented in `docs/roadmap/next-engineering-task-layers.md`, dividing follow-up work into immediate execution, parallel hardening, and later-start layers.
 - Codex AI Agent Productivity Stack documented in `docs/agent-productivity-stack.md`.
 - Taiwan Jackpot Genius Agent Operating System documented in `docs/tjg-agent-operating-system.md`.
 - Tech radar intake started under `docs/tech-radar`, beginning with `docs/tech-radar/2026-week115-agent-infra.md`.
@@ -157,7 +158,8 @@ Latest completed implementation step:
 
 Start with a narrow vertical slice:
 
-1. Execute Goal-002 Recommendation Result Checking Domain Service from `docs/goals/goal-002-recommendation-result-checking-domain-service.md`; it should connect imported draw results with recommendations into hit counts, special/second-area hits, prize tier, and recommendation result records.
-2. Execute Goal-003 Frontend Read-only Dashboard from `docs/goals/goal-003-frontend-read-only-dashboard.md`.
-3. Execute Goal-004 Quality Gate Expansion from `docs/goals/goal-004-quality-gate-expansion.md`.
-4. Extend Goal-001 only after source terms, remote download, and admin review UI scope are separately approved.
+Use `docs/roadmap/next-engineering-task-layers.md` as the current task routing guide.
+
+1. Immediate execution: Goal-002 Recommendation Result Checking Domain Service from `docs/goals/goal-002-recommendation-result-checking-domain-service.md`; start with a Strategy Brief, prize-tier rule spec, failing result-checking tests, and pure domain service before API/member persistence expansion.
+2. Parallel hardening: Goal-001 production-hardening backlog, database/migration quality, security boundary checklist, and future quality gates.
+3. Later start: Goal-003 Frontend Read-only Dashboard, Goal-004 Quality Gate Expansion, remote official download, scheduling, member result-checking UI, notifications, ML ranker, unattended automations, and production deployment.

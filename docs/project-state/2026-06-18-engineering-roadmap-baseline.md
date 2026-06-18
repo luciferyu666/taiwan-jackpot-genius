@@ -62,10 +62,9 @@ It does not:
 
 ## 6. Next Recommended Implementation Slices
 
-The roadmap baseline preserves the current next-slice sequence:
+The roadmap baseline is now routed through `docs/roadmap/next-engineering-task-layers.md`:
 
-1. WBS-11.03 / WBS-04.05 / WBS-02.03: persist recommendation result checks and expose owner-scoped result-checking API.
-2. WBS-06.04 / WBS-06.05 / WBS-06.07: dedicated game detail, draw-history, and trend-analysis pages.
-3. WBS-03.05 / WBS-03.06 / WBS-12.02: missing-period/future-date/yearly-completeness checks and admin import review UI.
-4. WBS-07.02 / WBS-08.02: auth hardening, rate limits, refresh/logout revocation, password reset, and email verification.
-5. WBS-14 / WBS-16: frontend/E2E coverage, release evidence, GitHub issue/milestone templates, and dependency advisory review.
+1. Immediate execution: Goal-002 Recommendation Result Checking Domain Service.
+2. Parallel hardening: Goal-001 production hardening, DB/migration quality, security boundaries, and quality-gate prep.
+3. Later start: Goal-003 Frontend Read-only Dashboard and Goal-004 Quality Gate Expansion.
+4. Deferred until separate approval: remote official download, scheduled import, member result-checking UI, notifications, ML ranker, unattended automation, and production deployment.

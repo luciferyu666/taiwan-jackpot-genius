@@ -305,15 +305,16 @@ Detailed epic backlog lives in `docs/wbs-epics.md`.
 
 ## 22. Suggested Next Master WBS Work
 
-Given the current repo state, the next narrow implementation slices should be selected from:
+Given the current repo state, the next narrow implementation slices should follow the layered task routing in `docs/roadmap/next-engineering-task-layers.md`.
 
 The first four slices are now captured as executable Goal Contracts under `docs/goals/`.
 
-1. WBS-11.03 / WBS-04.05：推薦對獎服務 vertical slice。
-2. WBS-06.04 / WBS-06.05 / WBS-06.07：dedicated API-backed game detail, draw-history, and trend-analysis pages, plus frontend/E2E tests for the homepage and member records page.
-3. WBS-03.05 / WBS-03.06 / WBS-12.02：missing-period/future-date/yearly-completeness checks and admin import review UI.
-4. WBS-07.02 / WBS-08.02：auth hardening, rate limits, refresh/logout behavior, password reset, and email verification.
-5. WBS-02.01 / WBS-02.03：extend migrations to recommendation results, model versions, and audit logs when those slices start.
+1. Immediate: WBS-11.03 / WBS-04.05 / WBS-02.01 / WBS-05.04 - Goal-002 Recommendation Result Checking Domain Service.
+2. Parallel hardening: WBS-03.05 / WBS-03.06 / WBS-12.02 - Goal-001 data-quality, parser, admin-review, and import hardening backlog.
+3. Parallel hardening: WBS-02.01 / WBS-02.03 / WBS-14 - import-job schema review, repository tests, migration policy, and quality-gate preparation.
+4. Later start: WBS-06.04 / WBS-06.05 / WBS-06.07 - Goal-003 Frontend Read-only Dashboard after backend result-checking direction is stable.
+5. Later start: WBS-14 / WBS-16 - Goal-004 Quality Gate Expansion, release evidence, issue/milestone templates, and dependency advisory review.
+6. Deferred until separate approval: remote official download, scheduled import, member result-checking UI, notifications, ML ranker, unattended automation, and production deployment.
 
 | Goal | Primary WBS | Execution contract |
 | --- | --- | --- |

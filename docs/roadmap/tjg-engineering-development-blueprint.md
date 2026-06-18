@@ -218,15 +218,14 @@ Milestone statuses are repo-state summaries, not contractual delivery promises.
 
 ## 7. Current Next-Slice Recommendation
 
-Given the repo state at adoption time, the next narrow implementation slices remain:
+Given the current repo state, use `docs/roadmap/next-engineering-task-layers.md` as the active task routing guide.
 
 The first executable contracts for these slices now live under `docs/goals/`. Use the Goal Contract files as the execution layer before starting implementation.
 
-1. WBS-11.03 / WBS-04.05 / WBS-02.03: persist recommendation result checks and expose owner-scoped result-checking API.
-2. WBS-06.04 / WBS-06.05 / WBS-06.07: dedicated data-driven game detail, draw-history, and trend-analysis pages using existing API contracts.
-3. WBS-03.05 / WBS-03.06 / WBS-12.02: missing-period/future-date/yearly-completeness checks and admin import review UI.
-4. WBS-07.02 / WBS-08.02: auth hardening, rate limits, refresh/logout revocation, password reset, and email verification.
-5. WBS-14 / WBS-16: frontend/E2E coverage, release evidence, GitHub issue/milestone templates, and dependency advisory review.
+1. Immediate execution: Goal-002 Recommendation Result Checking Domain Service, starting with strategy brief, prize-tier spec, TDD tests, and pure domain service.
+2. Parallel hardening: Goal-001 production-hardening backlog, import data-quality specs, parser planning, DB/migration quality, and security boundary checklist.
+3. Later start: Goal-003 Frontend Read-only Dashboard and Goal-004 Quality Gate Expansion.
+4. Deferred until separate approval: remote official download, scheduled import, member result-checking UI, notifications, ML ranker, unattended automation, and production deployment.
 
 ## 8. Acceptance Criteria for Roadmap Use
 
