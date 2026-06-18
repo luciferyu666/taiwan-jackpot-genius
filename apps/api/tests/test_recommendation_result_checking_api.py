@@ -38,6 +38,32 @@ def test_check_recommendation_requires_authentication():
     assert _result_count(session_factory) == 0
 
 
+def test_invalid_recommendation_id_format_returns_validation_error_without_side_effects():
+    client, session_factory = _client_and_session_factory()
+    _, token = _seed_user(session_factory, email="invalid-id@example.test")
+    invalid_recommendation_id = "not-a-uuid"
+    draw_id = uuid4()
+
+    post_response = client.post(
+        f"/api/recommendations/{invalid_recommendation_id}/check",
+        headers=_auth_header(token),
+        json={"drawId": str(draw_id), "gameCode": "lotto649"},
+    )
+    get_response = client.get(
+        f"/api/recommendations/{invalid_recommendation_id}/result",
+        headers=_auth_header(token),
+        params={"drawId": str(draw_id)},
+    )
+
+    assert post_response.status_code == 422
+    assert get_response.status_code == 422
+    assert "recommendation_id" in post_response.text
+    assert "recommendation_id" in get_response.text
+    assert isinstance(post_response.json()["detail"], list)
+    assert isinstance(get_response.json()["detail"], list)
+    assert _result_count(session_factory) == 0
+
+
 def test_member_can_check_own_recommendation_and_response_matches_contract():
     client, session_factory = _client_and_session_factory()
     user_id, token = _seed_user(session_factory, email="owner@example.test")
@@ -96,6 +122,35 @@ def test_member_cannot_check_another_members_recommendation_without_enumeration(
     assert str(recommendation_id) not in detail
     assert "lotto649" not in detail
     assert "rules-v0.1.0" not in detail
+    assert _result_count(session_factory) == 0
+
+
+def test_check_recommendation_not_found_returns_generic_404_before_draw_lookup():
+    client, session_factory = _client_and_session_factory()
+    _, token = _seed_user(session_factory, email="post-missing@example.test")
+    draw_id = _seed_draw(
+        session_factory,
+        LotteryDraw(
+            game_code="lotto649",
+            draw_no="113555001",
+            draw_date=date(2026, 6, 17),
+            main_numbers=(1, 2, 3, 4, 5, 6),
+            special_numbers=(7,),
+            source="test-fixture",
+        ),
+    )
+    unknown_recommendation_id = uuid4()
+
+    response = client.post(
+        f"/api/recommendations/{unknown_recommendation_id}/check",
+        headers=_auth_header(token),
+        json={"drawId": str(draw_id), "gameCode": "lotto649"},
+    )
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Recommendation not found."
+    assert str(unknown_recommendation_id) not in response.text
+    assert "113555001" not in response.text
     assert _result_count(session_factory) == 0
 
 
@@ -232,6 +287,46 @@ def test_read_recommendation_not_found_returns_generic_404():
     assert str(unknown_recommendation_id) not in response.text
 
 
+def test_cross_user_read_response_does_not_reveal_whether_result_exists():
+    client, session_factory = _client_and_session_factory()
+    _, user_a_token = _seed_user(session_factory, email="blind-a@example.test")
+    user_b_id, _ = _seed_user(session_factory, email="blind-b@example.test")
+    result_recommendation_id, result_draw_id = _seed_lotto_recommendation_for_user(
+        session_factory,
+        user_id=user_b_id,
+    )
+    no_result_recommendation_id, no_result_draw_id = _seed_lotto_recommendation_for_user(
+        session_factory,
+        user_id=user_b_id,
+    )
+    result_id = _seed_recommendation_result(
+        session_factory,
+        recommendation_id=result_recommendation_id,
+        draw_id=result_draw_id,
+        result_source="should-not-leak",
+    )
+
+    has_result_response = client.get(
+        f"/api/recommendations/{result_recommendation_id}/result",
+        headers=_auth_header(user_a_token),
+        params={"drawId": str(result_draw_id)},
+    )
+    no_result_response = client.get(
+        f"/api/recommendations/{no_result_recommendation_id}/result",
+        headers=_auth_header(user_a_token),
+        params={"drawId": str(no_result_draw_id)},
+    )
+
+    assert has_result_response.status_code == 404
+    assert no_result_response.status_code == 404
+    assert has_result_response.json() == no_result_response.json()
+    assert has_result_response.json()["detail"] == "Recommendation not found."
+    assert str(result_id) not in has_result_response.text
+    assert "should-not-leak" not in has_result_response.text
+    assert "rules-v0.1.0" not in has_result_response.text
+    assert "blind-b@example.test" not in has_result_response.text
+
+
 def test_read_result_does_not_create_recompute_or_mutate_existing_result(monkeypatch):
     client, session_factory = _client_and_session_factory()
     user_id, token = _seed_user(session_factory, email="read-only@example.test")
@@ -279,6 +374,111 @@ def test_read_result_does_not_create_recompute_or_mutate_existing_result(monkeyp
     assert _result_snapshot(session_factory, result_id) == before
 
 
+def test_check_requires_draw_selector_without_persisting():
+    client, session_factory = _client_and_session_factory()
+    user_id, token = _seed_user(session_factory, email="missing-draw-post@example.test")
+    recommendation_id, _ = _seed_lotto_recommendation_for_user(
+        session_factory,
+        user_id=user_id,
+    )
+
+    response = client.post(
+        f"/api/recommendations/{recommendation_id}/check",
+        headers=_auth_header(token),
+        json={"gameCode": "lotto649"},
+    )
+
+    assert response.status_code == 400
+    assert response.json()["detail"] == "drawId or drawNo is required."
+    assert _result_count(session_factory) == 0
+
+
+def test_read_result_requires_draw_selector_without_creating_result():
+    client, session_factory = _client_and_session_factory()
+    user_id, token = _seed_user(session_factory, email="missing-draw-get@example.test")
+    recommendation_id, _ = _seed_lotto_recommendation_for_user(
+        session_factory,
+        user_id=user_id,
+    )
+
+    response = client.get(
+        f"/api/recommendations/{recommendation_id}/result",
+        headers=_auth_header(token),
+    )
+
+    assert response.status_code == 400
+    assert response.json()["detail"] == "drawId or drawNo is required."
+    assert _result_count(session_factory) == 0
+
+
+def test_check_draw_not_found_returns_404_without_persisting():
+    client, session_factory = _client_and_session_factory()
+    user_id, token = _seed_user(session_factory, email="missing-draw-post@example.test")
+    recommendation_id, _ = _seed_lotto_recommendation_for_user(
+        session_factory,
+        user_id=user_id,
+    )
+    unknown_draw_id = uuid4()
+
+    response = client.post(
+        f"/api/recommendations/{recommendation_id}/check",
+        headers=_auth_header(token),
+        json={"drawId": str(unknown_draw_id), "gameCode": "lotto649"},
+    )
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Draw result not found."
+    assert str(unknown_draw_id) not in response.text
+    assert _result_count(session_factory) == 0
+
+
+def test_read_result_draw_not_found_returns_404_without_creating_result():
+    client, session_factory = _client_and_session_factory()
+    user_id, token = _seed_user(session_factory, email="missing-draw-get@example.test")
+    recommendation_id, _ = _seed_lotto_recommendation_for_user(
+        session_factory,
+        user_id=user_id,
+    )
+    unknown_draw_id = uuid4()
+
+    response = client.get(
+        f"/api/recommendations/{recommendation_id}/result",
+        headers=_auth_header(token),
+        params={"drawId": str(unknown_draw_id)},
+    )
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Draw result not found."
+    assert str(unknown_draw_id) not in response.text
+    assert _result_count(session_factory) == 0
+
+
+def test_draw_id_and_draw_no_conflict_returns_422_without_persisting():
+    client, session_factory = _client_and_session_factory()
+    user_id, token = _seed_user(session_factory, email="draw-conflict@example.test")
+    recommendation_id, draw_id = _seed_lotto_recommendation_for_user(
+        session_factory,
+        user_id=user_id,
+    )
+
+    post_response = client.post(
+        f"/api/recommendations/{recommendation_id}/check",
+        headers=_auth_header(token),
+        json={"drawId": str(draw_id), "drawNo": "different-draw"},
+    )
+    get_response = client.get(
+        f"/api/recommendations/{recommendation_id}/result",
+        headers=_auth_header(token),
+        params={"drawId": str(draw_id), "drawNo": "different-draw"},
+    )
+
+    assert post_response.status_code == 422
+    assert get_response.status_code == 422
+    assert post_response.json()["detail"] == "drawNo does not match drawId."
+    assert get_response.json()["detail"] == "drawNo does not match drawId."
+    assert _result_count(session_factory) == 0
+
+
 def test_operator_role_cannot_check_member_result():
     client, session_factory = _client_and_session_factory()
     user_id, token = _seed_user(
@@ -300,6 +500,33 @@ def test_operator_role_cannot_check_member_result():
     assert response.status_code == 403
     assert "Current role cannot check recommendation results" in response.json()["detail"]
     assert _result_count(session_factory) == 0
+
+
+def test_operator_role_cannot_read_member_result():
+    client, session_factory = _client_and_session_factory()
+    user_id, token = _seed_user(
+        session_factory,
+        email="operator-read@example.test",
+        role="operator",
+    )
+    recommendation_id, draw_id = _seed_lotto_recommendation_for_user(
+        session_factory,
+        user_id=user_id,
+    )
+    _seed_recommendation_result(
+        session_factory,
+        recommendation_id=recommendation_id,
+        draw_id=draw_id,
+    )
+
+    response = client.get(
+        f"/api/recommendations/{recommendation_id}/result",
+        headers=_auth_header(token),
+        params={"drawId": str(draw_id)},
+    )
+
+    assert response.status_code == 403
+    assert "Current role cannot read recommendation results" in response.json()["detail"]
 
 
 def test_check_rejects_wrong_game_draw_without_persisting():
@@ -325,6 +552,36 @@ def test_check_rejects_wrong_game_draw_without_persisting():
         f"/api/recommendations/{recommendation_id}/check",
         headers=_auth_header(token),
         json={"drawId": str(wrong_game_draw_id)},
+    )
+
+    assert response.status_code == 422
+    assert "does not match recommendation game" in response.json()["detail"]
+    assert _result_count(session_factory) == 0
+
+
+def test_read_result_rejects_wrong_game_draw_without_result_lookup():
+    client, session_factory = _client_and_session_factory()
+    user_id, token = _seed_user(session_factory, email="wrong-game-read@example.test")
+    recommendation_id, _ = _seed_lotto_recommendation_for_user(
+        session_factory,
+        user_id=user_id,
+    )
+    wrong_game_draw_id = _seed_draw(
+        session_factory,
+        LotteryDraw(
+            game_code="daily-cash",
+            draw_no="113009902",
+            draw_date=date(2026, 6, 17),
+            main_numbers=(1, 2, 3, 4, 5),
+            special_numbers=None,
+            source="test-fixture",
+        ),
+    )
+
+    response = client.get(
+        f"/api/recommendations/{recommendation_id}/result",
+        headers=_auth_header(token),
+        params={"drawId": str(wrong_game_draw_id)},
     )
 
     assert response.status_code == 422
