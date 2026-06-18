@@ -166,6 +166,8 @@ a {
 .card-actions a:focus-visible,
 .detail-link:focus-visible,
 .history-control-link:focus-visible,
+.history-filter-form input:focus-visible,
+.history-filter-form button:focus-visible,
 .text-link:focus-visible,
 .workflow-item:focus-visible,
 .primary-action:focus-visible,
@@ -948,6 +950,12 @@ a {
   overflow-wrap: anywhere;
 }
 
+.api-boundary-panel .detail-link {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 14px;
+}
+
 .api-boundary-panel ul {
   display: grid;
   gap: 8px;
@@ -1160,6 +1168,138 @@ a {
   padding: 18px 0;
 }
 
+.history-explorer-page {
+  padding-bottom: 54px;
+}
+
+.history-title-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 380px);
+  gap: 20px;
+  align-items: stretch;
+  margin-top: 24px;
+  border-top: 4px solid #25745c;
+  border-radius: 8px;
+  padding: 24px;
+  background: linear-gradient(180deg, #ffffff, #f7faf8);
+  box-shadow: 0 14px 34px rgba(20, 33, 29, 0.06);
+}
+
+.history-title-copy {
+  min-width: 0;
+}
+
+.history-title-copy h1 {
+  margin: 0;
+  color: #14211d;
+  font-size: clamp(2.45rem, 7vw, 4.5rem);
+  line-height: 1;
+}
+
+.history-title-copy p {
+  max-width: 760px;
+  margin: 14px 0 0;
+  color: #43534d;
+  font-size: 1rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.history-explorer-controls {
+  display: grid;
+  grid-template-columns:
+    minmax(220px, 0.9fr) minmax(180px, 0.55fr)
+    minmax(180px, 0.55fr) minmax(260px, 0.9fr);
+  gap: 12px;
+  align-items: end;
+  margin-top: 18px;
+  border: 1px solid #d9e2dc;
+  border-radius: 8px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 14px 34px rgba(20, 33, 29, 0.04);
+}
+
+.history-explorer-controls .history-filter-note,
+.history-explorer-controls .history-control-summary {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #5c6b65;
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.55;
+}
+
+.history-explorer-controls .history-filter-note {
+  border-left: 4px solid #25745c;
+  padding-left: 10px;
+  color: #43534d;
+}
+
+.history-filter-form {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+}
+
+.history-filter-form label {
+  color: #43534d;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.history-filter-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.history-filter-form input {
+  min-width: 0;
+  min-height: 36px;
+  border: 1px solid #cbd8d2;
+  border-radius: 8px;
+  padding: 0 11px;
+  background: #fbfdfc;
+  color: #14211d;
+  font: inherit;
+}
+
+.history-filter-form input::placeholder {
+  color: #7a8781;
+}
+
+.history-results-section {
+  display: grid;
+  gap: 14px;
+  padding: 22px 0 8px;
+}
+
+.history-result-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.history-result-summary span {
+  min-width: 0;
+  border: 1px solid #e0e8e4;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fbfdfc;
+  color: #24352f;
+  font-size: 0.86rem;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.history-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
 .history-controls {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(180px, 0.5fr);
@@ -1231,7 +1371,8 @@ a {
   gap: 12px;
 }
 
-.history-compact-card {
+.history-compact-card,
+.history-card {
   display: grid;
   min-width: 0;
   gap: 12px;
@@ -2036,7 +2177,9 @@ a {
   .trend-grid,
   .trend-layout,
   .trend-visual-grid,
+  .history-title-band,
   .history-controls,
+  .history-explorer-controls,
   .workflow-band,
   .section-heading,
   .api-boundary-panel,
@@ -2070,8 +2213,13 @@ a {
   .latest-draw-grid,
   .overview-stat-grid,
   .history-compact-grid,
+  .history-card-grid,
   .skeleton-grid {
     grid-template-columns: 1fr;
+  }
+
+  .history-result-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .dashboard-state-grid {
@@ -2126,6 +2274,12 @@ a {
     word-break: break-all;
   }
 
+  .history-title-copy h1 {
+    font-size: 2.35rem;
+    line-height: 1.12;
+    word-break: break-word;
+  }
+
   .hero-copy p {
     font-size: 0.98rem;
     overflow-wrap: anywhere;
@@ -2161,6 +2315,8 @@ a {
   .rule-summary-list,
   .trend-stat-strip,
   .trend-summary-card-grid,
+  .history-filter-row,
+  .history-result-summary,
   .historical-badge-list,
   .frequency-ranking-list li,
   .gap-observation-list,

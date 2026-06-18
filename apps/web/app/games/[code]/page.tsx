@@ -257,6 +257,13 @@ function RecentDrawHistoryPanel({
           顯示 {gameName} 已匯入的{history.limitLabel}公開開獎資料。若資料尚未匯入或端點失敗，
           本區塊只呈現明確狀態，不補造歷史紀錄。
         </p>
+        <Link
+          className="detail-link"
+          href={`/history?game=${gameCode}`}
+          aria-label={`開啟${gameName}歷史開獎查詢`}
+        >
+          開啟歷史查詢
+        </Link>
       </div>
 
       <DrawHistoryControls

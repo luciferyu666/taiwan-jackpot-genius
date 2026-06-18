@@ -139,6 +139,9 @@ export default async function Home() {
             本頁僅消費遊戲規則、歷史開獎與統計資料。會員推薦紀錄、對獎結果、通知、
             匯入管理與任何寫入或會員專屬操作均不屬於本階段。
           </p>
+          <Link className="detail-link" href="/history" aria-label="開啟歷史開獎查詢">
+            開啟歷史開獎查詢
+          </Link>
         </div>
         <ul>
           {readOnlyScopeItems.map((item) => (
