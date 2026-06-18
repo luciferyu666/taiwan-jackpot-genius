@@ -2509,6 +2509,82 @@ Browser verification: desktop/mobile homepage content, responsive width, non-gua
 Full Codex check: passed; 66 backend tests, 86% total coverage, Alembic migration dry-run passed
 ```
 
+### WBS-06.03 / Goal-003 Slice 1 建立 Read-only Dashboard App Shell
+
+Status: Partial
+
+Canonical mapping:
+
+- WBS-05.01 / WBS-05.02 / WBS-05.03：frontend consumes existing public read-only Games/Stats API contracts.
+- WBS-06.01：existing Next.js frontend scaffold and app shell refinement.
+- WBS-06.03：public homepage read-only dashboard app shell.
+- WBS-10.01 / WBS-10.03：basic stats presentation, hot/cold numbers, frequency, and missing-period display.
+- WBS-13.01 / WBS-13.05：non-guarantee, no-ticket-sale, no-ticket-agency, no-official-affiliation, 18+ and responsible-gaming copy.
+- WBS-14.03 / WBS-14.04：browser verification recorded; frontend unit/E2E tests remain pending.
+
+已完成項目：
+
+- 建立 Goal-003 Slice 1 strategy brief：
+  - `docs/goals/goal-003-frontend-read-only-dashboard/slice-1-app-shell-strategy-brief.md`
+- 建立 frontend app-shell assessment：
+  - `docs/frontend/frontend-app-shell-assessment.md`
+- 建立 read-only dashboard API consumption plan：
+  - `docs/frontend/read-only-dashboard-api-consumption-plan.md`
+- 將公開首頁定位為 read-only dashboard shell：
+  - 支援遊戲。
+  - 最新資料日。
+  - 熱門號、冷門號、頻率、遺漏期數。
+  - 資料服務狀態。
+  - 資料範圍與後續頁面提示。
+- 公開導覽改為 read-only anchors：
+  - 總覽。
+  - 遊戲。
+  - 資料。
+  - 提醒。
+- 新增 read-only API helper：
+  - `apps/web/src/lib/read-only-api.ts`
+  - allowed helpers: `getReadOnlyGames`, `getReadOnlyGameStats`, future `getReadOnlyGameDraws`。
+  - 不暴露 bearer token、owner-scoped result-checking、member、admin、import、scheduler、notification 或 mutation endpoints。
+- 前端 API client error payload 支援 FastAPI validation error response。
+- 收斂產品文案：
+  - UI 不顯示 `GET /api/...`、`mutation API`、`owner-scoped` 或 `API Base URL`。
+  - 保留「推薦與統計僅供資料分析與娛樂參考，不保證中獎」概念。
+- 修正 390px mobile viewport 的導覽與段落 wrapping。
+
+未包含項目：
+
+- 尚未建立 dedicated game detail page。
+- 尚未建立 dedicated draw-history query page。
+- 尚未建立 dedicated trend/statistics page。
+- 尚未建立 frontend unit tests or E2E tests。
+- 尚未新增 charting dependency。
+- 尚未新增 member result UI、notifications、ML ranker UI、admin/import/scheduler UI。
+- 尚未修改 backend result-checking logic、recommendation generator、migration、production DB、deployment 或 external tools。
+
+驗證指令：
+
+```powershell
+npm run typecheck:shared
+npm run lint -w @taiwan-jackpot-genius/web
+npm run typecheck -w @taiwan-jackpot-genius/web
+npm run build -w @taiwan-jackpot-genius/web
+git diff --check
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+目前結果：
+
+```text
+Shared TypeScript typecheck: passed
+Frontend lint: passed
+Frontend TypeScript type check: passed
+Frontend Next.js build: passed
+Browser verification: passed through production next start + Chrome DevTools Protocol; desktop and 390px mobile viewport had no horizontal overflow
+Full Codex check: passed; 120 Python tests, 89% total coverage, Alembic migration dry-run passed through 20260618_0004_recommendation_results
+Residual risk: existing moderate Next/PostCSS advisory GHSA-qx2v-qp2m-jg93 remains advisory under current high-severity gate; breaking forced fix not applied
+Verification evidence: docs/verification/goal-003-frontend-read-only-dashboard.md
+```
+
 ### WBS-06.06 / WBS-06.08 建立會員推薦紀錄 Frontend Vertical Slice
 
 Status: Partial

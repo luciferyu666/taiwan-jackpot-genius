@@ -18,8 +18,9 @@ Current premise:
 - Goal-001 is not accepted as production official sync.
 - Implementation commit: `cd266c9 feat(data): add official import job audit pipeline`.
 - Acceptance-state commit: `71deee4 docs(state): record goal 001 acceptance status`.
-- The only immediate implementation mainline is Goal-002 Recommendation Result Checking Domain Service.
-- Do not start Goal-003, Goal-004, member UI, notifications, ML ranker, remote download, scheduled import, automation, or production deployment while Goal-002 remains active.
+- Goal-002 Recommendation Result Checking Domain Service is complete through Slice 8.
+- Goal-003 Slice 1 read-only app shell / API consumption plan is complete.
+- Do not start Goal-003 dedicated pages, Goal-004, member result UI, notifications, ML ranker, remote download, scheduled import, automation, or production deployment without a new explicit slice request.
 - Goal-002 Slice 1 is accepted as pure domain result checking only.
 - Goal-002 Slice 2 records schema assessment and validation hardening.
 - Goal-002 Slice 3 records local/test `recommendation_results` migration and repository persistence; API/member/batch owner-boundary work remains deferred until explicitly approved.
@@ -27,12 +28,18 @@ Current premise:
 - Goal-002 Slice 5 records draft-only API contract, owner-boundary test plan, and Auth/RBAC readiness assessment.
 - Goal-002 Slice 6 records local/test owner-scoped `POST /api/recommendations/{recommendation_id}/check` implementation with owner-boundary API tests.
 - Goal-002 Slice 7 records local/test owner-scoped `GET /api/recommendations/{recommendation_id}/result` implementation with read owner-boundary API tests; member UI, batch checking, notifications, production auth/RBAC hardening, frontend code, and production release remain deferred until explicitly approved.
+- Goal-002 Slice 8 records API polish / error contract hardening / Goal-003 readiness gate.
+- Goal-003 Slice 1 records strategy brief, app-shell assessment, read-only API plan, public read-only homepage shell, read-only API helper, browser verification, and project-state/memory sync.
 
 ## Layer 1: Execute Immediately
 
-Only immediate mainline:
+No exclusive immediate mainline is currently active after Goal-003 Slice 1.
 
-- Goal-002 Recommendation Result Checking Domain Service.
+Next implementation must be selected explicitly from:
+
+- Goal-003 Slice 2: dedicated read-only game detail / draw-history / trend page.
+- Goal-004 Quality Gate Expansion.
+- A separately approved hardening slice from Layer 2.
 
 Current repo note:
 
@@ -45,9 +52,11 @@ Created planning files:
 - `docs/goals/goal-002-recommendation-result-checking/strategy-brief.md`
 - `docs/domain/result-checking-rules.md`
 
-Goal-002 mission:
+Goal-002 mission status:
 
-- Advance recommendation result checking from the existing deterministic domain baseline toward a verified, owner-scoped result-checking vertical slice.
+- Complete through Slice 8. It advanced recommendation result checking from
+  the deterministic domain baseline to local/test owner-scoped `POST /check`
+  and `GET /result`, plus API error-contract hardening and Goal-003 readiness.
 
 Goal-002 non-goals:
 
@@ -84,7 +93,18 @@ Goal-002 suggested issue split:
 9. Owner-scoped API Tests + Route Implementation: done for local/test `POST /check` by Slice 6.
 10. Owner-scoped Read API Tests + Route Implementation: done for local/test `GET /result` by Slice 7.
 11. Verification Evidence: done for domain-rule expansion, validation hardening, local/test persistence, local/test orchestration, Slice 5 contract planning, Slice 6 local/test POST API implementation, and Slice 7 local/test read API implementation at `docs/verification/goal-002-result-checking.md`.
-12. Deferred API/Product Expansion: member result UI, batch checking, notifications, production auth/RBAC hardening, frontend code, and production release require a new approved slice.
+12. Deferred API/Product Expansion: member result UI, batch checking, notifications, production auth/RBAC hardening, production frontend member integration, and production release require a new approved slice.
+
+Goal-003 Slice 1 completed:
+
+- Strategy brief:
+  `docs/goals/goal-003-frontend-read-only-dashboard/slice-1-app-shell-strategy-brief.md`
+- Frontend assessment:
+  `docs/frontend/frontend-app-shell-assessment.md`
+- API consumption plan:
+  `docs/frontend/read-only-dashboard-api-consumption-plan.md`
+- Verification:
+  `docs/verification/goal-003-frontend-read-only-dashboard.md`
 
 ## Layer 2: Parallel Hardening
 
@@ -129,9 +149,9 @@ Possible future Goal splits:
 
 ## Layer 3: Start Later
 
-These tasks should wait until Goal-002 is stable or a separate Goal Contract is approved.
+These tasks should wait until a separate Goal Contract or slice is approved.
 
-- Goal-003 Frontend Read-only Dashboard.
+- Goal-003 dedicated game detail, draw-history, and trend/statistics pages.
 - Goal-004 Quality Gate Expansion.
 - Remote official download.
 - Monthly scheduled official import.
@@ -152,10 +172,10 @@ These tasks should wait until Goal-002 is stable or a separate Goal Contract is 
 
 ## Shortest Executable Path
 
-1. Ask for explicit approval before opening a public API, connecting member UI, adding batch checking, or touching production DB.
-2. If approved, start with failing owner-boundary / API-contract tests.
-3. Implement only the approved API/member/batch scope.
-4. Run targeted pytest and `.\scripts\codex-check.ps1 -SkipInstall`.
+1. Pick the next approved slice: Goal-003 Slice 2 or Goal-004.
+2. Start with strategy brief and the smallest relevant skill gates.
+3. Implement only the approved frontend or quality-gate scope.
+4. Run targeted checks and `.\scripts\codex-check.ps1 -SkipInstall`.
 5. Update verification evidence, Project State, WBS, and memory.
 
 Target MVP progression:

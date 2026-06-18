@@ -1,0 +1,45 @@
+# Task Memory: Phase 2 Goal-003 Read-only Dashboard
+
+狀態：Active
+最後更新：2026-06-18
+
+## Scope
+
+This memory covers Goal-003 Slice 1: the public read-only dashboard app shell,
+API consumption plan, and browser verification for the existing `apps/web`
+Next.js frontend.
+
+## What Worked
+
+| id | memory | evidence |
+| --- | --- | --- |
+| `goal-003-shell-001` | Keep Slice 1 as an app-shell and API-boundary slice. Use the existing homepage and public Games/Stats APIs rather than creating member, admin, recommendation, or result-checking UI. | `apps/web/app/page.tsx`, `docs/frontend/read-only-dashboard-api-consumption-plan.md` |
+| `goal-003-shell-002` | Use a dedicated read-only API helper wrapper so the public dashboard has a narrow import surface for `GET /api/games`, `GET /api/games/{code}/stats`, and future `GET /api/games/{code}/draws`. | `apps/web/src/lib/read-only-api.ts` |
+| `goal-003-shell-003` | Product UI should say `資料服務`, `資料範圍`, and `讀取型儀表板`; endpoint names and owner-boundary terms belong in docs, not the public dashboard. | `apps/web/app/page.tsx`, `docs/verification/goal-003-frontend-read-only-dashboard.md` |
+| `goal-003-shell-004` | For final browser evidence, `next start` on a separate free port can verify the production build without touching an already-running Next dev server. | `docs/verification/goal-003-frontend-read-only-dashboard.md` |
+
+## Known Pitfalls
+
+| id | pitfall | mitigation |
+| --- | --- | --- |
+| `goal-003-pitfall-001` | A pre-existing `next dev` server at `127.0.0.1:13000` can serve stale CSS while blocking a second dev server for the same project. | Do not use stale dev evidence. Verify the production build with `next start` on a free port, or intentionally restart the dev server only when the user approves. |
+| `goal-003-pitfall-002` | `chrome --screenshot --window-size=390,...` can crop a page without guaranteeing a true 390px layout viewport. | Use Chrome DevTools Protocol `Emulation.setDeviceMetricsOverride` and record `documentElement.scrollWidth` / `body.scrollWidth` against `window.innerWidth`. |
+| `goal-003-pitfall-003` | Four small nav buttons in one mobile row are fragile even when `scrollWidth` remains acceptable. | At `max-width: 520px`, render public nav as a two-column grid and keep link text short. |
+| `goal-003-pitfall-004` | The local Windows Chrome environment may render screenshots dark/high-contrast even when repo CSS is light-oriented. | Treat screenshots as visual evidence, but rely on DOM metrics, text content, and source CSS checks for final layout evidence. |
+
+## Task Exit State
+
+- Goal-003 full goal is not complete; Slice 1 is complete.
+- `/` is a public read-only dashboard app shell.
+- Public shell no longer promotes member, admin, recommendation, or mutation paths.
+- Homepage consumes existing public Games/Stats APIs and preserves fallback behavior when the data service is unavailable.
+- Read-only client helper exists without bearer-token, owner-scoped, admin, scheduler, or mutation endpoints.
+- Desktop and mobile CDP verification passed with no horizontal overflow.
+- Frontend unit and E2E tests remain unimplemented.
+
+## Next Useful Task Memories
+
+- `phase-2-frontend-game-page.md` after a dedicated game detail page is implemented.
+- `phase-2-frontend-history-page.md` after a draw-history query page is implemented.
+- `phase-2-frontend-analytics-page.md` after a trend analytics page is implemented.
+- `phase-2-frontend-quality-gates.md` after frontend tests or E2E checks are introduced.

@@ -1,6 +1,6 @@
 # Goal-003: Frontend Read-only Dashboard
 
-Status: Ready for planning with conditions; implementation not started
+Status: Slice 1 complete; full goal not complete
 Last updated: 2026-06-18
 Source: `https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
 Readiness gate: `docs/goals/goal-003-frontend-read-only-dashboard/readiness-from-goal-002.md`
@@ -10,8 +10,9 @@ Readiness gate: `docs/goals/goal-003-frontend-read-only-dashboard/readiness-from
 Readiness note:
 
 - Goal-002 Slice 8 created a backend readiness gate for Goal-003 planning.
-  Frontend implementation still requires an explicit execution request and a
-  new strategy brief before editing `apps/web`.
+  Goal-003 Slice 1 then created the bounded read-only app shell and API
+  consumption plan. Dedicated game detail, draw-history lookup, and trend pages
+  still require later slices.
 
 Goal name:
 
@@ -20,6 +21,31 @@ Goal name:
 Outcome:
 
 - Extend the existing API-backed homepage into dedicated read-only frontend views for game detail, draw-history lookup, and trend/statistics exploration using existing Games, Draws, and Stats API contracts.
+
+## Slice 1 Completion
+
+Completed scope:
+
+- Strategy brief:
+  `docs/goals/goal-003-frontend-read-only-dashboard/slice-1-app-shell-strategy-brief.md`.
+- Frontend app-shell assessment:
+  `docs/frontend/frontend-app-shell-assessment.md`.
+- API consumption plan:
+  `docs/frontend/read-only-dashboard-api-consumption-plan.md`.
+- Public homepage repositioned as a read-only dashboard shell.
+- Public navigation limited to read-only dashboard anchors.
+- Read-only API helper added at `apps/web/src/lib/read-only-api.ts`.
+- Browser verification recorded in
+  `docs/verification/goal-003-frontend-read-only-dashboard.md`.
+
+Slice 1 did not complete the full Goal-003 outcome. The following remain
+future slices:
+
+- Dedicated game detail page.
+- Dedicated draw-history query page.
+- Dedicated trend/statistics exploration page.
+- Frontend unit tests or E2E tests.
+- Charting dependency evaluation, if needed.
 
 Non-goals:
 
@@ -124,6 +150,8 @@ Completion evidence:
 - API contract changes, if any.
 - Residual risks and deferred frontend tests.
 
-Judge decision:
+Current judge decision:
 
-- Pending until execution.
+- Slice 1 accepted locally with residual risks documented in
+  `docs/verification/goal-003-frontend-read-only-dashboard.md`.
+  Full Goal-003 remains open.

@@ -1,6 +1,6 @@
 # Frontend App Shell Assessment
 
-Status: Goal-003 Slice 1 assessment
+Status: Goal-003 Slice 1 assessment; implemented
 Date: 2026-06-18
 
 ## Summary
@@ -130,3 +130,24 @@ Proceed with a minimal app-shell update in `apps/web`:
 4. Add or refine a read-only API helper if it reduces endpoint misuse.
 5. Keep member, notification, ML, admin, import, automation, backend, and
    production deployment work out of scope.
+
+## Slice 1 Result
+
+Implemented in Goal-003 Slice 1:
+
+- Public home page now presents itself as a read-only dashboard shell.
+- Public shell navigation points only to read-only dashboard anchors.
+- Member, admin, recommendation, and mutation flows are not promoted from the
+  public shell.
+- `apps/web/src/lib/read-only-api.ts` provides the narrow read-only API helper
+  boundary.
+- Desktop and mobile browser verification evidence is recorded in
+  `docs/verification/goal-003-frontend-read-only-dashboard.md`.
+
+Still deferred:
+
+- Dedicated game detail page.
+- Dedicated draw-history query page.
+- Dedicated trend/statistics page.
+- Frontend unit tests.
+- Frontend E2E tests.

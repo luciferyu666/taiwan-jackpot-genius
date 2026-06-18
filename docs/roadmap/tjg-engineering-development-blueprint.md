@@ -67,7 +67,7 @@ The engineering blueprint groups TJG into 17 major work areas.
 | WBS-03 | Lottery Data Pipeline | Official source review, import, cleaning, idempotency, quality report | `docs/data/official-import-pipeline.md` |
 | WBS-04 | Backend Core API | FastAPI services for games, draws, stats, recommendations, result checks, backtesting | `docs/04-api-contract.md` |
 | WBS-05 | API Contract & Integration | REST conventions, OpenAPI, contract sync, shared types | `packages/shared`, `docs/04-api-contract.md` |
-| WBS-06 | Frontend System | Next.js UI, design system, homepage, history, recommendation, analytics, dashboard | `apps/web`, `docs/frontend-design-foundation.md` |
+| WBS-06 | Frontend System | Next.js UI, design system, homepage, history, recommendation, analytics, dashboard | `apps/web`, `docs/frontend-design-foundation.md`, `docs/frontend/read-only-dashboard-api-consumption-plan.md` |
 | WBS-07 | Member System | Register, login, session, recommendation records, privacy rights | `docs/security/auth-rbac-recommendation-records-review.md` |
 | WBS-08 | Security / Permission / Privacy | OWASP, ASVS, RBAC, auth hardening, privacy controls, audit | `docs/security-review-checklist.md` |
 | WBS-09 | AI / ML Recommendation | Feature engineering, baseline, rule-based and ML strategies, model versioning | `docs/ml/backtesting-discipline.md` |
@@ -208,7 +208,7 @@ Required gates:
 | --- | --- | --- | --- | --- |
 | M1 | Project Foundation | Monorepo, local env, basic CI, Codex workflow, initial frontend/backend skeleton | WBS-00, WBS-01, WBS-16 | Mostly done |
 | M2 | Lottery Data Core | Data model, official import baseline, draw query APIs, data validation | WBS-02, WBS-03, WBS-04, WBS-05, WBS-14 | Partial |
-| M3 | Analytics Dashboard | Statistics services and trend visualization pages | WBS-04, WBS-05, WBS-06, WBS-10, WBS-14 | Partial |
+| M3 | Analytics Dashboard | Statistics services and trend visualization pages | WBS-04, WBS-05, WBS-06, WBS-10, WBS-14 | Partial; read-only dashboard app shell complete |
 | M4 | Recommendation MVP | Baseline recommendation strategies, explanation, recommendation UI, disclaimer flow | WBS-04, WBS-05, WBS-06, WBS-09, WBS-13, WBS-14 | Partial |
 | M5 | Member System | Auth, member dashboard, saved recommendations, result checking | WBS-02, WBS-04, WBS-05, WBS-06, WBS-07, WBS-08, WBS-11, WBS-14 | Partial |
 | M6 | Backtesting & Model Versioning | Walk-forward backtesting, model/version management, strategy comparison center | WBS-02, WBS-04, WBS-05, WBS-09, WBS-12, WBS-14 | Planned / partial baseline |
@@ -222,9 +222,9 @@ Given the current repo state, use `docs/roadmap/next-engineering-task-layers.md`
 
 The first executable contracts for these slices now live under `docs/goals/`. Use the Goal Contract files as the execution layer before starting implementation.
 
-1. Immediate exclusive mainline: Goal-002 Recommendation Result Checking Domain Service. Slice 7 local/test owner-scoped `GET /api/recommendations/{recommendation_id}/result` is complete; continue only with explicit approval before member integration, batch checking, notifications, automation, auth/RBAC hardening, frontend code, production release, or production DB writes.
+1. Latest completed frontend slice: Goal-003 Slice 1 read-only dashboard app shell / API consumption plan. It does not complete dedicated game detail, draw-history, or trend pages.
 2. Parallel hardening: Goal-001 production-hardening backlog, import data-quality specs, parser planning, DB/migration quality, and security boundary checklist.
-3. Later start: Goal-003 Frontend Read-only Dashboard and Goal-004 Quality Gate Expansion.
+3. Next explicit implementation choice: Goal-003 Slice 2 dedicated read-only page work, or Goal-004 Quality Gate Expansion.
 4. Deferred until separate approval: remote official download, scheduled import, member result-checking UI, notifications, ML ranker, unattended automation, and production deployment.
 
 ## 8. Acceptance Criteria for Roadmap Use

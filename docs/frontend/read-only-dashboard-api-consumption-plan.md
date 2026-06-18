@@ -1,6 +1,6 @@
 # Read-only Dashboard API Consumption Plan
 
-Status: Goal-003 Slice 1 plan
+Status: Goal-003 Slice 1 plan; public shell implemented
 Date: 2026-06-18
 
 ## Purpose
@@ -38,6 +38,14 @@ No auth token is required for public read-only candidates in this plan.
 | `GET /api/games/{code}/draws?limit=...` | Latest and historical draw list. | `LotteryDrawResponse[]` | Table/list skeleton. | Draw-history unavailable message. | Show "尚無開獎資料" without fake numbers. | Yes | Candidate for later slice. |
 | `GET /api/games/{code}/draws?drawNo=...` | Draw number lookup. | `LotteryDrawResponse[]` | Inline search pending state. | Invalid/missing draw safe message. | Show no matching draw state. | Yes | Candidate for later slice. |
 | `GET /api/games/{code}/stats?limit=...&top=...` | Hot/cold numbers, frequencies, missing periods. | `GameStatsResponse` | Stat-card skeleton. | Show stats unavailable message. | Show "等待統計資料" without stale rankings. | Yes | Can use now. |
+
+Slice 1 implementation consumes only:
+
+- `GET /api/games`
+- `GET /api/games/{code}/stats?limit=30&top=6`
+
+The draw-history helper is present for the future read-only page but is not
+called by the public app shell in Slice 1.
 
 ## Available Stats Fields
 
@@ -127,6 +135,12 @@ Allowed frontend helper functions for this slice:
 - `getReadOnlyGames`
 - `getReadOnlyGameStats`
 - future `getReadOnlyGameDraws`
+
+Implemented helper file:
+
+```text
+apps/web/src/lib/read-only-api.ts
+```
 
 Forbidden in this slice:
 
