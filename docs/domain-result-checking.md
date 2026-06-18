@@ -1,6 +1,6 @@
 # 對獎網域服務
 
-Status: Goal-002 domain service with local/test persistence and orchestration slices
+Status: Goal-002 domain service with local/test persistence, orchestration, and draft API contract slices
 
 ## 目標
 
@@ -77,6 +77,16 @@ apps/api/tests/test_recommendation_result_checking_service.py
 ```
 
 狀態：local check-and-persist orchestration only；不新增 API endpoint、不加入 owner-scoped auth/RBAC、不連接會員 UI、不啟用 batch checking、notifications、自動化或 production DB writes。
+
+Goal-002 Slice 5 API contract and owner-boundary planning:
+
+```text
+docs/api/recommendation-result-checking-api-contract.md
+docs/security/recommendation-result-owner-boundary-test-plan.md
+docs/security/auth-rbac-readiness-for-result-checking.md
+```
+
+狀態：draft contract and test plan only；不新增 API endpoint、不變更 Auth/RBAC、不新增 migration、不連接會員 UI、不啟用 batch checking、notifications、自動化或 production DB writes。
 
 ## 大樂透獎等
 

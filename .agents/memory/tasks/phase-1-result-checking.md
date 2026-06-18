@@ -28,12 +28,18 @@ Date: 2026-06-17
 - Added Slice 4 strategy brief at `docs/goals/goal-002-recommendation-result-checking/slice-4-check-and-persist-strategy-brief.md`.
 - Added `RecommendationResultCheckingService` as local/test orchestration that composes `ResultCheckingService` and `RecommendationResultsRepository`.
 - Added orchestration tests covering losing/winning checks, Lotto special hit, Super Lotto second-area hit, unsupported game rejection, duplicate persistence rejection, result source preservation, no production DB dependency, no API route dependency, and no member ownership assumptions.
+- Added Slice 5 strategy brief at `docs/goals/goal-002-recommendation-result-checking/slice-5-api-contract-owner-boundary-strategy-brief.md`.
+- Added draft-only result-checking API contract at `docs/api/recommendation-result-checking-api-contract.md`.
+- Added owner-boundary test plan at `docs/security/recommendation-result-owner-boundary-test-plan.md`.
+- Added Auth/RBAC readiness assessment at `docs/security/auth-rbac-readiness-for-result-checking.md`.
 
 ## Boundaries
 
 - No public result-checking API endpoint exists yet.
 - Local/test `recommendation_results` persistence exists, but no production DB write or owner-scoped API exists yet.
 - Local/test check-and-persist orchestration exists, but no HTTP/API layer exists yet.
+- Draft-only owner-scoped result-checking API contract exists, but route implementation remains deferred.
+- Owner-boundary tests are planned but not implemented yet.
 - No batch job scans member recommendation records yet.
 - No user notification flow exists yet.
 - Promotional add-on prizes, 樂合彩, taxes, actual payout calculation, redemption deadlines, and redemption locations are out of scope.
@@ -45,6 +51,8 @@ Date: 2026-06-17
 - Use the schema assessment in `docs/domain/recommendation-results-schema-assessment.md` before applying migrations.
 - Do not recreate the local/test `recommendation_results` migration or repository; Slice 3 already implemented them.
 - Do not recreate local/test check-and-persist orchestration; Slice 4 already implemented it.
-- Add owner-scoped `POST /api/recommendations/{id}/check` only after persistence and API contract scope are confirmed.
+- Do not recreate Slice 5 API contract or owner-boundary planning; Slice 5 already defines the draft contract and required test plan.
+- Add owner-scoped `POST /api/recommendations/{recommendation_id}/check` only after explicit approval for an implementation slice, with owner-boundary tests first.
+- Before API implementation, decide cross-user response policy, duplicate-result policy, draw selector policy, and future-draw policy.
 - Add batch result-checking job after official draw import.
 - Add dashboard display of pending/checked result states.

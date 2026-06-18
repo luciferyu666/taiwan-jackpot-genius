@@ -11,6 +11,8 @@ Date: 2026-06-18
 - Assessed the planned `recommendation_results` schema, added local/test
   persistence in Slice 3, and added local/test check-and-persist orchestration in
   Slice 4.
+- Added draft-only API contract, owner-boundary test plan, and Auth/RBAC
+  readiness assessment in Slice 5.
 
 ## Traceability
 
@@ -629,3 +631,249 @@ Recommendation:
 
 - Keep the strategy. The next bounded Goal-002 slice should be owner-scoped API
   planning/tests, or batch-check planning if explicitly approved.
+
+## Slice 5: API Contract Draft And Owner-Boundary Test Plan
+
+Date: 2026-06-18
+
+### Scope
+
+- Created Slice 5 strategy brief for API contract / owner-boundary planning
+  only.
+- Created draft-only recommendation result-checking API contract.
+- Created owner-boundary test plan required before API implementation.
+- Created Auth/RBAC readiness assessment for result-checking.
+- Updated API contract index, Goal/WBS/project-state docs, and memory.
+- Kept route implementation, Pydantic schemas, shared TypeScript contracts,
+  Auth/RBAC implementation, member UI, notifications, ML Ranker, batch checking,
+  remote download, scheduled import, automation, migrations, production DB
+  writes, external tools, frontend code, and recommendation generation changes
+  out of scope.
+
+### Traceability
+
+| Field | Value |
+| --- | --- |
+| Slice 5 base commit | `75ff7a8b44e89fdd2bbc93c36840d623fd336a0c` |
+| Slice 5 strategy commit | `3702028f6048a979e22483f98300980921b38874` |
+| Slice 5 API contract commit | `6074dd43246771b046eaa0702d7f25c9191088ba` |
+| Slice 5 security planning commit | `6172c9d770e7d8e723d6f9875131e092d79b5d2f` |
+| CI run URL | Not available / local verification only |
+
+### Created Documents
+
+- `docs/goals/goal-002-recommendation-result-checking/slice-5-api-contract-owner-boundary-strategy-brief.md`
+- `docs/api/recommendation-result-checking-api-contract.md`
+- `docs/security/recommendation-result-owner-boundary-test-plan.md`
+- `docs/security/auth-rbac-readiness-for-result-checking.md`
+
+### API Contract Draft Status
+
+Status: draft only.
+
+Proposed future endpoints:
+
+- `POST /api/recommendations/{recommendation_id}/check`
+- `GET /api/recommendations/{recommendation_id}/result`
+
+Implementation status:
+
+- Deferred.
+
+Contract decisions:
+
+- Bearer authentication is required.
+- The current user must own the saved recommendation before result checking,
+  result reading, or result persistence.
+- The API must use saved recommendation numbers; clients must not submit
+  replacement number payloads.
+- Request body is allowed only as a draw selector.
+- Draft duplicate-result policy is `409 Conflict` for duplicate
+  `(recommendation_id, draw_id)` until an idempotent policy is explicitly
+  approved.
+- Privacy-first cross-user direct-ID behavior should return generic `404` by
+  default; explicit `403` for not-owned recommendations requires a later policy
+  decision.
+- API JSON should use camelCase to match current API style while preserving the
+  required canonical fields.
+
+### Owner-Boundary Test Plan Status
+
+Status: required before implementation.
+
+Required future tests cover:
+
+- Unauthenticated rejection.
+- Invalid token rejection.
+- User A cannot check User B's recommendation.
+- User A cannot read User B's recommendation result.
+- Admin and service-account behavior explicitly deferred.
+- Wrong-game draw rejection.
+- Future-draw rejection.
+- Duplicate result behavior.
+- No overwrite without policy.
+- No cross-user metadata leakage.
+- No sensitive log output.
+- No batch checking or notification side effects.
+
+### Auth/RBAC Readiness Assessment
+
+Conclusion:
+
+- Current MVP auth and `recommendations.user_id` ownership are sufficient for
+  local owner-boundary API design and tests.
+- Result ownership can be inherited through
+  `recommendation_results.recommendation_id -> recommendations.id ->
+  recommendations.user_id`.
+- `RecommendationResultCheckingService` and
+  `RecommendationResultsRepository` do not enforce ownership today; the future
+  API/application boundary must load the recommendation by
+  `(recommendation_id, current_user.id)` before calling the orchestration
+  service.
+- API implementation should remain deferred until owner-boundary tests and final
+  API policies are approved.
+- Production release remains blocked by auth hardening such as JWT secret gate,
+  refresh/logout revocation or reviewed auth provider, password reset/email
+  verification policy, rate limiting, audit logging, account deletion/export,
+  and browser auth hardening.
+
+### Commands
+
+```powershell
+git diff --check
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+### Results
+
+| Check | Result |
+| --- | --- |
+| Markdown / diff whitespace | Passed; `git diff --check` produced no output |
+| Lint | Passed; Ruff all checks passed |
+| Frontend lint | Passed |
+| Python type check | Passed; mypy no issues in 25 source files |
+| TypeScript type check | Passed for web and shared workspaces |
+| Unit tests with coverage | Passed; 91 Python tests, 2 warnings |
+| Coverage summary | Total 88%; 1,679 statements, 139 missed, 314 branches, 77 partial branches |
+| Migration check | Passed; Alembic SQL dry-run through `20260618_0004_recommendation_results` |
+| Security scan | Passed; Bandit gate completed |
+| Python dependency scan | Passed; no known vulnerabilities found |
+| Node dependency scan | Gate completed with existing moderate Next/PostCSS advisory |
+
+Warnings:
+
+- Existing Starlette/httpx TestClient deprecation warning.
+- Alembic config deprecation warning for missing `path_separator`; migration
+  succeeded.
+
+### Migration Status
+
+No new migration added in Slice 5.
+
+Alembic migration dry-run still passes through
+`20260618_0004_recommendation_results`. No production database was accessed or
+written.
+
+### Residual Risks
+
+- No owner-scoped result-checking API implementation exists yet.
+- Owner-boundary API tests are planned but not implemented yet.
+- Final cross-user response status must be decided before implementation:
+  privacy-first `404` or explicit `403`.
+- Duplicate-result behavior must be finalized before implementation: draft
+  `409 Conflict` or idempotent existing-result return.
+- Draw selector policy must be finalized before implementation: `drawId`,
+  `drawNo`, or both.
+- Future-draw rejection must be implemented and tested in the API slice.
+- Production auth hardening remains deferred.
+- Existing moderate Next/PostCSS advisory remains a tracked pre-production
+  dependency risk; `npm audit fix --force` suggests a breaking downgrade and was
+  not applied.
+- Alembic `path_separator` warning is non-blocking but should be cleaned up in a
+  future migration-quality pass.
+
+### Rubric Judge Verdict
+
+Pass for Goal-002 Slice 5 documentation and planning scope.
+
+Rubrics used:
+
+- `docs/agent/rubrics/backend-feature-rubric.md`
+- `docs/agent/rubrics/security-review-rubric.md`
+
+Scores:
+
+- Requirement fit: 5
+- Domain correctness: 5
+- API / contract quality: 5
+- Tests / test planning: 4, because this slice intentionally creates the test
+  plan rather than executable API tests
+- Verification / release readiness: 5
+- Security scope and threat model: 5
+- Data protection: 5
+- Access control: 4, because implementation is correctly deferred until tests
+  are added
+- Supply-chain / tooling: 5
+
+Critical failures: none.
+
+Forbidden-scope confirmation:
+
+- Goal-003: not started.
+- Goal-004: not started.
+- Public API endpoint: not added.
+- Owner-scoped API implementation: not added.
+- Member UI: not started.
+- Notifications: not started.
+- ML Ranker: not started.
+- Batch checking: not started.
+- Remote official download: not started.
+- Scheduled import: not started.
+- Automation / unattended runner: not enabled.
+- Production DB write: not performed.
+- External tool execution: not performed.
+- Auth/RBAC implementation: not added.
+- Frontend code: not added.
+- Recommendation generation logic: not changed.
+- Migration: not added.
+
+### Strategy Self-Review
+
+Strategy followed:
+
+- Yes. Slice 5 stayed within API contract and owner-boundary planning.
+
+Deviations:
+
+- None requiring strategy revision.
+
+Wasteful steps:
+
+- None significant.
+
+Risky steps:
+
+- No runtime-risky steps. No route, schema, auth/RBAC, migration, frontend,
+  automation, external tool, or production write occurred.
+
+Validation evidence:
+
+- `git diff --check` passed.
+- Full `.\scripts\codex-check.ps1 -SkipInstall` passed.
+- Migration dry-run passed with no new migration.
+
+Assumptions changed:
+
+- Goal-002 now has a draft owner-scoped API contract and explicit owner-boundary
+  test plan, but still has no result-checking HTTP endpoint.
+
+Strategy revision needed:
+
+- No for Slice 5. Future API implementation must start a new approved slice and
+  write owner-boundary tests first.
+
+Recommendation:
+
+- Next bounded slice should be `Goal-002 Slice 6: Owner-Boundary API Tests +
+  Route Implementation`, but only after explicit approval of cross-user status,
+  duplicate-result, draw-selector, and future-draw policies.

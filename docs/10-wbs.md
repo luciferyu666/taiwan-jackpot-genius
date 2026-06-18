@@ -1741,7 +1741,8 @@ Goal-002 slice status:
 - Goal-002 is not fully complete yet.
 - Local/test persistence is implemented in Slice 3.
 - Local/test check-and-persist orchestration is implemented in Slice 4.
-- Public API, owner-scoped API, member integration, batch checking, notifications, automation, auth/RBAC expansion, frontend code, and production DB writes remain deferred or pending explicit scope approval.
+- Draft-only API contract and owner-boundary planning are implemented in Slice 5.
+- Public API implementation, owner-scoped API implementation, member integration, batch checking, notifications, automation, auth/RBAC expansion, frontend code, and production DB writes remain deferred or pending explicit scope approval.
 - Slice 2 implementation commit: `f37ae5d feat(domain): harden result checking validation`.
 - Slice 3 implementation commit: `7da38e3 feat(db): add recommendation results persistence`.
 - Slice 4 implementation commit: `d96a8dc feat(service): add recommendation result check-and-persist service`.
@@ -2085,6 +2086,11 @@ Canonical mapping:
   - 使用 `ResultCheckingService` 計算 `ResultCheck`。
   - 使用 `RecommendationResultsRepository` 寫入本地/test persistence。
   - 不新增 API route、auth/RBAC、member UI、batch checking、notifications、automation、frontend code 或 migration。
+- Goal-002 Slice 5 新增 draft-only API contract 與 owner-boundary planning：
+  - API contract `docs/api/recommendation-result-checking-api-contract.md`。
+  - Owner-boundary test plan `docs/security/recommendation-result-owner-boundary-test-plan.md`。
+  - Auth/RBAC readiness assessment `docs/security/auth-rbac-readiness-for-result-checking.md`。
+  - 不新增 API route、Pydantic schema、shared TypeScript contract、auth/RBAC implementation、member UI、batch checking、notifications、automation、frontend code、migration 或 production DB write。
 - 新增 result-checking 文件：
   - `docs/domain-result-checking.md`
   - `docs/domain/result-checking-rules.md`
@@ -2092,6 +2098,10 @@ Canonical mapping:
   - `docs/goals/goal-002-recommendation-result-checking/slice-2-persistence-strategy-brief.md`
   - `docs/goals/goal-002-recommendation-result-checking/slice-3-persistence-vertical-slice-strategy-brief.md`
   - `docs/goals/goal-002-recommendation-result-checking/slice-4-check-and-persist-strategy-brief.md`
+  - `docs/goals/goal-002-recommendation-result-checking/slice-5-api-contract-owner-boundary-strategy-brief.md`
+  - `docs/api/recommendation-result-checking-api-contract.md`
+  - `docs/security/recommendation-result-owner-boundary-test-plan.md`
+  - `docs/security/auth-rbac-readiness-for-result-checking.md`
 - 新增 task memory：
   - `.agents/memory/tasks/phase-1-result-checking.md`
 - 新增 verification evidence：
@@ -2105,7 +2115,8 @@ Canonical mapping:
 未包含項目：
 
 - 尚未新增 public API endpoint。
-- 尚未新增 owner-scoped public result-checking API。
+- 尚未新增 owner-scoped public result-checking API implementation。
+- 尚未新增 owner-boundary API tests；Slice 5 僅完成測試計畫。
 - 尚未批次掃描會員推薦紀錄。
 - 尚未建立通知流程。
 - 尚未將 `recommendation_results` migration 套用到 production DB。
@@ -2117,6 +2128,7 @@ Canonical mapping:
 .\.venv\Scripts\python -m pytest apps/api/tests/test_result_checking.py -q
 .\.venv\Scripts\python -m pytest apps/api/tests/test_recommendation_results_persistence.py -q
 .\.venv\Scripts\python -m pytest apps/api/tests/test_recommendation_result_checking_service.py -q
+git diff --check
 .\scripts\codex-check.ps1 -SkipInstall
 ```
 
@@ -2126,6 +2138,7 @@ Canonical mapping:
 Targeted result-checking tests: 12 passed
 Targeted recommendation-result persistence tests: 5 passed
 Targeted recommendation-result orchestration tests: 8 passed
+Slice 5 documentation validation: git diff --check passed
 Full Codex check: passed; 91 Python tests, 88% total coverage, result-checking domain coverage 95%, recommendation-results repository coverage 85%, Alembic migration dry-run passed through 20260618_0004_recommendation_results
 Verification evidence: docs/verification/goal-002-result-checking.md
 ```

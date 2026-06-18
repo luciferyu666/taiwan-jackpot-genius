@@ -28,9 +28,19 @@ Current Slice 4 strategy brief:
 
 - `docs/goals/goal-002-recommendation-result-checking/slice-4-check-and-persist-strategy-brief.md`
 
+Current Slice 5 strategy brief:
+
+- `docs/goals/goal-002-recommendation-result-checking/slice-5-api-contract-owner-boundary-strategy-brief.md`
+
 Current schema assessment:
 
 - `docs/domain/recommendation-results-schema-assessment.md`
+
+Current API contract and owner-boundary planning:
+
+- `docs/api/recommendation-result-checking-api-contract.md`
+- `docs/security/recommendation-result-owner-boundary-test-plan.md`
+- `docs/security/auth-rbac-readiness-for-result-checking.md`
 
 Current repo baseline:
 
@@ -42,7 +52,8 @@ Current repo baseline:
 - Goal-002 domain-rule test expansion added the explicit `ResultCheckingService` wrapper, `validation_warnings`, 0-hit / 0-1-hit no-prize tests, order-invariance coverage, and out-of-range rejection coverage.
 - Goal-002 Slice 1 is accepted as a pure domain result-checking service only. Slice 2 records schema assessment and validation hardening.
 - Goal-002 Slice 3 adds local/test `recommendation_results` migration and repository persistence.
-- Goal-002 Slice 4 adds local/test check-and-persist orchestration service. Goal-002 is not fully complete; owner-scoped API, member UI, notifications, batch checking, automation, auth/RBAC expansion, frontend code, and production DB writes remain deferred.
+- Goal-002 Slice 4 adds local/test check-and-persist orchestration service.
+- Goal-002 Slice 5 adds draft-only API contract, owner-boundary test plan, and Auth/RBAC readiness assessment. Goal-002 is not fully complete; owner-scoped API implementation, member UI, notifications, batch checking, automation, auth/RBAC expansion, frontend code, and production DB writes remain deferred.
 
 ## Goal Prompt
 
