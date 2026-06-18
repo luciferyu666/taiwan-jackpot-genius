@@ -115,6 +115,29 @@
 - Deprecated skills must retain migration notes.
 - Update this registry when `.agents/memory`, `.agents/skills`, skill docs, external memory stores, or external skill adoption changes.
 
+## 7.1 External Skill Radar -- Not Installed
+
+This section records external or externally inspired skill categories from
+`docs/tech-radar/2026-eight-core-ai-productivity-skills.md`.
+
+No external skill listed here is installed. No external skill script has been
+executed. No automation, production workflow, production database access,
+external publishing, or secret access is enabled by this radar.
+
+| Ring | Skill / capability | Registry position | Governance note |
+| --- | --- | --- | --- |
+| Adopt | Internal project-specific skills | Already active under `.agents/skills` | Adopt internal, text-only TJG skills that match repeated project workflows. |
+| Adopt | Skill Creator | Active as governed practice | Use for project-owned skill extraction only after repeated, verified workflow evidence. |
+| Trial | Superpowers-style TDD | Methodology inspiration only | Current TJG equivalent is `tjg-api-tdd` plus `docs/core-skills-foundation.md`; do not install external Superpowers without review. |
+| Trial | GStack-style review | Methodology inspiration only | Current TJG equivalent is Jstack/review/QA/ship governance; do not install external GStack without review. |
+| Trial | Frontend Design inspiration | Project protocol already active | Current TJG equivalent is `tjg-frontend-design-system` plus `docs/frontend-design-foundation.md`; no external install. |
+| Watch | Skill Search / Skill Discovery | Governed discovery only | Search is allowed; auto-install is forbidden. |
+| Watch | NotebookLM-style knowledge workflow | Radar only | No external knowledge upload or integration without privacy/security review. |
+| Watch | Baoyu content / visual skills | Radar only | Draft-only ideas; no external publishing, platform connection, or generated scripts by default. |
+| Watch | UIUX Pro Max | Radar only | Extract project-specific design review principles only when a concrete workflow repeats. |
+| Avoid | Auto-installed unreviewed skills | Blocked by default | Requires human approval, source/license/version/script review, and rollback plan before trial. |
+| Avoid | Production-mutating skills | Blocked by default | No production secrets, production DB access, external publishing, notifications, deploys, or member-data access by default. |
+
 ## 8. Source
 
 - Notion source：建議的 AI Agent 開發工作流，`https://app.notion.com/p/37dbaa9ca5ec807c8c4fe4192ffc51d9`
