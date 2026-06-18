@@ -12,6 +12,7 @@
   },
   "scripts": {
     "lint:frontend": "node scripts/frontend-lint.mjs",
+    "test:e2e:web": "npm run test:e2e -w @taiwan-jackpot-genius/web",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "typecheck:shared": "npm run typecheck -w @taiwan-jackpot-genius/shared"
   },

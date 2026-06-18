@@ -18,6 +18,9 @@ dist/
 build/
 coverage/
 *.tsbuildinfo
+apps/web/blob-report/
+apps/web/playwright-report/
+apps/web/test-results/
 
 # Python / backend / ML
 __pycache__/

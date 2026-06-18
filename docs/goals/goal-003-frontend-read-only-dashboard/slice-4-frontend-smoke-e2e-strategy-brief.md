@@ -38,6 +38,7 @@ new product UI features.
 - `apps/web/package.json`
 - `apps/web/playwright.config.ts`, if Playwright is selected.
 - `apps/web/e2e/**/*.spec.ts`, if Playwright is selected.
+- `.gitignore`, only for Playwright local output exclusions.
 - `package.json`, only for a root-level convenience E2E script.
 - `package-lock.json`, only if a test dependency is intentionally added.
 - `docs/frontend/read-only-dashboard-api-consumption-plan.md`
