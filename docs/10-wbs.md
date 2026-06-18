@@ -1740,9 +1740,11 @@ Goal-002 slice status:
 - Slice 1 accepted as pure domain result-checking service only.
 - Goal-002 is not fully complete yet.
 - Local/test persistence is implemented in Slice 3.
-- Public API, member integration, batch checking, notifications, automation, and production DB writes remain deferred or pending explicit scope approval.
+- Local/test check-and-persist orchestration is implemented in Slice 4.
+- Public API, owner-scoped API, member integration, batch checking, notifications, automation, auth/RBAC expansion, frontend code, and production DB writes remain deferred or pending explicit scope approval.
 - Slice 2 implementation commit: `f37ae5d feat(domain): harden result checking validation`.
 - Slice 3 implementation commit: `7da38e3 feat(db): add recommendation results persistence`.
+- Slice 4 implementation commit: `d96a8dc feat(service): add recommendation result check-and-persist service`.
 
 Canonical mapping:
 
@@ -2078,12 +2080,18 @@ Canonical mapping:
   - 支援 create、get by id、list by `recommendation_id`、get by `recommendation_id + draw_id`。
   - 保存 `game_code`、`main_hit_count`、`special_hit_count`、`special_hit`、`second_area_hit`、`prize_tier`、`is_winning`、matched-number snapshots、`result_source`、`checked_at`、`created_at`。
   - 以 unique `(recommendation_id, draw_id)` 與 repository pre-check 防止重複對獎結果。
+- Goal-002 Slice 4 新增 local/test check-and-persist orchestration：
+  - Service `RecommendationResultCheckingService`。
+  - 使用 `ResultCheckingService` 計算 `ResultCheck`。
+  - 使用 `RecommendationResultsRepository` 寫入本地/test persistence。
+  - 不新增 API route、auth/RBAC、member UI、batch checking、notifications、automation、frontend code 或 migration。
 - 新增 result-checking 文件：
   - `docs/domain-result-checking.md`
   - `docs/domain/result-checking-rules.md`
   - `docs/domain/recommendation-results-schema-assessment.md`
   - `docs/goals/goal-002-recommendation-result-checking/slice-2-persistence-strategy-brief.md`
   - `docs/goals/goal-002-recommendation-result-checking/slice-3-persistence-vertical-slice-strategy-brief.md`
+  - `docs/goals/goal-002-recommendation-result-checking/slice-4-check-and-persist-strategy-brief.md`
 - 新增 task memory：
   - `.agents/memory/tasks/phase-1-result-checking.md`
 - 新增 verification evidence：
@@ -2091,6 +2099,8 @@ Canonical mapping:
   - `docs/verification/goal-002-result-checking.md`
 - 新增測試：
   - `apps/api/tests/test_result_checking.py`
+  - `apps/api/tests/test_recommendation_results_persistence.py`
+  - `apps/api/tests/test_recommendation_result_checking_service.py`
 
 未包含項目：
 
@@ -2106,6 +2116,7 @@ Canonical mapping:
 ```powershell
 .\.venv\Scripts\python -m pytest apps/api/tests/test_result_checking.py -q
 .\.venv\Scripts\python -m pytest apps/api/tests/test_recommendation_results_persistence.py -q
+.\.venv\Scripts\python -m pytest apps/api/tests/test_recommendation_result_checking_service.py -q
 .\scripts\codex-check.ps1 -SkipInstall
 ```
 
@@ -2114,7 +2125,8 @@ Canonical mapping:
 ```text
 Targeted result-checking tests: 12 passed
 Targeted recommendation-result persistence tests: 5 passed
-Full Codex check: passed; 83 Python tests, 88% total coverage, result-checking domain coverage 95%, recommendation-results repository coverage 83%, Alembic migration dry-run passed through 20260618_0004_recommendation_results
+Targeted recommendation-result orchestration tests: 8 passed
+Full Codex check: passed; 91 Python tests, 88% total coverage, result-checking domain coverage 95%, recommendation-results repository coverage 85%, Alembic migration dry-run passed through 20260618_0004_recommendation_results
 Verification evidence: docs/verification/goal-002-result-checking.md
 ```
 

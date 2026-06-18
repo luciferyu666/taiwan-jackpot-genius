@@ -280,5 +280,5 @@ Response:
 Current implementation note:
 
 ```text
-The result-checking domain service exists and covers 大樂透, 威力彩, and 今彩 539 prize-tier matching. Local/test recommendation_results persistence exists behind a repository. The public POST /api/recommendations/{id}/check endpoint, owner-scoped API contract, batch checking, member UI, and notification workflow remain future work.
+The result-checking domain service exists and covers 大樂透, 威力彩, and 今彩 539 prize-tier matching. Local/test recommendation_results persistence and local/test check-and-persist orchestration exist behind backend services. The public POST /api/recommendations/{id}/check endpoint, owner-scoped API contract, batch checking, member UI, and notification workflow remain future work.
 ```

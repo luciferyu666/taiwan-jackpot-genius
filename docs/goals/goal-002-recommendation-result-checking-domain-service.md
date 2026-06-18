@@ -24,6 +24,10 @@ Current Slice 3 strategy brief:
 
 - `docs/goals/goal-002-recommendation-result-checking/slice-3-persistence-vertical-slice-strategy-brief.md`
 
+Current Slice 4 strategy brief:
+
+- `docs/goals/goal-002-recommendation-result-checking/slice-4-check-and-persist-strategy-brief.md`
+
 Current schema assessment:
 
 - `docs/domain/recommendation-results-schema-assessment.md`
@@ -37,7 +41,8 @@ Current repo baseline:
 - Goal-002 should not recreate the pure domain baseline. The next implementation pass should advance only the approved Goal-002 increment, such as persistence/API owner boundary, after strategy/rule checks.
 - Goal-002 domain-rule test expansion added the explicit `ResultCheckingService` wrapper, `validation_warnings`, 0-hit / 0-1-hit no-prize tests, order-invariance coverage, and out-of-range rejection coverage.
 - Goal-002 Slice 1 is accepted as a pure domain result-checking service only. Slice 2 records schema assessment and validation hardening.
-- Goal-002 Slice 3 adds local/test `recommendation_results` migration and repository persistence. Goal-002 is not fully complete; owner-scoped API, member UI, notifications, batch checking, automation, and production DB writes remain deferred.
+- Goal-002 Slice 3 adds local/test `recommendation_results` migration and repository persistence.
+- Goal-002 Slice 4 adds local/test check-and-persist orchestration service. Goal-002 is not fully complete; owner-scoped API, member UI, notifications, batch checking, automation, auth/RBAC expansion, frontend code, and production DB writes remain deferred.
 
 ## Goal Prompt
 

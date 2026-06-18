@@ -8,7 +8,9 @@ Date: 2026-06-18
 - Expanded result-checking domain tests for confirmed gaps from the Notion Goal-002 confirmation page.
 - Added explicit `ResultCheckingService` wrapper while preserving the existing pure function.
 - Added `ResultCheck.validation_warnings` for the future API/persistence mapping surface.
-- Assessed the planned `recommendation_results` schema and did not apply a migration.
+- Assessed the planned `recommendation_results` schema, added local/test
+  persistence in Slice 3, and added local/test check-and-persist orchestration in
+  Slice 4.
 
 ## Traceability
 
@@ -77,7 +79,8 @@ Current planning schema is insufficient for a future owner-scoped result-checkin
 ## Residual Risks
 
 - No public `POST /api/recommendations/{id}/check` endpoint yet.
-- No `recommendation_results` migration or repository yet.
+- Local/test `recommendation_results` migration and repository exist.
+- Local/test check-and-persist orchestration service exists.
 - No batch member recommendation result-checking job yet.
 - No member result-checking UI or notification flow yet.
 - Promotional add-on prizes, 樂合彩, tax, redemption, payout distribution, and official rule-change handling remain out of scope.
@@ -428,3 +431,201 @@ Recommendation:
 
 - Keep the strategy. The next bounded Goal-002 slice should be owner-scoped API
   planning/tests or batch-check planning, but only after explicit approval.
+
+## Slice 4: Local Check-And-Persist Orchestration Service
+
+Date: 2026-06-18
+
+### Scope
+
+- Created Slice 4 strategy brief for backend-local orchestration only.
+- Added `RecommendationResultCheckingService`.
+- Added service package `tjg_api.services`.
+- Added orchestration tests for losing result, winning result, Lotto special hit,
+  Super Lotto second-area hit, unsupported game rejection, duplicate
+  recommendation/draw rejection, result source preservation, no production DB
+  dependency, no API route dependency, and no member ownership assumptions.
+- Kept `ResultCheckingService` pure and persistence-independent.
+- Kept public API, owner-scoped API, member UI, notifications, ML Ranker, batch
+  checking, remote download, scheduled import, automation, production DB writes,
+  external tools, auth/RBAC, frontend code, and recommendation generation changes
+  out of scope.
+
+### Traceability
+
+| Field | Value |
+| --- | --- |
+| Slice 4 base commit | `f2c5a5e5365bee2fab1f08d348531b9fea3386df` |
+| Slice 4 strategy commit | `0ba6dc3e354039f547652a301cc85c676b9d03c3` |
+| Slice 4 service commit | `d96a8dceb428e5739cc5195e85b8b0244e257197` |
+| CI run URL | Not available / local verification only |
+
+### Commands
+
+```powershell
+.\.venv\Scripts\python -m pytest apps/api/tests/test_recommendation_result_checking_service.py -q
+.\.venv\Scripts\python -m pytest apps/api/tests/test_recommendation_results_persistence.py -q
+.\.venv\Scripts\python -m pytest apps/api/tests/test_result_checking.py -q
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+### TDD Red Evidence
+
+Initial targeted service test run failed before implementation with:
+
+```text
+ModuleNotFoundError: No module named 'tjg_api.services'
+```
+
+This was the expected red state because the service package did not exist yet.
+
+### Results
+
+| Check | Result |
+| --- | --- |
+| Targeted orchestration service tests | Passed; 8 tests |
+| Targeted recommendation-result persistence tests | Passed; 5 tests |
+| Targeted result-checking tests | Passed; 12 tests |
+| Lint | Passed; Ruff all checks passed |
+| Frontend lint | Passed |
+| Python type check | Passed; mypy no issues in 25 source files |
+| TypeScript type check | Passed for web and shared workspaces |
+| Unit tests with coverage | Passed; 91 Python tests, 2 warnings |
+| Coverage summary | Total 88%; 1,679 statements, 139 missed, 314 branches, 77 partial branches |
+| Result-checking domain coverage | 95% |
+| Recommendation-results repository coverage | 85% |
+| Service-layer coverage | Complete coverage; omitted from coverage table by complete-file skip |
+| Migration check | Passed; Alembic SQL dry-run through `20260618_0004_recommendation_results` |
+| Security scan | Passed; Bandit gate completed |
+| Python dependency scan | Passed; no known vulnerabilities found |
+| Node dependency scan | Gate completed with existing moderate Next/PostCSS advisory |
+
+Warnings:
+
+- Existing Starlette/httpx TestClient deprecation warning.
+- Alembic config deprecation warning for missing `path_separator`; migration
+  succeeded.
+
+### Migration Status
+
+No new migration added in Slice 4.
+
+Alembic migration dry-run still passes through
+`20260618_0004_recommendation_results`. No production database was accessed or
+written.
+
+### Orchestration Service Status
+
+Implemented:
+
+- Accepts `recommendation_id`.
+- Accepts `draw_id`.
+- Accepts `game_code`.
+- Accepts recommendation main and special numbers.
+- Accepts draw number, draw date, draw main and special numbers, and draw
+  source.
+- Accepts `result_source`.
+- Uses `ResultCheckingService` to compute `ResultCheck`.
+- Uses `RecommendationResultsRepository` to persist the computed result.
+- Returns `RecommendationResultRecord`.
+
+Architecture boundary:
+
+- `ResultCheckingService` remains pure domain logic.
+- `RecommendationResultsRepository` remains persistence-only.
+- `RecommendationResultCheckingService` coordinates the two.
+- No HTTP route, Pydantic schema, shared TypeScript contract, auth/RBAC, member
+  owner boundary, batch checking, notification, automation, or database session
+  factory was added.
+
+### Residual Risks
+
+- Future public API must still enforce authenticated own-user access before
+  using this orchestration service.
+- Future API must decide how draw records are selected and validated from DB
+  instead of passing explicit draw fields.
+- Batch checking remains unimplemented and must not run over real member records
+  without explicit approval.
+- Existing moderate Next/PostCSS advisory remains a tracked pre-production
+  dependency risk; `npm audit fix --force` suggests a breaking downgrade and was
+  not applied.
+- Alembic `path_separator` warning is non-blocking but should be cleaned up in a
+  future migration-quality pass.
+
+### Rubric Judge Verdict
+
+Pass for Goal-002 Slice 4.
+
+Scores:
+
+- Backend requirement fit: 5
+- Domain correctness: 5
+- API / contract quality: 5, because no public API or shared contract changed
+- Tests: 5
+- Verification / release readiness: 5
+- Security/privacy boundary: 4, because owner-scoped access remains correctly
+  deferred rather than partially implemented
+- Recommendation randomness and claims boundary: 5
+
+Critical failures: none.
+
+Forbidden-scope confirmation:
+
+- Goal-003: not started.
+- Goal-004: not started.
+- Public API endpoint: not added.
+- Owner-scoped API: not added.
+- Member UI: not started.
+- Notifications: not started.
+- ML Ranker: not started.
+- Batch checking: not started.
+- Remote official download: not started.
+- Scheduled import: not started.
+- Automation / unattended runner: not enabled.
+- Production DB write: not performed.
+- External tool execution: not performed.
+- Auth/RBAC logic: not added.
+- Frontend code: not added.
+- Recommendation generation logic: not changed.
+
+### Strategy Self-Review
+
+Strategy followed:
+
+- Yes. Slice 4 stayed within backend-local check-and-persist orchestration.
+
+Deviations:
+
+- None requiring strategy revision.
+
+Wasteful steps:
+
+- None significant.
+
+Risky steps:
+
+- No high-risk steps. No migration, API, auth/RBAC, member data export,
+  external tools, automation, or production write occurred.
+
+Validation evidence:
+
+- Targeted orchestration service tests passed.
+- Targeted persistence tests passed.
+- Targeted result-checking tests passed.
+- Full `.\scripts\codex-check.ps1 -SkipInstall` passed.
+- Migration dry-run passed with no new migration.
+
+Assumptions changed:
+
+- Goal-002 now has a local/test orchestration layer in addition to pure domain
+  logic and repository persistence. It still has no public/member API.
+
+Strategy revision needed:
+
+- No for Slice 4. Future work must start a new slice before API/member/batch
+  integration.
+
+Recommendation:
+
+- Keep the strategy. The next bounded Goal-002 slice should be owner-scoped API
+  planning/tests, or batch-check planning if explicitly approved.

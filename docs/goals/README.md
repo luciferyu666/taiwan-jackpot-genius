@@ -25,7 +25,7 @@ The second-level confirmation record verifies that commit `81cf29e docs(goals): 
 | Goal | Title | Primary WBS | Status | Recommended order |
 | --- | --- | --- | --- | --- |
 | Goal-001 | Official Data Import Pipeline | WBS-03.03, WBS-03.06, WBS-02.03, WBS-12.02 | Local auditable slice accepted; production hardening deferred | 1 |
-| Goal-002 | Recommendation Result Checking Domain Service | WBS-11.03, WBS-04.05, WBS-02.01, WBS-05.04 | In progress; Slice 1 pure domain accepted, Slice 2 schema assessment / validation hardening complete, Slice 3 local/test persistence complete, API/member/batch deferred | 2 |
+| Goal-002 | Recommendation Result Checking Domain Service | WBS-11.03, WBS-04.05, WBS-02.01, WBS-05.04 | In progress; Slice 1 pure domain accepted, Slice 2 schema assessment / validation hardening complete, Slice 3 local/test persistence complete, Slice 4 local/test orchestration complete, API/member/batch deferred | 2 |
 | Goal-003 | Frontend Read-only Dashboard | WBS-06.04, WBS-06.05, WBS-06.07, WBS-10.03, WBS-14.03 | Ready for execution | 3 |
 | Goal-004 | Quality Gate Expansion | WBS-14.03, WBS-14.04, WBS-14.07, WBS-16.02, WBS-16.04 | Ready for execution | 4 |
 

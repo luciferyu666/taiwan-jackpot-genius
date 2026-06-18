@@ -25,11 +25,15 @@ Date: 2026-06-17
 - Added local/test `recommendation_results` Alembic migration `20260618_0004_recommendation_results`.
 - Added `RecommendationResultModel` and `RecommendationResultsRepository`.
 - Added persistence tests covering create, retrieve, special/second-area flags, duplicate recommendation/draw behavior, local migration upgrade, no production DB dependency, and domain result immutability.
+- Added Slice 4 strategy brief at `docs/goals/goal-002-recommendation-result-checking/slice-4-check-and-persist-strategy-brief.md`.
+- Added `RecommendationResultCheckingService` as local/test orchestration that composes `ResultCheckingService` and `RecommendationResultsRepository`.
+- Added orchestration tests covering losing/winning checks, Lotto special hit, Super Lotto second-area hit, unsupported game rejection, duplicate persistence rejection, result source preservation, no production DB dependency, no API route dependency, and no member ownership assumptions.
 
 ## Boundaries
 
 - No public result-checking API endpoint exists yet.
 - Local/test `recommendation_results` persistence exists, but no production DB write or owner-scoped API exists yet.
+- Local/test check-and-persist orchestration exists, but no HTTP/API layer exists yet.
 - No batch job scans member recommendation records yet.
 - No user notification flow exists yet.
 - Promotional add-on prizes, 樂合彩, taxes, actual payout calculation, redemption deadlines, and redemption locations are out of scope.
@@ -40,6 +44,7 @@ Date: 2026-06-17
 - Do not reopen domain-rule coverage unless official rule assumptions or tests change.
 - Use the schema assessment in `docs/domain/recommendation-results-schema-assessment.md` before applying migrations.
 - Do not recreate the local/test `recommendation_results` migration or repository; Slice 3 already implemented them.
+- Do not recreate local/test check-and-persist orchestration; Slice 4 already implemented it.
 - Add owner-scoped `POST /api/recommendations/{id}/check` only after persistence and API contract scope are confirmed.
 - Add batch result-checking job after official draw import.
 - Add dashboard display of pending/checked result states.
