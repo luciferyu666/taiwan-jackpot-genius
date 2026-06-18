@@ -1,68 +1,34 @@
 import type {
-  GameRuleResponse,
-  GameStatsResponse,
-  LotteryGameCode,
-  LotteryGameConfig,
-  LotteryNumberType,
-  NumberFrequencyResponse,
-  NumberPoolStatsResponse,
-} from "@taiwan-jackpot-genius/shared";
+  DashboardSectionStates,
+  DashboardState,
+  DashboardStateViewModel,
+  HomeDashboardViewModel,
+  LatestDrawSummaryViewModel,
+  NumberRankViewModel,
+  SupportedGameCardViewModel,
+} from "@/src/lib/dashboard-data";
 
-import { getReadOnlyGames, getReadOnlyGameStats } from "@/src/lib/read-only-api";
-import lotteryGamesJson from "../../../packages/shared/config/lottery-games.json";
+import { loadHomeDashboardData } from "@/src/lib/dashboard-data";
 
 import { SiteHeader } from "./components/site-header";
 
 export const dynamic = "force-dynamic";
 
-interface GameDashboardItem {
-  readonly game: GameRuleResponse;
-  readonly stats: GameStatsResponse | null;
-  readonly statsError: string | null;
-  readonly accent: "green" | "blue" | "amber";
-  readonly cadence: string;
-}
-
-interface HomeDashboardData {
-  readonly games: readonly GameDashboardItem[];
-  readonly apiConnected: boolean;
-  readonly apiError: string | null;
-}
-
-const GAME_META: Readonly<
-  Record<LotteryGameCode, { readonly accent: "green" | "blue" | "amber"; readonly cadence: string }>
-> = {
-  "daily-cash": {
-    accent: "amber",
-    cadence: "週一至週六",
-  },
-  lotto649: {
-    accent: "green",
-    cadence: "每週二、五",
-  },
-  "super-lotto638": {
-    accent: "blue",
-    cadence: "每週一、四",
-  },
-};
-
-const FALLBACK_GAMES = lotteryGamesJson as readonly LotteryGameConfig[];
-
 const dashboardPlanItems = [
   {
     label: "最新開獎",
-    anchor: "#supported-games",
-    detail: "以各遊戲最新期別與資料日作為首頁入口，不補造未匯入資料。",
+    anchor: "#latest-draws",
+    detail: "優先讀取公開歷史開獎端點；不可用時只顯示明確狀態，不補造號碼。",
   },
   {
     label: "統計摘要",
     anchor: "#supported-games",
-    detail: "先呈現期數、熱門號、冷門號與命中頻率，後續再拆成專頁。",
+    detail: "以統計端點呈現期數、熱門號、冷門號、頻率與遺漏期數。",
   },
   {
-    label: "遺漏期數",
-    anchor: "#supported-games",
-    detail: "顯示目前資料中的 missing periods，僅作歷史分布參考。",
+    label: "資料狀態",
+    anchor: "#read-only-overview",
+    detail: "各區塊以 ready、partial、empty、error 或 fallback 呈現目前狀態。",
   },
   {
     label: "後續專頁",
@@ -77,12 +43,16 @@ const readOnlyScopeItems = [
     detail: "顯示目前開放查詢的遊戲規則與號碼範圍。",
   },
   {
+    label: "最新開獎",
+    detail: "顯示公開歷史端點可提供的最新開獎摘要。",
+  },
+  {
     label: "統計摘要",
     detail: "整理熱門號、冷門號、頻率與遺漏期數。",
   },
   {
-    label: "歷史開獎",
-    detail: "後續階段再補上完整期別查詢頁面。",
+    label: "歷史查詢專頁",
+    detail: "完整期別查詢與趨勢探索留待後續切片。",
   },
 ] as const;
 
@@ -102,48 +72,51 @@ export default async function Home() {
             <span>讀取總覽</span>
           </h1>
           <p>
-            以本機資料服務與遊戲設定建立公開讀取型入口，先呈現支援遊戲、
-            最新期別、熱門號、冷門號、頻率與遺漏期數。所有統計只代表歷史資料特徵，
+            以本機資料服務與遊戲設定建立公開讀取型入口，呈現支援遊戲、最新開獎、
+            熱門號、冷門號、頻率與遺漏期數。所有統計只代表歷史資料特徵，
             不代表未來開獎預測。
           </p>
         </div>
-        <ApiStatusPanel
-          apiConnected={dashboardData.apiConnected}
-          apiError={dashboardData.apiError}
-          games={dashboardData.games}
-        />
+        <ApiStatusPanel data={dashboardData} />
       </section>
+
+      <DashboardOverview data={dashboardData} />
+
+      <LatestDrawsSection
+        latestDraws={dashboardData.latestDraws}
+        state={dashboardData.sections.latestDraws}
+      />
 
       <section
         className="live-section"
-        id="read-only-overview"
-        aria-labelledby="live-stats-title"
+        id="supported-games"
+        aria-labelledby="supported-games-title"
       >
         <div className="section-heading">
           <div>
-            <p className="eyebrow">資料更新狀態</p>
-            <h2 id="live-stats-title">讀取型首頁骨架</h2>
+            <p className="eyebrow">支援遊戲</p>
+            <h2 id="supported-games-title">公開資料卡片</h2>
           </div>
           <p>
-            資料暫時不可用時，頁面會保留狀態訊息並避免顯示過期統計。此頁不登入、
-            不保存推薦、不執行會員專屬對獎流程。
+            每張卡片只讀取公開遊戲規則與統計資料。單一遊戲資料失敗時，該卡片會顯示
+            對應狀態，不讓整個首頁失效。
           </p>
         </div>
 
-        <div
-          className="game-grid api-game-grid"
-          id="supported-games"
-          aria-label="資料服務支援遊戲"
-        >
-          {dashboardData.games.map((item) => (
-            <GameStatsCard item={item} key={item.game.code} />
-          ))}
-        </div>
+        {dashboardData.games.length > 0 ? (
+          <div className="game-grid api-game-grid" aria-label="資料服務支援遊戲">
+            {dashboardData.games.map((item) => (
+              <GameStatsCard item={item} key={item.game.code} />
+            ))}
+          </div>
+        ) : (
+          <DashboardStatePanel state={dashboardData.sections.supportedGames} />
+        )}
       </section>
 
       <section className="workflow-band" id="api-plan" aria-label="讀取型儀表板規劃">
         <div>
-          <p className="eyebrow">儀表板骨架</p>
+          <p className="eyebrow">儀表板資料流</p>
           <h2>公開儀表板只讀基礎</h2>
         </div>
         <div className="workflow-list">
@@ -161,8 +134,8 @@ export default async function Home() {
           <p className="eyebrow">資料範圍</p>
           <h2>目前只讀取公開資料端點</h2>
           <p>
-            本頁僅消費遊戲規則與統計資料。會員推薦紀錄、對獎結果、通知、匯入管理與
-            任何寫入或會員專屬操作均不屬於本階段。
+            本頁僅消費遊戲規則、歷史開獎與統計資料。會員推薦紀錄、對獎結果、通知、
+            匯入管理與任何寫入或會員專屬操作均不屬於本階段。
           </p>
         </div>
         <ul>
@@ -191,100 +164,17 @@ export default async function Home() {
   );
 }
 
-async function loadHomeDashboardData(): Promise<HomeDashboardData> {
-  try {
-    const games = await getReadOnlyGames({
-      cache: "no-store",
-    });
-    const statsResults = await Promise.all(
-      games.map(async (game) => {
-        try {
-          return {
-            game,
-            stats: await getReadOnlyGameStats(
-              game.code,
-              {
-                limit: 30,
-                top: 6,
-              },
-              { cache: "no-store" },
-            ),
-            statsError: null,
-          };
-        } catch (error) {
-          return {
-            game,
-            stats: null,
-            statsError: error instanceof Error ? error.message : "統計讀取失敗。",
-          };
-        }
-      }),
-    );
-
-    return {
-      games: statsResults.map(({ game, stats, statsError }) => ({
-        game,
-        stats,
-        statsError,
-        ...GAME_META[game.code],
-      })),
-      apiConnected: true,
-      apiError: null,
-    };
-  } catch (error) {
-    return {
-      games: FALLBACK_GAMES.map((game) => ({
-        game: {
-          code: game.code,
-          name: game.name,
-          mainPool: game.mainPool,
-          specialPool: game.specialPool,
-          jackpotCombinations: game.jackpotCombinations,
-          ticketPrice: game.ticketPrice,
-          playerSelectedNumberTypes: playerSelectedNumberTypesFor(game),
-        },
-        stats: null,
-        statsError: "本機資料服務尚未回應，暫以本機遊戲設定顯示遊戲規則。",
-        ...GAME_META[game.code],
-      })),
-      apiConnected: false,
-      apiError: error instanceof Error ? error.message : "遊戲清單讀取失敗。",
-    };
-  }
-}
-
-function playerSelectedNumberTypesFor(
-  game: (typeof FALLBACK_GAMES)[number],
-): readonly LotteryNumberType[] {
-  const numberTypes: LotteryNumberType[] = [game.mainPool.numberType];
-  if (game.specialPool?.isPlayerSelected) {
-    numberTypes.push(game.specialPool.numberType);
-  }
-  return numberTypes;
-}
-
-function ApiStatusPanel({
-  apiConnected,
-  apiError,
-  games,
-}: {
-  readonly apiConnected: boolean;
-  readonly apiError: string | null;
-  readonly games: readonly GameDashboardItem[];
-}) {
-  const latestDates = games
-    .map((item) => item.stats?.latestDrawDate)
-    .filter((value): value is string => value !== null && value !== undefined);
-  const latestDate = latestDates.sort().at(-1) ?? null;
-
+function ApiStatusPanel({ data }: { readonly data: HomeDashboardViewModel }) {
   return (
     <div className="status-panel api-status-panel" aria-label="本機資料服務狀態">
       <div>
         <span
-          className={`status-dot ${apiConnected ? "" : "status-dot-warning"}`}
+          className={`status-dot ${
+            data.api.connected ? "" : "status-dot-warning"
+          }`}
           aria-hidden="true"
         />
-        <span>{apiConnected ? "資料服務已連線" : "資料服務未連線"}</span>
+        <span>{data.api.label}</span>
       </div>
       <dl>
         <div>
@@ -293,30 +183,152 @@ function ApiStatusPanel({
         </div>
         <div>
           <dt>遊戲數</dt>
-          <dd>{games.length > 0 ? `${games.length} 款` : "等待 API"}</dd>
+          <dd>{data.api.gameCount > 0 ? `${data.api.gameCount} 款` : "等待 API"}</dd>
         </div>
         <div>
           <dt>最新資料日</dt>
-          <dd>{latestDate ?? "尚無統計資料"}</dd>
+          <dd>{data.api.latestDataDate ?? "尚無統計資料"}</dd>
         </div>
       </dl>
-      {apiError ? <p className="api-error-text">{apiError}</p> : null}
+      {data.api.message ? <p className="api-error-text">{data.api.message}</p> : null}
     </div>
   );
 }
 
-function GameStatsCard({ item }: { readonly item: GameDashboardItem }) {
-  const mainPool = item.stats?.pools.find((pool) => pool.numberType === "main") ?? null;
-  const secondaryPool =
-    item.stats?.pools.find((pool) => pool.numberType !== "main") ?? null;
-  const latestDrawLabel =
-    item.stats?.latestDrawNo && item.stats.latestDrawDate
-      ? `${item.stats.latestDrawNo} / ${item.stats.latestDrawDate}`
-      : "等待資料";
+function DashboardOverview({ data }: { readonly data: HomeDashboardViewModel }) {
+  return (
+    <section
+      className="dashboard-overview"
+      id="read-only-overview"
+      aria-labelledby="dashboard-overview-title"
+    >
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow">資料更新狀態</p>
+          <h2 id="dashboard-overview-title">首頁資料狀態</h2>
+        </div>
+        <p>
+          此頁採 server-side 讀取公開資料，路由載入時使用骨架畫面；資料回應後，
+          每個區塊會顯示目前狀態，避免以舊資料或假資料填補。
+        </p>
+      </div>
+
+      <div className="overview-stat-grid" aria-label="儀表板統計狀態">
+        {data.overviewStats.map((stat) => (
+          <article className={`overview-stat state-${stat.status}`} key={stat.label}>
+            <span>{stat.label}</span>
+            <strong>{stat.value}</strong>
+            <p>{stat.detail}</p>
+          </article>
+        ))}
+      </div>
+
+      <DashboardStateGrid states={data.sections} />
+    </section>
+  );
+}
+
+function DashboardStateGrid({ states }: { readonly states: DashboardSectionStates }) {
+  const items = [
+    states.supportedGames,
+    states.latestDraws,
+    states.basicStats,
+    states.numberRanks,
+    states.missingPeriods,
+  ];
 
   return (
+    <div className="dashboard-state-grid" aria-label="各區塊資料狀態">
+      {items.map((state) => (
+        <DashboardStatePanel state={state} key={state.label} />
+      ))}
+    </div>
+  );
+}
+
+function LatestDrawsSection({
+  latestDraws,
+  state,
+}: {
+  readonly latestDraws: readonly LatestDrawSummaryViewModel[];
+  readonly state: DashboardStateViewModel;
+}) {
+  return (
+    <section
+      className="latest-draws-section"
+      id="latest-draws"
+      aria-labelledby="latest-draws-title"
+    >
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow">最新開獎</p>
+          <h2 id="latest-draws-title">最新開獎摘要</h2>
+        </div>
+        <p>
+          優先讀取公開歷史開獎端點。若端點暫不可用，僅顯示已確認的期別、日期或狀態，
+          不補造號碼。
+        </p>
+      </div>
+
+      {latestDraws.length > 0 ? (
+        <div className="latest-draw-grid" aria-label={state.label}>
+          {latestDraws.map((draw) => (
+            <LatestDrawCard draw={draw} key={draw.gameCode} />
+          ))}
+        </div>
+      ) : (
+        <DashboardStatePanel state={state} />
+      )}
+    </section>
+  );
+}
+
+function LatestDrawCard({ draw }: { readonly draw: LatestDrawSummaryViewModel }) {
+  return (
+    <article className={`latest-draw-card state-${draw.status}`}>
+      <div className="latest-draw-heading">
+        <div>
+          <p className="eyebrow">{draw.gameCode}</p>
+          <h3>{draw.gameName}</h3>
+        </div>
+        <StatePill status={draw.status} />
+      </div>
+      <dl className="latest-draw-meta">
+        <div>
+          <dt>期別</dt>
+          <dd>{draw.drawNo ?? "等待資料"}</dd>
+        </div>
+        <div>
+          <dt>日期</dt>
+          <dd>{draw.drawDate ?? "等待資料"}</dd>
+        </div>
+        <div>
+          <dt>來源</dt>
+          <dd>{draw.sourceLabel}</dd>
+        </div>
+      </dl>
+      {draw.mainNumbers.length > 0 ? (
+        <div className="latest-number-block">
+          <span>主號</span>
+          <NumberSet numbers={draw.mainNumbers} />
+        </div>
+      ) : (
+        <InlineDataState message={draw.message} status={draw.status} />
+      )}
+      {draw.specialNumbers.length > 0 ? (
+        <div className="latest-number-block">
+          <span>特別號</span>
+          <NumberSet numbers={draw.specialNumbers} variant="special" />
+        </div>
+      ) : null}
+    </article>
+  );
+}
+
+function GameStatsCard({ item }: { readonly item: SupportedGameCardViewModel }) {
+  return (
     <article
-      className={`game-card api-game-card accent-${item.accent}`}
+      className={`game-card api-game-card accent-${item.accent} state-${item.statsState.status}`}
       id={`game-${item.game.code}`}
     >
       <div className="game-card-header">
@@ -330,11 +342,11 @@ function GameStatsCard({ item }: { readonly item: GameDashboardItem }) {
       <dl className="stat-strip" aria-label={`${item.game.name} 統計摘要`}>
         <div>
           <dt>資料期數</dt>
-          <dd>{item.stats ? item.stats.drawCount : "--"}</dd>
+          <dd>{item.drawCountLabel}</dd>
         </div>
         <div>
           <dt>最新期別</dt>
-          <dd>{latestDrawLabel}</dd>
+          <dd>{item.latestDrawLabel}</dd>
         </div>
         <div>
           <dt>主號範圍</dt>
@@ -345,27 +357,24 @@ function GameStatsCard({ item }: { readonly item: GameDashboardItem }) {
         </div>
       </dl>
 
-      {mainPool ? (
+      {item.statsState.status === "ready" ? (
         <div className="pool-visuals">
-          <NumberRank title="熱門號" numbers={mainPool.hotNumbers.slice(0, 6)} />
-          <NumberRank title="冷門號" numbers={mainPool.coldNumbers.slice(0, 6)} />
-          <MissingPeriodsRank numbers={mainPool.frequencies} />
-          <FrequencyBars pool={mainPool} />
+          <NumberRank title="熱門號" rank={item.hotNumbers} />
+          <NumberRank title="冷門號" rank={item.coldNumbers} />
+          <MissingPeriodsRank
+            numbers={item.missingPeriods}
+            state={item.missingPeriodsState}
+          />
+          <FrequencyBars items={item.frequencyBars} state={item.frequencyState} />
         </div>
       ) : (
-        <div className="api-empty-state">
-          <strong>{item.statsError ? "統計讀取失敗" : "等待統計資料"}</strong>
-          <p>{item.statsError ?? "請確認本機資料服務已啟動，並已匯入開獎資料。"}</p>
-        </div>
+        <DashboardStatePanel state={item.statsState} />
       )}
 
-      {secondaryPool ? (
+      {item.secondaryPoolName && item.secondaryHotNumbers.length > 0 ? (
         <div className="secondary-pool">
-          <span>{secondaryPool.name}</span>
-          <NumberSet
-            numbers={secondaryPool.hotNumbers.slice(0, 4).map((number) => number.number)}
-            variant="special"
-          />
+          <span>{item.secondaryPoolName}</span>
+          <NumberSet numbers={item.secondaryHotNumbers} variant="special" />
         </div>
       ) : null}
 
@@ -377,67 +386,114 @@ function GameStatsCard({ item }: { readonly item: GameDashboardItem }) {
   );
 }
 
+function DashboardStatePanel({ state }: { readonly state: DashboardStateViewModel }) {
+  return (
+    <div className={`dashboard-state-panel state-${state.status}`}>
+      <div>
+        <StatePill status={state.status} />
+        <strong>{state.label}</strong>
+      </div>
+      <p>{state.message}</p>
+    </div>
+  );
+}
+
+function StatePill({ status }: { readonly status: DashboardState }) {
+  const labelByStatus: Record<DashboardState, string> = {
+    empty: "EMPTY",
+    error: "ERROR",
+    fallback: "FALLBACK",
+    partial: "PARTIAL",
+    ready: "READY",
+  };
+
+  return <span className={`state-pill state-${status}`}>{labelByStatus[status]}</span>;
+}
+
 function NumberRank({
   title,
-  numbers,
+  rank,
 }: {
   readonly title: string;
-  readonly numbers: readonly NumberFrequencyResponse[];
+  readonly rank: NumberRankViewModel;
 }) {
   return (
     <div className="number-rank">
       <span>{title}</span>
-      <NumberSet numbers={numbers.map((number) => number.number)} />
+      {rank.numbers.length > 0 ? (
+        <NumberSet numbers={rank.numbers} />
+      ) : (
+        <InlineDataState message={rank.message} status={rank.status} />
+      )}
     </div>
   );
 }
 
 function MissingPeriodsRank({
   numbers,
+  state,
 }: {
-  readonly numbers: readonly NumberFrequencyResponse[];
+  readonly numbers: readonly { readonly number: number; readonly missingPeriods: number }[];
+  readonly state: DashboardStateViewModel;
 }) {
-  const ranked = [...numbers]
-    .sort(
-      (left, right) =>
-        right.missingPeriods - left.missingPeriods || left.number - right.number,
-    )
-    .slice(0, 5);
-
   return (
     <div className="missing-periods" aria-label="遺漏期數排行">
       <span>遺漏期數</span>
-      <div>
-        {ranked.map((item) => (
-          <p key={item.number}>
-            <strong>{item.number.toString().padStart(2, "0")}</strong>
-            <span>{item.missingPeriods} 期</span>
-          </p>
-        ))}
-      </div>
+      {numbers.length > 0 ? (
+        <div>
+          {numbers.map((item) => (
+            <p key={item.number}>
+              <strong>{item.number.toString().padStart(2, "0")}</strong>
+              <span>{item.missingPeriods} 期</span>
+            </p>
+          ))}
+        </div>
+      ) : (
+        <InlineDataState message={state.message} status={state.status} />
+      )}
     </div>
   );
 }
 
-function FrequencyBars({ pool }: { readonly pool: NumberPoolStatsResponse }) {
-  const ranked = [...pool.frequencies]
-    .sort((left, right) => right.hitCount - left.hitCount || left.number - right.number)
-    .slice(0, 5);
-  const maxHitCount = Math.max(...ranked.map((item) => item.hitCount), 1);
-
+function FrequencyBars({
+  items,
+  state,
+}: {
+  readonly items: readonly {
+    readonly number: number;
+    readonly hitRatePercent: number;
+    readonly hitCount: number;
+    readonly widthPercent: number;
+  }[];
+  readonly state: DashboardStateViewModel;
+}) {
   return (
-    <div className="frequency-bars" aria-label={`${pool.name} 頻率排行`}>
-      {ranked.map((item) => (
-        <div className="frequency-row" key={item.number}>
-          <span>{item.number.toString().padStart(2, "0")}</span>
-          <div className="frequency-track">
-            <span style={{ width: `${(item.hitCount / maxHitCount) * 100}%` }} />
+    <div className="frequency-bars" aria-label="頻率排行">
+      {items.length > 0 ? (
+        items.map((item) => (
+          <div className="frequency-row" key={item.number}>
+            <span>{item.number.toString().padStart(2, "0")}</span>
+            <div className="frequency-track">
+              <span style={{ width: `${item.widthPercent}%` }} />
+            </div>
+            <strong>{item.hitRatePercent}%</strong>
           </div>
-          <strong>{Math.round(item.hitRate * 100)}%</strong>
-        </div>
-      ))}
+        ))
+      ) : (
+        <InlineDataState message={state.message} status={state.status} />
+      )}
     </div>
   );
+}
+
+function InlineDataState({
+  message,
+  status,
+}: {
+  readonly message: string;
+  readonly status: DashboardState;
+}) {
+  return <p className={`inline-data-state state-${status}`}>{message}</p>;
 }
 
 function NumberSet({
