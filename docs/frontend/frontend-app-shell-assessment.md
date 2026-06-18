@@ -1,6 +1,6 @@
 # Frontend App Shell Assessment
 
-Status: Goal-003 Slice 2 assessment; homepage data states implemented
+Status: Goal-003 Slice 4 assessment; homepage, game detail, and smoke E2E implemented
 Date: 2026-06-18
 
 ## Summary
@@ -22,7 +22,7 @@ workspace minimally, not create a new frontend framework or re-scaffold the app.
 | API base URL | `NEXT_PUBLIC_API_BASE_URL`, default `http://127.0.0.1:18080` | Keep existing env behavior. |
 | API client | `apps/web/src/lib/api-client.ts` has generic GET/POST helpers | Add read-only helpers separately if needed; do not remove existing member helpers in this slice. |
 | Root scripts | `npm run lint:frontend`, `npm run typecheck`, `npm run typecheck:shared` | Use existing scripts. |
-| Web scripts | `dev`, `build`, `start`, `lint`, `typecheck` | Use existing scripts; do not add test framework. |
+| Web scripts | `dev`, `build`, `start`, `lint`, `typecheck`, `test:e2e` | Use existing scripts plus explicit Playwright smoke command. |
 | Existing page | `/` already loads Games/Stats API data and fallback game config | Refine public shell for read-only dashboard positioning. |
 | Existing member route | `/dashboard/recommendations` exists from prior MVP member slice | Do not modify or expand; remove public shell promotion if needed. |
 
@@ -97,8 +97,8 @@ The wrapper must not expose:
 
 ## Test Infrastructure
 
-No frontend unit or E2E test framework is currently configured. This slice
-should not add a new test framework.
+Goal-003 Slice 4 adds a minimal Playwright smoke / E2E harness for public
+read-only route regression.
 
 Available verification:
 
@@ -106,8 +106,13 @@ Available verification:
 - `npm run lint -w @taiwan-jackpot-genius/web`
 - `npm run typecheck -w @taiwan-jackpot-genius/web`
 - `npm run build -w @taiwan-jackpot-genius/web`
+- `npm run test:e2e -w @taiwan-jackpot-genius/web`
 - `.\scripts\codex-check.ps1 -SkipInstall`
 - browser or DOM verification using the existing local frontend runtime.
+
+The E2E command starts a production Next.js server from Playwright and uses the
+local Chrome channel. It is explicit-only for this slice and is not part of
+`codex-check` yet.
 
 ## Risks And Constraints
 
@@ -146,7 +151,6 @@ Implemented in Goal-003 Slice 1:
 
 Still deferred:
 
-- Dedicated game detail page.
 - Dedicated draw-history query page.
 - Dedicated trend/statistics page.
 - Frontend unit tests.
@@ -171,9 +175,57 @@ Implemented in Goal-003 Slice 2:
 
 Still deferred:
 
-- Dedicated game detail page.
 - Dedicated draw-history query page.
 - Dedicated trend/statistics page.
 - Frontend unit tests.
 - Frontend E2E tests.
 - Charting dependency evaluation, if needed.
+
+## Slice 3 Result
+
+Implemented in Goal-003 Slice 3:
+
+- Public read-only game detail route at `/games/[code]`.
+- Supported routes:
+  - `/games/lotto649`
+  - `/games/super-lotto638`
+  - `/games/daily-cash`
+- Safe not-found behavior for unknown game codes.
+- Game rule summary, latest draw summary, recent draw history table, and
+  aggregate hot/cold/frequency/missing-period trend summary.
+- Desktop and mobile browser verification evidence is recorded in
+  `docs/verification/goal-003-frontend-read-only-dashboard.md`.
+
+Still deferred:
+
+- Dedicated draw-history query page.
+- Dedicated trend/statistics page.
+- Frontend unit tests.
+- Charting dependency evaluation, if needed.
+
+## Slice 4 Result
+
+Implemented in Goal-003 Slice 4:
+
+- Frontend smoke test harness assessment:
+  `docs/frontend/frontend-smoke-test-harness-assessment.md`.
+- Minimal Playwright configuration:
+  `apps/web/playwright.config.ts`.
+- Read-only route smoke coverage:
+  `apps/web/e2e/read-only-dashboard.spec.ts`.
+- Explicit scripts:
+  - `npm run test:e2e -w @taiwan-jackpot-genius/web`
+  - `npm run test:e2e:web`
+- Smoke coverage for homepage, three game detail routes, unknown game route,
+  desktop/mobile overflow, disclaimer, 18+ reminder, responsible-gaming copy,
+  forbidden wording, top-level heading, `main` landmark, accessible game-detail
+  links, visible state text, and stack-trace absence.
+
+Still deferred:
+
+- Frontend unit tests.
+- CI/browser provisioning for E2E.
+- Adding E2E to `codex-check`.
+- Dedicated draw-history query/search page.
+- Dedicated richer trend/statistics page.
+- Production accessibility review.

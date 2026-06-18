@@ -2739,6 +2739,81 @@ Rubric Judge: Pass using docs/agent/rubrics/frontend-ui-rubric.md
 Verification evidence: docs/verification/goal-003-frontend-read-only-dashboard.md
 ```
 
+### WBS-14.03 / WBS-14.04 / Goal-003 Slice 4 建立 Frontend Smoke / E2E Route Regression
+
+Status: Partial
+
+Canonical mapping:
+
+- WBS-06.01：existing Next.js frontend scaffold and package scripts。
+- WBS-06.03 / WBS-06.04：homepage and game detail routes receive regression coverage。
+- WBS-13.01 / WBS-13.05：non-guarantee, no-ticket-sale, no-ticket-agency, no-official-affiliation, 18+ and responsible-gaming copy are asserted。
+- WBS-14.03：first frontend route smoke tests。
+- WBS-14.04：first explicit local E2E route smoke command。
+- WBS-16.02 / WBS-16.04：verification evidence and residual-risk tracking。
+
+已完成項目：
+
+- 建立 Goal-003 Slice 4 strategy brief：
+  - `docs/goals/goal-003-frontend-read-only-dashboard/slice-4-frontend-smoke-e2e-strategy-brief.md`
+- 建立 frontend smoke test harness assessment：
+  - `docs/frontend/frontend-smoke-test-harness-assessment.md`
+- 新增最小 Playwright harness：
+  - `apps/web/playwright.config.ts`
+  - `apps/web/e2e/read-only-dashboard.spec.ts`
+- 新增 explicit E2E scripts：
+  - `npm run test:e2e -w @taiwan-jackpot-genius/web`
+  - `npm run test:e2e:web`
+- Smoke coverage 包含：
+  - `/`
+  - `/games/lotto649`
+  - `/games/super-lotto638`
+  - `/games/daily-cash`
+  - `/games/not-a-game`
+  - desktop/mobile no-horizontal-overflow
+  - disclaimer / 18+ / responsible-gaming copy
+  - forbidden wording absence
+  - accessible game-detail links
+  - visible ready/partial/empty/error/fallback state text
+  - stack-trace absence
+- `.gitignore` 排除 Playwright local output。
+- 更新 Goal Contract、frontend docs、Project State、Master WBS、Roadmap、Task Memory 和 verification evidence。
+
+未包含項目：
+
+- 尚未建立 frontend unit/component tests。
+- 尚未將 E2E 納入 GitHub Actions。
+- 尚未將 E2E 納入 `.\scripts\codex-check.ps1`。
+- 尚未建立 dedicated draw-history query/search page。
+- 尚未建立 richer trend/statistics exploration page。
+- 尚未新增 charting dependency。
+- 尚未新增 member result UI、notifications、ML ranker UI、admin/import/scheduler UI。
+- 尚未修改 backend route、backend behavior、recommendation generator、migration、production DB、deployment 或 external product tools。
+
+驗證指令：
+
+```powershell
+npm run typecheck:shared
+npm run lint -w @taiwan-jackpot-genius/web
+npm run typecheck -w @taiwan-jackpot-genius/web
+npm run build -w @taiwan-jackpot-genius/web
+npm run test:e2e -w @taiwan-jackpot-genius/web
+.\scripts\codex-check.ps1 -SkipInstall
+```
+
+目前結果：
+
+```text
+Shared TypeScript typecheck: passed
+Frontend lint: passed
+Frontend TypeScript type check: passed
+Frontend Next.js build: passed
+Playwright E2E: passed; 7 tests covered homepage, three game detail routes, unknown game route, desktop/mobile overflow, compliance copy, forbidden wording, visible states, and stack-trace absence
+Full Codex check: passed; 120 backend tests, 89% total coverage, Alembic migration dry-run passed through 20260618_0004_recommendation_results, Bandit and pip-audit passed, npm audit high-severity gate completed with existing moderate PostCSS advisory tracked as residual risk
+Rubric Judge: Pass using docs/agent/rubrics/frontend-ui-rubric.md
+Verification evidence: docs/verification/goal-003-frontend-read-only-dashboard.md
+```
+
 ### WBS-06.06 / WBS-06.08 建立會員推薦紀錄 Frontend Vertical Slice
 
 Status: Partial

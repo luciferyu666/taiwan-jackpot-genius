@@ -19,7 +19,7 @@ Current premise:
 - Implementation commit: `cd266c9 feat(data): add official import job audit pipeline`.
 - Acceptance-state commit: `71deee4 docs(state): record goal 001 acceptance status`.
 - Goal-002 Recommendation Result Checking Domain Service is complete through Slice 8.
-- Goal-003 Slice 3 read-only game detail / recent draw history route is complete.
+- Goal-003 Slice 4 frontend smoke / E2E route regression is complete.
 - Do not start later Goal-003 draw-history query/search or richer trend pages, Goal-004, member result UI, notifications, ML ranker, remote download, scheduled import, automation, or production deployment without a new explicit slice request.
 - Goal-002 Slice 1 is accepted as pure domain result checking only.
 - Goal-002 Slice 2 records schema assessment and validation hardening.
@@ -32,6 +32,7 @@ Current premise:
 - Goal-003 Slice 1 records strategy brief, app-shell assessment, read-only API plan, public read-only homepage shell, read-only API helper, browser verification, and project-state/memory sync.
 - Goal-003 Slice 2 records strategy brief, dashboard data adapter, public Games/Stats/latest Draws consumption, route loading copy, ready/partial/empty/error/fallback states, browser verification, and project-state/memory sync.
 - Goal-003 Slice 3 records strategy brief, game-detail data adapter, public `/games/{code}` route, homepage detail links, recent draw table, aggregate stats/trend section, unknown-code not-found behavior, browser verification, and project-state/memory sync.
+- Goal-003 Slice 4 records strategy brief, frontend smoke test harness assessment, minimal Playwright route smoke coverage, explicit E2E command, and verification/project-state/memory sync. E2E is not yet part of CI or `codex-check`.
 
 ## Layer 1: Execute Immediately
 
@@ -138,6 +139,20 @@ Goal-003 Slice 3 completed:
 - Verification:
   `docs/verification/goal-003-frontend-read-only-dashboard.md`
 
+Goal-003 Slice 4 completed:
+
+- Strategy brief:
+  `docs/goals/goal-003-frontend-read-only-dashboard/slice-4-frontend-smoke-e2e-strategy-brief.md`
+- Frontend smoke test harness assessment:
+  `docs/frontend/frontend-smoke-test-harness-assessment.md`
+- Playwright route smoke coverage:
+  `apps/web/playwright.config.ts`
+  `apps/web/e2e/read-only-dashboard.spec.ts`
+- Explicit E2E command:
+  `npm run test:e2e -w @taiwan-jackpot-genius/web`
+- Verification:
+  `docs/verification/goal-003-frontend-read-only-dashboard.md`
+
 ## Layer 2: Parallel Hardening
 
 These tasks can be prepared in parallel, but should not interrupt the selected
@@ -178,6 +193,8 @@ Possible future Goal splits:
 
 - Consider adding Goal-001 import tests and CLI smoke to a future Quality Gate Expansion.
 - Consider adding `apps/api/tests/test_result_checking.py` to a future Quality Gate Expansion smoke set.
+- Consider whether Goal-003 Playwright smoke/E2E should be promoted into CI or
+  `codex-check` after browser provisioning is documented.
 - Keep existing npm moderate Next/PostCSS advisories on the pre-production review list.
 
 ## Layer 3: Start Later
@@ -185,7 +202,8 @@ Possible future Goal splits:
 These tasks should wait until a separate Goal Contract or slice is approved.
 
 - Goal-003 draw-history query/search page and richer trend/statistics pages.
-- Goal-004 Quality Gate Expansion.
+- Goal-004 Quality Gate Expansion, including possible CI/browser provisioning
+  for the new frontend smoke/E2E harness.
 - Remote official download.
 - Monthly scheduled official import.
 - Member result-checking UI.

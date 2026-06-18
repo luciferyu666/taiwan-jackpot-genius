@@ -1,6 +1,6 @@
 # Goal-003: Frontend Read-only Dashboard
 
-Status: Slice 3 complete; full goal not complete
+Status: Slice 4 complete; full goal not complete
 Last updated: 2026-06-18
 Source: `https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
 Readiness gate: `docs/goals/goal-003-frontend-read-only-dashboard/readiness-from-goal-002.md`
@@ -13,9 +13,10 @@ Readiness note:
   Goal-003 Slice 1 created the bounded read-only app shell and API consumption
   plan. Goal-003 Slice 2 wires the homepage shell to public read-only data and
   explicit UI states. Goal-003 Slice 3 adds the first read-only game detail
-  route with recent draw history and basic trend/stat sections. Dedicated
-  draw-history lookup, richer trend pages, and frontend tests still require
-  later slices.
+  route with recent draw history and basic trend/stat sections. Goal-003 Slice
+  4 adds explicit Playwright smoke / E2E route regression coverage. Dedicated
+  draw-history lookup, richer trend pages, charting, CI E2E provisioning, and
+  frontend unit tests still require later slices.
 
 Goal name:
 
@@ -102,13 +103,41 @@ Completed scope:
 - Browser CDP desktop/mobile verification is recorded in
   `docs/verification/goal-003-frontend-read-only-dashboard.md`.
 
-Slice 3 did not complete the full Goal-003 outcome. The following remain future
+## Slice 4 Completion
+
+Completed scope:
+
+- Strategy brief:
+  `docs/goals/goal-003-frontend-read-only-dashboard/slice-4-frontend-smoke-e2e-strategy-brief.md`.
+- Frontend smoke test harness assessment:
+  `docs/frontend/frontend-smoke-test-harness-assessment.md`.
+- Minimal Playwright smoke harness:
+  - `apps/web/playwright.config.ts`
+  - `apps/web/e2e/read-only-dashboard.spec.ts`
+- Explicit E2E scripts:
+  - `npm run test:e2e -w @taiwan-jackpot-genius/web`
+  - `npm run test:e2e:web`
+- Route smoke coverage for:
+  - `/`
+  - `/games/lotto649`
+  - `/games/super-lotto638`
+  - `/games/daily-cash`
+  - `/games/not-a-game`
+- Regression assertions for product positioning, game detail links,
+  route-section presence, safe not-found behavior, desktop/mobile overflow,
+  non-guarantee disclaimer, 18+ reminder, responsible-gaming copy, forbidden
+  wording, top-level heading, `main` landmark, accessible links, visible state
+  text, and stack-trace absence.
+
+Slice 4 did not complete the full Goal-003 outcome. The following remain future
 slices:
 
 - Dedicated draw-history query page with filters or lookup.
 - Dedicated trend/statistics exploration page beyond the current aggregate
   section.
-- Frontend unit tests or E2E tests.
+- Frontend unit tests.
+- CI/browser provisioning for E2E.
+- Adding E2E to `codex-check`.
 - Charting dependency evaluation, if needed.
 
 Non-goals:
@@ -122,7 +151,9 @@ Non-goals:
 Scope:
 
 - Next.js routes and components under `apps/web/app`.
-- API client helpers under `apps/web/lib`.
+- Frontend smoke tests under `apps/web/e2e`.
+- Playwright test config under `apps/web/playwright.config.ts`.
+- API client helpers under `apps/web/src/lib`.
 - Shared TypeScript response types under `packages/shared` only when API contract changes are necessary.
 - Frontend styles under `apps/web/app/globals.css`.
 - Documentation, browser verification evidence, WBS state, and task memory.
@@ -163,13 +194,16 @@ Acceptance criteria:
 - Copy preserves non-guarantee, no ticket sale/agency, no official-affiliation, and 18+ responsible-gaming boundaries.
 - Layout fits desktop and mobile without horizontal overflow or text overlap.
 - UI maintains trustworthy data-product styling and avoids generic card-wall or gambling-hype treatment.
-- Frontend lint, TypeScript type check, and browser verification evidence are recorded.
+- Frontend lint, TypeScript type check, build, explicit smoke/E2E, and browser
+  verification evidence are recorded.
 
 Verification plan:
 
 - `npm run typecheck -w @taiwan-jackpot-genius/web`
 - `npm run lint -w @taiwan-jackpot-genius/web`
 - `npm run build -w @taiwan-jackpot-genius/web` when frontend runtime changes are substantial.
+- `npm run test:e2e -w @taiwan-jackpot-genius/web` for explicit route smoke
+  regression after Slice 4.
 - `.\scripts\codex-check.ps1 -SkipInstall`
 - Browser verification for desktop and mobile using the available local browser path.
 - Screenshot or DOM assertion evidence under `docs/verification/` or `logs/` as appropriate.
@@ -216,6 +250,6 @@ Completion evidence:
 
 Current judge decision:
 
-- Slice 1 accepted locally with residual risks documented in
-  `docs/verification/goal-003-frontend-read-only-dashboard.md`.
+- Slice 1 through Slice 4 are accepted locally with residual risks documented
+  in `docs/verification/goal-003-frontend-read-only-dashboard.md`.
   Full Goal-003 remains open.

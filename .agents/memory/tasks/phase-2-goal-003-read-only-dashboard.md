@@ -5,10 +5,10 @@
 
 ## Scope
 
-This memory covers Goal-003 Slice 1 through Slice 3: the public read-only
+This memory covers Goal-003 Slice 1 through Slice 4: the public read-only
 dashboard app shell, API consumption plan, homepage data integration, game
-detail route, UI state coverage, and browser verification for the existing
-`apps/web` Next.js frontend.
+detail route, UI state coverage, browser verification, and explicit Playwright
+route smoke regression for the existing `apps/web` Next.js frontend.
 
 ## What Worked
 
@@ -24,6 +24,9 @@ detail route, UI state coverage, and browser verification for the existing
 | `goal-003-detail-001` | Keep game detail route data mapping in `apps/web/src/lib/game-detail-data.ts`; route components should render view models and not call public APIs directly. | `apps/web/src/lib/game-detail-data.ts`, `apps/web/app/games/[code]/page.tsx` |
 | `goal-003-detail-002` | Known route codes can fall back to shared game config for rule summary only; never synthesize draw rows, number ranks, frequency bars, or trend data. | `apps/web/src/lib/game-detail-data.ts`, `docs/frontend/read-only-dashboard-api-consumption-plan.md` |
 | `goal-003-detail-003` | Verify `/`, `/games/lotto649`, `/games/super-lotto638`, `/games/daily-cash`, and an unknown route on both desktop/mobile where applicable before claiming the route slice complete. | `docs/verification/goal-003-frontend-read-only-dashboard.md` |
+| `goal-003-smoke-001` | Keep frontend route regression as an explicit Playwright smoke command before promoting it into `codex-check` or CI. | `apps/web/playwright.config.ts`, `apps/web/e2e/read-only-dashboard.spec.ts`, `docs/frontend/frontend-smoke-test-harness-assessment.md` |
+| `goal-003-smoke-002` | Route smoke tests should assert product/compliance boundaries directly: non-guarantee disclaimer, 18+, responsible-gaming copy, forbidden wording absence, safe unknown route, and stack-trace absence. | `apps/web/e2e/read-only-dashboard.spec.ts`, `docs/verification/goal-003-frontend-read-only-dashboard.md` |
+| `goal-003-smoke-003` | For App Router streamed pages, wait for final route headings and use `locator("main").last()` rather than strict `locator("main")`, because route loading can briefly coexist with final content. | `apps/web/e2e/read-only-dashboard.spec.ts` |
 
 ## Known Pitfalls
 
@@ -35,10 +38,12 @@ detail route, UI state coverage, and browser verification for the existing
 | `goal-003-pitfall-004` | The local Windows Chrome environment may render screenshots dark/high-contrast even when repo CSS is light-oriented. | Treat screenshots as visual evidence, but rely on DOM metrics, text content, and source CSS checks for final layout evidence. |
 | `goal-003-pitfall-005` | Stopping the parent `cmd.exe` process for `next start` may leave the Next child process listening on the chosen port. | After browser verification, check the port with `Get-NetTCPConnection` and stop the child `OwningProcess` if needed. |
 | `goal-003-pitfall-006` | Chrome CDP verification can pass but still exit nonzero if Windows locks the temporary Chrome profile during cleanup. | Treat page assertions separately from cleanup, then rerun or catch cleanup warnings so verification command exits accurately. |
+| `goal-003-pitfall-007` | Playwright `reuseExistingServer` can accidentally hit an old Next.js bundle on the same port and make smoke tests validate stale UI. | Keep `reuseExistingServer` opt-in through `E2E_REUSE_SERVER=1`; default local E2E should start its own production `next start` server. |
+| `goal-003-pitfall-008` | Older Playwright versions can introduce high-severity npm advisories even as a dev dependency. | Pin a patched version, run `npm audit`, and use `npm dedupe` if Next optional peer resolution leaves a stale vulnerable Playwright copy. |
 
 ## Task Exit State
 
-- Goal-003 full goal is not complete; Slice 1, Slice 2, and Slice 3 are complete.
+- Goal-003 full goal is not complete; Slice 1, Slice 2, Slice 3, and Slice 4 are complete.
 - `/` is a public read-only dashboard app shell.
 - `/games/lotto649`, `/games/super-lotto638`, and `/games/daily-cash` are public read-only game detail routes.
 - `/games/not-a-game` renders safe global not-found.
@@ -50,10 +55,14 @@ detail route, UI state coverage, and browser verification for the existing
 - Route loading plus ready/partial/empty/error/fallback states exist for homepage dashboard sections.
 - Route loading plus ready/partial/empty/error/fallback states exist for game detail sections.
 - Desktop and mobile CDP verification passed with no horizontal overflow.
-- Frontend unit and E2E tests remain unimplemented.
+- Explicit Playwright route smoke/E2E coverage exists for `/`, the three known
+  game detail routes, and unknown game route.
+- Frontend unit/component tests remain unimplemented.
+- E2E remains explicit-only and is not part of CI or `codex-check` yet.
 
 ## Next Useful Task Memories
 
 - `phase-2-frontend-history-page.md` after a draw-history query/search page is implemented.
 - `phase-2-frontend-analytics-page.md` after a trend analytics page is implemented.
-- `phase-2-frontend-quality-gates.md` after frontend tests or E2E checks are introduced.
+- `phase-2-frontend-quality-gates.md` after E2E is promoted into CI /
+  `codex-check` or frontend unit/component tests are introduced.

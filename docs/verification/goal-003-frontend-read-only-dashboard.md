@@ -1,6 +1,6 @@
 # Goal-003 Frontend Read-only Dashboard Verification
 
-Status: Slice 3 local verification passed
+Status: Slice 4 local verification passed
 Date: 2026-06-18
 Timezone: Asia/Taipei
 
@@ -11,6 +11,8 @@ API consumption plan. Goal-003 Slice 2 wires that shell to public read-only API
 data and adds explicit loading, error, empty, partial, and fallback states.
 Goal-003 Slice 3 adds the first dedicated read-only game detail route with game
 rules, latest draw, recent draw history, and basic trend/stat sections.
+Goal-003 Slice 4 adds a minimal Playwright smoke / E2E harness that turns the
+manual Browser CDP route-regression expectations into an explicit repo command.
 
 Included:
 
@@ -30,6 +32,11 @@ Included:
 - Game detail route consumes public game rule, draws, and stats endpoints only.
 - Route-level loading copy aligned to the read-only dashboard.
 - Desktop and mobile browser verification.
+- Frontend smoke test harness assessment.
+- Minimal Playwright config and read-only route smoke tests.
+- Explicit E2E command for homepage, game detail, unknown route, responsive,
+  accessibility-smoke, disclaimer, 18+, responsible-gaming, forbidden-wording,
+  and stack-trace assertions.
 
 Excluded:
 
@@ -42,7 +49,8 @@ Excluded:
 - Recommendation generator changes.
 - Production deployment.
 - Production DB writes.
-- External tools or dependencies.
+- External product tools.
+- Adding E2E to `codex-check` or CI.
 
 ## Implementation Commits
 
@@ -56,6 +64,9 @@ Excluded:
 | `ae58189ab194d0f08ac8c70d3e986b05a5b496b2` | Read-only dashboard data adapter and UI states. |
 | `76b9b4cd38ebd618db8f303efbe5274937ee379d` | Slice 3 game detail / draw-history strategy brief. |
 | `7a951db5946e8421a05f1693737ee09fc1bb6d64` | Read-only game detail route, data adapter, homepage links, and route loading. |
+| `320dd49` | Slice 4 frontend smoke / E2E strategy brief. |
+| `19bf941` | Frontend smoke test harness assessment. |
+| `66b39a3` | Minimal Playwright harness and read-only route smoke coverage. |
 
 ## Runtime And Dependency Snapshot
 
@@ -64,7 +75,7 @@ Excluded:
 | Node.js | `v22.22.3` |
 | npm | `10.9.8` |
 | Python | `3.12.10` |
-| `package-lock.json` SHA-256 | `785C531F4DAC359EC68A20ED68AC05EF3D09F334EBC858C88F0E55041A4AFEF3` |
+| `package-lock.json` SHA-256 | `FFBD7C1FBC5567DA80BA3CE40B7004F77911E688A65EE7C5620234E3A16B0759` |
 | `apps/api/pyproject.toml` SHA-256 | `EED27950B1F5DE41FA3420EE7ADF3E6AABFD891EDA932944AF13686A99861238` |
 
 ## Checks Run
@@ -75,8 +86,9 @@ Excluded:
 | `npm run lint -w @taiwan-jackpot-genius/web` | Passed |
 | `npm run typecheck -w @taiwan-jackpot-genius/web` | Passed |
 | `npm run build -w @taiwan-jackpot-genius/web` | Passed; Next.js build produced `/`, `/dashboard/recommendations`, and dynamic `/games/[code]`. |
-| `git diff --check` | Passed; only Git CRLF conversion warning for `apps/web/app/globals.css`. |
-| `rg -n "必中|保證|精準預測|破解|穩賺|補償效應" apps/web -S` | Passed; matches are non-guarantee copy only (`不保證中獎`). |
+| `npm run test:e2e -w @taiwan-jackpot-genius/web` | Passed; 7 Playwright tests covered homepage, three game detail routes, unknown game route, desktop/mobile overflow, compliance copy, forbidden wording, visible states, and stack-trace absence. |
+| `git diff --check` | Passed. |
+| `rg -n "必中|保證|精準預測|破解|穩賺|補償效應" apps/web -S` | Reviewed; matches are required non-guarantee copy (`不保證中獎`) and the E2E forbidden-wording assertion pattern. |
 | Browser CDP desktop/mobile verification | Passed for Slice 3; details below. |
 | `.\scripts\codex-check.ps1 -SkipInstall` | Passed; Ruff, frontend lint, mypy, workspace TypeScript type check, 120 Python tests, 89% total coverage, Alembic dry-run through `20260618_0004_recommendation_results`, Bandit, pip-audit, and node audit high-severity gate completed. Existing npm moderate PostCSS advisory remains a tracked residual risk. |
 
@@ -156,6 +168,67 @@ Slice 3 changed frontend files:
   `error` state.
 - No section displays fake draw rows, fake number balls, fake chart data, or
   stale values when the source data is unavailable.
+
+## Slice 4 Smoke / E2E Harness
+
+Selected framework: Playwright.
+
+Selection rationale:
+
+- No frontend test framework was configured before this slice.
+- Playwright provides browser-level route smoke coverage without adding a
+  second frontend test stack.
+- The harness can start the production Next.js server from the web workspace
+  and can run against local fallback states without requiring the FastAPI API to
+  be running.
+- `@playwright/test` is pinned at `1.61.0`. An earlier `1.51.1` candidate was
+  rejected during implementation because npm audit reported a high-severity
+  Playwright advisory; `npm dedupe` removed the stale vulnerable optional peer.
+
+Files:
+
+- `docs/goals/goal-003-frontend-read-only-dashboard/slice-4-frontend-smoke-e2e-strategy-brief.md`
+- `docs/frontend/frontend-smoke-test-harness-assessment.md`
+- `apps/web/playwright.config.ts`
+- `apps/web/e2e/read-only-dashboard.spec.ts`
+- `apps/web/package.json`
+- `package.json`
+- `package-lock.json`
+- `.gitignore`
+
+Explicit commands:
+
+```powershell
+npm run test:e2e -w @taiwan-jackpot-genius/web
+npm run test:e2e:web
+```
+
+Coverage:
+
+| Area | Assertion status |
+| --- | --- |
+| Homepage | `/` renders product positioning, `Taiwan Jackpot Genius`, read-only dashboard copy, supported games, game-detail links, visible states, disclaimer, 18+, responsible-gaming copy, and no unsafe wording. |
+| Game detail routes | `/games/lotto649`, `/games/super-lotto638`, and `/games/daily-cash` render game heading, game code, rule section, latest draw section, recent draw history section, stats/trend section, visible states, disclaimer, 18+, responsible-gaming copy, and no unsafe wording. |
+| Unknown route | `/games/not-a-game` renders the safe not-found page and does not expose stack traces. |
+| Responsive | Desktop `1440 x 1100` and mobile `390 x 1100` viewports have no horizontal overflow across `/`, the three game detail routes, and unknown game route. |
+| Accessibility smoke | Top-level heading exists, final `main` landmark is visible, game-detail links have accessible names, and status/error/fallback text is visible on known routes. |
+| Product boundary | Tests assert absence of `必中`, standalone `保證`, `精準預測`, `破解`, `穩賺`, and `補償效應`; explicit `不保證中獎` remains allowed and required. |
+
+E2E integration status:
+
+- E2E is explicit-only for Slice 4.
+- E2E is not part of `.\scripts\codex-check.ps1`.
+- E2E is not part of GitHub Actions yet.
+- The local config uses the system Chrome channel and does not download browser
+  binaries.
+- Playwright output directories are ignored through `.gitignore`.
+
+Residual harness risks:
+
+- CI adoption needs an explicit browser provisioning decision.
+- A future Goal-004 quality-gate slice should decide whether to make E2E part
+  of CI or `codex-check`.
+- Component/unit tests are still absent.
 
 ## Browser Verification
 
@@ -319,6 +392,10 @@ Rubric used: `docs/agent/rubrics/frontend-ui-rubric.md`.
 
 Evidence reviewed:
 
+- Goal-003 Slice 4 strategy brief.
+- Frontend smoke test harness assessment.
+- Playwright config and read-only route smoke spec.
+- `apps/web/package.json`, root `package.json`, and `package-lock.json`.
 - Goal-003 Slice 3 strategy brief.
 - `apps/web/src/lib/dashboard-data.ts`.
 - `apps/web/src/lib/game-detail-data.ts`.
@@ -330,6 +407,7 @@ Evidence reviewed:
 - API consumption plan update.
 - Goal contract, WBS, roadmap, project-state, and memory updates.
 - Frontend lint/typecheck/build results.
+- Playwright route smoke/E2E results.
 - Browser CDP homepage, game detail, and unknown route metrics.
 - Full `.\scripts\codex-check.ps1 -SkipInstall` output.
 
@@ -341,17 +419,20 @@ Scores:
 | Design quality | 4 | Trustworthy data-product style and clear hierarchy; route uses restrained panels, tables, number balls, and section states. Local Windows screenshots can render high-contrast, so DOM/source CSS remains primary evidence. |
 | Compliance copy | 5 | Non-guarantee, random-draw, no-ticket-sale/agency, no official affiliation, 18+, and budget reminder are visible on homepage and known game detail routes. |
 | Responsiveness / accessibility | 5 | CDP desktop/mobile checks for homepage and all game routes show no horizontal overflow; unknown route is safe. |
-| Verification | 5 | Shared typecheck, frontend lint/typecheck/build, browser CDP, forbidden-copy search, and full codex-check passed. |
+| Verification | 5 | Shared typecheck, frontend lint/typecheck/build, explicit Playwright smoke/E2E, browser CDP history, forbidden-copy search, and full codex-check passed. |
 
 Critical failures: none.
 
 Decision: Pass.
 
-Required revisions: none for Slice 3.
+Required revisions: none for Slice 4.
 
 Residual risks:
 
-- Frontend unit/E2E tests are still absent.
+- Frontend unit/component tests are still absent.
+- E2E is explicit-only and not yet part of CI or `codex-check`.
+- E2E depends on local Chrome channel availability until CI/browser
+  provisioning is documented.
 - Draw-history query/search and richer trend/statistics pages remain future
   slices.
 - Existing npm moderate Next/PostCSS advisory remains a pre-production review
@@ -359,8 +440,11 @@ Residual risks:
 
 ## Residual Risks
 
-- No frontend unit test framework is configured yet.
-- No Playwright or E2E test dependency was added in this slice.
+- No frontend unit/component test framework is configured yet.
+- Playwright smoke/E2E now exists but remains explicit-only and is not part of
+  CI or `codex-check`.
+- Local E2E depends on the system Chrome channel; future CI adoption needs an
+  explicit browser provisioning decision.
 - Draw-history query/search, richer trend-analysis, and chart pages remain
   deferred to later Goal-003 slices.
 - Existing member recommendation page still exists at

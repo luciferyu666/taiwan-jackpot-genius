@@ -1,6 +1,6 @@
 # Read-only Dashboard API Consumption Plan
 
-Status: Goal-003 Slice 3 implemented for public homepage and game detail data states
+Status: Goal-003 Slice 4 implemented for public homepage, game detail data states, and route smoke tests
 Date: 2026-06-18
 
 ## Purpose
@@ -55,6 +55,9 @@ Slice 3 game detail implementation consumes:
 - `GET /api/games/{code}`
 - `GET /api/games/{code}/draws?limit=20`
 - `GET /api/games/{code}/stats?limit=60&top=8`
+
+Slice 4 adds frontend smoke / E2E route regression coverage for the same public
+read-only API boundary. It does not add API calls or product UI scope.
 
 Route-code mapping:
 
@@ -216,6 +219,45 @@ Forbidden in this slice:
 - helpers that call result-checking endpoints,
 - helpers that call mutation endpoints,
 - helpers that call admin/import/scheduler endpoints.
+
+## Frontend Regression Coverage
+
+Goal-003 Slice 4 adds a minimal Playwright smoke suite:
+
+```text
+apps/web/e2e/read-only-dashboard.spec.ts
+```
+
+Explicit command:
+
+```powershell
+npm run test:e2e -w @taiwan-jackpot-genius/web
+```
+
+Coverage:
+
+- homepage renders as a public read-only dashboard;
+- game cards link to `/games/lotto649`, `/games/super-lotto638`, and
+  `/games/daily-cash`;
+- game detail routes render game rules, latest draw, recent history, and
+  stats/trend sections or their safe fallback states;
+- `/games/not-a-game` renders the safe not-found page;
+- desktop and mobile viewports have no horizontal overflow;
+- non-guarantee disclaimer, 18+ reminder, and budget/responsible-gaming copy
+  are visible on public known routes;
+- forbidden wording is absent except explicit non-guarantee phrasing;
+- top-level heading, `main` landmark, accessible route links, visible state
+  text, and stack-trace absence are asserted.
+
+E2E remains explicit-only and is not part of `codex-check` or CI in this slice.
+
+Remaining gaps:
+
+- dedicated draw-history query/search page;
+- richer trend/statistics exploration page;
+- frontend unit tests;
+- E2E browser provisioning in CI;
+- production accessibility review.
 
 ## Copy And Compliance Requirements
 

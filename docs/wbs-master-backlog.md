@@ -45,7 +45,7 @@ Canonical split:
 | WBS-03 | 彩券歷史資料蒐集、匯入與處理任務 | Partial | fixture-backed importer, official source registry, format-v1 cleaning/standardization, local CSV dry-run/persist importer, import job persistence, row-level audit, checksum capture, and tests exist；remote download/scheduled sync planned |
 | WBS-04 | 後端系統開發任務 | Partial | FastAPI skeleton, games, draws, stats, recommendations done |
 | WBS-05 | API 設計與串接任務 | Partial | API contract and first endpoints done；recommendation result-checking `POST /check` and `GET /result` local/test APIs implemented；auth/admin/backtest/frontend consumption APIs planned |
-| WBS-06 | 前端系統開發任務 | Partial | `apps/web` Next.js scaffold, API-backed public read-only home stats dashboard/app shell, read-only API helper, first read-only game detail / recent draw history route, and first member recommendation records page done；draw-history query and richer trend pages planned |
+| WBS-06 | 前端系統開發任務 | Partial | `apps/web` Next.js scaffold, API-backed public read-only home stats dashboard/app shell, read-only API helper, first read-only game detail / recent draw history route, first frontend Playwright route smoke harness, and first member recommendation records page done；draw-history query and richer trend pages planned |
 | WBS-07 | 會員系統開發任務 | Partial | MVP register/login/me and member recommendation record save/list implemented |
 | WBS-08 | 安全、權限與隱私保護任務 | Partial | security checklist, scans, MVP auth/RBAC boundary done；production hardening planned |
 | WBS-09 | AI／機器學習模型開發任務 | Partial | deterministic rule-based recommendation and walk-forward backtesting baseline with uniform-random comparison exist；full ML runtime/model registry planned |
@@ -53,7 +53,7 @@ Canonical split:
 | WBS-11 | 推薦紀錄、對獎與通知任務 | Partial | authenticated recommendation save/list, result-checking domain service, local/test result persistence, local/test check-and-persist orchestration, and local/test owner-scoped `POST /check` plus `GET /result` APIs exist；batch/notify/member UI planned |
 | WBS-12 | 管理後台任務 | Planned | admin roles documented；implementation not started |
 | WBS-13 | 理性投注、合規文案與內容頁任務 | Partial | compliance docs and disclaimers exist；pages/components planned |
-| WBS-14 | 測試與品質保證任務 | Partial | API unit tests and codex checks exist；E2E/frontend/ML tests planned |
+| WBS-14 | 測試與品質保證任務 | Partial | API unit tests, codex checks, and first explicit frontend Playwright smoke/E2E route tests exist；frontend unit tests, CI E2E provisioning, broader E2E, and ML tests planned |
 | WBS-15 | 部署、維運與 DevOps 任務 | Partial | local Docker Compose and CI exist；staging/production planned |
 | WBS-16 | 文件、開發管理與交付任務 | Partial | docs and epic overlay exist；templates/runbooks/acceptance docs planned |
 
@@ -228,8 +228,8 @@ Repo extension:
 | --- | --- | --- |
 | WBS-14.01 | 單元測試。 | Partial |
 | WBS-14.02 | 整合測試。 | Planned |
-| WBS-14.03 | 前端測試。 | Planned |
-| WBS-14.04 | E2E 測試。 | Planned |
+| WBS-14.03 | 前端測試。 | Partial - first public read-only dashboard route smoke tests done with Playwright; frontend unit/component tests planned |
+| WBS-14.04 | E2E 測試。 | Partial - explicit local Playwright route smoke command exists; CI/browser provisioning and codex-check integration planned |
 | WBS-14.05 | ML 測試。 | Planned |
 | WBS-14.06 | 資料品質測試。 | Partial |
 | WBS-14.07 | 非功能測試。 | Partial |
@@ -309,7 +309,7 @@ Given the current repo state, the next narrow implementation slices should follo
 
 The first four slices are now captured as executable Goal Contracts under `docs/goals/`.
 
-1. Latest completed mainline: WBS-11.03 / WBS-04.05 / WBS-02.01 / WBS-05.04 - Goal-002 Recommendation Result Checking Domain Service is complete through Slice 8; WBS-06 / WBS-05 / WBS-10 - Goal-003 Slice 3 read-only game detail / recent draw history route is complete. Do not treat this as full Goal-003 completion.
+1. Latest completed mainline: WBS-11.03 / WBS-04.05 / WBS-02.01 / WBS-05.04 - Goal-002 Recommendation Result Checking Domain Service is complete through Slice 8; WBS-06 / WBS-05 / WBS-10 / WBS-14 - Goal-003 Slice 4 frontend smoke / E2E route regression is complete. Do not treat this as full Goal-003 completion.
 2. Parallel hardening: WBS-03.05 / WBS-03.06 / WBS-12.02 - Goal-001 data-quality, parser, admin-review, and import hardening backlog.
 3. Parallel hardening: WBS-02.01 / WBS-02.03 / WBS-14 - import-job schema review, repository tests, migration policy, and quality-gate preparation.
 4. Next explicit implementation choice: WBS-06.05 / WBS-06.07 - a later Goal-003 draw-history query / richer trend slice, or WBS-14 / WBS-16 - Goal-004 Quality Gate Expansion.
@@ -320,7 +320,7 @@ The first four slices are now captured as executable Goal Contracts under `docs/
 | --- | --- | --- |
 | Goal-001 Official Data Import Pipeline | WBS-03.03 / WBS-03.06 / WBS-02.03 / WBS-12.02 | `docs/goals/goal-001-official-data-import-pipeline.md` |
 | Goal-002 Recommendation Result Checking Domain Service | WBS-11.03 / WBS-04.05 / WBS-02.01 / WBS-05.04 | `docs/goals/goal-002-recommendation-result-checking-domain-service.md` |
-| Goal-003 Frontend Read-only Dashboard | WBS-06.04 / WBS-06.05 / WBS-06.07 / WBS-10.03 / WBS-14.03 | `docs/goals/goal-003-frontend-read-only-dashboard.md`；Slice 1 app shell complete; Slice 2 homepage data states complete; Slice 3 game detail / recent draw history route complete |
+| Goal-003 Frontend Read-only Dashboard | WBS-06.04 / WBS-06.05 / WBS-06.07 / WBS-10.03 / WBS-14.03 | `docs/goals/goal-003-frontend-read-only-dashboard.md`；Slice 1 app shell complete; Slice 2 homepage data states complete; Slice 3 game detail / recent draw history route complete; Slice 4 frontend smoke/E2E route regression complete |
 | Goal-004 Quality Gate Expansion | WBS-14.03 / WBS-14.04 / WBS-14.07 / WBS-16.02 / WBS-16.04 | `docs/goals/goal-004-quality-gate-expansion.md` |
 
 ## 23. Source
