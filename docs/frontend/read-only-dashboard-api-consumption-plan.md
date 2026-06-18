@@ -1,6 +1,6 @@
 # Read-only Dashboard API Consumption Plan
 
-Status: Goal-003 Slice 8 implemented for public homepage, game detail data states, route smoke tests, draw-history controls, lightweight trend visualization, dedicated draw-history explorer route, and dedicated trend/statistics explorer route
+Status: Goal-003 Slice 9 implemented for public homepage, game detail data states, route smoke tests, draw-history controls, lightweight trend visualization, dedicated draw-history explorer route, dedicated trend/statistics explorer route, and SEO / metadata / sitemap / accessibility readiness polish
 Date: 2026-06-19
 
 ## Purpose
@@ -123,6 +123,21 @@ trend/statistics explorer route:
 - date-range filtering, cross-game comparison, chart-data APIs, and charting
   dependency evaluation remain deferred.
 
+Slice 9 keeps the public read-only API boundary and adds only public readiness
+metadata and crawler files:
+
+- public route metadata for `/`, `/games/lotto649`,
+  `/games/super-lotto638`, `/games/daily-cash`, `/history`, and `/trends`;
+- sitemap route at `/sitemap.xml` with only public read-only routes;
+- robots route at `/robots.txt` that allows public read-only routes and
+  disallows dashboard, API, admin, member, and recommendation paths;
+- Playwright smoke assertions for safe titles/descriptions, headings, main
+  landmark, accessible primary navigation, compliance copy, forbidden wording
+  absence, sitemap contents, robots contents, invalid query safety, and unknown
+  route safety;
+- no new API calls, backend routes, shared schemas, member UI, admin UI,
+  result UI, analytics/telemetry, automation, or external tools.
+
 Route-code mapping:
 
 | Route | Game | Shared/API code |
@@ -137,8 +152,8 @@ page. They do not call owner-scoped APIs or create member/session flows.
 The draw-history helper is used for latest-draw summaries on the public
 homepage, recent draw tables / compact lists on game detail routes, and the
 dedicated `/history` explorer. Draw-number backend lookup, date-range
-filtering, pagination, and dedicated trend exploration remain later Goal-003
-slices.
+filtering, pagination, trend date-range filtering, and chart-data APIs remain
+later Goal-003 slices.
 
 ## Slice 2 Dashboard Section Matrix
 
@@ -155,6 +170,7 @@ slices.
 | Game detail draw-history display controls | `GET /api/games/{code}/draws?limit=10|20|50` | Stable public read-only | URL defaults, ready, error, empty | invalid params fall back to `20` and `detailed`; no fake rows | Implemented in Slice 5 |
 | Dedicated draw-history explorer route | `GET /api/games/{code}/draws?limit=10|20|50` | Stable public read-only | URL defaults, ready, error, empty, fallback, loaded-row filter empty state | invalid `game`, `limit`, and `view` fall back safely; `q` filters currently loaded rows only | Implemented in Slice 7 |
 | Dedicated trend/statistics page | `GET /api/games/{code}/stats?limit=30|60|100&top=6|8|10` | Stable public read-only | URL defaults, ready, partial, empty, error, fallback, summary/detailed modes | invalid `game`, `limit`, `top`, and `view` fall back safely; no fake rankings or chart data | Implemented in Slice 8 |
+| Public SEO / metadata readiness | No API call | Frontend-only route metadata | title, description, main landmark, heading, accessible primary navigation, sitemap, robots | unsafe wording is rejected by route smoke tests; owner/member/admin paths excluded from sitemap | Implemented in Slice 9 |
 
 ## Slice 3 Game Detail / Draw History Matrix
 
@@ -211,6 +227,18 @@ slices.
 | Display mode selector | Same stats response | Frontend-only presentation | `summary`, `detailed` | invalid `view` falls back to `summary` | Implemented |
 | Date-range filtering | Not called | Deferred API/UI scope | Deferred | Not applicable | Deferred |
 | Chart-data API | Not called | Deferred API/UI scope | Deferred | Not applicable | Deferred |
+
+## Slice 9 SEO / Metadata / Sitemap / Accessibility Readiness Matrix
+
+| Readiness behavior | API used | Route/file | State support | Fallback behavior | Slice 9 status |
+| --- | --- | --- | --- | --- | --- |
+| Root metadata | None | `/` via `apps/web/app/page.tsx` | Safe title and description | Metadata avoids prediction, guarantee, ticket sale, or official-affiliation wording. | Implemented |
+| Game detail metadata | None | `/games/[code]` via `generateMetadata` | Known-code titles/descriptions; safe unsupported-code metadata | Unknown game route still renders safe not-found. | Implemented |
+| History metadata | None | `/history` | Safe title and description | Invalid query still falls back before unsupported API params. | Implemented |
+| Trends metadata | None | `/trends` | Safe title and description | Invalid query still falls back before unsupported API params. | Implemented |
+| Sitemap | None | `apps/web/app/sitemap.ts` | Includes `/`, three game routes, `/history`, and `/trends` only | Member, admin, API, result, check, and future owner-scoped paths are excluded. | Implemented |
+| Robots | None | `apps/web/app/robots.ts` | Allows public read-only scope; disallows non-public paths | Conservative defaults until production URL / deployment policy is finalized. | Implemented |
+| Accessibility smoke | None | `apps/web/e2e/read-only-dashboard.spec.ts` | Title, description, heading, main landmark, primary nav, compliance copy, overflow checks | Explicit Playwright route smoke; not a full WCAG audit. | Implemented |
 
 ## Available Stats Fields
 
@@ -332,13 +360,22 @@ Slice 8 adapter file:
 apps/web/src/lib/trend-explorer-data.ts
 ```
 
+Slice 9 metadata and crawler files:
+
+```text
+apps/web/app/layout.tsx
+apps/web/app/sitemap.ts
+apps/web/app/robots.ts
+```
+
 These adapters map API responses into UI-facing view models and catch API /
 network failures before they reach React components. The Slice 7 adapter also
 parses allowlisted URL state, falls back before unsupported game codes reach the
 API, and filters only currently loaded rows for the optional `q` value. The
 Slice 8 adapter validates `game`, `limit`, `top`, and `view`, calls only the
 public stats endpoint with `limit` and `top`, and keeps display mode as frontend
-presentation state.
+presentation state. Slice 9 does not add an adapter or any API calls; metadata,
+sitemap, and robots are App Router public-readiness files only.
 
 Forbidden in this slice:
 
@@ -352,8 +389,9 @@ Forbidden in this slice:
 
 Goal-003 Slice 4 added a minimal Playwright smoke suite. Slice 5 extends it for
 draw-history controls, Slice 6 extends it for lightweight trend visualization,
-Slice 7 extends it for the dedicated history explorer route, and Slice 8 extends
-it for the dedicated trend/statistics explorer route:
+Slice 7 extends it for the dedicated history explorer route, Slice 8 extends it
+for the dedicated trend/statistics explorer route, and Slice 9 extends it for
+public route metadata, sitemap, robots, and basic accessibility readiness:
 
 ```text
 apps/web/e2e/read-only-dashboard.spec.ts
@@ -403,6 +441,15 @@ Coverage:
   18+, and responsible-gaming copy are asserted;
 - homepage links to `/trends`;
 - game detail and history pages link to `/trends?game=<code>`;
+- public routes expose safe titles and meta descriptions;
+- public routes contain at least one heading, a visible `main` landmark, and
+  accessible primary navigation;
+- `/sitemap.xml` includes only `/`, the three public game routes, `/history`,
+  and `/trends`;
+- `/robots.txt` allows public read-only routes and excludes dashboard, API,
+  admin, member, and recommendation paths;
+- metadata and rendered text avoid prediction, guarantee, investment-return,
+  ticket-sale, agency, and official-affiliation wording;
 - `/games/not-a-game` renders the safe not-found page;
 - desktop and mobile viewports have no horizontal overflow;
 - non-guarantee disclaimer, 18+ reminder, and budget/responsible-gaming copy
@@ -413,16 +460,18 @@ Coverage:
 
 E2E remains explicit-only and is not part of `codex-check` or CI in this slice.
 
-Current Slice 8 local result:
+Current Slice 9 local result:
 
 ```text
-19 passed
+22 passed
 ```
 
 Remaining gaps:
 
 - draw-number/date backend lookup inside the history explorer;
 - date-range filtering and chart-data API for trend exploration;
+- production canonical URL / metadataBase policy;
+- full accessibility audit beyond smoke checks;
 - frontend unit tests;
 - E2E browser provisioning in CI;
 - production accessibility review.

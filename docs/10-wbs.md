@@ -3272,3 +3272,92 @@ git diff --cached --check: passed
 Full Codex check: passed; 68 backend tests, 86% total coverage, Alembic migration dry-run passed
 Residual risk: existing moderate Next/PostCSS advisory GHSA-qx2v-qp2m-jg93 remains advisory under current high-severity gate
 ```
+
+### WBS-06.03 / WBS-06.04 / WBS-06.05 / WBS-06.07 / WBS-13.01 / WBS-14.03 / WBS-14.04 / Goal-003 Slice 9 SEO / Metadata / Sitemap / Accessibility Readiness
+
+Status: Done
+
+Canonical mapping:
+
+- WBS-06.03 / WBS-06.04 / WBS-06.05 / WBS-06.07：public read-only route metadata for homepage, game detail, history, and trends.
+- WBS-13.01：safe non-guarantee, responsible-gaming, no-affiliation positioning in metadata and public route smoke checks.
+- WBS-14.03 / WBS-14.04：frontend route smoke coverage for metadata, sitemap, robots, and accessibility basics.
+
+已完成項目：
+
+- 建立 Goal-003 Slice 9 strategy brief：
+  - `docs/goals/goal-003-frontend-read-only-dashboard/slice-9-seo-accessibility-readiness-strategy-brief.md`
+- 新增 / 更新 public route metadata：
+  - `apps/web/app/layout.tsx`
+  - `apps/web/app/page.tsx`
+  - `apps/web/app/games/[code]/page.tsx`
+  - `apps/web/app/history/page.tsx`
+  - `apps/web/app/trends/page.tsx`
+- 新增 sitemap / robots：
+  - `apps/web/app/sitemap.ts`
+  - `apps/web/app/robots.ts`
+- sitemap 僅列出 public read-only routes：
+  - `/`
+  - `/games/lotto649`
+  - `/games/super-lotto638`
+  - `/games/daily-cash`
+  - `/history`
+  - `/trends`
+- robots 允許 public read-only routes，並排除 dashboard、API、admin、member、recommendation paths。
+- 擴充 Playwright route smoke coverage：
+  - title / meta description。
+  - visible heading。
+  - visible `main` landmark。
+  - accessible primary navigation。
+  - sitemap allow/exclude checks。
+  - robots allow/disallow checks。
+  - invalid history/trend query safety。
+  - unknown game route safety。
+  - compliance copy and forbidden wording absence。
+  - desktop/mobile no-horizontal-overflow。
+- 同步：
+  - `docs/frontend/read-only-dashboard-api-consumption-plan.md`
+  - `docs/frontend/frontend-smoke-test-harness-assessment.md`
+  - `docs/verification/goal-003-frontend-read-only-dashboard.md`
+  - `docs/99-project-state.md`
+  - `docs/wbs-master-backlog.md`
+  - `docs/roadmap/tjg-engineering-development-blueprint.md`
+  - `docs/roadmap/next-engineering-task-layers.md`
+  - `.agents/memory/project.md`
+  - `.agents/memory/tasks/phase-2-goal-003-read-only-dashboard.md`
+  - `.agents/memory/tasks/phase-2-frontend-seo-a11y-readiness.md`
+
+未包含項目：
+
+- 未建立 production canonical URL / deployment-domain policy。
+- 未宣稱 full SEO certification。
+- 未建立 full WCAG audit、keyboard-only audit 或 screen-reader audit。
+- 未新增 Open Graph/social preview package。
+- 未新增 analytics/telemetry。
+- 未新增 backend routes、API schema changes、migrations、member/result/admin UI、automation、production deployment 或 production DB writes。
+- 未把 Playwright E2E 加入 CI 或 `codex-check`。
+
+驗證指令：
+
+```powershell
+npm run typecheck:shared
+npm run lint -w @taiwan-jackpot-genius/web
+npm run typecheck -w @taiwan-jackpot-genius/web
+npm run build -w @taiwan-jackpot-genius/web
+npm run test:e2e -w @taiwan-jackpot-genius/web
+.\scripts\codex-check.ps1 -SkipInstall
+git diff --check
+```
+
+目前結果：
+
+```text
+frontend shared TypeScript type check: passed
+frontend lint: passed
+frontend TypeScript type check: passed
+frontend Next.js build: passed; /robots.txt and /sitemap.xml generated
+Playwright E2E: passed; 22 tests covered metadata, sitemap, robots, accessibility smoke, public routes, invalid queries, unknown route, compliance copy, forbidden wording, and no-horizontal-overflow
+Full Codex check: passed; Ruff, frontend lint, mypy, workspace TypeScript type check, 120 Python tests, 89% total coverage, Alembic migration dry-run, Bandit, pip-audit, and node audit high-severity gate completed
+git diff --check: passed
+Residual risk: existing moderate Next/PostCSS advisory GHSA-qx2v-qp2m-jg93 remains advisory under current high-severity gate
+```

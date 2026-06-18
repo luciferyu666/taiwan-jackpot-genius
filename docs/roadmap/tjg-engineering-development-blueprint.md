@@ -1,7 +1,7 @@
 # TJG Engineering Development Blueprint v0.1
 
 Status: Accepted roadmap baseline
-Last updated: 2026-06-18
+Last updated: 2026-06-19
 Owning ADR: `docs/adr/ADR-Plan-001-tjg-engineering-development-blueprint.md`
 
 ## 1. Purpose
@@ -208,7 +208,7 @@ Required gates:
 | --- | --- | --- | --- | --- |
 | M1 | Project Foundation | Monorepo, local env, basic CI, Codex workflow, initial frontend/backend skeleton | WBS-00, WBS-01, WBS-16 | Mostly done |
 | M2 | Lottery Data Core | Data model, official import baseline, draw query APIs, data validation | WBS-02, WBS-03, WBS-04, WBS-05, WBS-14 | Partial |
-| M3 | Analytics Dashboard | Statistics services and trend visualization pages | WBS-04, WBS-05, WBS-06, WBS-10, WBS-14 | Partial; read-only dashboard app shell, homepage data-state integration, game detail / recent draw history route, draw-history controls, lightweight historical trend visualization, dedicated `/history` explorer, dedicated `/trends` explorer, and explicit frontend smoke/E2E route regression complete |
+| M3 | Analytics Dashboard | Statistics services and trend visualization pages | WBS-04, WBS-05, WBS-06, WBS-10, WBS-14 | Partial; read-only dashboard app shell, homepage data-state integration, game detail / recent draw history route, draw-history controls, lightweight historical trend visualization, dedicated `/history` explorer, dedicated `/trends` explorer, public metadata / sitemap / robots readiness, and explicit frontend smoke/E2E route regression complete |
 | M4 | Recommendation MVP | Baseline recommendation strategies, explanation, recommendation UI, disclaimer flow | WBS-04, WBS-05, WBS-06, WBS-09, WBS-13, WBS-14 | Partial |
 | M5 | Member System | Auth, member dashboard, saved recommendations, result checking | WBS-02, WBS-04, WBS-05, WBS-06, WBS-07, WBS-08, WBS-11, WBS-14 | Partial |
 | M6 | Backtesting & Model Versioning | Walk-forward backtesting, model/version management, strategy comparison center | WBS-02, WBS-04, WBS-05, WBS-09, WBS-12, WBS-14 | Planned / partial baseline |
@@ -222,9 +222,9 @@ Given the current repo state, use `docs/roadmap/next-engineering-task-layers.md`
 
 The first executable contracts for these slices now live under `docs/goals/`. Use the Goal Contract files as the execution layer before starting implementation.
 
-1. Latest completed frontend slice: Goal-003 Slice 8 dedicated trend/statistics explorer. It does not complete draw-number/date backend lookup, pagination, full historical search, trend date-range filtering, chart-data APIs, frontend unit tests, CI E2E provisioning, or adding E2E to `codex-check`.
+1. Latest completed frontend slice: Goal-003 Slice 9 SEO / metadata / sitemap / accessibility readiness. It does not complete draw-number/date backend lookup, pagination, full historical search, trend date-range filtering, chart-data APIs, production canonical URL policy, full WCAG audit, frontend unit tests, CI E2E provisioning, or adding E2E to `codex-check`.
 2. Parallel hardening: Goal-001 production-hardening backlog, import data-quality specs, parser planning, DB/migration quality, and security boundary checklist.
-3. Next explicit implementation choice: Goal-003 draw-number/date backend lookup hardening, trend date-range filtering / chart-data contract planning, or Goal-004 Quality Gate Expansion.
+3. Next explicit implementation choice: Goal-003 draw-number/date backend lookup hardening, trend date-range filtering / chart-data contract planning, production SEO/a11y hardening, or Goal-004 Quality Gate Expansion.
 4. Deferred until separate approval: remote official download, scheduled import, member result-checking UI, notifications, ML ranker, unattended automation, and production deployment.
 
 ## 8. Acceptance Criteria for Roadmap Use

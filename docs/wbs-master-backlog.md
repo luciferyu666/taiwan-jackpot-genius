@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active
-最後更新：2026-06-18
+最後更新：2026-06-19
 
 ## 1. 目的
 
@@ -229,7 +229,7 @@ Repo extension:
 | WBS-14.01 | 單元測試。 | Partial |
 | WBS-14.02 | 整合測試。 | Planned |
 | WBS-14.03 | 前端測試。 | Partial - public read-only dashboard route smoke tests now cover homepage, game detail, draw-history controls, history explorer, trend explorer, invalid query fallback, lightweight trend visualization labels, and mobile usability; frontend unit/component tests planned |
-| WBS-14.04 | E2E 測試。 | Partial - explicit local Playwright route smoke command exists and passes with 19 tests covering the public history explorer, dedicated trend explorer, and lightweight trend visualization; CI/browser provisioning and codex-check integration planned |
+| WBS-14.04 | E2E 測試。 | Partial - explicit local Playwright route smoke command exists and passes with 22 tests covering the public history explorer, dedicated trend explorer, lightweight trend visualization, public metadata, sitemap, robots, accessibility smoke, and mobile usability; CI/browser provisioning and codex-check integration planned |
 | WBS-14.05 | ML 測試。 | Planned |
 | WBS-14.06 | 資料品質測試。 | Partial |
 | WBS-14.07 | 非功能測試。 | Partial |
@@ -309,10 +309,10 @@ Given the current repo state, the next narrow implementation slices should follo
 
 The first four slices are now captured as executable Goal Contracts under `docs/goals/`.
 
-1. Latest completed mainline: WBS-11.03 / WBS-04.05 / WBS-02.01 / WBS-05.04 - Goal-002 Recommendation Result Checking Domain Service is complete through Slice 8; WBS-06 / WBS-05 / WBS-10 / WBS-14 - Goal-003 Slice 8 dedicated trend/statistics explorer is complete. Do not treat this as full Goal-003 completion.
+1. Latest completed mainline: WBS-11.03 / WBS-04.05 / WBS-02.01 / WBS-05.04 - Goal-002 Recommendation Result Checking Domain Service is complete through Slice 8; WBS-06 / WBS-05 / WBS-10 / WBS-14 - Goal-003 Slice 9 SEO / metadata / sitemap / accessibility readiness is complete. Do not treat this as full Goal-003 completion.
 2. Parallel hardening: WBS-03.05 / WBS-03.06 / WBS-12.02 - Goal-001 data-quality, parser, admin-review, and import hardening backlog.
 3. Parallel hardening: WBS-02.01 / WBS-02.03 / WBS-14 - import-job schema review, repository tests, migration policy, and quality-gate preparation.
-4. Next explicit implementation choice: WBS-06.05 draw-number/date backend lookup hardening, WBS-06.07 date-range trend filtering / chart-data contract planning, or WBS-14 / WBS-16 - Goal-004 Quality Gate Expansion.
+4. Next explicit implementation choice: WBS-06.05 draw-number/date backend lookup hardening, WBS-06.07 date-range trend filtering / chart-data contract planning, WBS-13 / WBS-14 production SEO/a11y hardening, or WBS-14 / WBS-16 - Goal-004 Quality Gate Expansion.
 5. Later start: release evidence expansion, issue/milestone templates, dependency advisory review, and frontend E2E/unit tests.
 6. Deferred until separate approval: remote official download, scheduled import, member result-checking UI, notifications, ML ranker, unattended automation, and production deployment.
 
@@ -320,7 +320,7 @@ The first four slices are now captured as executable Goal Contracts under `docs/
 | --- | --- | --- |
 | Goal-001 Official Data Import Pipeline | WBS-03.03 / WBS-03.06 / WBS-02.03 / WBS-12.02 | `docs/goals/goal-001-official-data-import-pipeline.md` |
 | Goal-002 Recommendation Result Checking Domain Service | WBS-11.03 / WBS-04.05 / WBS-02.01 / WBS-05.04 | `docs/goals/goal-002-recommendation-result-checking-domain-service.md` |
-| Goal-003 Frontend Read-only Dashboard | WBS-06.04 / WBS-06.05 / WBS-06.07 / WBS-10.03 / WBS-14.03 | `docs/goals/goal-003-frontend-read-only-dashboard.md`；Slice 1 app shell complete; Slice 2 homepage data states complete; Slice 3 game detail / recent draw history route complete; Slice 4 frontend smoke/E2E route regression complete; Slice 5 draw-history controls / trend refinement complete; Slice 6 lightweight trend visualization complete; Slice 7 dedicated draw-history explorer complete; Slice 8 dedicated trend/statistics explorer complete |
+| Goal-003 Frontend Read-only Dashboard | WBS-06.04 / WBS-06.05 / WBS-06.07 / WBS-10.03 / WBS-14.03 | `docs/goals/goal-003-frontend-read-only-dashboard.md`；Slice 1 app shell complete; Slice 2 homepage data states complete; Slice 3 game detail / recent draw history route complete; Slice 4 frontend smoke/E2E route regression complete; Slice 5 draw-history controls / trend refinement complete; Slice 6 lightweight trend visualization complete; Slice 7 dedicated draw-history explorer complete; Slice 8 dedicated trend/statistics explorer complete; Slice 9 SEO / metadata / sitemap / accessibility readiness complete |
 | Goal-004 Quality Gate Expansion | WBS-14.03 / WBS-14.04 / WBS-14.07 / WBS-16.02 / WBS-16.04 | `docs/goals/goal-004-quality-gate-expansion.md` |
 
 ## 23. Source

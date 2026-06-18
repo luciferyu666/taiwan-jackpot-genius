@@ -5,12 +5,13 @@
 
 ## Scope
 
-This memory covers Goal-003 Slice 1 through Slice 8: the public read-only
+This memory covers Goal-003 Slice 1 through Slice 9: the public read-only
 dashboard app shell, API consumption plan, homepage data integration, game
 detail route, draw-history display controls, trend copy refinement, UI state
 coverage, lightweight trend visualization, dedicated draw-history explorer,
-dedicated trend/statistics explorer, browser verification, and explicit
-Playwright route smoke regression for the existing `apps/web` Next.js frontend.
+dedicated trend/statistics explorer, SEO / metadata / sitemap / accessibility
+readiness, browser verification, and explicit Playwright route smoke regression
+for the existing `apps/web` Next.js frontend.
 
 ## What Worked
 
@@ -40,6 +41,10 @@ Playwright route smoke regression for the existing `apps/web` Next.js frontend.
 | `goal-003-trends-004` | The dedicated `/trends` explorer should keep URL state server-rendered and allowlisted. Use `game=lotto649|super-lotto638|daily-cash`, `limit=30|60|100`, `top=6|8|10`, and `view=summary|detailed`; invalid values must fall back before the API call. | `apps/web/src/lib/trend-explorer-data.ts`, `apps/web/app/trends/page.tsx` |
 | `goal-003-trends-005` | Slice 8 sends only `limit` and `top` to `GET /api/games/{code}/stats?limit=...&top=...`; `game` selects the route code after allowlist fallback and `view` remains frontend presentation state only. | `docs/frontend/read-only-dashboard-api-consumption-plan.md`, `apps/web/src/lib/trend-explorer-data.ts` |
 | `goal-003-trends-006` | Trend explorer regression needs navigation coverage from homepage, game detail, and history routes, plus invalid `/trends` query and mobile no-overflow coverage. | `apps/web/e2e/read-only-dashboard.spec.ts` |
+| `goal-003-seo-a11y-001` | Slice 9 metadata should stay safe and product-boundary aware: historical data, statistics, rational participation, and non-guarantee positioning only. Do not use prediction, guarantee, ticket-sale, agency, investment-return, or official-affiliation language in metadata. | `apps/web/app/layout.tsx`, `apps/web/app/page.tsx`, `apps/web/app/games/[code]/page.tsx`, `apps/web/app/history/page.tsx`, `apps/web/app/trends/page.tsx` |
+| `goal-003-seo-a11y-002` | Sitemap should include only public read-only routes: `/`, `/games/lotto649`, `/games/super-lotto638`, `/games/daily-cash`, `/history`, and `/trends`. Keep member/admin/API/result/check/future owner-scoped routes out until separately approved. | `apps/web/app/sitemap.ts`, `apps/web/e2e/read-only-dashboard.spec.ts` |
+| `goal-003-seo-a11y-003` | Robots should allow the public read-only route families and conservatively disallow dashboard, API, admin, member, and recommendation paths until production crawler policy is reviewed. | `apps/web/app/robots.ts`, `apps/web/e2e/read-only-dashboard.spec.ts` |
+| `goal-003-seo-a11y-004` | Treat accessibility assertions in Slice 9 as smoke checks only: title/meta, heading, visible `main`, accessible primary navigation, compliance copy, and no horizontal overflow. Do not claim full WCAG audit from these tests. | `apps/web/e2e/read-only-dashboard.spec.ts`, `docs/verification/goal-003-frontend-read-only-dashboard.md` |
 
 ## Known Pitfalls
 
@@ -58,14 +63,21 @@ Playwright route smoke regression for the existing `apps/web` Next.js frontend.
 | `goal-003-pitfall-011` | On `/history`, clicking display-mode links immediately after a prior query navigation can race with server-route re-rendering. | Wait for the visible `目前檢視：...` summary to reflect the previous query change before clicking the next control. |
 | `goal-003-pitfall-012` | Adding `/trends` navigation introduced multiple links with similar text, so broad Playwright link selectors can become ambiguous. | Use exact accessible names or href selectors such as `a[href^="/trends?game="]` for route-link assertions. |
 | `goal-003-pitfall-013` | On `/trends`, clicking detailed view immediately after a prior `top` or `limit` query navigation can race with App Router re-rendering. | Wait for the visible `目前檢視：... / Top ... / 摘要模式` summary before clicking the detailed-mode link. |
+| `goal-003-pitfall-014` | Importing runtime values from the shared package index inside Next.js page metadata can fail during `next build` if the shared package points at generated `.js` files that are not emitted in-place. | For route metadata, prefer a small local display-name map or a stable frontend-side constant until the shared package runtime build boundary is finalized. |
+| `goal-003-pitfall-015` | Root `metadata.title.template` may not produce the exact browser title expected by Playwright when page metadata defines a title object/string differently. | Assert the actual browser title and make page metadata titles explicit when route-level SEO smoke checks require exact values. |
+| `goal-003-pitfall-016` | ARIA role queries can differ from DOM expectations; `header[aria-label="..."]` is not always found as a named `banner` role in Playwright. | Use stable scoped locators for the header and then assert nested navigation links by role/name inside the primary nav. |
 
 ## Task Exit State
 
-- Goal-003 full goal is not complete; Slice 1, Slice 2, Slice 3, Slice 4, Slice 5, Slice 6, Slice 7, and Slice 8 are complete.
+- Goal-003 full goal is not complete; Slice 1, Slice 2, Slice 3, Slice 4, Slice 5, Slice 6, Slice 7, Slice 8, and Slice 9 are complete.
 - `/` is a public read-only dashboard app shell.
 - `/games/lotto649`, `/games/super-lotto638`, and `/games/daily-cash` are public read-only game detail routes.
 - `/history` is a public read-only draw-history explorer route.
 - `/trends` is a public read-only trend/statistics explorer route.
+- Public route metadata exists for `/`, the three known game routes,
+  `/history`, and `/trends`.
+- `/sitemap.xml` lists only public read-only routes.
+- `/robots.txt` allows public read-only routes and disallows non-public paths.
 - `/games/not-a-game` renders safe global not-found.
 - Public shell no longer promotes member, admin, recommendation, or mutation paths.
 - Homepage consumes existing public Games/Stats/latest Draws APIs and preserves fallback behavior when the data service is unavailable.
@@ -92,20 +104,25 @@ Playwright route smoke regression for the existing `apps/web` Next.js frontend.
 - Slice 8 did not add backend routes, shared API schema changes, migrations,
   charting dependencies, member/result/admin UI, automation, external tools,
   production deployment, or production DB writes.
+- Slice 9 did not add backend routes, shared API schema changes, migrations,
+  member/result/admin UI, analytics/telemetry, automation, external tools,
+  production deployment, or production DB writes.
 - Route loading plus ready/partial/empty/error/fallback states exist for homepage dashboard sections.
 - Route loading plus ready/partial/empty/error/fallback states exist for game detail sections.
 - Desktop and mobile CDP verification passed with no horizontal overflow.
 - Explicit Playwright route smoke/E2E coverage exists for `/`, the three known
   game detail routes, `/history`, `/trends`, draw-history controls, invalid
   query fallback, loaded-row history filtering, mobile control usability,
-  lightweight trend visualization labels, trend explorer controls, and unknown
-  game route.
+  lightweight trend visualization labels, trend explorer controls, metadata,
+  sitemap, robots, accessibility smoke basics, and unknown game route.
 - Frontend unit/component tests remain unimplemented.
 - E2E remains explicit-only and is not part of CI or `codex-check` yet.
+- Production canonical URL policy and full WCAG audit remain unimplemented.
 
 ## Next Useful Task Memories
 
 - `phase-2-frontend-history-page.md` for Slice 7 route-specific decisions and future draw-number/date lookup hardening.
 - `phase-2-frontend-trends-page.md` for Slice 8 route-specific decisions and future date-range/chart-data hardening.
+- `phase-2-frontend-seo-a11y-readiness.md` for Slice 9 route-specific metadata, sitemap/robots, and accessibility-smoke decisions.
 - `phase-2-frontend-quality-gates.md` after E2E is promoted into CI /
   `codex-check` or frontend unit/component tests are introduced.

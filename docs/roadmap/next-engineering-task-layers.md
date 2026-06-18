@@ -19,8 +19,8 @@ Current premise:
 - Implementation commit: `cd266c9 feat(data): add official import job audit pipeline`.
 - Acceptance-state commit: `71deee4 docs(state): record goal 001 acceptance status`.
 - Goal-002 Recommendation Result Checking Domain Service is complete through Slice 8.
-- Goal-003 Slice 8 dedicated trend/statistics explorer is complete.
-- Do not start later Goal-003 draw-number/date backend lookup hardening, trend date-range/chart-data expansion, Goal-004, member result UI, notifications, ML ranker, remote download, scheduled import, automation, or production deployment without a new explicit slice request.
+- Goal-003 Slice 9 SEO / metadata / sitemap / accessibility readiness is complete.
+- Do not start later Goal-003 draw-number/date backend lookup hardening, trend date-range/chart-data expansion, production SEO/a11y hardening, Goal-004, member result UI, notifications, ML ranker, remote download, scheduled import, automation, or production deployment without a new explicit slice request.
 - Goal-002 Slice 1 is accepted as pure domain result checking only.
 - Goal-002 Slice 2 records schema assessment and validation hardening.
 - Goal-002 Slice 3 records local/test `recommendation_results` migration and repository persistence; API/member/batch owner-boundary work remains deferred until explicitly approved.
@@ -49,15 +49,19 @@ Current premise:
   explorer adapter, game/limit/top/view query allowlists, homepage/game-detail/
   history navigation, extended Playwright route smoke coverage, and
   verification/project-state/memory sync.
+- Goal-003 Slice 9 records strategy brief, public route metadata, sitemap,
+  robots, metadata/accessibility route smoke coverage, and
+  verification/project-state/memory sync.
 
 ## Layer 1: Execute Immediately
 
-No exclusive immediate mainline is currently active after Goal-003 Slice 8.
+No exclusive immediate mainline is currently active after Goal-003 Slice 9.
 
 Next implementation must be selected explicitly from:
 
 - Later Goal-003 slice: draw-number/date backend lookup hardening, trend
-  date-range filtering, chart-data API planning, or frontend quality-gate work.
+  date-range filtering, chart-data API planning, production SEO/a11y hardening,
+  or frontend quality-gate work.
 - Goal-004 Quality Gate Expansion.
 - A separately approved hardening slice from Layer 2.
 
@@ -242,6 +246,27 @@ Goal-003 Slice 8 completed:
 - Verification:
   `docs/verification/goal-003-frontend-read-only-dashboard.md`
 
+Goal-003 Slice 9 completed:
+
+- Strategy brief:
+  `docs/goals/goal-003-frontend-read-only-dashboard/slice-9-seo-accessibility-readiness-strategy-brief.md`
+- Public route metadata:
+  `apps/web/app/layout.tsx`
+  `apps/web/app/page.tsx`
+  `apps/web/app/games/[code]/page.tsx`
+  `apps/web/app/history/page.tsx`
+  `apps/web/app/trends/page.tsx`
+- Sitemap and robots:
+  `apps/web/app/sitemap.ts`
+  `apps/web/app/robots.ts`
+- Extended Playwright route smoke coverage:
+  `apps/web/e2e/read-only-dashboard.spec.ts`
+- API consumption plan and smoke assessment:
+  `docs/frontend/read-only-dashboard-api-consumption-plan.md`
+  `docs/frontend/frontend-smoke-test-harness-assessment.md`
+- Verification:
+  `docs/verification/goal-003-frontend-read-only-dashboard.md`
+
 ## Layer 2: Parallel Hardening
 
 These tasks can be prepared in parallel, but should not interrupt the selected
@@ -284,6 +309,10 @@ Possible future Goal splits:
 - Consider adding `apps/api/tests/test_result_checking.py` to a future Quality Gate Expansion smoke set.
 - Consider whether Goal-003 Playwright smoke/E2E should be promoted into CI or
   `codex-check` after browser provisioning is documented.
+- Decide production canonical URL / metadataBase policy before production SEO
+  sign-off.
+- Plan a separate full accessibility audit; current coverage is route smoke
+  only, not WCAG certification.
 - Keep existing npm moderate Next/PostCSS advisories on the pre-production review list.
 
 ## Layer 3: Start Later
@@ -291,7 +320,8 @@ Possible future Goal splits:
 These tasks should wait until a separate Goal Contract or slice is approved.
 
 - Goal-003 draw-number/date backend lookup hardening, trend date-range
-  filtering, chart-data API planning, or heavier charting evaluation.
+  filtering, chart-data API planning, production SEO/a11y hardening, or heavier
+  charting evaluation.
 - Goal-004 Quality Gate Expansion, including possible CI/browser provisioning
   for the new frontend smoke/E2E harness.
 - Remote official download.
@@ -313,7 +343,7 @@ These tasks should wait until a separate Goal Contract or slice is approved.
 
 ## Shortest Executable Path
 
-1. Pick the next approved slice: a later Goal-003 draw-number/date backend lookup hardening, trend date-range/chart-data expansion, or Goal-004.
+1. Pick the next approved slice: a later Goal-003 draw-number/date backend lookup hardening, trend date-range/chart-data expansion, production SEO/a11y hardening, or Goal-004.
 2. Start with strategy brief and the smallest relevant skill gates.
 3. Implement only the approved frontend or quality-gate scope.
 4. Run targeted checks and `.\scripts\codex-check.ps1 -SkipInstall`.

@@ -1,6 +1,6 @@
 # Goal-003 Frontend Read-only Dashboard Verification
 
-Status: Slice 8 local verification passed
+Status: Slice 9 local verification passed
 Date: 2026-06-19
 Timezone: Asia/Taipei
 
@@ -21,7 +21,9 @@ charting dependency or changing backend API contracts. Goal-003 Slice 7 adds a
 dedicated public read-only `/history` draw-history explorer with safe URL query
 state and loaded-row filtering. Goal-003 Slice 8 adds a dedicated public
 read-only `/trends` statistics explorer using only the existing public stats
-endpoint with allowlisted query state.
+endpoint with allowlisted query state. Goal-003 Slice 9 adds public route
+metadata, sitemap, robots, and stronger accessibility / metadata route smoke
+coverage without changing backend APIs or adding non-public UI.
 
 Included:
 
@@ -75,6 +77,15 @@ Included:
 - Playwright route smoke coverage for `/trends`, invalid trend query fallback,
   game/limit/top/view switches, desktop/mobile no-horizontal-overflow, and
   required compliance copy.
+- Public route metadata for `/`, the three game detail routes, `/history`, and
+  `/trends`.
+- App Router sitemap at `/sitemap.xml` containing only public read-only routes.
+- App Router robots output at `/robots.txt` allowing public read-only routes and
+  disallowing dashboard, API, admin, member, and recommendation paths.
+- Playwright metadata / accessibility readiness coverage for title,
+  description, headings, main landmark, accessible primary navigation,
+  compliance copy, forbidden wording absence, sitemap, robots, invalid query
+  safety, unknown route safety, and desktop/mobile overflow.
 
 Excluded:
 
@@ -118,6 +129,9 @@ Excluded:
 | `14756cf` | Slice 8 trend/statistics explorer strategy brief. |
 | `371c639` | Public read-only `/trends` route, trend adapter, components, styles, and navigation links. |
 | `ef65b2d` | Extended Playwright route smoke coverage for the trend explorer. |
+| `1434779` | Slice 9 SEO / metadata / sitemap / accessibility readiness strategy brief. |
+| `b62cafe` | Public route metadata, sitemap, and robots readiness files. |
+| `2f63cca` | Extended Playwright metadata, sitemap, robots, and accessibility smoke coverage. |
 
 ## Runtime And Dependency Snapshot
 
@@ -136,8 +150,8 @@ Excluded:
 | `npm run typecheck:shared` | Passed |
 | `npm run lint -w @taiwan-jackpot-genius/web` | Passed |
 | `npm run typecheck -w @taiwan-jackpot-genius/web` | Passed |
-| `npm run build -w @taiwan-jackpot-genius/web` | Passed; Next.js build produced `/`, `/dashboard/recommendations`, dynamic `/games/[code]`, dynamic `/history`, and dynamic `/trends`. |
-| `npm run test:e2e -w @taiwan-jackpot-genius/web` | Passed; 19 Playwright tests covered homepage, three game detail routes, draw-history controls, count/mode changes, invalid query fallback, mobile control usability, trend visualization labels, `/history` defaults, game/limit/view switches, loaded-row filtering, invalid history query fallback, `/trends` defaults, trend game/limit/top/view switches, invalid trend query fallback, trend navigation links, unknown game route, desktop/mobile overflow, compliance copy, forbidden wording, visible states, and stack-trace absence. |
+| `npm run build -w @taiwan-jackpot-genius/web` | Passed; Next.js build produced `/`, `/dashboard/recommendations`, dynamic `/games/[code]`, dynamic `/history`, dynamic `/trends`, `/robots.txt`, and `/sitemap.xml`. |
+| `npm run test:e2e -w @taiwan-jackpot-genius/web` | Passed; 22 Playwright tests covered homepage, three game detail routes, draw-history controls, count/mode changes, invalid query fallback, mobile control usability, trend visualization labels, `/history` defaults, game/limit/view switches, loaded-row filtering, invalid history query fallback, `/trends` defaults, trend game/limit/top/view switches, invalid trend query fallback, trend navigation links, public-route title/meta description, heading/main/nav accessibility smoke, sitemap route allow/exclude rules, robots allow/disallow rules, unknown game route, desktop/mobile overflow, compliance copy, forbidden wording, visible states, and stack-trace absence. |
 | `git diff --check` | Passed. |
 | `rg -n "必中|保證|精準預測|破解|穩賺|補償效應" apps/web -S` | Reviewed; matches are required non-guarantee copy (`不保證中獎`) and the E2E forbidden-wording assertion pattern. |
 | Browser CDP desktop/mobile verification | Passed for Slice 3; details below. |
@@ -506,6 +520,71 @@ Deferred:
 - CI/browser provisioning for E2E,
 - adding E2E to `codex-check`.
 
+## Slice 9 SEO / Metadata / Sitemap / Accessibility Readiness
+
+Goal-003 Slice 9 adds public-readiness polish for the existing public read-only
+routes. It is frontend-only and does not change backend routes, shared API
+schemas, persistence, member flows, admin flows, analytics, telemetry,
+automation, or deployment.
+
+Files:
+
+- `docs/goals/goal-003-frontend-read-only-dashboard/slice-9-seo-accessibility-readiness-strategy-brief.md`
+- `apps/web/app/layout.tsx`
+- `apps/web/app/page.tsx`
+- `apps/web/app/games/[code]/page.tsx`
+- `apps/web/app/history/page.tsx`
+- `apps/web/app/trends/page.tsx`
+- `apps/web/app/sitemap.ts`
+- `apps/web/app/robots.ts`
+- `apps/web/e2e/read-only-dashboard.spec.ts`
+- `docs/frontend/read-only-dashboard-api-consumption-plan.md`
+- `docs/frontend/frontend-smoke-test-harness-assessment.md`
+
+Implemented behavior:
+
+| Area | Status |
+| --- | --- |
+| Global metadata | `apps/web/app/layout.tsx` now defines safe default metadata, title template, application name, metadata base, and index/follow defaults for public content. |
+| Homepage metadata | `/` has a safe title and description focused on historical data, trends, and rational participation; it includes non-guarantee positioning. |
+| Game metadata | `/games/lotto649`, `/games/super-lotto638`, and `/games/daily-cash` use known-code metadata through `generateMetadata`; unsupported codes get safe not-found metadata. |
+| History metadata | `/history` has a safe title and description for historical draw review and rational participation. |
+| Trends metadata | `/trends` has a safe title and description for historical trend/statistics exploration. |
+| Sitemap | `/sitemap.xml` includes only `/`, the three public game detail routes, `/history`, and `/trends`. |
+| Robots | `/robots.txt` allows `/`, `/games/`, `/history`, and `/trends`, and disallows `/dashboard/`, `/api/`, `/admin/`, `/member/`, and `/recommendations/`. |
+| Accessibility smoke | Playwright checks public route titles/descriptions, at least one heading, visible `main`, accessible primary navigation, required compliance copy, forbidden wording absence, and desktop/mobile no-horizontal-overflow. |
+
+Sitemap exclusion evidence:
+
+- member/dashboard paths are not listed;
+- admin paths are not listed;
+- API paths are not listed;
+- recommendation owner/result/check paths are not listed;
+- future non-public paths are excluded until a later approved scope changes
+  the crawler policy.
+
+Slice 9 Playwright coverage:
+
+| Area | Assertion status |
+| --- | --- |
+| Public metadata | `/`, the three known game routes, `/history`, and `/trends` expose route-specific safe titles and meta descriptions. |
+| Accessibility basics | Public routes expose a visible heading, visible final `main` landmark, accessible site navigation, brand link, and primary navigation links. |
+| Sitemap | `/sitemap.xml` includes the public read-only route set and excludes member/admin/API/result/check paths. |
+| Robots | `/robots.txt` allows public read-only routes and disallows dashboard/API/admin/member/recommendation paths. |
+| Product boundary | Metadata and visible page text avoid guarantee, prediction-certainty, investment-return, ticket-sale/agency, and official-affiliation wording while preserving required non-guarantee copy. |
+| Route safety | Invalid `/history` and `/trends` query routes and unknown game routes remain safe and expose no stack traces. |
+| Responsive | Desktop and mobile route checks still include no-horizontal-overflow coverage. |
+
+Deferred:
+
+- production canonical URL / deployment-domain policy;
+- full WCAG audit beyond route smoke checks;
+- Open Graph / social image package;
+- schema.org structured data;
+- frontend unit/component tests;
+- CI/browser provisioning for E2E;
+- adding E2E to `codex-check`.
+
 ## Browser Verification
 
 Slice 1 verification used the already built frontend with `next start` on
@@ -660,6 +739,11 @@ the dedicated `/trends` explorer. It validates `game`, `limit`, `top`, and
 `apps/web/src/lib/read-only-api.ts`, shared TypeScript API schemas, backend
 routes, or backend query behavior.
 
+Slice 9 adds no adapter and no API consumption. Metadata, sitemap, and robots
+are implemented through App Router files only. The sitemap and robots outputs
+do not call owner-scoped recommendation result APIs, auth APIs, admin APIs,
+import/scheduler APIs, notifications, or mutation endpoints.
+
 ## Product Boundary Evidence
 
 Homepage copy now uses product-facing Traditional Chinese terms:
@@ -686,36 +770,52 @@ The app shell also preserves random-draw, no investment return, no ticket sale,
 no ticket agency, no Taiwan Lottery affiliation, 18+ and responsible-gaming
 copy.
 
+Slice 9 metadata uses the same safe positioning. Titles and meta descriptions
+describe historical data, statistics, trends, rational participation, and
+non-guarantee boundaries. They do not claim prediction certainty, guaranteed
+winning, investment return, ticket sales, ticket agency, or Taiwan Lottery
+affiliation. Playwright checks route metadata and rendered page text for these
+boundaries.
+
 ## Strategy Self-Review
 
 Strategy source:
 
-- `docs/goals/goal-003-frontend-read-only-dashboard/slice-8-trend-statistics-explorer-strategy-brief.md`
+- `docs/goals/goal-003-frontend-read-only-dashboard/slice-9-seo-accessibility-readiness-strategy-brief.md`
 
 Was the Strategy Brief followed?
 
-- Yes. Implementation stayed inside the frontend-only public read-only trend
-  explorer scope and did not add backend routes, API schema changes, charting
-  dependencies, member flows, result UI, admin flows, automation, deployment, or
-  production data writes.
+- Yes. Implementation stayed inside frontend-only public route metadata,
+  sitemap, robots, and smoke-test readiness scope. It did not add backend
+  routes, API schema changes, charting dependencies, member flows, result UI,
+  admin flows, analytics/telemetry, automation, deployment, or production data
+  writes.
 
 Deviations:
 
-- None in implementation scope. Playwright selectors were tightened after
-  early route-smoke failures because new `/trends` links made broad link text
-  selectors ambiguous, and a detailed-mode click could race before the prior
-  `top=10` query navigation had visibly stabilized.
+- The first metadata implementation attempted to import shared game config at
+  runtime from the shared package index; `next build` exposed an unresolved
+  package import. The final implementation uses a small local metadata map for
+  display names while preserving route allowlists through existing frontend
+  code.
+- The first route-title expectation assumed the root title template would apply
+  to page metadata. Browser verification showed exact page titles, so route
+  metadata now defines full safe titles explicitly.
+- Playwright navigation and accessibility selectors were tightened after route
+  smoke exposed ambiguous navigation links and App Router query-navigation
+  timing on the trends page.
 
 Wasteful steps:
 
-- Initial E2E runs exposed selector ambiguity and search-param navigation
-  timing. The tests now use href/exact selectors for the new navigation links
-  and wait for visible trend summaries before the next control click.
+- The failed `next build` and early E2E runs were useful red/green evidence.
+  They exposed package-boundary, metadata-title, role-name, strict-selector, and
+  route-navigation assumptions before finalizing the implementation.
 
 Risky steps:
 
-- None. No external tools, dependencies, auth/member data, backend behavior,
-  migrations, automation, or production-impacting actions were introduced.
+- Low. No external tools, dependencies, auth/member data, backend behavior,
+  migrations, analytics/telemetry, automation, deployment, or
+  production-impacting actions were introduced.
 
 Validation evidence:
 
@@ -723,7 +823,7 @@ Validation evidence:
 - `npm run lint -w @taiwan-jackpot-genius/web`: passed.
 - `npm run typecheck -w @taiwan-jackpot-genius/web`: passed.
 - `npm run build -w @taiwan-jackpot-genius/web`: passed.
-- `npm run test:e2e -w @taiwan-jackpot-genius/web`: passed, 19 tests.
+- `npm run test:e2e -w @taiwan-jackpot-genius/web`: passed, 22 tests.
 - `.\scripts\codex-check.ps1 -SkipInstall`: passed with 120 Python tests and
   89% total coverage.
 
@@ -735,8 +835,9 @@ Recommendation:
 
 - Keep this strategy for frontend-only read-only route slices. Use a new
   strategy brief before draw-number/date backend search, pagination, trend
-  date-range filtering, chart-data APIs, charting dependencies, member result
-  UI, or CI quality-gate expansion.
+  date-range filtering, chart-data APIs, charting dependencies, production SEO
+  domain/canonical policy, full WCAG audit, member result UI, or CI
+  quality-gate expansion.
 
 ## Rubric Judge
 
@@ -744,6 +845,13 @@ Rubric used: `docs/agent/rubrics/frontend-ui-rubric.md`.
 
 Evidence reviewed:
 
+- Goal-003 Slice 9 strategy brief.
+- Public route metadata in `layout.tsx`, homepage, game detail, history, and
+  trends routes.
+- `apps/web/app/sitemap.ts` and generated `/sitemap.xml` route scope.
+- `apps/web/app/robots.ts` and generated `/robots.txt` allow/disallow scope.
+- Extended Playwright route smoke coverage for metadata, sitemap, robots, and
+  accessibility basics.
 - Goal-003 Slice 8 strategy brief.
 - `/trends` route implementation.
 - `apps/web/src/lib/trend-explorer-data.ts`.
@@ -788,17 +896,17 @@ Scores:
 
 | Dimension | Score | Note |
 | --- | --- | --- |
-| Page job and workflow | 5 | `/trends` lets users select supported games, 30/60/100 stats windows, Top 6/8/10 rankings, and summary/detailed views with explicit ready/empty/error/fallback states. Homepage, game detail, and history routes link into the explorer. |
-| Design quality | 4 | Trustworthy data-product style and clear hierarchy; route uses a focused control surface, historical summary cards, ranked number groups, and detail tables without gambling hype or unsupported chart-heavy UI. |
-| Compliance copy | 5 | Non-guarantee, historical-only, no-ticket-sale/agency, no official affiliation, 18+, and budget reminder are visible on `/trends`, `/history`, homepage, and known game detail routes. |
-| Responsiveness / accessibility | 5 | Playwright desktop/mobile route checks include `/trends` and invalid trend query routes with no horizontal overflow; controls have accessible names and visible current state. |
-| Verification | 5 | Shared typecheck, frontend lint/typecheck/build, explicit Playwright smoke/E2E with 19 tests, forbidden-copy checks, and full codex-check passed. |
+| Page job and workflow | 5 | The public read-only route set now has safe metadata, sitemap, robots, and route smoke coverage while preserving homepage, game detail, history, and trends workflows. |
+| Design quality | 4 | Trustworthy data-product style and clear hierarchy remain intact; Slice 9 adds readiness polish without gambling hype, unsupported chart-heavy UI, or new visual churn. |
+| Compliance copy | 5 | Non-guarantee, historical-only, no-ticket-sale/agency, no official affiliation, 18+, and budget reminder are visible on public routes and checked in metadata-aware smoke tests. |
+| Responsiveness / accessibility | 5 | Playwright desktop/mobile route checks include public routes, invalid query routes, heading/main landmark checks, accessible primary navigation, and no horizontal overflow. |
+| Verification | 5 | Shared typecheck, frontend lint/typecheck/build, explicit Playwright smoke/E2E with 22 tests, sitemap/robots checks, forbidden-copy checks, and full codex-check passed. |
 
 Critical failures: none.
 
 Decision: Pass.
 
-Required revisions: none for Slice 8.
+Required revisions: none for Slice 9.
 
 Residual risks:
 
@@ -807,9 +915,9 @@ Residual risks:
 - E2E depends on local Chrome channel availability until CI/browser
   provisioning is documented.
 - Draw-number/date backend lookup, pagination, full historical search, trend
-  date-range filtering, chart-data API, and heavier charting remain future
-  slices; Slice 8 is only the public read-only trend explorer over the existing
-  aggregate stats response.
+  date-range filtering, chart-data API, heavier charting, production
+  canonical-domain policy, and full WCAG audit remain future slices; Slice 9 is
+  only public readiness polish over the existing public route set.
 - Existing npm moderate Next/PostCSS advisory remains a pre-production review
   item under the current high-severity gate.
 
@@ -820,13 +928,17 @@ Residual risks:
   CI or `codex-check`.
 - Local E2E depends on the system Chrome channel; future CI adoption needs an
   explicit browser provisioning decision.
-- Manual CDP was not rerun for Slice 8 because Playwright route smoke covered
-  desktop/mobile no-horizontal-overflow for `/trends` and invalid trend query
-  routes;
+- Manual CDP was not rerun for Slice 9 because Playwright route smoke covered
+  desktop/mobile no-horizontal-overflow for the public route set, invalid
+  history/trend query routes, and unknown game route safety;
   prior CDP evidence remains recorded for Slice 1 through Slice 3.
 - Draw-number/date backend lookup, pagination, full historical search,
   trend date-range filtering, chart-data API, and chart pages remain deferred
   to later Goal-003 slices.
+- Production canonical URL / metadataBase is currently a placeholder local
+  project URL until deployment-domain policy is explicitly selected.
+- Slice 9 adds accessibility smoke coverage only; it is not a full WCAG audit,
+  screen-reader audit, keyboard-only audit, or legal accessibility certification.
 - Existing member recommendation page still exists at
   `/dashboard/recommendations`, but the public app shell no longer promotes it.
 - Existing npm moderate Next/PostCSS advisories remain pre-production review

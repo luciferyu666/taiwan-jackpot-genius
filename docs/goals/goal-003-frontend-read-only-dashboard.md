@@ -1,6 +1,6 @@
 # Goal-003: Frontend Read-only Dashboard
 
-Status: Slice 8 complete; full goal not complete
+Status: Slice 9 complete; full goal not complete
 Last updated: 2026-06-19
 Source: `https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
 Readiness gate: `docs/goals/goal-003-frontend-read-only-dashboard/readiness-from-goal-002.md`
@@ -22,9 +22,11 @@ Readiness note:
   route with safe URL query state and loaded-row filtering. Goal-003 Slice 8
   adds the dedicated public read-only `/trends` trend/statistics explorer route
   with safe URL query state and no-dependency historical stat visualization.
-  Draw-number/date backend lookup, pagination, date-range trend filtering,
-  chart-data APIs, heavy charting, CI E2E provisioning, and frontend unit tests
-  still require later slices.
+  Goal-003 Slice 9 adds public route metadata, sitemap, robots, and stronger
+  metadata / accessibility route smoke coverage. Draw-number/date backend
+  lookup, pagination, date-range trend filtering, chart-data APIs, heavy
+  charting, production canonical URL policy, full WCAG audit, CI E2E
+  provisioning, and frontend unit tests still require later slices.
 
 Goal name:
 
@@ -310,6 +312,43 @@ slices:
 - CI/browser provisioning for E2E.
 - Adding E2E to `codex-check`.
 
+## Slice 9 Completion
+
+Completed scope:
+
+- Strategy brief:
+  `docs/goals/goal-003-frontend-read-only-dashboard/slice-9-seo-accessibility-readiness-strategy-brief.md`.
+- Public route metadata:
+  - `apps/web/app/layout.tsx`
+  - `apps/web/app/page.tsx`
+  - `apps/web/app/games/[code]/page.tsx`
+  - `apps/web/app/history/page.tsx`
+  - `apps/web/app/trends/page.tsx`
+- Sitemap and robots:
+  - `apps/web/app/sitemap.ts`
+  - `apps/web/app/robots.ts`
+- Playwright route smoke coverage now includes route titles, meta
+  descriptions, visible headings, visible `main` landmark, accessible primary
+  navigation, sitemap allow/exclude checks, robots allow/disallow checks,
+  invalid query safety, unknown route safety, compliance copy, forbidden
+  wording absence, and desktop/mobile no-horizontal-overflow.
+- API consumption plan, smoke harness assessment, verification evidence,
+  project state, WBS, roadmap, and memory are updated.
+
+Slice 9 did not complete the full Goal-003 outcome. The following remain future
+slices:
+
+- Draw-number backend lookup.
+- Date-range filtering for trend/history views.
+- Pagination.
+- Full historical search across unloaded rows.
+- Chart-data API contract and charting dependency evaluation, if needed.
+- Production canonical URL / `metadataBase` policy.
+- Full WCAG audit and keyboard/screen-reader validation.
+- Frontend unit tests.
+- CI/browser provisioning for E2E.
+- Adding E2E to `codex-check`.
+
 Non-goals:
 
 - Do not add mutating user actions.
@@ -373,7 +412,7 @@ Verification plan:
 - `npm run lint -w @taiwan-jackpot-genius/web`
 - `npm run build -w @taiwan-jackpot-genius/web` when frontend runtime changes are substantial.
 - `npm run test:e2e -w @taiwan-jackpot-genius/web` for explicit route smoke
-  regression after Slice 4, Slice 5, Slice 6, Slice 7, and Slice 8.
+  regression after Slice 4, Slice 5, Slice 6, Slice 7, Slice 8, and Slice 9.
 - `.\scripts\codex-check.ps1 -SkipInstall`
 - Browser verification for desktop and mobile using the available local browser path.
 - Screenshot or DOM assertion evidence under `docs/verification/` or `logs/` as appropriate.
@@ -420,6 +459,6 @@ Completion evidence:
 
 Current judge decision:
 
-- Slice 1 through Slice 8 are accepted locally with residual risks documented
+- Slice 1 through Slice 9 are accepted locally with residual risks documented
   in `docs/verification/goal-003-frontend-read-only-dashboard.md`.
   Full Goal-003 remains open.

@@ -1,6 +1,6 @@
 # Frontend Smoke Test Harness Assessment
 
-Status: Goal-003 Slice 8 coverage update
+Status: Goal-003 Slice 9 coverage update
 Date: 2026-06-19
 Timezone: Asia/Taipei
 
@@ -12,8 +12,9 @@ read-only route regression. Goal-003 Slice 5 extends the same Playwright setup
 with draw-history control, invalid-query fallback, mobile-control usability,
 and trend-label coverage. Goal-003 Slice 6 extends trend visualization
 coverage, Slice 7 extends the suite to the dedicated `/history` explorer route,
-and Slice 8 extends it to the dedicated `/trends` trend/statistics explorer
-route.
+Slice 8 extends it to the dedicated `/trends` trend/statistics explorer route,
+and Slice 9 extends it to public route metadata, sitemap, robots, and basic
+accessibility readiness checks.
 
 The harness remains an explicit command in this slice. It is not added to
 `.\scripts\codex-check.ps1` until browser provisioning and CI behavior are
@@ -231,6 +232,38 @@ Current Slice 8 local result:
 19 passed
 ```
 
+## Slice 9 Coverage Extension
+
+Slice 9 keeps the same Playwright harness and adds route smoke assertions for:
+
+- safe title and meta description on `/`, `/games/lotto649`,
+  `/games/super-lotto638`, `/games/daily-cash`, `/history`, and `/trends`;
+- at least one visible heading and a visible final `main` landmark on public
+  read-only routes;
+- accessible site navigation, brand link, and primary navigation links with
+  stable names;
+- required disclaimer, 18+ reminder, responsible-gaming copy, and forbidden
+  wording absence across public routes;
+- `/sitemap.xml` including only public read-only routes and excluding member,
+  admin, API, result, check, and future owner-scoped paths;
+- `/robots.txt` allowing public read-only routes while disallowing dashboard,
+  API, admin, member, and recommendation paths;
+- invalid history/trend query safety and unknown game route safety without
+  stack traces or unsafe copy;
+- desktop and mobile no-horizontal-overflow coverage for the public route set.
+
+The explicit command remains:
+
+```powershell
+npm run test:e2e -w @taiwan-jackpot-genius/web
+```
+
+Current Slice 9 local result:
+
+```text
+22 passed
+```
+
 ## Test Data / Mocking Strategy
 
 Do not introduce production network dependencies, external services, or fake
@@ -280,6 +313,15 @@ For Slice 8:
 - Continue using the same production `next build && next start` Playwright
   `webServer` path.
 - Treat `/trends` as part of the public read-only route regression set.
+
+For Slice 9:
+
+- Keep E2E explicit-only.
+- Do not add E2E to `codex-check` or GitHub Actions yet.
+- Continue using the same production `next build && next start` Playwright
+  `webServer` path.
+- Treat metadata, sitemap, robots, and basic accessibility smoke as public
+  readiness checks, not as full SEO certification or full WCAG audit evidence.
 
 Future Goal-004 / WBS-14 work should decide:
 
