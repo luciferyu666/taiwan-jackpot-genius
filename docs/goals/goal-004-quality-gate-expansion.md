@@ -129,7 +129,7 @@ Judge decision:
 | Slice | Status | Scope |
 | --- | --- | --- |
 | Slice 1 - Frontend E2E gate readiness | Complete | Local opt-in Playwright gate via `.\scripts\codex-check.ps1 -SkipInstall -IncludeE2E`; default gate and CI unchanged. |
-| Slice 2 - Agent plan compliance and execution deviation gate | Complete | Documentation-only governance extension defining deviation classes, Plan Compliance Gate, bad-plan escalation, and no-claim-without-verification requirements. |
+| Slice 2 - Agent plan compliance and execution deviation gate | Complete | Documentation-only governance extension defining the Slice 2 strategy brief, deviation classes, Plan Compliance Gate, bad-plan escalation, and no-claim-without-verification requirements. |
 
 Slice 2 did not change product runtime, frontend/backend behavior, migrations,
 CI behavior, dependencies, external tools, automation, production workflow, or

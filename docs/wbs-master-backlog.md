@@ -251,7 +251,7 @@ Repo extension:
 | ID | Scope | Current Status |
 | --- | --- | --- |
 | WBS-16.01 | 技術文件：README、architecture、system design specification、database schema、api spec、data import、ML pipeline、security、deployment、testing、runbook。 | Partial; `docs/architecture/tjg-system-design-spec.md` is proposed baseline, and `docs/presentation/tjg-project-brief.md` is the docs-only project presentation brief |
-| WBS-16.02 | 開發流程文件：branch strategy、commit convention、PR/issue templates、review checklists、release checklist、verification evidence、incident response。 | Partial - verification evidence, Goal/Rubric governance, Plan Compliance Gate, and Bad Plan Escalation Policy exist |
+| WBS-16.02 | 開發流程文件：branch strategy、commit convention、PR/issue templates、review checklists、release checklist、verification evidence、incident response。 | Partial - verification evidence, Goal/Rubric governance, Goal-004 Slice 2 strategy brief, Plan Compliance Gate, and Bad Plan Escalation Policy exist |
 | WBS-16.03 | 專案管理任務拆票：Epic、Issue、priority、dependency、milestone、owner、estimate、acceptance criteria。 | Partial |
 | WBS-16.04 | 驗收標準文件：MVP、v1.0、data correctness、security、UX、API、ML、deployment。 | Planned |
 
@@ -321,7 +321,7 @@ The first four slices are now captured as executable Goal Contracts under `docs/
 | Goal-001 Official Data Import Pipeline | WBS-03.03 / WBS-03.06 / WBS-02.03 / WBS-12.02 | `docs/goals/goal-001-official-data-import-pipeline.md` |
 | Goal-002 Recommendation Result Checking Domain Service | WBS-11.03 / WBS-04.05 / WBS-02.01 / WBS-05.04 | `docs/goals/goal-002-recommendation-result-checking-domain-service.md` |
 | Goal-003 Frontend Read-only Dashboard | WBS-06.04 / WBS-06.05 / WBS-06.07 / WBS-10.03 / WBS-14.03 | `docs/goals/goal-003-frontend-read-only-dashboard.md`；Slice 1 app shell complete; Slice 2 homepage data states complete; Slice 3 game detail / recent draw history route complete; Slice 4 frontend smoke/E2E route regression complete; Slice 5 draw-history controls / trend refinement complete; Slice 6 lightweight trend visualization complete; Slice 7 dedicated draw-history explorer complete; Slice 8 dedicated trend/statistics explorer complete; Slice 9 SEO / metadata / sitemap / accessibility readiness complete |
-| Goal-004 Quality Gate Expansion | WBS-14.03 / WBS-14.04 / WBS-14.07 / WBS-16.02 / WBS-16.04 | `docs/goals/goal-004-quality-gate-expansion.md`; Slice 1 frontend E2E gate readiness complete as local opt-in only; Slice 2 Agent plan compliance / execution deviation gate complete as docs-only governance |
+| Goal-004 Quality Gate Expansion | WBS-14.03 / WBS-14.04 / WBS-14.07 / WBS-16.02 / WBS-16.04 | `docs/goals/goal-004-quality-gate-expansion.md`; Slice 1 frontend E2E gate readiness complete as local opt-in only; Slice 2 Agent plan compliance / execution deviation gate complete as docs-only governance with strategy brief |
 
 ## 23. Source
 

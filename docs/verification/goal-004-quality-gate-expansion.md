@@ -21,6 +21,7 @@ changed.
 
 Goal-004 Slice 2 added:
 
+- `docs/goals/goal-004-quality-gate-expansion/slice-2-agent-plan-compliance-strategy-brief.md`.
 - `docs/tech-radar/2026-agent-plan-compliance-execution-deviation.md`.
 - `docs/agent/agent-execution-deviation-analysis.md`.
 - `docs/quality/agent-plan-compliance-gate.md`.
@@ -142,6 +143,7 @@ Slice 2 implementation commit: `af246c599b05062a5e893a3448b0f54c8e23436a`
 
 Docs created:
 
+- `docs/goals/goal-004-quality-gate-expansion/slice-2-agent-plan-compliance-strategy-brief.md`
 - `docs/tech-radar/2026-agent-plan-compliance-execution-deviation.md`
 - `docs/agent/agent-execution-deviation-analysis.md`
 - `docs/quality/agent-plan-compliance-gate.md`
@@ -191,7 +193,7 @@ Rubric Judge:
 | Field | Result |
 | --- | --- |
 | Rubric used | Documentation Quality Rubric, Security Review Rubric, Goal-004 completion criteria |
-| Requirement / outcome fit | 5 - required radar, deviation taxonomy, compliance gate, escalation policy, state/memory/WBS, and verification evidence are present. |
+| Requirement / outcome fit | 5 - required strategy brief, radar, deviation taxonomy, compliance gate, escalation policy, state/memory/WBS, and verification evidence are present. |
 | Domain / safety correctness | 5 - no lottery/product claims changed; no external skill, automation, production, or member-data action occurred. |
 | Plan compliance / execution discipline | 5 - scope stayed docs-only, non-goals were respected, and the first timeout was recorded rather than hidden. |
 | Tests / verification | 5 - `git diff --check` and full `codex-check -SkipInstall` passed; existing npm advisory remains documented residual risk. |
@@ -211,6 +213,53 @@ Residual risks:
 Scope confirmation: no runtime/product/frontend/backend/migration/dependency/CI
 workflow/external tool/automation/production workflow/member-data behavior was
 changed.
+
+### Supplemental Reconciliation: Slice 2 Strategy Brief
+
+Supplemental date: 2026-06-19
+Supplemental commit: recorded in the final Codex handoff for the commit that
+adds this reconciliation.
+
+The later Goal-004 Slice 2 task packet explicitly required
+`docs/goals/goal-004-quality-gate-expansion/slice-2-agent-plan-compliance-strategy-brief.md`.
+The Slice 2 governance docs, AGENTS rule, state, WBS, memory, and verification
+evidence already existed, but this strategy-brief file was missing. The
+supplemental update adds the missing strategy brief and synchronizes existing
+traceability references.
+
+Supplemental docs changed:
+
+- `docs/goals/goal-004-quality-gate-expansion/slice-2-agent-plan-compliance-strategy-brief.md`
+- `docs/goals/goal-004-quality-gate-expansion.md`
+- `docs/verification/goal-004-quality-gate-expansion.md`
+- `docs/99-project-state.md`
+- `docs/wbs-master-backlog.md`
+- `.agents/memory/project.md`
+- `.agents/memory/tasks/phase-2-frontend-quality-gates.md`
+
+Supplemental validation:
+
+| Command | Result |
+| --- | --- |
+| `git diff --check` | Pass. |
+| `.\scripts\codex-check.ps1 -SkipInstall` | Pass. Ruff, frontend lint, mypy, TypeScript typecheck, pytest coverage, Alembic dry-run, Bandit, Python dependency scan, and npm audit completed. |
+
+Supplemental `codex-check` details:
+
+- Python tests: `120 passed`.
+- Warnings: 2 known warnings.
+  - Starlette/FastAPI `TestClient` deprecation warning.
+  - Alembic `path_separator` deprecation warning.
+- Coverage: `TOTAL 1816 statements, 148 missed, 352 branches, 84 partial, 89%`.
+- Alembic migration dry-run passed through `20260618_0004_recommendation_results`.
+- Bandit passed.
+- Python dependency scan reported no known vulnerabilities.
+- npm audit completed with the existing moderate Next/PostCSS advisory.
+
+Scope confirmation: the supplemental update is docs/governance only. It did not
+change runtime behavior, product UI, backend routes, API schema, migrations,
+dependencies, CI workflow, external tools, external skills, automation,
+production workflow, production writes, or member-data behavior.
 
 ## Coverage Summary
 
