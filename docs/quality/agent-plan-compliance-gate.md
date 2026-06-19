@@ -78,6 +78,22 @@ Slice completion reports.
 
 This is guidance, not automated scoring.
 
+## Pilot Adoption Status
+
+Goal-004 Slice 4 applied the evidence template to selected recent slices under
+`docs/quality/plan-compliance-pilot/`.
+
+Pilot status:
+
+- selected slices: Goal-003 Slice 9, Goal-004 Slice 1, Goal-004 Slice 3;
+- all selected slices remain accepted with residual risks;
+- worktree status was not consistently recorded in older slice evidence;
+- automated scoring remains deferred;
+- CI/default gate integration remains deferred;
+- the template may be refined based on pilot findings.
+
+Do not convert this checklist into code from Slice 4 alone.
+
 ## Karpathy-Style Minimal Coding Rules
 
 Use `docs/agent/karpathy-style-minimal-ai-coding-rules.md` and
