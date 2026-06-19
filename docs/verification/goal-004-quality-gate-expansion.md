@@ -336,6 +336,116 @@ backend routes, API schema, migrations, dependencies, CI workflow,
 `codex-check` behavior, external tools, external skills, automation, production
 workflow, production writes, or member-data behavior.
 
+### Slice 3 Verification: Plan Compliance Evidence Template
+
+Slice 3 date: 2026-06-19
+Slice 3 commit: recorded in the final Codex handoff for the commit that adds
+this verification record.
+
+Goal-004 Slice 3 adds a reusable Plan Compliance Evidence Template and connects
+it to Rubric Judge and existing quality-governance gates.
+
+Docs created:
+
+- `docs/goals/goal-004-quality-gate-expansion/slice-3-plan-compliance-evidence-template-strategy-brief.md`
+- `docs/quality/plan-compliance-evidence-template.md`
+
+Docs updated:
+
+- `docs/goals/goal-004-quality-gate-expansion.md`
+- `docs/quality/agent-plan-compliance-gate.md`
+- `docs/quality/minimal-diff-and-overengineering-gate.md`
+- `docs/quality/bad-plan-escalation-policy.md`
+- `docs/agent/goal-oriented-agent-management-layer.md`
+- `docs/agent/goal-prompt-template.md`
+- `docs/agent/rubrics/docs-quality-rubric.md`
+- `docs/agent/rubrics/security-review-rubric.md`
+- `docs/agent/rubrics/rubric-judge-report-template.md`
+- `docs/99-project-state.md`
+- `docs/wbs-master-backlog.md`
+- `.agents/memory/project.md`
+- `.agents/memory/tasks/phase-2-frontend-quality-gates.md`
+
+Template status:
+
+- `docs/quality/plan-compliance-evidence-template.md` is active as a reusable
+  Markdown evidence template for future non-trivial Goal / Slice completion
+  reports.
+- It is not a generated script, not automated scoring, and not CI/default gate
+  integration.
+
+Integration status:
+
+- Plan Compliance Gate now points non-trivial Goal / Slice completions to the
+  evidence template.
+- Minimal Diff / Over-Engineering Gate now links minimality findings to the
+  evidence template.
+- Bad Plan Escalation Policy now states that missing strategy, missing required
+  tests, missing verification, or forbidden-scope changes cannot pass.
+- Rubric Judge guidance now checks Plan Compliance Evidence, claim-without-
+  verification, forbidden-scope touches, over-engineering, unrelated diffs, and
+  residual-risk notes.
+
+Validation:
+
+| Command | Result |
+| --- | --- |
+| `git diff --check` | Pass. Ran with new docs included through intent-to-add. |
+| `.\scripts\codex-check.ps1 -SkipInstall` | Pass. Ruff, frontend lint, mypy, TypeScript typecheck, pytest coverage, Alembic dry-run, Bandit, Python dependency scan, and npm audit completed. |
+
+Validation details:
+
+- Python tests: `120 passed`.
+- Warnings: 2 known warnings.
+  - Starlette/FastAPI `TestClient` deprecation warning.
+  - Alembic `path_separator` deprecation warning.
+- Coverage: `TOTAL 1816 statements, 148 missed, 352 branches, 84 partial, 89%`.
+- Alembic migration dry-run passed through `20260618_0004_recommendation_results`.
+- Bandit passed.
+- Python dependency scan reported no known vulnerabilities.
+- npm audit completed with the existing moderate Next/PostCSS advisory.
+
+Plan Compliance Evidence:
+
+| Field | Result |
+| --- | --- |
+| Goal ID | Goal-004 Quality Gate Expansion |
+| Slice ID | Slice 3 |
+| Task title | Plan Compliance Evidence Template + Rubric Judge Integration |
+| Goal Contract referenced | Yes: `docs/goals/goal-004-quality-gate-expansion.md` |
+| Strategy Brief exists | Yes: `docs/goals/goal-004-quality-gate-expansion/slice-3-plan-compliance-evidence-template-strategy-brief.md` |
+| Non-goals respected | Yes. Final diff stayed docs/governance and memory/state only. |
+| Deferred work not started | Automated scoring, CI/default gate integration, E2E in CI, full WCAG audit, and dependency advisory remediation remain deferred. |
+| Bad Plan Escalation triggered | No at evidence write time. |
+
+Rubric Judge:
+
+| Field | Result |
+| --- | --- |
+| Rubric used | Documentation Quality Rubric, Security Review Rubric, Goal-004 completion criteria |
+| Requirement / outcome fit | 5 - required Slice 3 strategy brief, evidence template, gate links, Rubric Judge links, verification, state, WBS, and memory updates are present. |
+| Domain / safety correctness | 5 - no product, lottery, member-data, production, runtime, UI, backend, dependency, external tool, or automation behavior changed. |
+| Plan compliance / minimal diff | 5 - changes are docs/governance only and align with the requested files. |
+| Tests / verification | 5 - `git diff --check` and `.\scripts\codex-check.ps1 -SkipInstall` passed; existing npm advisory remains documented residual risk. |
+| Critical failures | No. |
+| Decision | Pass. |
+
+Residual risks:
+
+- Plan Compliance Evidence Template is manual Markdown guidance, not automated
+  scoring.
+- Automated scoring remains deferred.
+- CI/default gate integration remains deferred.
+- E2E in CI remains deferred.
+- Full WCAG audit remains deferred.
+- Existing moderate Next/PostCSS npm advisory remains a pre-production
+  dependency review item.
+
+Scope confirmation: this Slice 3 update does not change runtime behavior,
+product UI, backend routes, API schema, migrations, dependencies, CI/default
+gate behavior, `codex-check` behavior, external tools, external skills,
+automation, production workflow, production writes, or member-data behavior.
+
 ## Coverage Summary
 
 Recent full Codex checks reported:

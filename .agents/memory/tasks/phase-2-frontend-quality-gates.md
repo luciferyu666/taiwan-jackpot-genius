@@ -9,6 +9,7 @@ This memory covers Goal-004 quality gates:
 
 - Slice 1: frontend E2E / Playwright gate readiness and local quality-gate expansion.
 - Slice 2: Agent plan compliance / execution deviation governance.
+- Slice 3: Plan Compliance Evidence Template and Rubric Judge integration.
 
 ## Accepted Behavior
 
@@ -21,6 +22,7 @@ This memory covers Goal-004 quality gates:
 | `frontend-quality-gate-005` | Public read-only same-route query controls use native anchors instead of `next/link` so query/hash navigation remains deterministic under Playwright. This covers game-detail draw-history controls, `/history` explorer controls, and `/trends` explorer controls. | `apps/web/app/games/[code]/page.tsx`, `apps/web/src/components/draw-history/DrawHistoryControls.tsx`, `apps/web/src/components/trends/TrendExplorerControls.tsx`, `docs/verification/goal-004-quality-gate-expansion.md` |
 | `frontend-quality-gate-006` | Goal-004 Slice 2 adds docs-only Agent plan compliance governance: strategy brief, deviation taxonomy, Coverage/Order/Out-of-bounds checklist gate, Plan Conflict Report, bad-plan escalation, and no-claim-without-verification. | `docs/goals/goal-004-quality-gate-expansion/slice-2-agent-plan-compliance-strategy-brief.md`, `docs/agent/agent-execution-deviation-analysis.md`, `docs/quality/agent-plan-compliance-gate.md`, `docs/quality/bad-plan-escalation-policy.md`, `docs/verification/goal-004-quality-gate-expansion.md` |
 | `frontend-quality-gate-007` | Karpathy-style minimal AI coding rules are accepted as docs-only quality governance. They add think-before-coding, avoid-over-engineering, precise-modification, and goal-oriented-execution checks to the existing plan-compliance gate. | `docs/tech-radar/2026-karpathy-ai-coding-rules.md`, `docs/agent/karpathy-style-minimal-ai-coding-rules.md`, `docs/quality/minimal-diff-and-overengineering-gate.md`, `docs/verification/goal-004-quality-gate-expansion.md` |
+| `frontend-quality-gate-008` | Goal-004 Slice 3 adds a reusable Markdown Plan Compliance Evidence Template and requires Rubric Judge to review evidence for claimed tests, forbidden scope, claim-without-verification, over-engineering, unrelated diffs, and residual risks. | `docs/goals/goal-004-quality-gate-expansion/slice-3-plan-compliance-evidence-template-strategy-brief.md`, `docs/quality/plan-compliance-evidence-template.md`, `docs/agent/rubrics/rubric-judge-report-template.md`, `docs/verification/goal-004-quality-gate-expansion.md` |
 
 ## Known Pitfalls
 
@@ -33,6 +35,7 @@ This memory covers Goal-004 quality gates:
 | `frontend-quality-gate-pitfall-005` | Same-route query/hash controls can render valid `href` values but fail to navigate reliably if browser behavior is only inferred from static markup. | Keep Playwright coverage for query-control clicks and prefer deterministic native anchors for read-only same-route query/hash controls when needed. |
 | `frontend-quality-gate-pitfall-006` | A detailed plan can still be wrong or unsafe. Continuing execution just because a plan exists can create false compliance. | Stop when repo state, validation evidence, AGENTS, Goal Contract, or safety policy conflicts with the plan, then produce a Plan Conflict Report. |
 | `frontend-quality-gate-pitfall-007` | "Minimal" AI coding advice can be misread as permission to skip tests, source review, or security checks. | Treat the minimal-diff gate as an added scope-control check only; it never overrides verification, privacy, release, or product-boundary requirements. |
+| `frontend-quality-gate-pitfall-008` | A reusable evidence template can become ceremony if it is filled without real command output or scope review. | Treat the template as proof packaging only; a missing check, forbidden-scope touch, or unsupported claim still fails Rubric Judge. |
 
 ## Exit State
 
@@ -43,6 +46,7 @@ This memory covers Goal-004 quality gates:
 - Game-detail draw-history, `/history`, and `/trends` query controls have post-fix E2E evidence after same-route query/hash navigation failed in repeat validation runs.
 - Goal-004 Slice 2 adds docs-only plan-compliance and execution-deviation governance without runtime, product, automation, external tool, CI/default gate, or production behavior changes.
 - Karpathy-style minimal AI coding rules are documented as docs-only governance and do not add automated scoring, tools, dependencies, or runtime enforcement.
+- Goal-004 Slice 3 adds docs-only Plan Compliance Evidence Template / Rubric Judge integration and does not add automated scoring, CI/default gate integration, tools, dependencies, automation, or runtime enforcement.
 - Playwright remains explicit and local until the next Goal-004 slice.
 
 ## Deferred Work
@@ -56,3 +60,4 @@ This memory covers Goal-004 quality gates:
 - Automated plan-compliance scoring.
 - Plan-compliance integration into CI or default local gates.
 - Automated minimal-diff or over-engineering scoring.
+- Automated Plan Compliance Evidence Template generation or scoring.
