@@ -393,14 +393,14 @@ function DrawHistoryControls({
         <span id="draw-history-limit-label">顯示期數</span>
         <div className="history-control-options" aria-labelledby="draw-history-limit-label">
           {DRAW_HISTORY_LIMIT_OPTIONS.map((limit) => (
-            <Link
+            <a
               aria-current={limit === drawLimit ? "true" : undefined}
               className={`history-control-link ${limit === drawLimit ? "is-active" : ""}`}
               href={buildGameDetailHref(gameCode, currentState, { drawLimit: limit })}
               key={limit}
             >
               {limit} 期
-            </Link>
+            </a>
           ))}
         </div>
       </div>
@@ -409,14 +409,14 @@ function DrawHistoryControls({
         <span id="draw-history-view-label">檢視模式</span>
         <div className="history-control-options" aria-labelledby="draw-history-view-label">
           {DRAW_HISTORY_VIEW_MODE_OPTIONS.map((mode) => (
-            <Link
+            <a
               aria-current={mode === historyView ? "true" : undefined}
               className={`history-control-link ${mode === historyView ? "is-active" : ""}`}
               href={buildGameDetailHref(gameCode, currentState, { historyView: mode })}
               key={mode}
             >
               {mode === "compact" ? "精簡模式" : "詳細模式"}
-            </Link>
+            </a>
           ))}
         </div>
       </div>
