@@ -81,6 +81,44 @@ Scope confirmation: no product UI scope, backend route, API schema, migration,
 automation, production deployment, external tool, dependency update, or
 production configuration was added.
 
+## Follow-up Revalidation: Explorer Query Controls
+
+Follow-up date: 2026-06-19
+Follow-up fix commit: `e81236d`
+
+During the next resume validation run, the explicit Playwright command initially
+failed 1 of 22 tests:
+
+- `trend explorer query controls switch games, windows, top count, and mode`
+
+The failed assertion showed the same class of issue as the game-detail controls:
+the rendered `Top 10` link had the correct `href`, but clicking a same-route
+query control on `/trends` did not update the URL from `top=8` to `top=10`.
+
+The fix changes the dedicated `/history` and `/trends` query control links from
+`next/link` to native anchors while preserving the same `href`, styling,
+`aria-current`, and allowlisted query behavior. This keeps read-only query state
+navigation deterministic across all current public query-control surfaces.
+
+Post-fix verification:
+
+| Command | Result |
+| --- | --- |
+| `npm run test:e2e -w @taiwan-jackpot-genius/web -- -g "(history explorer query controls|history explorer controls are usable|trend explorer query controls|trend explorer controls are usable)"` | Pass. 4 targeted Playwright tests passed. |
+| `npm run typecheck:shared` | Pass. |
+| `npm run lint -w @taiwan-jackpot-genius/web` | Pass. |
+| `npm run typecheck -w @taiwan-jackpot-genius/web` | Pass. |
+| `npm run build -w @taiwan-jackpot-genius/web` | Pass. |
+| `npm run test:e2e -w @taiwan-jackpot-genius/web` | Pass. 22 Playwright tests passed. |
+| `git diff --check` | Pass. |
+| `.\scripts\codex-check.ps1 -SkipInstall` | Pass. Default gate still does not run E2E. |
+| `.\scripts\codex-check.ps1 -SkipInstall -IncludeE2E` | Pass. Opt-in gate ran 22 Playwright tests and completed. |
+
+Scope confirmation: no external skill, external script, external tool,
+automation, product UI scope, backend route, API schema, migration, dependency
+update, CI workflow, production deployment, production configuration, or
+production write was added.
+
 ## Coverage Summary
 
 Both full Codex checks reported:

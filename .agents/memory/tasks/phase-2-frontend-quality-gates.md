@@ -16,7 +16,7 @@ and local quality-gate expansion.
 | `frontend-quality-gate-002` | `.\scripts\codex-check.ps1 -SkipInstall -IncludeE2E` is the local opt-in blocking E2E gate. It runs `npm run test:e2e -w @taiwan-jackpot-genius/web`. | `scripts/codex-check.ps1`, `docs/quality/playwright-gate-readiness-plan.md` |
 | `frontend-quality-gate-003` | Playwright is not in GitHub Actions CI yet. CI promotion requires browser provisioning, failure artifacts, runtime budget, flake policy, and repeated-pass evidence. | `docs/quality/current-quality-gates-assessment.md`, `.github/workflows/ci.yml` |
 | `frontend-quality-gate-004` | Existing moderate npm advisory remains residual pre-production risk; do not force dependency fixes that downgrade or break Next.js without a separate approved dependency review. | `docs/verification/goal-004-quality-gate-expansion.md` |
-| `frontend-quality-gate-005` | Game-detail draw-history query controls use native anchors instead of `next/link` so same-route query/hash navigation remains deterministic under Playwright. | `apps/web/app/games/[code]/page.tsx`, `docs/verification/goal-004-quality-gate-expansion.md` |
+| `frontend-quality-gate-005` | Public read-only same-route query controls use native anchors instead of `next/link` so query/hash navigation remains deterministic under Playwright. This covers game-detail draw-history controls, `/history` explorer controls, and `/trends` explorer controls. | `apps/web/app/games/[code]/page.tsx`, `apps/web/src/components/draw-history/DrawHistoryControls.tsx`, `apps/web/src/components/trends/TrendExplorerControls.tsx`, `docs/verification/goal-004-quality-gate-expansion.md` |
 
 ## Known Pitfalls
 
@@ -34,7 +34,7 @@ and local quality-gate expansion.
 - `scripts/codex-check.ps1` has an opt-in `-IncludeE2E` flag.
 - Default `codex-check` does not run E2E.
 - CI does not run E2E.
-- Game-detail draw-history query controls have post-fix E2E evidence after same-route query/hash navigation failed in a repeat validation run.
+- Game-detail draw-history, `/history`, and `/trends` query controls have post-fix E2E evidence after same-route query/hash navigation failed in repeat validation runs.
 - Playwright remains explicit and local until the next Goal-004 slice.
 
 ## Deferred Work
