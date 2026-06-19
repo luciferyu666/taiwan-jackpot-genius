@@ -5,8 +5,10 @@
 
 ## Scope
 
-This memory covers Goal-004 Slice 1: frontend E2E / Playwright gate readiness
-and local quality-gate expansion.
+This memory covers Goal-004 quality gates:
+
+- Slice 1: frontend E2E / Playwright gate readiness and local quality-gate expansion.
+- Slice 2: Agent plan compliance / execution deviation governance.
 
 ## Accepted Behavior
 
@@ -17,6 +19,7 @@ and local quality-gate expansion.
 | `frontend-quality-gate-003` | Playwright is not in GitHub Actions CI yet. CI promotion requires browser provisioning, failure artifacts, runtime budget, flake policy, and repeated-pass evidence. | `docs/quality/current-quality-gates-assessment.md`, `.github/workflows/ci.yml` |
 | `frontend-quality-gate-004` | Existing moderate npm advisory remains residual pre-production risk; do not force dependency fixes that downgrade or break Next.js without a separate approved dependency review. | `docs/verification/goal-004-quality-gate-expansion.md` |
 | `frontend-quality-gate-005` | Public read-only same-route query controls use native anchors instead of `next/link` so query/hash navigation remains deterministic under Playwright. This covers game-detail draw-history controls, `/history` explorer controls, and `/trends` explorer controls. | `apps/web/app/games/[code]/page.tsx`, `apps/web/src/components/draw-history/DrawHistoryControls.tsx`, `apps/web/src/components/trends/TrendExplorerControls.tsx`, `docs/verification/goal-004-quality-gate-expansion.md` |
+| `frontend-quality-gate-006` | Goal-004 Slice 2 adds docs-only Agent plan compliance governance: deviation taxonomy, Coverage/Order/Out-of-bounds checklist gate, Plan Conflict Report, bad-plan escalation, and no-claim-without-verification. | `docs/agent/agent-execution-deviation-analysis.md`, `docs/quality/agent-plan-compliance-gate.md`, `docs/quality/bad-plan-escalation-policy.md`, `docs/verification/goal-004-quality-gate-expansion.md` |
 
 ## Known Pitfalls
 
@@ -27,6 +30,7 @@ and local quality-gate expansion.
 | `frontend-quality-gate-pitfall-003` | E2E adds runtime and can slow the everyday Codex completion loop. | Keep E2E behind `-IncludeE2E` until the runtime budget is accepted. |
 | `frontend-quality-gate-pitfall-004` | A one-off pass is not enough to call a browser suite non-flaky. | Require repeated passes and a flake triage policy before default promotion. |
 | `frontend-quality-gate-pitfall-005` | Same-route query/hash controls can render valid `href` values but fail to navigate reliably if browser behavior is only inferred from static markup. | Keep Playwright coverage for query-control clicks and prefer deterministic native anchors for read-only same-route query/hash controls when needed. |
+| `frontend-quality-gate-pitfall-006` | A detailed plan can still be wrong or unsafe. Continuing execution just because a plan exists can create false compliance. | Stop when repo state, validation evidence, AGENTS, Goal Contract, or safety policy conflicts with the plan, then produce a Plan Conflict Report. |
 
 ## Exit State
 
@@ -35,6 +39,7 @@ and local quality-gate expansion.
 - Default `codex-check` does not run E2E.
 - CI does not run E2E.
 - Game-detail draw-history, `/history`, and `/trends` query controls have post-fix E2E evidence after same-route query/hash navigation failed in repeat validation runs.
+- Goal-004 Slice 2 adds docs-only plan-compliance and execution-deviation governance without runtime, product, automation, external tool, CI/default gate, or production behavior changes.
 - Playwright remains explicit and local until the next Goal-004 slice.
 
 ## Deferred Work
@@ -45,3 +50,5 @@ and local quality-gate expansion.
 - Frontend unit/component test evaluation.
 - Full WCAG accessibility audit.
 - Production canonical URL policy.
+- Automated plan-compliance scoring.
+- Plan-compliance integration into CI or default local gates.

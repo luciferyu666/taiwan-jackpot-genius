@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active governance
-最後更新：2026-06-17
+最後更新：2026-06-19
 
 ## 1. Purpose
 
@@ -40,6 +40,8 @@ Runtime Goal mode or /goal is optional; TJG governance is mandatory.
 Strategy Brief = why and trajectory
 Goal Prompt = completion contract
 Rubric = judging criteria
+Plan Compliance Gate = execution followed the contract
+Plan Conflict Report = stop artifact when the plan is unsafe or wrong
 Loop = repetition rhythm
 Guardrails = forbidden scope and approvals
 Evidence = proof
@@ -82,6 +84,7 @@ Every explicit Goal Prompt must define:
 | Required memory | Project / task memory to read. |
 | Required skills | Smallest skill gates. |
 | Verification | Commands, browser checks, static review, evidence files. |
+| Plan compliance gate | Coverage, order, and out-of-bounds checks. |
 | Rubric | Selected rubric and pass threshold. |
 | Iteration policy | Max iterations, revision rule, when to stop. |
 | Error handling | What to do on failing tests, missing source, permissions, unclear scope. |
@@ -97,6 +100,7 @@ Rubric Judge is evidence-based. It must not accept:
 - Security-sensitive changes without review notes.
 - Recommendation or lottery copy that implies certainty, guaranteed winning, investment return, or official affiliation.
 - Automation claims without registry, stop condition, rollback, and human approval gates.
+- Claims about tests, CI, dependencies, production, security, or external tools without direct evidence or documented skip reasons.
 
 Default decisions:
 
@@ -119,8 +123,21 @@ Stop and revise the goal when:
 - The Agent needs secrets, member data, production access, or external posting.
 - Diff, runtime, iteration count, or token budget exceeds the contract.
 - The current approach would weaken lottery randomness, privacy, security, TDD, API contract, loop safety, or release gates.
+- The plan conflicts with repo state, validation evidence, `AGENTS.md`, a Goal Contract, or safety policy.
 
-## 8. Human Approval Gates
+## 8. Plan Compliance and Bad-Plan Escalation
+
+Goal tasks must be judged against `docs/quality/agent-plan-compliance-gate.md` when they are non-trivial, governance-changing, release-sensitive, security-sensitive, or driven by a strict task packet.
+
+Default dimensions:
+
+- Coverage: required deliverables, checks, and evidence were completed or explicitly blocked.
+- Order: required sequencing was respected.
+- Out-of-bounds: forbidden scope remained untouched.
+
+If the accepted plan is wrong, unsafe, impossible, or contradicted by evidence, stop and produce a Plan Conflict Report using `docs/quality/bad-plan-escalation-policy.md`. Do not keep executing a bad plan to create the appearance of progress.
+
+## 9. Human Approval Gates
 
 Explicit user approval is required before:
 
@@ -132,7 +149,7 @@ Explicit user approval is required before:
 - changing legal, privacy, responsible-gaming, or public compliance policy text,
 - enabling active automations or unattended loop runners.
 
-## 9. TJG Default Rubrics
+## 10. TJG Default Rubrics
 
 Default rubric files:
 
@@ -149,7 +166,7 @@ Pass threshold:
 - Default: all critical dimensions at 4 or above, no dimension below 3.
 - Security, privacy, lottery randomness, auth, production deployment, and legal/privacy/responsible-gaming changes require no unresolved critical issue.
 
-## 10. Sources
+## 11. Sources
 
 - Notion source：AI Agent 自動化與「目標模式」實務指南，`https://app.notion.com/p/382baa9ca5ec80fda813f89e565ccaf1`
 - Notion confirmation：Goal-Oriented Agent Management 已正式納入 Taiwan Jackpot Genius，`https://app.notion.com/p/382baa9ca5ec805ea292f4375f503632`

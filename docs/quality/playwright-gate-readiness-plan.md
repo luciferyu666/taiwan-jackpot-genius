@@ -95,10 +95,10 @@ If E2E fails:
 
 Recommended future slices:
 
-1. Goal-004 Slice 2: CI Playwright provisioning dry run.
-2. Goal-004 Slice 3: Playwright artifact retention and failure report policy.
-3. Goal-004 Slice 4: frontend unit/component test evaluation.
-4. Goal-004 Slice 5: decide whether E2E becomes default local, CI, or release
+1. Goal-004 Slice 3: CI Playwright provisioning dry run.
+2. Goal-004 Slice 4: Playwright artifact retention and failure report policy.
+3. Goal-004 Slice 5: frontend unit/component test evaluation.
+4. Goal-004 Slice 6: decide whether E2E becomes default local, CI, or release
    gate only.
 
 ## Current Decision

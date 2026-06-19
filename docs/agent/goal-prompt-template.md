@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active template
-最後更新：2026-06-17
+最後更新：2026-06-19
 
 Use this template for non-trivial, long-running, loop-backed, worktree-backed, automation-adjacent, security-sensitive, or release-sensitive Taiwan Jackpot Genius tasks.
 
@@ -49,6 +49,13 @@ Verification plan:
 - Static review:
 - Evidence file:
 
+Plan compliance gate:
+- Coverage checks:
+- Order checks:
+- Out-of-bounds checks:
+- Deviation risks:
+- Bad-plan escalation path:
+
 Rubric:
 - Selected rubric:
 - Pass threshold:
@@ -67,6 +74,7 @@ Error handling:
 - Tool unavailable:
 - Conflicting requirements:
 - Security/privacy surprise:
+- Bad plan or conflicting evidence:
 
 Human approval gates:
 - Actions requiring explicit approval before continuing.
@@ -96,6 +104,7 @@ Goal:
 Non-goals:
 Scope:
 Verification:
+Plan compliance:
 Rubric:
 Stop conditions:
 Human gates:
@@ -128,4 +137,3 @@ Stop if source docs conflict, if legal/privacy text needs editing, or if automat
 Human gates:
 Posting to GitHub, creating scheduled automation, or changing governance status.
 ```
-

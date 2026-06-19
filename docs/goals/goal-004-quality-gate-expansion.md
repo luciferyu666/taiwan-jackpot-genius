@@ -1,7 +1,7 @@
 # Goal-004: Quality Gate Expansion
 
 Status: Ready for execution
-Last updated: 2026-06-18
+Last updated: 2026-06-19
 Source: `https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
 
 ## Goal Prompt
@@ -123,3 +123,14 @@ Completion evidence:
 Judge decision:
 
 - Pending until execution.
+
+## Slice Status
+
+| Slice | Status | Scope |
+| --- | --- | --- |
+| Slice 1 - Frontend E2E gate readiness | Complete | Local opt-in Playwright gate via `.\scripts\codex-check.ps1 -SkipInstall -IncludeE2E`; default gate and CI unchanged. |
+| Slice 2 - Agent plan compliance and execution deviation gate | Complete | Documentation-only governance extension defining deviation classes, Plan Compliance Gate, bad-plan escalation, and no-claim-without-verification requirements. |
+
+Slice 2 did not change product runtime, frontend/backend behavior, migrations,
+CI behavior, dependencies, external tools, automation, production workflow, or
+member-data access.

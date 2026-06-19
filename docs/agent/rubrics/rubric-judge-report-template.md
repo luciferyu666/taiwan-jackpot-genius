@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active template
-最後更新：2026-06-17
+最後更新：2026-06-19
 
 Use this after a Doer finishes a Goal Mode checkpoint, loop PoC, high-impact task, release handoff, or non-trivial Codex change.
 
@@ -18,11 +18,13 @@ Evidence reviewed:
 - Tests/checks:
 - Browser/API evidence:
 - Security/privacy notes:
+- Plan compliance evidence:
 - WBS/state/memory updates:
 
 Scores:
 - Requirement / outcome fit:
 - Domain / safety correctness:
+- Plan compliance / execution discipline:
 - Tests / verification:
 - Documentation / traceability:
 - Release readiness:
@@ -30,6 +32,8 @@ Scores:
 Critical failures:
 - Yes / No
 - Details:
+- Verification claim without evidence:
+- Bad-plan escalation needed:
 
 Decision:
 - Pass | Needs Revision | Blocked | Stop | Escalate
@@ -55,4 +59,3 @@ Decision rules:
 - Use `Blocked` when input, access, approval, or missing source prevents progress.
 - Use `Stop` when continuing would violate scope, safety, product boundaries, or quality gates.
 - Use `Escalate` when human decision is required.
-

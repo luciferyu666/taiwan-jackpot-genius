@@ -98,6 +98,7 @@ This repository is intended for long-running Codex and AI-agent collaboration. U
 - Use `tjg-strategy-planner` before broad implementation, governance updates, Agent tool evaluation, loop design, ML/backtesting, security-sensitive work, release preparation, or WBS changes.
 - Use `tjg-strategy-self-review` after non-trivial execution to compare intended strategy against actual changes, validation evidence, deviations, risks, and next recommendation.
 - Stop and revise the strategy before continuing if assumptions are wrong, tests refute the approach, scope expands, security/privacy/deployment/migration/compliance risks appear, or tool behavior exceeds planned limits.
+- Do not continue executing a bad plan. If the plan conflicts with repo state, validation evidence, `AGENTS.md`, a Goal Contract, or safety policy, stop and produce a Plan Conflict Report before further edits.
 - Strategy rules must never override lottery randomness, responsible-gaming, security, privacy, testing, release, or Skill Registry requirements.
 
 ## Goal-Oriented Agent Management Policy

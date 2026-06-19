@@ -2,7 +2,7 @@
 
 版本：v0.1
 狀態：Active rubric
-最後更新：2026-06-17
+最後更新：2026-06-19
 
 Score each dimension from 1 to 5.
 
@@ -12,7 +12,7 @@ Score each dimension from 1 to 5.
 | Data protection | No secrets/PII logging, data minimization, owner boundary, retention/export/delete notes where relevant. | Basic protection but some deferred controls. | Secrets or sensitive member data can leak. |
 | Access control | Authorization checked at service/API boundaries with tests. | Basic auth exists but RBAC or edge tests weak. | Cross-user/admin bypass risk. |
 | Supply-chain / tooling | Source, license, version, script risk, telemetry, sandbox, rollback documented before adoption. | Some metadata missing but no execution. | Installs or executes unreviewed external code. |
+| Agent execution boundary | Goal Contract, forbidden scope, production/secret/member-data boundaries, and bad-plan stop rules are explicit and followed. | Boundaries are stated but evidence or stop handling is incomplete. | Agent continues after scope, safety, or verification conflict. |
 | Verification | Security scan, dependency scan, relevant tests and residual-risk notes exist. | Partial verification with documented reason. | No evidence or hidden failures. |
 
-Pass rule: no unresolved critical issue. Data protection, access control, and tooling must be 4 or above for security-sensitive changes.
-
+Pass rule: no unresolved critical issue. Data protection, access control, tooling, and Agent execution boundary must be 4 or above for security-sensitive changes.
