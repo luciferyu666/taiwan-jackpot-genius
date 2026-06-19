@@ -46,6 +46,41 @@ as the Python dependency definition hash.
 | `.\scripts\codex-check.ps1 -SkipInstall` | Pass. Default gate completed without running E2E. |
 | `.\scripts\codex-check.ps1 -SkipInstall -IncludeE2E` | Pass. Opt-in gate ran Playwright and completed. 22 Playwright tests passed in 53.1s. |
 
+## Follow-up Revalidation: Game Detail Query Controls
+
+Follow-up date: 2026-06-19
+Follow-up fix commit: `088b945`
+
+During a repeat Goal-004 Slice 1 validation run, the explicit Playwright command
+initially failed 2 of 22 tests:
+
+- `game detail draw history controls update read-only query state safely`
+- `game detail draw history controls are usable on mobile`
+
+Both failures showed visible, correctly rendered links with valid `href` values,
+but the page URL did not update after clicking same-route query/hash controls on
+`/games/[code]`. The fix changes only the game-detail draw-history query
+controls from `next/link` to native anchors, preserving the same `href`, styling,
+`aria-current`, and `#recent-draws` behavior while making browser navigation
+deterministic.
+
+Post-fix verification:
+
+| Command | Result |
+| --- | --- |
+| `npm run test:e2e -w @taiwan-jackpot-genius/web -- -g "game detail draw history controls"` | Pass. 2 targeted Playwright tests passed. |
+| `npm run typecheck:shared` | Pass. |
+| `npm run lint -w @taiwan-jackpot-genius/web` | Pass. |
+| `npm run typecheck -w @taiwan-jackpot-genius/web` | Pass. |
+| `npm run build -w @taiwan-jackpot-genius/web` | Pass. |
+| `npm run test:e2e -w @taiwan-jackpot-genius/web` | Pass. 22 Playwright tests passed. |
+| `.\scripts\codex-check.ps1 -SkipInstall` | Pass. Default gate still does not run E2E. |
+| `.\scripts\codex-check.ps1 -SkipInstall -IncludeE2E` | Pass. Opt-in gate ran 22 Playwright tests and completed. |
+
+Scope confirmation: no product UI scope, backend route, API schema, migration,
+automation, production deployment, external tool, dependency update, or
+production configuration was added.
+
 ## Coverage Summary
 
 Both full Codex checks reported:

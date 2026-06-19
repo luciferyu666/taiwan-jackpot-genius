@@ -16,6 +16,7 @@ and local quality-gate expansion.
 | `frontend-quality-gate-002` | `.\scripts\codex-check.ps1 -SkipInstall -IncludeE2E` is the local opt-in blocking E2E gate. It runs `npm run test:e2e -w @taiwan-jackpot-genius/web`. | `scripts/codex-check.ps1`, `docs/quality/playwright-gate-readiness-plan.md` |
 | `frontend-quality-gate-003` | Playwright is not in GitHub Actions CI yet. CI promotion requires browser provisioning, failure artifacts, runtime budget, flake policy, and repeated-pass evidence. | `docs/quality/current-quality-gates-assessment.md`, `.github/workflows/ci.yml` |
 | `frontend-quality-gate-004` | Existing moderate npm advisory remains residual pre-production risk; do not force dependency fixes that downgrade or break Next.js without a separate approved dependency review. | `docs/verification/goal-004-quality-gate-expansion.md` |
+| `frontend-quality-gate-005` | Game-detail draw-history query controls use native anchors instead of `next/link` so same-route query/hash navigation remains deterministic under Playwright. | `apps/web/app/games/[code]/page.tsx`, `docs/verification/goal-004-quality-gate-expansion.md` |
 
 ## Known Pitfalls
 
@@ -25,6 +26,7 @@ and local quality-gate expansion.
 | `frontend-quality-gate-pitfall-002` | Playwright can pass locally while CI fails if browser dependencies are missing. | Use official Playwright CI setup guidance before promoting CI E2E. |
 | `frontend-quality-gate-pitfall-003` | E2E adds runtime and can slow the everyday Codex completion loop. | Keep E2E behind `-IncludeE2E` until the runtime budget is accepted. |
 | `frontend-quality-gate-pitfall-004` | A one-off pass is not enough to call a browser suite non-flaky. | Require repeated passes and a flake triage policy before default promotion. |
+| `frontend-quality-gate-pitfall-005` | Same-route query/hash controls can render valid `href` values but fail to navigate reliably if browser behavior is only inferred from static markup. | Keep Playwright coverage for query-control clicks and prefer deterministic native anchors for read-only same-route query/hash controls when needed. |
 
 ## Exit State
 
@@ -32,6 +34,7 @@ and local quality-gate expansion.
 - `scripts/codex-check.ps1` has an opt-in `-IncludeE2E` flag.
 - Default `codex-check` does not run E2E.
 - CI does not run E2E.
+- Game-detail draw-history query controls have post-fix E2E evidence after same-route query/hash navigation failed in a repeat validation run.
 - Playwright remains explicit and local until the next Goal-004 slice.
 
 ## Deferred Work
