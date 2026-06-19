@@ -1,8 +1,8 @@
 # Goal-004 Quality Gate Expansion Verification
 
 Status: Pass
-Last updated: 2026-06-19
-Implementation commits: Slice 1 `806d45e741fe6f082102dab08235b314cb5e08cb`; Slice 2 `af246c599b05062a5e893a3448b0f54c8e23436a`
+Last updated: 2026-06-20
+Implementation commits: Slice 1 `806d45e741fe6f082102dab08235b314cb5e08cb`; Slice 2 `af246c599b05062a5e893a3448b0f54c8e23436a`; Slice 5 recorded in the final Codex handoff commit for this verification update
 CI run URL: Not available / local verification only
 
 ## Scope Verified
@@ -530,6 +530,117 @@ product UI, backend routes, API schema, migrations, dependencies, CI/default
 gate behavior, `codex-check` behavior, external tools, external skills,
 automation, production workflow, production writes, or member-data behavior.
 
+### Slice 5 Verification: CI Evidence Capture And Playwright Artifact Policy
+
+Slice 5 date: 2026-06-20
+Slice 5 commit: recorded in the final Codex handoff for the commit that adds
+this verification record.
+
+Goal-004 Slice 5 defines CI evidence capture and Playwright artifact policy
+before enabling E2E in CI.
+
+Docs created:
+
+- `docs/goals/goal-004-quality-gate-expansion/slice-5-ci-evidence-artifact-policy-strategy-brief.md`
+- `docs/quality/ci-evidence-capture-policy.md`
+- `docs/quality/playwright-artifact-policy.md`
+- `docs/quality/playwright-current-config-assessment.md`
+- `docs/quality/playwright-ci-readiness-proposal.md`
+
+Docs synchronized:
+
+- `docs/goals/goal-004-quality-gate-expansion.md`
+- `docs/quality/plan-compliance-evidence-template.md`
+- `docs/verification/goal-004-quality-gate-expansion.md`
+- `docs/99-project-state.md`
+- `docs/wbs-master-backlog.md`
+- `.agents/memory/project.md`
+- `.agents/memory/tasks/phase-2-frontend-quality-gates.md`
+
+Policy status:
+
+| Field | Result |
+| --- | --- |
+| CI evidence capture policy | Created. Future CI evidence classes, upload recommendations, retention, privacy risk, and blocking/advisory status are documented. |
+| Playwright artifact policy | Created. Local artifacts remain ignored; traces and screenshots are failure-only; video and CI upload remain deferred. |
+| Current Playwright config assessment | Created. Current config is suitable for local opt-in E2E, but not yet CI-ready because browser provisioning, artifact upload, retention, runtime budget, and flake policy are not implemented. |
+| CI readiness proposal | Created as proposal only. No GitHub Actions workflow was changed. |
+| `.gitignore` | No change needed. It already ignores `apps/web/blob-report/`, `apps/web/playwright-report/`, and `apps/web/test-results/`. |
+| CI E2E status | Deferred. |
+| Artifact upload status | Deferred. |
+| Artifact privacy review | Policy defined; upload implementation deferred. |
+
+Validation:
+
+| Command | Result |
+| --- | --- |
+| `git diff --check` | Pass. New files were included through intent-to-add before running the check. |
+| `npm run test:e2e -w @taiwan-jackpot-genius/web` | Pass. 22 Playwright tests passed in 58.4s. |
+| `.\scripts\codex-check.ps1 -SkipInstall` | Pass. Ruff, frontend lint, mypy, TypeScript typecheck, pytest coverage, Alembic dry-run, Bandit, Python dependency scan, and npm audit completed. |
+| `.\scripts\codex-check.ps1 -SkipInstall -IncludeE2E` | Pass. Opt-in gate ran 22 Playwright tests, then backend coverage, migration dry-run, security scan, and dependency scans. |
+
+Validation details:
+
+- Python tests: `120 passed`.
+- Warnings: 2 known warnings.
+  - Starlette/FastAPI `TestClient` deprecation warning.
+  - Alembic `path_separator` deprecation warning.
+- Coverage: `TOTAL 1816 statements, 148 missed, 352 branches, 84 partial, 89%`.
+- Explicit Playwright command: `22 passed`.
+- IncludeE2E Playwright run: `22 passed`.
+- Alembic migration dry-run passed through `20260618_0004_recommendation_results`.
+- Bandit passed.
+- Python dependency scan reported no known vulnerabilities.
+- npm audit completed with the existing moderate Next/PostCSS advisory.
+
+Plan Compliance Evidence:
+
+| Field | Result |
+| --- | --- |
+| Goal ID | Goal-004 Quality Gate Expansion |
+| Slice ID | Slice 5 |
+| Task title | CI Evidence Capture & Playwright Artifact Policy |
+| Goal Contract referenced | Yes: `docs/goals/goal-004-quality-gate-expansion.md` |
+| Strategy Brief exists | Yes: `docs/goals/goal-004-quality-gate-expansion/slice-5-ci-evidence-artifact-policy-strategy-brief.md` |
+| Non-goals respected | Yes. Final diff stayed documentation/governance and memory/state only. |
+| CI evidence artifacts | Policy defined; no artifact upload implemented. |
+| Playwright trace/report status | Failure-only local trace/screenshot policy documented; no CI upload implemented. |
+| Artifact upload status | Deferred. |
+| Artifact privacy review | Policy documented; no uploaded artifacts. |
+| CI E2E status | Deferred. |
+| Deferred work not started | CI browser provisioning, GitHub Actions E2E job, artifact upload implementation, dependency advisory remediation, full WCAG audit, and automated plan-compliance scoring remain deferred. |
+| Bad Plan Escalation triggered | No. |
+
+Rubric Judge:
+
+| Field | Result |
+| --- | --- |
+| Rubric used | Documentation Quality Rubric, Security Review Rubric, Goal-004 completion criteria |
+| Requirement / outcome fit | 5 - required strategy brief, CI evidence policy, Playwright artifact policy, current config assessment, CI readiness proposal, template update, verification, state, WBS, and memory updates are present. |
+| Domain / safety correctness | 5 - no lottery/product claims changed; no member-data access, secret access, production workflow, artifact upload, external skill, external tool, or automation occurred. |
+| Plan compliance / minimal diff | 5 - changes are docs/governance only and align with the requested files. |
+| Tests / verification | 5 - `git diff --check`, explicit Playwright E2E, default `codex-check`, and opt-in `codex-check -IncludeE2E` passed. Existing npm advisory remains documented residual risk. |
+| Critical failures | No. |
+| Decision | Pass. |
+
+Residual risks:
+
+- CI E2E is not enabled.
+- CI browser provisioning is not implemented.
+- Playwright artifact upload is not implemented.
+- Artifact retention settings are policy only, not CI configuration.
+- Video remains deferred.
+- Existing moderate Next/PostCSS npm advisory remains a pre-production
+  dependency review item.
+- Full WCAG audit remains deferred.
+- Automated plan-compliance scoring remains deferred.
+
+Scope confirmation: this Slice 5 update does not change runtime behavior,
+product UI, backend routes, API schema, migrations, dependencies, CI workflow,
+default or opt-in `codex-check` behavior, Playwright config, external tools,
+external skills, automation, production workflow, production writes, artifact
+upload, or member-data behavior.
+
 ## Coverage Summary
 
 Recent full Codex checks reported:
@@ -570,12 +681,15 @@ Accepted for Goal-004 so far:
   governance gate for strict Goal tasks.
 - `docs/quality/bad-plan-escalation-policy.md` is the stop/escalation path when
   an accepted plan conflicts with evidence, repo state, or safety policy.
+- `docs/quality/ci-evidence-capture-policy.md` and
+  `docs/quality/playwright-artifact-policy.md` define future CI evidence and
+  Playwright artifact handling before CI E2E promotion.
 
 Deferred:
 
 - Default local E2E gate.
 - GitHub Actions E2E gate.
-- Playwright artifact upload.
+- Playwright artifact upload implementation.
 - Browser provisioning policy for CI.
 - Frontend unit/component tests.
 - Full WCAG accessibility audit.
