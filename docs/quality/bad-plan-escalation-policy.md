@@ -24,6 +24,11 @@ Stop and escalate when any of the following appear:
 - The plan forces a known broken workflow, repeated failed command, or false verification claim.
 - The work is stuck in confirmation-only recursion with no new evidence or deliverable.
 - The plan conflicts with `AGENTS.md`, current Goal Contract, safety policy, product boundary, or human approval gates.
+- The task is ambiguous and multiple interpretations would affect scope, safety, runtime behavior, API contracts, dependencies, automation, or product claims.
+- The plan would force over-engineering, such as unnecessary abstraction, dependency addition, framework expansion, or deferred-goal implementation.
+- Implementation requires touching forbidden scope or unrelated files.
+
+If multiple safe interpretations exist, Codex must state them and stop unless the Goal Contract authorizes a conservative choice. Codex must not invent assumptions silently.
 
 ## Allowed Safe Actions After Stop
 

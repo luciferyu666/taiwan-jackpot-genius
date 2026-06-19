@@ -13,6 +13,7 @@ Score each dimension from 1 to 5.
 | Operational usefulness | Gives concrete rules, templates, checklists, or gates that future Codex can apply. | Mostly conceptual with some action points. | High-level notes only. |
 | Safety / compliance | Preserves lottery, privacy, security, external tool, and human approval boundaries. | Mentions safety but misses important gates. | Weakens or contradicts project boundaries. |
 | Plan compliance / evidence claims | Documents how the work followed the Goal Contract, required order, non-goals, verification, and no-claim-without-verification rule. | Mentions verification but misses some order, non-goal, or evidence detail. | Claims completion, benchmark, security, CI, or runtime status without evidence. |
+| Minimal diff discipline | Changed docs are task-relevant, avoid duplicate governance, avoid unrelated rewrites, and do not start deferred goals. | Some extra churn exists but is explainable. | Broad, unrelated, or over-engineered docs obscure the task. |
 | Maintenance | States owner/source/update trigger and sync targets. | Some maintenance hints. | Likely to drift or duplicate silently. |
 
 Pass rule: positioning, safety, and plan compliance / evidence claims must be 4 or above; no dimension below 3.

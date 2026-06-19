@@ -58,6 +58,18 @@ Suggested status:
 | Forbidden scope untouched | No runtime/product/production/config/external-tool changes unless approved in scope. |
 | No unauthorized automation or production action | No active loop, scheduler, deployment, production DB write, external publish, or external script execution. |
 
+## Karpathy-Style Minimal Coding Rules
+
+Use `docs/agent/karpathy-style-minimal-ai-coding-rules.md` and
+`docs/quality/minimal-diff-and-overengineering-gate.md` as companion checks.
+
+| Rule | Plan Compliance mapping |
+| --- | --- |
+| Think Before Coding | Strategy Brief exists, assumptions are stated, and Plan Conflict Report is used when repo state contradicts the plan. |
+| Avoid Over-Engineering | Minimal Diff / Over-Engineering Gate checks dependencies, framework expansion, single-use abstractions, and deferred-goal creep. |
+| Precise Modification | Allowed/forbidden files and diff hygiene prove every changed file maps to the task. |
+| Goal-Oriented Execution | TDD where required, targeted tests, verification evidence, `codex-check`, and Rubric Judge support completion claims. |
+
 ## Evidence Shape
 
 A compliant handoff should include:

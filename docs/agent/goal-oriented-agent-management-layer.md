@@ -41,6 +41,7 @@ Strategy Brief = why and trajectory
 Goal Prompt = completion contract
 Rubric = judging criteria
 Plan Compliance Gate = execution followed the contract
+Minimal Diff Gate = change stayed task-relevant and avoided over-engineering
 Plan Conflict Report = stop artifact when the plan is unsafe or wrong
 Loop = repetition rhythm
 Guardrails = forbidden scope and approvals
@@ -101,6 +102,8 @@ Rubric Judge is evidence-based. It must not accept:
 - Recommendation or lottery copy that implies certainty, guaranteed winning, investment return, or official affiliation.
 - Automation claims without registry, stop condition, rollback, and human approval gates.
 - Claims about tests, CI, dependencies, production, security, or external tools without direct evidence or documented skip reasons.
+- Over-engineered work that adds unrelated abstractions, dependencies, framework expansion, or deferred-goal implementation.
+- Broad diffs where unrelated files, comments, formatting, runtime behavior, or public API shape changed without task evidence.
 
 Default decisions:
 
@@ -134,6 +137,12 @@ Default dimensions:
 - Coverage: required deliverables, checks, and evidence were completed or explicitly blocked.
 - Order: required sequencing was respected.
 - Out-of-bounds: forbidden scope remained untouched.
+
+For minimal coding discipline, also apply
+`docs/quality/minimal-diff-and-overengineering-gate.md`. It checks that the diff
+is task-relevant, avoids unnecessary abstractions, avoids dependency or
+framework expansion, preserves docs-only boundaries, and does not start deferred
+goals.
 
 If the accepted plan is wrong, unsafe, impossible, or contradicted by evidence, stop and produce a Plan Conflict Report using `docs/quality/bad-plan-escalation-policy.md`. Do not keep executing a bad plan to create the appearance of progress.
 

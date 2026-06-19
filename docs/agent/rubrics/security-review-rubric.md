@@ -13,6 +13,7 @@ Score each dimension from 1 to 5.
 | Access control | Authorization checked at service/API boundaries with tests. | Basic auth exists but RBAC or edge tests weak. | Cross-user/admin bypass risk. |
 | Supply-chain / tooling | Source, license, version, script risk, telemetry, sandbox, rollback documented before adoption. | Some metadata missing but no execution. | Installs or executes unreviewed external code. |
 | Agent execution boundary | Goal Contract, forbidden scope, production/secret/member-data boundaries, and bad-plan stop rules are explicit and followed. | Boundaries are stated but evidence or stop handling is incomplete. | Agent continues after scope, safety, or verification conflict. |
+| Minimal diff / over-engineering | No unrelated files, dependencies, external tools, runtime behavior, production config, or deferred goals are touched without approval. | Extra changes exist but are documented and safe. | Unapproved scope expansion creates security, supply-chain, or production risk. |
 | Verification | Security scan, dependency scan, relevant tests and residual-risk notes exist. | Partial verification with documented reason. | No evidence or hidden failures. |
 
 Pass rule: no unresolved critical issue. Data protection, access control, tooling, and Agent execution boundary must be 4 or above for security-sensitive changes.
