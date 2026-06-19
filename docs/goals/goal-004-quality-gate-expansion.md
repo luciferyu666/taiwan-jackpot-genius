@@ -131,7 +131,8 @@ Judge decision:
 | Slice 1 - Frontend E2E gate readiness | Complete | Local opt-in Playwright gate via `.\scripts\codex-check.ps1 -SkipInstall -IncludeE2E`; default gate and CI unchanged. |
 | Slice 2 - Agent plan compliance and execution deviation gate | Complete | Documentation-only governance extension defining the Slice 2 strategy brief, deviation classes, Plan Compliance Gate, bad-plan escalation, and no-claim-without-verification requirements. |
 | Slice 3 - Plan Compliance Evidence Template and Rubric Judge integration | Complete | Documentation-only governance extension defining a reusable evidence template and wiring Plan Compliance, Minimal Diff / Over-Engineering, Bad Plan Escalation, and Rubric Judge guidance to evidence-based completion review. |
+| Slice 4 - Plan Compliance Evidence Adoption Pilot | Complete | Documentation-only governance pilot applying the evidence template to Goal-003 Slice 9, Goal-004 Slice 1, and Goal-004 Slice 3; automated scoring, CI/default gate integration, and automation remain deferred. |
 
-Slice 2 and Slice 3 did not change product runtime, frontend/backend behavior,
-migrations, CI behavior, dependencies, external tools, automation, production
-workflow, or member-data access.
+Slice 2, Slice 3, and Slice 4 did not change product runtime,
+frontend/backend behavior, migrations, CI behavior, dependencies, external
+tools, automation, production workflow, or member-data access.
