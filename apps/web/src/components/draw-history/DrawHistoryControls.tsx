@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 import type { DrawHistoryFilterState } from "@/src/lib/draw-history-data";
 
 import {
@@ -18,7 +16,7 @@ export function DrawHistoryControls({
         <span id="history-game-label">遊戲</span>
         <div className="history-control-options" aria-labelledby="history-game-label">
           {filter.gameOptions.map((game) => (
-            <Link
+            <a
               aria-current={game.code === filter.gameCode ? "true" : undefined}
               className={`history-control-link ${
                 game.code === filter.gameCode ? "is-active" : ""
@@ -27,7 +25,7 @@ export function DrawHistoryControls({
               key={game.code}
             >
               {game.name}
-            </Link>
+            </a>
           ))}
         </div>
       </div>
@@ -36,7 +34,7 @@ export function DrawHistoryControls({
         <span id="history-limit-label">顯示期數</span>
         <div className="history-control-options" aria-labelledby="history-limit-label">
           {filter.limitOptions.map((limit) => (
-            <Link
+            <a
               aria-current={limit === filter.limit ? "true" : undefined}
               className={`history-control-link ${
                 limit === filter.limit ? "is-active" : ""
@@ -45,7 +43,7 @@ export function DrawHistoryControls({
               key={limit}
             >
               {limit} 期
-            </Link>
+            </a>
           ))}
         </div>
       </div>
@@ -54,7 +52,7 @@ export function DrawHistoryControls({
         <span id="history-view-label">檢視模式</span>
         <div className="history-control-options" aria-labelledby="history-view-label">
           {filter.viewModeOptions.map((mode) => (
-            <Link
+            <a
               aria-current={mode === filter.viewMode ? "true" : undefined}
               className={`history-control-link ${
                 mode === filter.viewMode ? "is-active" : ""
@@ -63,7 +61,7 @@ export function DrawHistoryControls({
               key={mode}
             >
               {viewModeLabel(mode)}
-            </Link>
+            </a>
           ))}
         </div>
       </div>
@@ -87,12 +85,12 @@ export function DrawHistoryControls({
             套用
           </button>
           {filter.hasQuery ? (
-            <Link
+            <a
               className="history-control-link"
               href={buildDrawHistoryExplorerHref(filter, { query: null })}
             >
               清除
-            </Link>
+            </a>
           ) : null}
         </div>
       </form>

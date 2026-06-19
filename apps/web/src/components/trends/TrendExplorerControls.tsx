@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 import type { TrendExplorerFilterState } from "@/src/lib/trend-explorer-data";
 
 import {
@@ -18,7 +16,7 @@ export function TrendExplorerControls({
         <span id="trend-game-label">遊戲</span>
         <div className="history-control-options" aria-labelledby="trend-game-label">
           {filter.gameOptions.map((game) => (
-            <Link
+            <a
               aria-current={game.code === filter.gameCode ? "true" : undefined}
               className={`history-control-link ${
                 game.code === filter.gameCode ? "is-active" : ""
@@ -27,7 +25,7 @@ export function TrendExplorerControls({
               key={game.code}
             >
               {game.name}
-            </Link>
+            </a>
           ))}
         </div>
       </div>
@@ -36,7 +34,7 @@ export function TrendExplorerControls({
         <span id="trend-limit-label">統計視窗</span>
         <div className="history-control-options" aria-labelledby="trend-limit-label">
           {filter.limitOptions.map((limit) => (
-            <Link
+            <a
               aria-current={limit === filter.limit ? "true" : undefined}
               className={`history-control-link ${
                 limit === filter.limit ? "is-active" : ""
@@ -45,7 +43,7 @@ export function TrendExplorerControls({
               key={limit}
             >
               {limit} 期
-            </Link>
+            </a>
           ))}
         </div>
       </div>
@@ -54,7 +52,7 @@ export function TrendExplorerControls({
         <span id="trend-top-label">排行筆數</span>
         <div className="history-control-options" aria-labelledby="trend-top-label">
           {filter.topOptions.map((top) => (
-            <Link
+            <a
               aria-current={top === filter.top ? "true" : undefined}
               className={`history-control-link ${
                 top === filter.top ? "is-active" : ""
@@ -63,7 +61,7 @@ export function TrendExplorerControls({
               key={top}
             >
               Top {top}
-            </Link>
+            </a>
           ))}
         </div>
       </div>
@@ -72,7 +70,7 @@ export function TrendExplorerControls({
         <span id="trend-view-label">檢視模式</span>
         <div className="history-control-options" aria-labelledby="trend-view-label">
           {filter.viewModeOptions.map((mode) => (
-            <Link
+            <a
               aria-current={mode === filter.viewMode ? "true" : undefined}
               className={`history-control-link ${
                 mode === filter.viewMode ? "is-active" : ""
@@ -81,7 +79,7 @@ export function TrendExplorerControls({
               key={mode}
             >
               {trendViewModeLabel(mode)}
-            </Link>
+            </a>
           ))}
         </div>
       </div>
