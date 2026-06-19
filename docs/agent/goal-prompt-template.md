@@ -87,6 +87,7 @@ Progress checkpoints:
 Completion evidence:
 - Files changed:
 - Tests/checks run:
+- Plan Compliance Evidence:
 - Commit:
 - Residual risks:
 - Follow-up tasks:

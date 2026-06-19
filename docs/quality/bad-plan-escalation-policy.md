@@ -30,6 +30,15 @@ Stop and escalate when any of the following appear:
 
 If multiple safe interpretations exist, Codex must state them and stop unless the Goal Contract authorizes a conservative choice. Codex must not invent assumptions silently.
 
+Evidence showing a missing Strategy Brief, missing required tests, missing
+verification, or forbidden-scope changes must be judged as `Needs Review`,
+`Blocked`, `Stop`, or `Escalate` rather than `Pass`.
+
+If following the plan would cause over-engineering, Codex should stop and
+propose a simpler plan before editing. Confirmation-only recursion remains a
+stop condition. If a plan conflicts with repo state, Codex must stop and
+produce a Plan Conflict Report.
+
 ## Allowed Safe Actions After Stop
 
 After a stop condition is hit, Codex may:

@@ -19,6 +19,7 @@ Evidence reviewed:
 - Browser/API evidence:
 - Security/privacy notes:
 - Plan compliance evidence:
+- Plan Compliance Evidence Template:
 - WBS/state/memory updates:
 
 Scores:
@@ -33,6 +34,9 @@ Critical failures:
 - Yes / No
 - Details:
 - Verification claim without evidence:
+- Forbidden-scope touch:
+- Over-engineering or unrelated diff:
+- Missing residual-risk notes:
 - Bad-plan escalation needed:
 
 Decision:

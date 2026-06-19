@@ -58,6 +58,26 @@ Suggested status:
 | Forbidden scope untouched | No runtime/product/production/config/external-tool changes unless approved in scope. |
 | No unauthorized automation or production action | No active loop, scheduler, deployment, production DB write, external publish, or external script execution. |
 
+## Evidence Template Usage
+
+Use `docs/quality/plan-compliance-evidence-template.md` for non-trivial Goal /
+Slice completion reports.
+
+- Docs-only slices may run `git diff --check` and may run
+  `.\scripts\codex-check.ps1 -SkipInstall`; any omitted validation must be
+  recorded with a reason.
+- Runtime slices should run targeted tests plus
+  `.\scripts\codex-check.ps1 -SkipInstall`.
+- Frontend slices should run relevant lint, typecheck, build, and Playwright
+  E2E when browser behavior is in scope.
+- DB or migration slices should run migration dry-run.
+- Security-sensitive slices should record security and dependency scan status.
+- A claim without verification is a Rubric Judge failure.
+- Touching forbidden scope is at least `Needs Review` and may be `Blocked` or
+  `Escalate` depending on risk.
+
+This is guidance, not automated scoring.
+
 ## Karpathy-Style Minimal Coding Rules
 
 Use `docs/agent/karpathy-style-minimal-ai-coding-rules.md` and

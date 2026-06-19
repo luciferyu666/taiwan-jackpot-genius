@@ -45,6 +45,18 @@ Use this gate for:
 | Blocked | The task cannot be completed without expanding scope. | Stop and produce a Plan Conflict Report. |
 | Escalate | The diff touches production, secrets, member data, external tools, dependencies, automation, or forbidden scope without approval. | Stop immediately and request human approval. |
 
+## Evidence Linkage
+
+Use `docs/quality/plan-compliance-evidence-template.md` to record whether:
+
+- unrelated files were touched,
+- a new dependency was added,
+- a one-off abstraction was introduced,
+- deferred Goal work was started,
+- unrelated formatting or comment churn occurred.
+
+Do not implement automated diff scoring in this gate.
+
 ## Evidence Shape
 
 A review using this gate should record:

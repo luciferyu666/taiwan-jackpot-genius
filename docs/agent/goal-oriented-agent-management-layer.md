@@ -43,6 +43,7 @@ Rubric = judging criteria
 Plan Compliance Gate = execution followed the contract
 Minimal Diff Gate = change stayed task-relevant and avoided over-engineering
 Plan Conflict Report = stop artifact when the plan is unsafe or wrong
+Plan Compliance Evidence = reusable proof packet for Goal / Slice completion
 Loop = repetition rhythm
 Guardrails = forbidden scope and approvals
 Evidence = proof
@@ -104,6 +105,8 @@ Rubric Judge is evidence-based. It must not accept:
 - Claims about tests, CI, dependencies, production, security, or external tools without direct evidence or documented skip reasons.
 - Over-engineered work that adds unrelated abstractions, dependencies, framework expansion, or deferred-goal implementation.
 - Broad diffs where unrelated files, comments, formatting, runtime behavior, or public API shape changed without task evidence.
+- Completed Goal / Slice work that lacks Plan Compliance Evidence or explicit
+  residual-risk notes.
 
 Default decisions:
 
@@ -131,6 +134,9 @@ Stop and revise the goal when:
 ## 8. Plan Compliance and Bad-Plan Escalation
 
 Goal tasks must be judged against `docs/quality/agent-plan-compliance-gate.md` when they are non-trivial, governance-changing, release-sensitive, security-sensitive, or driven by a strict task packet.
+
+Use `docs/quality/plan-compliance-evidence-template.md` to collect the evidence
+for completed non-trivial Goals / Slices before Rubric Judge decides `Pass`.
 
 Default dimensions:
 
