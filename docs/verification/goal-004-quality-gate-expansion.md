@@ -604,12 +604,31 @@ Plan Compliance Evidence:
 | Strategy Brief exists | Yes: `docs/goals/goal-004-quality-gate-expansion/slice-5-ci-evidence-artifact-policy-strategy-brief.md` |
 | Non-goals respected | Yes. Final diff stayed documentation/governance and memory/state only. |
 | CI evidence artifacts | Policy defined; no artifact upload implemented. |
-| Playwright trace/report status | Failure-only local trace/screenshot policy documented; no CI upload implemented. |
+| Playwright report status | Proposal only; no CI report generation or upload implemented. |
+| Playwright trace status | Failure-only local trace policy documented; no CI upload implemented. |
+| Screenshot/video status | Failure-only local screenshot policy documented; video remains disabled/deferred. |
 | Artifact upload status | Deferred. |
 | Artifact privacy review | Policy documented; no uploaded artifacts. |
 | CI E2E status | Deferred. |
 | Deferred work not started | CI browser provisioning, GitHub Actions E2E job, artifact upload implementation, dependency advisory remediation, full WCAG audit, and automated plan-compliance scoring remain deferred. |
 | Bad Plan Escalation triggered | No. |
+
+Supplemental alignment on 2026-06-20:
+
+- `docs/quality/ci-evidence-capture-policy.md` now names each required
+  evidence type explicitly, including `git diff --check`, Bandit, Python
+  dependency scan, npm audit, shared TypeScript typecheck, and `codex-check`
+  summary evidence.
+- `docs/quality/plan-compliance-evidence-template.md` now records Playwright
+  report, trace, and screenshot/video status as separate optional fields.
+- Supplemental validation passed:
+  - `git diff --check`
+  - `npm run test:e2e -w @taiwan-jackpot-genius/web` with `22 passed`
+  - `.\scripts\codex-check.ps1 -SkipInstall` with `120 passed`, `89%`
+    coverage, Bandit pass, Python dependency scan pass, and the existing
+    moderate Next/PostCSS npm advisory
+  - `.\scripts\codex-check.ps1 -SkipInstall -IncludeE2E` with `22`
+    Playwright tests and `120` Python tests passed
 
 Rubric Judge:
 

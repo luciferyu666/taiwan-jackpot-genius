@@ -117,13 +117,19 @@ decisions without exposing secrets or personal data.
 
 Required evidence classes are:
 
+- `git diff --check` output
 - test logs
 - pytest summary
 - coverage summary
 - Alembic dry-run logs
+- Bandit output
+- Python dependency scan output
+- npm audit summary
 - frontend lint, typecheck, and build logs
+- shared TypeScript typecheck logs
 - dependency scan output
 - security scan output
+- `codex-check` summary
 
 Future Playwright CI evidence, when explicitly enabled, may include:
 

@@ -44,7 +44,9 @@ Do not turn this template into a generated script or automated scorer.
 - Frontend lint/typecheck/build status, if relevant:
 - Playwright E2E status, if relevant:
 - CI evidence artifacts, if relevant:
-- Playwright trace/report status, if relevant:
+- Playwright report status, if relevant:
+- Playwright trace status, if relevant:
+- Screenshot/video status, if relevant:
 - Artifact upload status, if relevant:
 - Artifact privacy review, if relevant:
 - CI E2E status, if relevant:
