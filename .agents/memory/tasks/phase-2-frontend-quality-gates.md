@@ -12,6 +12,7 @@ This memory covers Goal-004 quality gates:
 - Slice 3: Plan Compliance Evidence Template and Rubric Judge integration.
 - Slice 4: Plan Compliance Evidence Adoption Pilot.
 - Slice 5: CI evidence capture and Playwright artifact policy.
+- Slice 6: CI Playwright workflow proposal and non-blocking dry-run plan.
 
 ## Accepted Behavior
 
@@ -27,6 +28,7 @@ This memory covers Goal-004 quality gates:
 | `frontend-quality-gate-008` | Goal-004 Slice 3 adds a reusable Markdown Plan Compliance Evidence Template and requires Rubric Judge to review evidence for claimed tests, forbidden scope, claim-without-verification, over-engineering, unrelated diffs, and residual risks. | `docs/goals/goal-004-quality-gate-expansion/slice-3-plan-compliance-evidence-template-strategy-brief.md`, `docs/quality/plan-compliance-evidence-template.md`, `docs/agent/rubrics/rubric-judge-report-template.md`, `docs/verification/goal-004-quality-gate-expansion.md` |
 | `frontend-quality-gate-009` | Goal-004 Slice 4 pilots the evidence template on Goal-003 Slice 9, Goal-004 Slice 1, and Goal-004 Slice 3. The pilot finds the template useful for non-trivial slices, identifies inconsistent older worktree-status evidence, and keeps automated scoring / CI/default gate integration deferred. | `docs/goals/goal-004-quality-gate-expansion/slice-4-plan-compliance-evidence-adoption-pilot-strategy-brief.md`, `docs/quality/plan-compliance-pilot/README.md`, `docs/quality/plan-compliance-pilot/findings.md`, `docs/verification/goal-004-quality-gate-expansion.md` |
 | `frontend-quality-gate-010` | Goal-004 Slice 5 defines CI evidence capture and Playwright artifact policy before CI E2E promotion. Current `.gitignore` already ignores `apps/web/blob-report/`, `apps/web/playwright-report/`, and `apps/web/test-results/`; CI E2E and artifact upload remain deferred. | `docs/goals/goal-004-quality-gate-expansion/slice-5-ci-evidence-artifact-policy-strategy-brief.md`, `docs/quality/ci-evidence-capture-policy.md`, `docs/quality/playwright-artifact-policy.md`, `docs/quality/playwright-current-config-assessment.md`, `docs/quality/playwright-ci-readiness-proposal.md`, `docs/verification/goal-004-quality-gate-expansion.md` |
+| `frontend-quality-gate-011` | Goal-004 Slice 6 defines a concrete GitHub Actions Playwright proposal and staged non-blocking CI dry-run plan. Recommended status remains Stage 0 local explicit command only, with Stage 1 manual `workflow_dispatch` advisory proposed as a future implementation slice. No `.github/workflows` file is added or modified. | `docs/goals/goal-004-quality-gate-expansion/slice-6-ci-playwright-workflow-proposal-strategy-brief.md`, `docs/quality/playwright-github-actions-proposal.md`, `docs/quality/playwright-nonblocking-ci-dry-run-plan.md`, `docs/verification/goal-004-quality-gate-expansion.md` |
 
 ## Known Pitfalls
 
@@ -42,6 +44,7 @@ This memory covers Goal-004 quality gates:
 | `frontend-quality-gate-pitfall-008` | A reusable evidence template can become ceremony if it is filled without real command output or scope review. | Treat the template as proof packaging only; a missing check, forbidden-scope touch, or unsupported claim still fails Rubric Judge. |
 | `frontend-quality-gate-pitfall-009` | A pilot can be mistaken for automated enforcement. | Say explicitly that Slice 4 is a manual docs-only adoption pilot, not CI/default gate integration or automated scoring. |
 | `frontend-quality-gate-pitfall-010` | Playwright traces, screenshots, and reports can expose DOM text, URLs, storage, cookies, or member data if uploaded without policy. | Keep artifacts local and ignored until CI E2E and artifact upload are explicitly approved; upload failure-only artifacts after privacy review. |
+| `frontend-quality-gate-pitfall-011` | A GitHub Actions workflow proposal can be mistaken for an enabled CI job. | Record the active stage explicitly: Stage 0 current, Stage 1 proposed only, and no `.github/workflows` change unless separately approved. |
 
 ## Exit State
 
@@ -55,6 +58,7 @@ This memory covers Goal-004 quality gates:
 - Goal-004 Slice 3 adds docs-only Plan Compliance Evidence Template / Rubric Judge integration and does not add automated scoring, CI/default gate integration, tools, dependencies, automation, or runtime enforcement.
 - Goal-004 Slice 4 adds docs-only Plan Compliance Evidence Adoption Pilot and does not add automated scoring, CI/default gate integration, tools, dependencies, automation, or runtime enforcement.
 - Goal-004 Slice 5 adds docs-only CI evidence capture and Playwright artifact policy, current-config assessment, and CI readiness proposal. It does not add CI E2E, artifact upload implementation, default gate changes, tools, dependencies, automation, production workflow, or runtime enforcement.
+- Goal-004 Slice 6 adds docs-only Playwright GitHub Actions proposal and non-blocking CI dry-run plan. It keeps the project at Stage 0 and proposes Stage 1 manual advisory only; it does not add `.github/workflows`, CI E2E, artifact upload implementation, default gate changes, tools, dependencies, automation, production workflow, or runtime enforcement.
 - Playwright remains explicit and local until the next Goal-004 slice.
 
 ## Deferred Work

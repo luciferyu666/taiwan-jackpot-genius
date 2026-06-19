@@ -660,6 +660,116 @@ default or opt-in `codex-check` behavior, Playwright config, external tools,
 external skills, automation, production workflow, production writes, artifact
 upload, or member-data behavior.
 
+### Slice 6 Verification: CI Playwright Workflow Proposal And Non-blocking Dry-run Plan
+
+Slice 6 date: 2026-06-20
+Slice 6 commit: recorded in the final Codex handoff for the commit that adds
+this verification record.
+
+Goal-004 Slice 6 creates a concrete GitHub Actions proposal and staged
+non-blocking dry-run plan for Playwright E2E while keeping actual CI E2E
+deferred.
+
+Docs created:
+
+- `docs/goals/goal-004-quality-gate-expansion/slice-6-ci-playwright-workflow-proposal-strategy-brief.md`
+- `docs/quality/playwright-github-actions-proposal.md`
+- `docs/quality/playwright-nonblocking-ci-dry-run-plan.md`
+
+Docs synchronized:
+
+- `docs/goals/goal-004-quality-gate-expansion.md`
+- `docs/quality/ci-evidence-capture-policy.md`
+- `docs/quality/playwright-artifact-policy.md`
+- `docs/quality/plan-compliance-evidence-template.md`
+- `docs/verification/goal-004-quality-gate-expansion.md`
+- `docs/99-project-state.md`
+- `docs/wbs-master-backlog.md`
+- `.agents/memory/project.md`
+- `.agents/memory/tasks/phase-2-frontend-quality-gates.md`
+
+Policy status:
+
+| Field | Result |
+| --- | --- |
+| GitHub Actions Playwright proposal | Created as documentation only. No `.github/workflows/*` file was added or modified. |
+| Non-blocking CI dry-run plan | Created. Current recommendation remains Stage 0; Stage 1 manual `workflow_dispatch` advisory is proposed as the next implementation slice. |
+| `.github/workflows` | No change. Existing CI remains unchanged and does not run Playwright. |
+| CI E2E blocking status | Deferred; not required and not enabled. |
+| Artifact upload status | Deferred; proposal allows failure-only upload after separate approval. |
+| Artifact retention proposal | 14 days for failure artifacts; 30 days only for approved release-candidate evidence. |
+| Artifact privacy review | Policy documented; no uploaded artifacts. |
+
+Validation:
+
+| Command | Result |
+| --- | --- |
+| `git diff --check` | Pass. New files were included through intent-to-add before running the check. |
+| `npm run test:e2e -w @taiwan-jackpot-genius/web` | Pass. 22 Playwright tests passed in 1.3m. |
+| `.\scripts\codex-check.ps1 -SkipInstall` | Pass. Ruff, frontend lint, mypy, TypeScript typecheck, pytest coverage, Alembic dry-run, Bandit, Python dependency scan, and npm audit completed. |
+| `.\scripts\codex-check.ps1 -SkipInstall -IncludeE2E` | Pass. Opt-in gate ran 22 Playwright tests, then backend coverage, migration dry-run, security scan, and dependency scans. |
+
+Validation details:
+
+- Python tests: `120 passed`.
+- Warnings: 2 known warnings.
+  - Starlette/FastAPI `TestClient` deprecation warning.
+  - Alembic `path_separator` deprecation warning.
+- Coverage: `TOTAL 1816 statements, 148 missed, 352 branches, 84 partial, 89%`.
+- Explicit Playwright command: `22 passed`.
+- IncludeE2E Playwright run: `22 passed`.
+- Alembic migration dry-run passed through `20260618_0004_recommendation_results`.
+- Bandit passed.
+- Python dependency scan reported no known vulnerabilities.
+- npm audit completed with the existing moderate Next/PostCSS advisory.
+
+Plan Compliance Evidence:
+
+| Field | Result |
+| --- | --- |
+| Goal ID | Goal-004 Quality Gate Expansion |
+| Slice ID | Slice 6 |
+| Task title | CI Playwright Workflow Proposal + Non-blocking Dry-run Plan |
+| Goal Contract referenced | Yes: `docs/goals/goal-004-quality-gate-expansion.md` |
+| Strategy Brief exists | Yes: `docs/goals/goal-004-quality-gate-expansion/slice-6-ci-playwright-workflow-proposal-strategy-brief.md` |
+| Non-goals respected | Yes. Final diff stayed documentation/governance and memory/state only. |
+| CI workflow stage | Stage 0 current; Stage 1 manual advisory proposed only. |
+| CI E2E blocking status | Deferred; no required gate enabled. |
+| CI evidence artifacts | Policy/proposal only; no artifact upload implemented. |
+| Artifact retention-days | Proposed 14 days for failure artifacts, 30 days for approved release-candidate evidence. |
+| Artifact privacy review | Policy documented; no uploaded artifacts. |
+| Deferred work not started | Actual CI workflow implementation, CI browser provisioning, artifact upload implementation, dependency advisory remediation, full WCAG audit, and automated plan-compliance scoring remain deferred. |
+| Bad Plan Escalation triggered | No. |
+
+Rubric Judge:
+
+| Field | Result |
+| --- | --- |
+| Rubric used | Documentation Quality Rubric, Security Review Rubric, Goal-004 completion criteria |
+| Requirement / outcome fit | 5 - required strategy brief, GitHub Actions proposal, non-blocking dry-run plan, artifact policy alignment, template update, verification, state, WBS, and memory updates are present. |
+| Domain / safety correctness | 5 - no lottery/product claims changed; no member-data access, secret access, production workflow, CI workflow, artifact upload, external skill, external tool, or automation occurred. |
+| Plan compliance / minimal diff | 5 - changes are docs/governance only and align with the requested files. |
+| Tests / verification | 5 - `git diff --check`, explicit Playwright E2E, default `codex-check`, and opt-in `codex-check -IncludeE2E` passed. Existing npm advisory remains documented residual risk. |
+| Critical failures | No. |
+| Decision | Pass. |
+
+Residual risks:
+
+- CI E2E is not enabled.
+- CI browser provisioning is not implemented.
+- Playwright artifact upload is not implemented.
+- Stage 1 manual workflow remains proposal only.
+- Existing moderate Next/PostCSS npm advisory remains a pre-production
+  dependency review item.
+- Full WCAG audit remains deferred.
+- Automated plan-compliance scoring remains deferred.
+
+Scope confirmation: this Slice 6 update does not change runtime behavior,
+product UI, backend routes, API schema, migrations, dependencies, CI workflow,
+default or opt-in `codex-check` behavior, Playwright config, external tools,
+external skills, automation, production workflow, production writes, artifact
+upload, or member-data behavior.
+
 ## Coverage Summary
 
 Recent full Codex checks reported:

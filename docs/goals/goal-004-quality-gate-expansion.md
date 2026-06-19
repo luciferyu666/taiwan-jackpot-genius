@@ -133,7 +133,8 @@ Judge decision:
 | Slice 3 - Plan Compliance Evidence Template and Rubric Judge integration | Complete | Documentation-only governance extension defining a reusable evidence template and wiring Plan Compliance, Minimal Diff / Over-Engineering, Bad Plan Escalation, and Rubric Judge guidance to evidence-based completion review. |
 | Slice 4 - Plan Compliance Evidence Adoption Pilot | Complete | Documentation-only governance pilot applying the evidence template to Goal-003 Slice 9, Goal-004 Slice 1, and Goal-004 Slice 3; automated scoring, CI/default gate integration, and automation remain deferred. |
 | Slice 5 - CI evidence capture and Playwright artifact policy | Complete | Documentation-only quality-governance slice defining CI evidence capture, Playwright artifact handling, current-config assessment, and CI readiness proposal; CI E2E, artifact upload implementation, default gate changes, automation, and production workflow changes remain deferred. |
+| Slice 6 - CI Playwright workflow proposal and non-blocking dry-run plan | Complete | Documentation-only CI-readiness planning slice defining a concrete GitHub Actions proposal and staged non-blocking rollout plan; recommended status remains Stage 0 with Stage 1 manual `workflow_dispatch` advisory proposed only. |
 
-Slice 2, Slice 3, Slice 4, and Slice 5 did not change product runtime,
+Slice 2, Slice 3, Slice 4, Slice 5, and Slice 6 did not change product runtime,
 frontend/backend behavior, migrations, CI behavior, dependencies, external
 tools, automation, production workflow, or member-data access.
