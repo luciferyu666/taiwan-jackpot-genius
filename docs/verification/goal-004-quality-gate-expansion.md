@@ -446,6 +446,90 @@ product UI, backend routes, API schema, migrations, dependencies, CI/default
 gate behavior, `codex-check` behavior, external tools, external skills,
 automation, production workflow, production writes, or member-data behavior.
 
+### Slice 4 Verification: Plan Compliance Evidence Adoption Pilot
+
+Slice 4 date: 2026-06-19
+Slice 4 commit: recorded in the final Codex handoff for the commit that adds
+this verification record.
+
+Goal-004 Slice 4 runs a docs-only Plan Compliance Evidence Adoption Pilot.
+
+Docs created:
+
+- `docs/goals/goal-004-quality-gate-expansion/slice-4-plan-compliance-evidence-adoption-pilot-strategy-brief.md`
+- `docs/quality/plan-compliance-pilot/README.md`
+- `docs/quality/plan-compliance-pilot/goal-003-slice-9.md`
+- `docs/quality/plan-compliance-pilot/goal-004-slice-1.md`
+- `docs/quality/plan-compliance-pilot/goal-004-slice-3.md`
+- `docs/quality/plan-compliance-pilot/findings.md`
+
+Docs updated:
+
+- `docs/goals/goal-004-quality-gate-expansion.md`
+- `docs/quality/agent-plan-compliance-gate.md`
+- `docs/verification/goal-004-quality-gate-expansion.md`
+- `docs/99-project-state.md`
+- `docs/wbs-master-backlog.md`
+- `.agents/memory/project.md`
+- `.agents/memory/tasks/phase-2-frontend-quality-gates.md`
+
+Pilot slices selected:
+
+| Slice | Pilot verdict | Notes |
+| --- | --- | --- |
+| Goal-003 Slice 9 | Accepted with residual risks | Strong frontend metadata/sitemap/robots/Playwright evidence; worktree status not explicitly documented in slice evidence. |
+| Goal-004 Slice 1 | Accepted with residual risks | Strong local opt-in E2E gate and follow-up revalidation evidence; worktree status not explicitly documented in slice evidence. |
+| Goal-004 Slice 3 | Accepted with residual risks | Strong docs-only governance evidence and final clean worktree handoff. |
+
+Pilot findings:
+
+- The template is useful for separating scope, execution order, validation,
+  impact, bad-plan status, and residual risks.
+- No selected slice should be reclassified as `Needs Review`.
+- Older slice evidence does not consistently record final worktree status.
+- Repeated residual risks are the existing moderate Next/PostCSS advisory, CI
+  E2E deferral, default E2E gate deferral, frontend unit/component test absence,
+  full WCAG audit deferral, and automated scoring deferral.
+- The template is too heavy for tiny one-file fixes, but appropriate for
+  non-trivial Goal / Slice work.
+- Automated scoring should remain deferred.
+
+Validation:
+
+| Command | Result |
+| --- | --- |
+| `git diff --check` | Pass. Ran with new pilot docs included through intent-to-add. |
+| `.\scripts\codex-check.ps1 -SkipInstall` | Pass. Ruff, frontend lint, mypy, TypeScript typecheck, pytest coverage, Alembic dry-run, Bandit, Python dependency scan, and npm audit completed. |
+
+Validation details:
+
+- Python tests: `120 passed`.
+- Warnings: 2 known warnings.
+  - Starlette/FastAPI `TestClient` deprecation warning.
+  - Alembic `path_separator` deprecation warning.
+- Coverage: `TOTAL 1816 statements, 148 missed, 352 branches, 84 partial, 89%`.
+- Alembic migration dry-run passed through `20260618_0004_recommendation_results`.
+- Bandit passed.
+- Python dependency scan reported no known vulnerabilities.
+- npm audit completed with the existing moderate Next/PostCSS advisory.
+
+Rubric Judge:
+
+| Field | Result |
+| --- | --- |
+| Rubric used | Documentation Quality Rubric, Security Review Rubric, Goal-004 completion criteria |
+| Requirement / outcome fit | 5 - required Slice 4 strategy brief, pilot README, three pilot evidence files, findings, gate adoption note, verification, state, WBS, and memory updates are present. |
+| Domain / safety correctness | 5 - no product, lottery, member-data, production, runtime, UI, backend, dependency, external tool, or automation behavior changed. |
+| Plan compliance / minimal diff | 5 - changes are docs/governance only and align with the requested files. |
+| Tests / verification | 5 - `git diff --check` and `.\scripts\codex-check.ps1 -SkipInstall` passed; existing npm advisory remains documented residual risk. |
+| Critical failures | No. |
+| Decision | Pass. |
+
+Scope confirmation: this Slice 4 update does not change runtime behavior,
+product UI, backend routes, API schema, migrations, dependencies, CI/default
+gate behavior, `codex-check` behavior, external tools, external skills,
+automation, production workflow, production writes, or member-data behavior.
+
 ## Coverage Summary
 
 Recent full Codex checks reported:

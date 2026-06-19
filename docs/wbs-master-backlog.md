@@ -53,7 +53,7 @@ Canonical split:
 | WBS-11 | 推薦紀錄、對獎與通知任務 | Partial | authenticated recommendation save/list, result-checking domain service, local/test result persistence, local/test check-and-persist orchestration, and local/test owner-scoped `POST /check` plus `GET /result` APIs exist；batch/notify/member UI planned |
 | WBS-12 | 管理後台任務 | Planned | admin roles documented；implementation not started |
 | WBS-13 | 理性投注、合規文案與內容頁任務 | Partial | compliance docs and disclaimers exist；pages/components planned |
-| WBS-14 | 測試與品質保證任務 | Partial | API unit tests, codex checks, explicit frontend Playwright smoke/E2E route tests, local opt-in E2E gate, Agent plan-compliance/deviation governance, minimal-diff / over-engineering gate, and Plan Compliance Evidence Template exist；frontend unit tests, CI E2E provisioning, broader E2E, and ML tests planned |
+| WBS-14 | 測試與品質保證任務 | Partial | API unit tests, codex checks, explicit frontend Playwright smoke/E2E route tests, local opt-in E2E gate, Agent plan-compliance/deviation governance, minimal-diff / over-engineering gate, Plan Compliance Evidence Template, and Plan Compliance Evidence Adoption Pilot exist；frontend unit tests, CI E2E provisioning, broader E2E, and ML tests planned |
 | WBS-15 | 部署、維運與 DevOps 任務 | Partial | local Docker Compose and CI exist；staging/production planned |
 | WBS-16 | 文件、開發管理與交付任務 | Partial | docs, epic overlay, Goal Contracts, verification evidence, project presentation brief, plan-compliance gate, and bad-plan escalation docs exist；additional templates/runbooks/acceptance docs planned |
 
@@ -232,7 +232,7 @@ Repo extension:
 | WBS-14.04 | E2E 測試。 | Partial - explicit local Playwright route smoke command exists and passes with 22 tests covering the public history explorer, dedicated trend explorer, lightweight trend visualization, public metadata, sitemap, robots, accessibility smoke, and mobile usability; `codex-check -IncludeE2E` local opt-in blocking gate exists; CI/browser provisioning and default-gate promotion planned |
 | WBS-14.05 | ML 測試。 | Planned |
 | WBS-14.06 | 資料品質測試。 | Partial |
-| WBS-14.07 | 非功能測試。 | Partial - Agent plan-compliance/deviation gate, minimal-diff / over-engineering gate, and Plan Compliance Evidence Template exist as docs-only governance; automated scoring and broader non-functional tests planned |
+| WBS-14.07 | 非功能測試。 | Partial - Agent plan-compliance/deviation gate, minimal-diff / over-engineering gate, Plan Compliance Evidence Template, and Plan Compliance Evidence Adoption Pilot exist as docs-only governance; automated scoring and broader non-functional tests planned |
 
 ## 19. WBS-15：部署、維運與 DevOps 任務
 
@@ -251,7 +251,7 @@ Repo extension:
 | ID | Scope | Current Status |
 | --- | --- | --- |
 | WBS-16.01 | 技術文件：README、architecture、system design specification、database schema、api spec、data import、ML pipeline、security、deployment、testing、runbook。 | Partial; `docs/architecture/tjg-system-design-spec.md` is proposed baseline, and `docs/presentation/tjg-project-brief.md` is the docs-only project presentation brief |
-| WBS-16.02 | 開發流程文件：branch strategy、commit convention、PR/issue templates、review checklists、release checklist、verification evidence、incident response。 | Partial - verification evidence, Goal/Rubric governance, Goal-004 Slice 2 and Slice 3 strategy briefs, Plan Compliance Gate, Plan Compliance Evidence Template, Bad Plan Escalation Policy, and Karpathy-style Minimal AI Coding Rules exist |
+| WBS-16.02 | 開發流程文件：branch strategy、commit convention、PR/issue templates、review checklists、release checklist、verification evidence、incident response。 | Partial - verification evidence, Goal/Rubric governance, Goal-004 Slice 2, Slice 3, and Slice 4 strategy briefs, Plan Compliance Gate, Plan Compliance Evidence Template, adoption pilot, Bad Plan Escalation Policy, and Karpathy-style Minimal AI Coding Rules exist |
 | WBS-16.03 | 專案管理任務拆票：Epic、Issue、priority、dependency、milestone、owner、estimate、acceptance criteria。 | Partial |
 | WBS-16.04 | 驗收標準文件：MVP、v1.0、data correctness、security、UX、API、ML、deployment。 | Planned |
 
@@ -309,7 +309,7 @@ Given the current repo state, the next narrow implementation slices should follo
 
 The first four slices are now captured as executable Goal Contracts under `docs/goals/`.
 
-1. Latest completed mainline: WBS-11.03 / WBS-04.05 / WBS-02.01 / WBS-05.04 - Goal-002 Recommendation Result Checking Domain Service is complete through Slice 8; WBS-06 / WBS-05 / WBS-10 / WBS-14 - Goal-003 Slice 9 SEO / metadata / sitemap / accessibility readiness is complete; WBS-14 / WBS-16 - Goal-004 Slice 1 frontend E2E gate readiness is complete as local opt-in only; WBS-14 / WBS-16 - Goal-004 Slice 2 Agent plan compliance / execution deviation gate is complete as docs-only governance; WBS-14 / WBS-16 - Goal-004 Slice 3 Plan Compliance Evidence Template / Rubric Judge integration is complete as docs-only governance. Do not treat this as full Goal-003 completion, full Goal-004 completion, CI E2E readiness, default E2E gate readiness, automated plan scoring, or external automation.
+1. Latest completed mainline: WBS-11.03 / WBS-04.05 / WBS-02.01 / WBS-05.04 - Goal-002 Recommendation Result Checking Domain Service is complete through Slice 8; WBS-06 / WBS-05 / WBS-10 / WBS-14 - Goal-003 Slice 9 SEO / metadata / sitemap / accessibility readiness is complete; WBS-14 / WBS-16 - Goal-004 Slice 1 frontend E2E gate readiness is complete as local opt-in only; WBS-14 / WBS-16 - Goal-004 Slice 2 Agent plan compliance / execution deviation gate is complete as docs-only governance; WBS-14 / WBS-16 - Goal-004 Slice 3 Plan Compliance Evidence Template / Rubric Judge integration is complete as docs-only governance; WBS-14 / WBS-16 - Goal-004 Slice 4 Plan Compliance Evidence Adoption Pilot is complete as docs-only governance. Do not treat this as full Goal-003 completion, full Goal-004 completion, CI E2E readiness, default E2E gate readiness, automated plan scoring, or external automation.
 2. Parallel hardening: WBS-03.05 / WBS-03.06 / WBS-12.02 - Goal-001 data-quality, parser, admin-review, and import hardening backlog.
 3. Parallel hardening: WBS-02.01 / WBS-02.03 / WBS-14 - import-job schema review, repository tests, migration policy, and quality-gate preparation.
 4. Next explicit implementation choice: WBS-06.05 draw-number/date backend lookup hardening, WBS-06.07 date-range trend filtering / chart-data contract planning, WBS-13 / WBS-14 production SEO/a11y hardening, or WBS-14 / WBS-16 - Goal-004 CI Playwright provisioning / artifact policy.
@@ -321,7 +321,7 @@ The first four slices are now captured as executable Goal Contracts under `docs/
 | Goal-001 Official Data Import Pipeline | WBS-03.03 / WBS-03.06 / WBS-02.03 / WBS-12.02 | `docs/goals/goal-001-official-data-import-pipeline.md` |
 | Goal-002 Recommendation Result Checking Domain Service | WBS-11.03 / WBS-04.05 / WBS-02.01 / WBS-05.04 | `docs/goals/goal-002-recommendation-result-checking-domain-service.md` |
 | Goal-003 Frontend Read-only Dashboard | WBS-06.04 / WBS-06.05 / WBS-06.07 / WBS-10.03 / WBS-14.03 | `docs/goals/goal-003-frontend-read-only-dashboard.md`；Slice 1 app shell complete; Slice 2 homepage data states complete; Slice 3 game detail / recent draw history route complete; Slice 4 frontend smoke/E2E route regression complete; Slice 5 draw-history controls / trend refinement complete; Slice 6 lightweight trend visualization complete; Slice 7 dedicated draw-history explorer complete; Slice 8 dedicated trend/statistics explorer complete; Slice 9 SEO / metadata / sitemap / accessibility readiness complete |
-| Goal-004 Quality Gate Expansion | WBS-14.03 / WBS-14.04 / WBS-14.07 / WBS-16.02 / WBS-16.04 | `docs/goals/goal-004-quality-gate-expansion.md`; Slice 1 frontend E2E gate readiness complete as local opt-in only; Slice 2 Agent plan compliance / execution deviation gate complete as docs-only governance with strategy brief; Slice 3 Plan Compliance Evidence Template / Rubric Judge integration complete as docs-only governance |
+| Goal-004 Quality Gate Expansion | WBS-14.03 / WBS-14.04 / WBS-14.07 / WBS-16.02 / WBS-16.04 | `docs/goals/goal-004-quality-gate-expansion.md`; Slice 1 frontend E2E gate readiness complete as local opt-in only; Slice 2 Agent plan compliance / execution deviation gate complete as docs-only governance with strategy brief; Slice 3 Plan Compliance Evidence Template / Rubric Judge integration complete as docs-only governance; Slice 4 Plan Compliance Evidence Adoption Pilot complete as docs-only governance |
 
 ## 23. Source
 
