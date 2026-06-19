@@ -124,3 +124,13 @@ Reason:
 This slice establishes policy and readiness criteria only. Adding or modifying
 GitHub Actions is a separate implementation slice that should be reviewed after
 browser provisioning, artifacts, runtime budget, and privacy policy are accepted.
+
+## Slice 6 Follow-up
+
+Goal-004 Slice 6 adds the more concrete review artifact:
+
+- `docs/quality/playwright-github-actions-proposal.md`
+- `docs/quality/playwright-nonblocking-ci-dry-run-plan.md`
+
+Those documents keep CI E2E deferred and recommend Stage 0 as the current
+status, with Stage 1 manual `workflow_dispatch` advisory proposed only.

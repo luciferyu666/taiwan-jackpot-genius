@@ -74,3 +74,17 @@ Advisory by default:
 
 Playwright CI E2E is not enabled yet. This policy is a prerequisite for a future
 CI implementation slice, not an implementation.
+
+## Slice 6 Workflow Proposal Alignment
+
+Goal-004 Slice 6 keeps the project at Stage 0: local explicit command only. The
+recommended next stage is a separately approved Stage 1 manual
+`workflow_dispatch` advisory dry run.
+
+If Stage 1 is implemented later:
+
+- keep evidence advisory and non-blocking
+- use failure-only Playwright artifact upload by default
+- use 14-day retention for failure artifacts
+- avoid uploading video, cookies, storage state, tokens, member data, raw
+  official lottery dumps, `.env`, or production payloads

@@ -104,6 +104,11 @@ When CI E2E is approved in a future slice:
 - avoid uploading artifacts from authenticated member pages until PII review
   exists
 
+Goal-004 Slice 6 recommends the next implementation target as Stage 1 manual
+`workflow_dispatch` advisory only. That future stage must remain non-blocking
+and must use failure-only artifact upload with 14-day retention unless a
+separate approval changes the policy.
+
 ## Failure Triage Workflow
 
 When Playwright fails locally:
