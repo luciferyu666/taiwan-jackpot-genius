@@ -8,6 +8,7 @@ Last updated: 2026-06-19
 - Git repository initialized.
 - Source plan copied to `docs/source/plan-v1.0.pdf`.
 - Notion v1.0 development plan snapshot documented in `docs/development-plan-v1.0.md`.
+- TJG Project Presentation Brief v0.1 documented in `docs/presentation/tjg-project-brief.md`; this is a docs-only presentation artifact with no runtime, frontend UI, backend API, automation, dependency, production workflow, or production-impact change.
 - Project progress and governance snapshot documented in `docs/project-state/2026-06-17-progress-and-governance.md`.
 - Planning documents created from the v1.0 PDF.
 - Codex workflow documented in `AGENTS.md` and `docs/codex-workflow.md`.
