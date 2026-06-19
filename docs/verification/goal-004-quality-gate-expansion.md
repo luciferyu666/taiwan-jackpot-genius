@@ -2,7 +2,7 @@
 
 Status: Pass
 Last updated: 2026-06-19
-Implementation commit: `806d45e741fe6f082102dab08235b314cb5e08cb`
+Implementation commits: Slice 1 `806d45e741fe6f082102dab08235b314cb5e08cb`; Slice 2 `af246c599b05062a5e893a3448b0f54c8e23436a`
 CI run URL: Not available / local verification only
 
 ## Scope Verified
@@ -18,6 +18,23 @@ Default `.\scripts\codex-check.ps1 -SkipInstall` behavior remains unchanged.
 GitHub Actions CI remains unchanged. No product UI, backend API, database
 migration, automation, deployment, dependency, or external-tool behavior was
 changed.
+
+Goal-004 Slice 2 added:
+
+- `docs/tech-radar/2026-agent-plan-compliance-execution-deviation.md`.
+- `docs/agent/agent-execution-deviation-analysis.md`.
+- `docs/quality/agent-plan-compliance-gate.md`.
+- `docs/quality/bad-plan-escalation-policy.md`.
+- Concise `AGENTS.md` bad-plan escalation rule.
+- Goal Prompt, Goal-Oriented Management, Rubric Judge, docs-quality, and
+  security-review rubric references for plan compliance, deviation detection,
+  bad-plan escalation, and no-claim-without-verification.
+- Project State, Master WBS, Project Memory, and Goal-004 task memory sync.
+
+Slice 2 is a documentation/governance quality-gate extension only. No product
+runtime, frontend behavior, backend route, API schema, migration, dependency,
+CI workflow, external skill/tool/script, automation, production workflow,
+production write, or member-data behavior was changed.
 
 ## Environment
 
@@ -119,9 +136,85 @@ automation, product UI scope, backend route, API schema, migration, dependency
 update, CI workflow, production deployment, production configuration, or
 production write was added.
 
+## Slice 2 Verification: Agent Plan Compliance Gate
+
+Slice 2 implementation commit: `af246c599b05062a5e893a3448b0f54c8e23436a`
+
+Docs created:
+
+- `docs/tech-radar/2026-agent-plan-compliance-execution-deviation.md`
+- `docs/agent/agent-execution-deviation-analysis.md`
+- `docs/quality/agent-plan-compliance-gate.md`
+- `docs/quality/bad-plan-escalation-policy.md`
+
+Docs updated:
+
+- `AGENTS.md`
+- `docs/agent/goal-oriented-agent-management-layer.md`
+- `docs/agent/goal-prompt-template.md`
+- `docs/agent/rubrics/docs-quality-rubric.md`
+- `docs/agent/rubrics/security-review-rubric.md`
+- `docs/agent/rubrics/rubric-judge-report-template.md`
+- `docs/goals/goal-004-quality-gate-expansion.md`
+- `docs/quality/playwright-gate-readiness-plan.md`
+- `docs/99-project-state.md`
+- `docs/wbs-master-backlog.md`
+- `.agents/memory/project.md`
+- `.agents/memory/tasks/phase-2-frontend-quality-gates.md`
+
+AGENTS change: yes. A concise bad-plan escalation rule was added under the
+Strategy-First Agent Decision Policy.
+
+Validation evidence:
+
+| Command | Result |
+| --- | --- |
+| `git diff --check` | Pass. Ran with new docs included through intent-to-add. |
+| `.\scripts\codex-check.ps1 -SkipInstall` | First run hit the tool timeout after 124 seconds without returning a result; the same command was rerun with a longer timeout and passed. |
+| `.\scripts\codex-check.ps1 -SkipInstall` rerun | Pass. Ruff, frontend lint, mypy, TypeScript typecheck, pytest coverage, Alembic dry-run, Bandit, Python dependency scan, and npm audit all completed. |
+| `.\scripts\codex-check.ps1 -SkipInstall` final post-evidence rerun | Pass. Same gate completed after the verification evidence update. |
+
+Latest Slice 2 `codex-check` details:
+
+- Python tests: `120 passed`.
+- Warnings: 2 known warnings.
+  - Starlette/FastAPI `TestClient` deprecation warning.
+  - Alembic `path_separator` deprecation warning.
+- Coverage: `TOTAL 1816 statements, 148 missed, 352 branches, 84 partial, 89%`.
+- Alembic migration dry-run passed through `20260618_0004_recommendation_results`.
+- Bandit passed.
+- Python dependency scan reported no known vulnerabilities.
+- npm audit completed with the existing moderate Next/PostCSS advisory.
+
+Rubric Judge:
+
+| Field | Result |
+| --- | --- |
+| Rubric used | Documentation Quality Rubric, Security Review Rubric, Goal-004 completion criteria |
+| Requirement / outcome fit | 5 - required radar, deviation taxonomy, compliance gate, escalation policy, state/memory/WBS, and verification evidence are present. |
+| Domain / safety correctness | 5 - no lottery/product claims changed; no external skill, automation, production, or member-data action occurred. |
+| Plan compliance / execution discipline | 5 - scope stayed docs-only, non-goals were respected, and the first timeout was recorded rather than hidden. |
+| Tests / verification | 5 - `git diff --check` and full `codex-check -SkipInstall` passed; existing npm advisory remains documented residual risk. |
+| Documentation / traceability | 5 - Goal-004, Project State, WBS, memory, rubrics, and verification evidence were synchronized. |
+| Release readiness | 4 - docs-only governance is ready; automated scoring and CI/default gate integration remain deferred. |
+| Critical failures | No. |
+| Decision | Pass. |
+
+Residual risks:
+
+- The Plan Compliance Gate is checklist-based governance, not executable scoring.
+- Model-specific or benchmark claims from the Notion report remain methodology
+  input only until confirmed from primary sources.
+- Existing moderate Next/PostCSS npm advisory remains a pre-production
+  dependency review item.
+
+Scope confirmation: no runtime/product/frontend/backend/migration/dependency/CI
+workflow/external tool/automation/production workflow/member-data behavior was
+changed.
+
 ## Coverage Summary
 
-Both full Codex checks reported:
+Recent full Codex checks reported:
 
 - Python tests: `120 passed`.
 - Warnings: 2 known warnings.
@@ -148,13 +241,17 @@ Residual npm advisory:
 
 ## Gate Decision
 
-Accepted for this slice:
+Accepted for Goal-004 so far:
 
 - `.\scripts\codex-check.ps1 -SkipInstall` remains the default gate.
 - `.\scripts\codex-check.ps1 -SkipInstall -IncludeE2E` is available as a local
   opt-in blocking E2E gate.
 - `npm run test:e2e -w @taiwan-jackpot-genius/web` remains the targeted frontend
   browser smoke command.
+- `docs/quality/agent-plan-compliance-gate.md` is the checklist-based
+  governance gate for strict Goal tasks.
+- `docs/quality/bad-plan-escalation-policy.md` is the stop/escalation path when
+  an accepted plan conflicts with evidence, repo state, or safety policy.
 
 Deferred:
 
@@ -164,6 +261,8 @@ Deferred:
 - Browser provisioning policy for CI.
 - Frontend unit/component tests.
 - Full WCAG accessibility audit.
+- Automated plan-compliance scoring.
+- Plan-compliance integration into CI or default local gates.
 
 ## Strategy Self-Review
 
@@ -173,10 +272,12 @@ Deferred:
 | Is E2E blocking when explicitly requested? | Yes. `-IncludeE2E` ran `npm run test:e2e -w @taiwan-jackpot-genius/web` and would fail through `Invoke-Step` on nonzero exit. |
 | Did this slice avoid CI/browser provisioning risk? | Yes. `.github/workflows/ci.yml` was not changed. |
 | Did this slice avoid product/backend/DB/deploy scope creep? | Yes. Only script and documentation/governance files changed. |
+| Did Slice 2 avoid runtime/tooling/automation scope creep? | Yes. Slice 2 changed documentation, governance, state, WBS, and memory only. |
 
 Rubric Judge decision: Pass.
 
 Residual risk is acceptable for the current project stage because E2E is now
 available as an explicit blocking local gate while default and CI promotion
 remain gated behind browser provisioning, artifact, runtime, and flake policy
-work.
+work. Plan-compliance governance is active as a checklist gate, while automated
+scoring and CI/default gate integration remain deferred.
