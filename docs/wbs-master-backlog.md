@@ -53,7 +53,7 @@ Canonical split:
 | WBS-11 | 推薦紀錄、對獎與通知任務 | Partial | authenticated recommendation save/list, result-checking domain service, local/test result persistence, local/test check-and-persist orchestration, and local/test owner-scoped `POST /check` plus `GET /result` APIs exist；batch/notify/member UI planned |
 | WBS-12 | 管理後台任務 | Planned | admin roles documented；implementation not started |
 | WBS-13 | 理性投注、合規文案與內容頁任務 | Partial | compliance docs and disclaimers exist；pages/components planned |
-| WBS-14 | 測試與品質保證任務 | Partial | API unit tests, codex checks, explicit frontend Playwright smoke/E2E route tests, local opt-in E2E gate, and Agent plan-compliance/deviation governance exist；frontend unit tests, CI E2E provisioning, broader E2E, and ML tests planned |
+| WBS-14 | 測試與品質保證任務 | Partial | API unit tests, codex checks, explicit frontend Playwright smoke/E2E route tests, local opt-in E2E gate, Agent plan-compliance/deviation governance, and minimal-diff / over-engineering gate exist；frontend unit tests, CI E2E provisioning, broader E2E, and ML tests planned |
 | WBS-15 | 部署、維運與 DevOps 任務 | Partial | local Docker Compose and CI exist；staging/production planned |
 | WBS-16 | 文件、開發管理與交付任務 | Partial | docs, epic overlay, Goal Contracts, verification evidence, project presentation brief, plan-compliance gate, and bad-plan escalation docs exist；additional templates/runbooks/acceptance docs planned |
 
@@ -232,7 +232,7 @@ Repo extension:
 | WBS-14.04 | E2E 測試。 | Partial - explicit local Playwright route smoke command exists and passes with 22 tests covering the public history explorer, dedicated trend explorer, lightweight trend visualization, public metadata, sitemap, robots, accessibility smoke, and mobile usability; `codex-check -IncludeE2E` local opt-in blocking gate exists; CI/browser provisioning and default-gate promotion planned |
 | WBS-14.05 | ML 測試。 | Planned |
 | WBS-14.06 | 資料品質測試。 | Partial |
-| WBS-14.07 | 非功能測試。 | Partial - Agent plan-compliance/deviation gate exists as docs-only governance; automated scoring and broader non-functional tests planned |
+| WBS-14.07 | 非功能測試。 | Partial - Agent plan-compliance/deviation gate and minimal-diff / over-engineering gate exist as docs-only governance; automated scoring and broader non-functional tests planned |
 
 ## 19. WBS-15：部署、維運與 DevOps 任務
 
@@ -251,7 +251,7 @@ Repo extension:
 | ID | Scope | Current Status |
 | --- | --- | --- |
 | WBS-16.01 | 技術文件：README、architecture、system design specification、database schema、api spec、data import、ML pipeline、security、deployment、testing、runbook。 | Partial; `docs/architecture/tjg-system-design-spec.md` is proposed baseline, and `docs/presentation/tjg-project-brief.md` is the docs-only project presentation brief |
-| WBS-16.02 | 開發流程文件：branch strategy、commit convention、PR/issue templates、review checklists、release checklist、verification evidence、incident response。 | Partial - verification evidence, Goal/Rubric governance, Goal-004 Slice 2 strategy brief, Plan Compliance Gate, and Bad Plan Escalation Policy exist |
+| WBS-16.02 | 開發流程文件：branch strategy、commit convention、PR/issue templates、review checklists、release checklist、verification evidence、incident response。 | Partial - verification evidence, Goal/Rubric governance, Goal-004 Slice 2 strategy brief, Plan Compliance Gate, Bad Plan Escalation Policy, and Karpathy-style Minimal AI Coding Rules exist |
 | WBS-16.03 | 專案管理任務拆票：Epic、Issue、priority、dependency、milestone、owner、estimate、acceptance criteria。 | Partial |
 | WBS-16.04 | 驗收標準文件：MVP、v1.0、data correctness、security、UX、API、ML、deployment。 | Planned |
 
@@ -338,6 +338,7 @@ The first four slices are now captured as executable Goal Contracts under `docs/
 - Notion source：下一步，`https://app.notion.com/p/382baa9ca5ec805d91e3c416580391c2`
 - Notion confirmation：Goal Contracts 已正式落成到 repo，`https://app.notion.com/p/382baa9ca5ec808a8228e3c8c1feee6b`
 - Notion follow-up confirmation：Goal Contracts confirmation 已補進追溯鏈，`https://app.notion.com/p/382baa9ca5ec8030b982c3825d57ab00`
+- Notion source：AI 編程效率工具：Andre Karpathy 核心規則簡報 (1)，recorded as Karpathy-style Minimal AI Coding Rules governance; "Andrej Karpathy" spelling correction and unverified 120k-star caveat are documented in `docs/tech-radar/2026-karpathy-ai-coding-rules.md`.
 - Notion source：Taiwan Jackpot Genius 專案簡報文件，recorded in `docs/presentation/tjg-project-brief.md` as a docs-only presentation artifact.
 - Notion second-level confirmation record：follow-up confirmation 已補進 Goal Contracts 第二層追溯鏈，`https://app.notion.com/p/382baa9ca5ec8032ba7ee9450206c37a`
 - Reference：StraTA arXiv preprint，`https://arxiv.org/abs/2605.06642`

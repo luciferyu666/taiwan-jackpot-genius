@@ -261,6 +261,81 @@ change runtime behavior, product UI, backend routes, API schema, migrations,
 dependencies, CI workflow, external tools, external skills, automation,
 production workflow, production writes, or member-data behavior.
 
+### Supplemental Governance Intake: Karpathy-Style Minimal AI Coding Rules
+
+Supplemental date: 2026-06-19
+
+This docs-only intake converts the Notion source
+`AI 編程效率工具：Andre Karpathy 核心規則簡報 (1)` into TJG quality-governance
+rules for:
+
+- Think before coding.
+- Avoid over-engineering.
+- Precise modification.
+- Goal-oriented execution.
+
+Docs added:
+
+- `docs/tech-radar/2026-karpathy-ai-coding-rules.md`
+- `docs/agent/karpathy-style-minimal-ai-coding-rules.md`
+- `docs/quality/minimal-diff-and-overengineering-gate.md`
+
+Docs synchronized:
+
+- `docs/quality/agent-plan-compliance-gate.md`
+- `docs/quality/bad-plan-escalation-policy.md`
+- `docs/agent/goal-oriented-agent-management-layer.md`
+- `docs/agent/rubrics/docs-quality-rubric.md`
+- `docs/agent/rubrics/security-review-rubric.md`
+- `docs/99-project-state.md`
+- `docs/wbs-master-backlog.md`
+- `.agents/memory/project.md`
+- `.agents/memory/tasks/phase-2-frontend-quality-gates.md`
+
+Source caveats:
+
+- The commonly used spelling is `Andrej Karpathy`; the source title spelling
+  `Andre Karpathy` is preserved only as a source reference.
+- The source's high-star repository claim is treated as unverified unless a
+  concrete repository URL, date, and captured star count are added later.
+- The rules are adopted as governance input only, not as proof that any
+  external tool, benchmark, or coding agent is production-ready.
+
+Validation:
+
+| Command | Result |
+| --- | --- |
+| `git diff --check` | Pass. Ran with new docs included through intent-to-add. |
+| `.\scripts\codex-check.ps1 -SkipInstall` | Pass. Ruff, frontend lint, mypy, TypeScript typecheck, pytest coverage, Alembic dry-run, Bandit, Python dependency scan, and npm audit completed. |
+
+Validation details:
+
+- Python tests: `120 passed`.
+- Warnings: 2 known warnings.
+  - Starlette/FastAPI `TestClient` deprecation warning.
+  - Alembic `path_separator` deprecation warning.
+- Coverage: `TOTAL 1816 statements, 148 missed, 352 branches, 84 partial, 89%`.
+- Alembic migration dry-run passed through `20260618_0004_recommendation_results`.
+- Bandit passed.
+- Python dependency scan reported no known vulnerabilities.
+- npm audit completed with the existing moderate Next/PostCSS advisory.
+
+Rubric Judge:
+
+| Field | Result |
+| --- | --- |
+| Rubric used | Documentation Quality Rubric, Security Review Rubric, Goal-004 completion criteria |
+| Requirement / outcome fit | 5 - required tech radar, Agent rules, minimal-diff gate, synchronized quality docs, state, WBS, memory, and verification evidence are present. |
+| Domain / safety correctness | 5 - no product, lottery, member-data, production, runtime, UI, backend, dependency, external tool, or automation behavior changed. |
+| Plan compliance / minimal diff | 5 - changes are docs/governance only and align with the requested files. |
+| Tests / verification | 5 - `git diff --check` and `.\scripts\codex-check.ps1 -SkipInstall` passed; existing npm advisory remains documented residual risk. |
+| Decision | Pass. |
+
+Scope confirmation: this intake does not change runtime behavior, product UI,
+backend routes, API schema, migrations, dependencies, CI workflow,
+`codex-check` behavior, external tools, external skills, automation, production
+workflow, production writes, or member-data behavior.
+
 ## Coverage Summary
 
 Recent full Codex checks reported:

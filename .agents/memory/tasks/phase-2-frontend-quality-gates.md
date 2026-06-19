@@ -20,6 +20,7 @@ This memory covers Goal-004 quality gates:
 | `frontend-quality-gate-004` | Existing moderate npm advisory remains residual pre-production risk; do not force dependency fixes that downgrade or break Next.js without a separate approved dependency review. | `docs/verification/goal-004-quality-gate-expansion.md` |
 | `frontend-quality-gate-005` | Public read-only same-route query controls use native anchors instead of `next/link` so query/hash navigation remains deterministic under Playwright. This covers game-detail draw-history controls, `/history` explorer controls, and `/trends` explorer controls. | `apps/web/app/games/[code]/page.tsx`, `apps/web/src/components/draw-history/DrawHistoryControls.tsx`, `apps/web/src/components/trends/TrendExplorerControls.tsx`, `docs/verification/goal-004-quality-gate-expansion.md` |
 | `frontend-quality-gate-006` | Goal-004 Slice 2 adds docs-only Agent plan compliance governance: strategy brief, deviation taxonomy, Coverage/Order/Out-of-bounds checklist gate, Plan Conflict Report, bad-plan escalation, and no-claim-without-verification. | `docs/goals/goal-004-quality-gate-expansion/slice-2-agent-plan-compliance-strategy-brief.md`, `docs/agent/agent-execution-deviation-analysis.md`, `docs/quality/agent-plan-compliance-gate.md`, `docs/quality/bad-plan-escalation-policy.md`, `docs/verification/goal-004-quality-gate-expansion.md` |
+| `frontend-quality-gate-007` | Karpathy-style minimal AI coding rules are accepted as docs-only quality governance. They add think-before-coding, avoid-over-engineering, precise-modification, and goal-oriented-execution checks to the existing plan-compliance gate. | `docs/tech-radar/2026-karpathy-ai-coding-rules.md`, `docs/agent/karpathy-style-minimal-ai-coding-rules.md`, `docs/quality/minimal-diff-and-overengineering-gate.md`, `docs/verification/goal-004-quality-gate-expansion.md` |
 
 ## Known Pitfalls
 
@@ -31,6 +32,7 @@ This memory covers Goal-004 quality gates:
 | `frontend-quality-gate-pitfall-004` | A one-off pass is not enough to call a browser suite non-flaky. | Require repeated passes and a flake triage policy before default promotion. |
 | `frontend-quality-gate-pitfall-005` | Same-route query/hash controls can render valid `href` values but fail to navigate reliably if browser behavior is only inferred from static markup. | Keep Playwright coverage for query-control clicks and prefer deterministic native anchors for read-only same-route query/hash controls when needed. |
 | `frontend-quality-gate-pitfall-006` | A detailed plan can still be wrong or unsafe. Continuing execution just because a plan exists can create false compliance. | Stop when repo state, validation evidence, AGENTS, Goal Contract, or safety policy conflicts with the plan, then produce a Plan Conflict Report. |
+| `frontend-quality-gate-pitfall-007` | "Minimal" AI coding advice can be misread as permission to skip tests, source review, or security checks. | Treat the minimal-diff gate as an added scope-control check only; it never overrides verification, privacy, release, or product-boundary requirements. |
 
 ## Exit State
 
@@ -40,6 +42,7 @@ This memory covers Goal-004 quality gates:
 - CI does not run E2E.
 - Game-detail draw-history, `/history`, and `/trends` query controls have post-fix E2E evidence after same-route query/hash navigation failed in repeat validation runs.
 - Goal-004 Slice 2 adds docs-only plan-compliance and execution-deviation governance without runtime, product, automation, external tool, CI/default gate, or production behavior changes.
+- Karpathy-style minimal AI coding rules are documented as docs-only governance and do not add automated scoring, tools, dependencies, or runtime enforcement.
 - Playwright remains explicit and local until the next Goal-004 slice.
 
 ## Deferred Work
@@ -52,3 +55,4 @@ This memory covers Goal-004 quality gates:
 - Production canonical URL policy.
 - Automated plan-compliance scoring.
 - Plan-compliance integration into CI or default local gates.
+- Automated minimal-diff or over-engineering scoring.
