@@ -9,15 +9,16 @@ Related Goal: Goal-004 Quality Gate Expansion
 Define a staged rollout for Playwright E2E in CI without prematurely turning it
 into a required gate.
 
-Current recommended status: Stage 0.
-Recommended next status: Stage 1 proposal only.
+Current status: Stage 1 manual `workflow_dispatch` advisory implemented.
+Recommended next status: keep Stage 1 until first GitHub Actions dry-run
+evidence, repeated-pass evidence, artifact review, and flake policy exist.
 
 ## Stage Summary
 
 | Stage | Mode | Blocking behavior | Status |
 | --- | --- | --- | --- |
-| Stage 0 | Local explicit command only | Local opt-in blocking when `-IncludeE2E` is requested | Current |
-| Stage 1 | Manual `workflow_dispatch` CI dry run | Non-blocking advisory | Proposed next |
+| Stage 0 | Local explicit command only | Local opt-in blocking when `-IncludeE2E` is requested | Completed baseline |
+| Stage 1 | Manual `workflow_dispatch` CI dry run | Non-blocking advisory | Current |
 | Stage 2 | Pull request advisory | Allowed failure only if platform behavior is reviewed | Deferred |
 | Stage 3 | Pull request blocking gate | Required PR gate | Deferred |
 | Stage 4 | Full artifact retention and triage policy | Required gate with retention/owner process | Deferred |
@@ -60,10 +61,11 @@ Owner approval:
 
 Prerequisites:
 
-- Browser provisioning decision is reviewed.
+- Browser provisioning decision is reviewed; Slice 7 provisions Google Chrome
+  because current Playwright config uses `channel: "chrome"`.
 - Workflow permissions remain `contents: read`.
 - No production secrets are required.
-- Artifact upload policy is approved or artifact upload is disabled.
+- Artifact upload is failure-only with 14-day retention.
 - Job timeout and runtime budget are accepted.
 
 Risks:
@@ -79,6 +81,8 @@ Pass/fail behavior:
 - Non-blocking advisory.
 - Not required by branch protection.
 - Failure creates triage evidence, not an automatic release block.
+- The manual workflow may show a failed result if E2E fails; it remains
+  advisory because it is not triggered by PR/push and is not required.
 
 Rollback plan:
 
@@ -94,10 +98,13 @@ Required evidence:
 - Playwright test count.
 - Artifact upload status.
 - Privacy review status.
+- Confirmation that no secrets or production payloads were uploaded.
 
 Owner approval:
 
-- Required before adding `.github/workflows/*`.
+- Completed for Slice 7 as a manual-only workflow. Additional approval is
+  required before any PR, push, schedule, deployment, or branch-protection
+  change.
 
 ## Stage 2: Pull Request Advisory
 
@@ -213,6 +220,7 @@ Owner approval:
 
 ## Recommendation
 
-Keep the project at Stage 0 after this slice. The next implementation slice may
-propose Stage 1 manual `workflow_dispatch` advisory only after browser
-provisioning and artifact privacy review are approved.
+Keep the project at Stage 1 after this slice. The next implementation work is
+to run the workflow manually in GitHub Actions and record the run URL, result,
+artifact behavior, runtime, and any browser-provisioning issues before
+considering Stage 2.

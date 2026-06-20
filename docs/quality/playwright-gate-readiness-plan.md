@@ -46,21 +46,21 @@ The default command remains:
 | Local explicit command | Keep | Already useful for frontend slices and browser-level regression. |
 | Local `codex-check -IncludeE2E` | Add now | Gives Codex a single opt-in blocking command without slowing every default check. |
 | Default local `codex-check` | Defer | The suite depends on browser availability and adds runtime. Default gate should remain fast and stable until E2E has more stability evidence. |
-| GitHub Actions CI | Defer | Current CI does not install Playwright browsers or collect E2E artifacts. |
+| GitHub Actions CI | Manual advisory only | Slice 7 adds `.github/workflows/playwright-e2e-manual.yml` with manual `workflow_dispatch`, Chrome provisioning, and failure-only artifacts. PR/push/default CI remain deferred. |
 
 ## CI Readiness Requirements
 
-Before adding Playwright to `.github/workflows/ci.yml`, complete these items:
+Before adding Playwright to default CI or PR/push triggers, complete these
+items:
 
-1. Add an explicit browser provisioning step, such as a pinned Chromium install
-   command or a reviewed Playwright Docker image.
-2. Decide whether the project uses Playwright's bundled Chromium or local
-   Chrome channel in CI.
-3. Upload Playwright reports, screenshots, traces, or test-results artifacts on
-   failure.
+1. Run the manual Stage 1 workflow in GitHub Actions and record the run URL.
+2. Confirm Chrome provisioning works for the current `channel: "chrome"`
+   config.
+3. Validate failure-only artifact upload and 14-day retention in real CI.
 4. Define a runtime budget and decide whether E2E runs on every PR or only on
    frontend-related path changes.
-5. Record at least several consecutive local and CI passes after provisioning.
+5. Record at least several consecutive local and manual CI passes after
+   provisioning.
 6. Document a flake triage rule before enabling a blocking CI gate.
 
 Official references:
@@ -95,14 +95,15 @@ If E2E fails:
 
 Recommended future slices:
 
-1. Goal-004 Slice 3: CI Playwright provisioning dry run.
-2. Goal-004 Slice 4: Playwright artifact retention and failure report policy.
-3. Goal-004 Slice 5: frontend unit/component test evaluation.
-4. Goal-004 Slice 6: decide whether E2E becomes default local, CI, or release
-   gate only.
+1. Record first manual GitHub Actions run evidence for Slice 7.
+2. Validate artifact upload behavior in real CI.
+3. Decide whether Stage 2 PR advisory is justified.
+4. Evaluate frontend unit/component tests.
+5. Decide whether E2E becomes default local, PR CI, or release gate only.
 
 ## Current Decision
 
-Adopt Playwright as a local opt-in blocking gate only. Keep CI and default
-`codex-check` unchanged until browser provisioning, artifact capture, and flake
-evidence are in place.
+Adopt Playwright as a local opt-in blocking gate and a manual-only GitHub
+Actions advisory dry-run. Keep default `codex-check`, PR CI, push CI, and branch
+protection unchanged until browser provisioning, artifact capture, and flake
+evidence are proven through manual runs.

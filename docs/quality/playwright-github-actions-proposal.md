@@ -1,14 +1,17 @@
 # Playwright GitHub Actions Proposal
 
-Status: Proposal only; not implemented
+Status: Stage 1 manual workflow implemented
 Date: 2026-06-20
 Related Goal: Goal-004 Quality Gate Expansion
 
 ## Purpose
 
 Define a concrete future GitHub Actions shape for Taiwan Jackpot Genius
-Playwright E2E. This document is review material only. It does not add or
-modify `.github/workflows/*`, does not enable CI E2E, and does not make
+Playwright E2E.
+
+Goal-004 Slice 7 implements the Stage 1 manual dry-run workflow at
+`.github/workflows/playwright-e2e-manual.yml`. It does not add pull-request,
+push, deployment, schedule, or production triggers, and it does not make
 Playwright a required pull-request gate.
 
 ## Recommended Starting Mode
@@ -18,11 +21,11 @@ Recommended next status:
 - Stage: `Stage 1 - manual workflow_dispatch advisory`
 - Blocking: no
 - Required by branch protection: no
-- Artifact upload: failure-only after separate approval
+- Artifact upload: failure-only, 14-day retention
 - Production access: none
 - Secrets required: none
 
-Current status remains `Stage 0 - local explicit command only`.
+Current status is `Stage 1 - manual workflow_dispatch advisory`.
 
 ## Trigger Options
 
@@ -32,12 +35,14 @@ Current status remains `Stage 0 - local explicit command only`.
 | `pull_request` | Later advisory target | Use only after repeated manual passes. Keep non-blocking until flake and runtime policy are accepted. |
 | `push` to `main` | Deferred | Enable only after advisory PR runs are stable. |
 
-## Proposed Workflow Outline
+## Implemented Workflow Outline
 
-This sample is intentionally not committed as a workflow.
+Implemented path:
+
+- `.github/workflows/playwright-e2e-manual.yml`
 
 ```yaml
-name: Playwright E2E Advisory
+name: Playwright E2E Manual Dry Run
 
 on:
   workflow_dispatch:
@@ -51,12 +56,9 @@ concurrency:
 
 jobs:
   playwright-e2e:
-    name: Playwright E2E Advisory
+    name: Playwright E2E Manual Dry Run
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    # Keep advisory/non-blocking only after platform behavior is reviewed.
-    # Another option is to leave this blocking but not mark it required.
-    continue-on-error: true
+    timeout-minutes: 25
 
     steps:
       - name: Checkout
@@ -71,8 +73,8 @@ jobs:
       - name: Install Node dependencies
         run: npm ci
 
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium
+      - name: Install Google Chrome for Playwright
+        run: npm exec -w @taiwan-jackpot-genius/web -- playwright install --with-deps chrome
 
       - name: Run Playwright E2E
         env:
@@ -82,7 +84,7 @@ jobs:
         run: npm run test:e2e -w @taiwan-jackpot-genius/web
 
       - name: Upload Playwright artifacts
-        if: failure()
+        if: ${{ failure() && !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: playwright-artifacts
@@ -102,12 +104,8 @@ Use the repository conventions:
 - E2E command is `npm run test:e2e -w @taiwan-jackpot-genius/web`.
 - Current Playwright config builds and starts the Next.js app through
   `webServer` unless `E2E_BASE_URL` is set.
-
-Open decision:
-
-- The current config uses `channel: "chrome"`. A future implementation must
-  either provision Chrome or change the config to bundled Chromium in a separate
-  reviewed slice.
+- Current Playwright config uses `channel: "chrome"`, so the manual workflow
+  provisions Google Chrome through the workspace Playwright dependency.
 
 ## Worker Policy
 
@@ -123,7 +121,7 @@ evidence.
 
 ## Artifact Policy
 
-Initial CI artifact policy:
+Stage 1 artifact policy:
 
 - Upload only on failure.
 - Include `apps/web/test-results/` for traces and screenshots.
@@ -149,7 +147,7 @@ Do not upload:
 
 Recommended starting limits:
 
-- Job timeout: 15 minutes for manual advisory dry run.
+- Job timeout: 25 minutes for manual advisory dry run.
 - Existing Playwright test timeout: keep current config unless evidence shows a
   CI-specific issue.
 - Do not raise timeouts to hide slow failures without triage.
@@ -165,16 +163,15 @@ When the proposed job fails:
 3. Attach sanitized logs and artifact names to verification evidence.
 4. Do not skip or quarantine tests without a recorded reason and owner approval.
 
-## Why This Remains Proposal Only
+## Remaining Deferred Work
 
-The workflow is not implemented yet because the project still needs:
+The manual workflow is implemented, but these remain deferred:
 
-- browser provisioning decision
-- artifact upload approval
-- artifact privacy review
+- first real GitHub Actions manual run evidence
 - repeated-pass evidence
 - runtime budget acceptance
 - flake policy
-- owner approval for CI workflow changes
-
-The recommended next implementation step is a separate Stage 1 CI dry-run slice.
+- pull-request trigger
+- push trigger
+- branch-protection required gate
+- authenticated/member E2E

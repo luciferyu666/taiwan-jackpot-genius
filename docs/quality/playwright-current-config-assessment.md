@@ -56,13 +56,16 @@ Ready for CI:
 
 Not ready for CI:
 
-- CI workflow does not install Playwright browsers.
-- CI workflow does not install or provision Chrome for `channel: "chrome"`.
-- CI workflow does not upload artifacts.
-- CI workflow does not define artifact retention.
+- Default CI workflow does not install Playwright browsers.
+- Default CI workflow does not install or provision Chrome for `channel: "chrome"`.
 - CI workflow does not define failure triage ownership.
 - CI workflow does not define runtime budget or flake policy.
 - E2E backend/API dependency strategy is not documented as an executable CI job.
+
+Slice 7 adds `.github/workflows/playwright-e2e-manual.yml` as a manual-only
+Stage 1 dry-run workflow that provisions Chrome and uploads failure artifacts
+with 14-day retention. That workflow still needs a first real GitHub Actions
+run before CI suitability can be upgraded beyond advisory.
 
 ## Required Decisions Before CI E2E
 
@@ -97,6 +100,6 @@ Decision: CI E2E remains deferred.
 Reason:
 
 The current config is good enough for local opt-in verification and
-`.\scripts\codex-check.ps1 -SkipInstall -IncludeE2E`, but CI requires browser
-provisioning and artifact policy implementation that is intentionally out of
-scope for this docs-first slice.
+`.\scripts\codex-check.ps1 -SkipInstall -IncludeE2E`. As of Slice 7, manual
+`workflow_dispatch` CI E2E exists as advisory dry-run only; PR/push/default CI
+E2E remains deferred.

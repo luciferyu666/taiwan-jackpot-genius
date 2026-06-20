@@ -93,21 +93,21 @@ Policy:
 
 ## CI Upload Policy
 
-CI artifact upload is deferred.
+CI artifact upload is implemented only for the manual Stage 1 workflow at
+`.github/workflows/playwright-e2e-manual.yml`.
 
-When CI E2E is approved in a future slice:
+For Stage 1:
 
 - upload failure artifacts only by default
-- include Playwright report, trace, and screenshot only if privacy review passes
-- use short retention, recommended 14 days for failure artifacts
+- include `apps/web/test-results/` and `apps/web/playwright-report/` when they
+  exist
+- use 14-day retention for failure artifacts
 - avoid uploading video unless separately approved
 - avoid uploading artifacts from authenticated member pages until PII review
   exists
 
-Goal-004 Slice 6 recommends the next implementation target as Stage 1 manual
-`workflow_dispatch` advisory only. That future stage must remain non-blocking
-and must use failure-only artifact upload with 14-day retention unless a
-separate approval changes the policy.
+PR, push, deployment, schedule, passing-run, video, authenticated/member, and
+production artifact upload remain deferred.
 
 ## Failure Triage Workflow
 

@@ -8,12 +8,13 @@ Related goal: `docs/goals/goal-004-quality-gate-expansion.md`
 
 Taiwan Jackpot Genius already has a usable local and CI quality baseline for
 backend, shared TypeScript, frontend lint/type checks, migrations, security
-scan, and dependency scan. The main gap after Goal-003 Slice 9 is that frontend
-Playwright route smoke coverage exists and passes, but it is not part of the
-default local gate or CI gate.
+scan, and dependency scan. Frontend Playwright route smoke coverage exists and
+passes, and Goal-004 Slice 7 adds a manual-only GitHub Actions dry-run workflow.
+Playwright is still not part of the default local gate, PR CI, push CI, or a
+required branch-protection gate.
 
 Goal-004 Slice 1 keeps the default gate stable and adds a separate opt-in local
-E2E gate.
+E2E gate. Goal-004 Slice 7 adds Stage 1 manual `workflow_dispatch` advisory CI.
 
 ## Gate Classes
 
@@ -38,7 +39,7 @@ E2E gate.
 | Backend security scan | `python -m bandit -q -r apps/api/src` | Blocking default | Blocking default | Active |
 | Dependency vulnerability scan | `.\scripts\dependency-scan.ps1 -SkipInstall` | Blocking default | Blocking default | Active |
 | Frontend production build | `npm run build -w @taiwan-jackpot-genius/web` | Manual targeted | Not yet default | Active manual gate |
-| Frontend Playwright route smoke | `npm run test:e2e -w @taiwan-jackpot-genius/web` | Blocking opt-in through `.\scripts\codex-check.ps1 -IncludeE2E` | Not yet default | Active opt-in gate |
+| Frontend Playwright route smoke | `npm run test:e2e -w @taiwan-jackpot-genius/web` | Blocking opt-in through `.\scripts\codex-check.ps1 -IncludeE2E` | Manual advisory through `.github/workflows/playwright-e2e-manual.yml`; not PR/push/default | Active opt-in and manual advisory gate |
 | Whitespace patch safety | `git diff --check` | Manual evidence | Not configured | Active manual gate |
 | Verification evidence | `docs/verification/*.md` | Manual evidence | Not configured | Active governance gate |
 
@@ -49,8 +50,8 @@ E2E gate.
 2. The frontend build is a targeted manual gate, not part of `codex-check`.
 3. Playwright is valuable as a browser-level route smoke gate, but it requires
    browser availability and can be slower than the default script.
-4. GitHub Actions currently does not install Playwright browsers or upload
-   Playwright artifacts, so adding CI E2E in this slice would be premature.
+4. GitHub Actions now has a manual-only Playwright dry-run workflow. It is not
+   part of PR/push/default CI and still needs first-run evidence.
 5. The dependency scan policy currently blocks high-severity npm advisories.
    Existing moderate frontend advisories remain residual risk for
    pre-production review rather than a current hard block.
@@ -67,8 +68,10 @@ Keep three distinct quality paths:
 
 ## Residual Risks
 
-- E2E is not yet represented in GitHub Actions.
-- Playwright artifact retention is not configured.
+- E2E is represented only by a manual advisory GitHub Actions workflow; it is
+  not a PR/push/default gate.
+- Playwright artifact retention is configured only for manual failure artifacts
+  and still needs first-run validation.
 - Browser version and local Chrome availability can affect E2E reproducibility.
 - Frontend unit/component tests remain unimplemented.
 - Full WCAG accessibility audit is not covered by the current smoke suite.

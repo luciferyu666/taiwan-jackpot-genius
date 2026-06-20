@@ -72,16 +72,17 @@ Advisory by default:
 
 ## CI E2E Status
 
-Playwright CI E2E is not enabled yet. This policy is a prerequisite for a future
-CI implementation slice, not an implementation.
+Playwright CI E2E is implemented only as a manual Stage 1 dry-run workflow at
+`.github/workflows/playwright-e2e-manual.yml`. It is not triggered by
+`pull_request`, `push`, schedule, deployment, or production events, and it is
+not a required PR gate.
 
 ## Slice 6 Workflow Proposal Alignment
 
-Goal-004 Slice 6 keeps the project at Stage 0: local explicit command only. The
-recommended next stage is a separately approved Stage 1 manual
-`workflow_dispatch` advisory dry run.
+Goal-004 Slice 6 kept the project at Stage 0 and proposed Stage 1. Goal-004
+Slice 7 implements Stage 1 as a manual `workflow_dispatch` advisory workflow.
 
-If Stage 1 is implemented later:
+For Stage 1:
 
 - keep evidence advisory and non-blocking
 - use failure-only Playwright artifact upload by default

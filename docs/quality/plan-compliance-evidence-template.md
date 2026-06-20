@@ -43,8 +43,12 @@ Do not turn this template into a generated script or automated scorer.
 - Full codex-check status:
 - Frontend lint/typecheck/build status, if relevant:
 - Playwright E2E status, if relevant:
+- CI workflow name, if relevant:
+- Workflow trigger type, if relevant:
 - CI workflow stage, if relevant:
 - CI E2E blocking status, if relevant:
+- PR blocking status, if relevant:
+- Push trigger status, if relevant:
 - CI evidence artifacts, if relevant:
 - Playwright report status, if relevant:
 - Playwright trace status, if relevant:

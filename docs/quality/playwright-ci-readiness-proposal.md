@@ -127,10 +127,11 @@ browser provisioning, artifacts, runtime budget, and privacy policy are accepted
 
 ## Slice 6 Follow-up
 
-Goal-004 Slice 6 adds the more concrete review artifact:
+Goal-004 Slice 6 added the more concrete review artifact:
 
 - `docs/quality/playwright-github-actions-proposal.md`
 - `docs/quality/playwright-nonblocking-ci-dry-run-plan.md`
 
-Those documents keep CI E2E deferred and recommend Stage 0 as the current
-status, with Stage 1 manual `workflow_dispatch` advisory proposed only.
+Goal-004 Slice 7 implements Stage 1 at
+`.github/workflows/playwright-e2e-manual.yml`. PR, push, deployment, schedule,
+branch-protection, and default-gate promotion remain deferred.
