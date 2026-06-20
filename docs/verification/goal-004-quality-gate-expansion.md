@@ -770,6 +770,131 @@ default or opt-in `codex-check` behavior, Playwright config, external tools,
 external skills, automation, production workflow, production writes, artifact
 upload, or member-data behavior.
 
+### Slice 7 Verification: Manual workflow_dispatch Playwright CI Dry-run
+
+Slice 7 date: 2026-06-20
+Slice 7 commit: recorded in the final Codex handoff for the commit that adds
+this verification record.
+
+Goal-004 Slice 7 adds a manual-only GitHub Actions Playwright E2E dry-run
+workflow.
+
+Files created:
+
+- `docs/goals/goal-004-quality-gate-expansion/slice-7-manual-playwright-ci-dry-run-strategy-brief.md`
+- `.github/workflows/playwright-e2e-manual.yml`
+
+Docs synchronized:
+
+- `docs/goals/goal-004-quality-gate-expansion.md`
+- `docs/quality/playwright-github-actions-proposal.md`
+- `docs/quality/playwright-nonblocking-ci-dry-run-plan.md`
+- `docs/quality/ci-evidence-capture-policy.md`
+- `docs/quality/playwright-artifact-policy.md`
+- `docs/quality/playwright-current-config-assessment.md`
+- `docs/quality/playwright-ci-readiness-proposal.md`
+- `docs/quality/plan-compliance-evidence-template.md`
+- `docs/verification/goal-004-quality-gate-expansion.md`
+- `docs/99-project-state.md`
+- `docs/wbs-master-backlog.md`
+- `.agents/memory/project.md`
+- `.agents/memory/tasks/phase-2-frontend-quality-gates.md`
+
+Workflow status:
+
+| Field | Result |
+| --- | --- |
+| Workflow path | `.github/workflows/playwright-e2e-manual.yml` |
+| Workflow name | `Playwright E2E Manual Dry Run` |
+| Trigger policy | `workflow_dispatch` only. |
+| `pull_request` trigger | Not present. |
+| `push` trigger | Not present. |
+| deployment trigger | Not present. |
+| Branch protection | Not changed. |
+| Production deployment | Not present. |
+| Secrets usage | No `${{ secrets.* }}` references. |
+| Browser provisioning | `npm exec -w @taiwan-jackpot-genius/web -- playwright install --with-deps chrome` to match existing `channel: "chrome"`. |
+| Test command | `npm run test:e2e -w @taiwan-jackpot-genius/web` |
+| Artifact policy | Upload failure artifacts only, skipped on cancellation. |
+| Artifact paths | `apps/web/test-results/`, `apps/web/playwright-report/` |
+| Artifact retention | 14 days. |
+| GitHub Actions run status | Not run in GitHub Actions from this local Codex session; first manual run remains required. |
+
+Validation:
+
+| Command | Result |
+| --- | --- |
+| `git diff --check` | Pass. New files were included through intent-to-add before running the check. |
+| `npm run test:e2e -w @taiwan-jackpot-genius/web` | Pass. 22 Playwright tests passed in 57.9s. |
+| `.\scripts\codex-check.ps1 -SkipInstall` | Pass. Ruff, frontend lint, mypy, TypeScript typecheck, pytest coverage, Alembic dry-run, Bandit, Python dependency scan, and npm audit completed. |
+| `.\scripts\codex-check.ps1 -SkipInstall -IncludeE2E` | Pass. Opt-in gate ran 22 Playwright tests, then backend coverage, migration dry-run, security scan, and dependency scans. |
+| Workflow static validation | Pass by local text inspection: only `workflow_dispatch` trigger is present; no `pull_request`, `push`, deployment, schedule, or `${{ secrets.* }}` reference is present. No repo-local GitHub Actions linter is installed. |
+
+Validation details:
+
+- Python tests: `120 passed`.
+- Warnings: 2 known warnings.
+  - Starlette/FastAPI `TestClient` deprecation warning.
+  - Alembic `path_separator` deprecation warning.
+- Coverage: `TOTAL 1816 statements, 148 missed, 352 branches, 84 partial, 89%`.
+- Explicit Playwright command: `22 passed`.
+- IncludeE2E Playwright run: `22 passed`.
+- Alembic migration dry-run passed through `20260618_0004_recommendation_results`.
+- Bandit passed.
+- Python dependency scan reported no known vulnerabilities.
+- npm audit completed with the existing moderate Next/PostCSS advisory.
+
+Plan Compliance Evidence:
+
+| Field | Result |
+| --- | --- |
+| Goal ID | Goal-004 Quality Gate Expansion |
+| Slice ID | Slice 7 |
+| Task title | Manual workflow_dispatch Playwright CI Dry-run |
+| Goal Contract referenced | Yes: `docs/goals/goal-004-quality-gate-expansion.md` |
+| Strategy Brief exists | Yes: `docs/goals/goal-004-quality-gate-expansion/slice-7-manual-playwright-ci-dry-run-strategy-brief.md` |
+| CI workflow name | `Playwright E2E Manual Dry Run` |
+| Workflow trigger type | Manual `workflow_dispatch` only. |
+| CI E2E stage | Stage 1 manual advisory. |
+| CI E2E blocking status | Not required by PR or branch protection. |
+| PR blocking status | Deferred. |
+| Push trigger status | Deferred / absent. |
+| Artifact retention-days | 14 days for failure artifacts. |
+| Artifact privacy review | Public read-only E2E scope; no secrets/member data/storage state upload intended. First real CI artifact review remains required. |
+| Deferred work not started | First manual GitHub Actions run, PR blocking E2E, artifact upload validation in real CI, dependency advisory remediation, full WCAG audit, and automated plan-compliance scoring remain deferred. |
+| Bad Plan Escalation triggered | No. |
+
+Rubric Judge:
+
+| Field | Result |
+| --- | --- |
+| Rubric used | Documentation Quality Rubric, Security Review Rubric, Goal-004 completion criteria |
+| Requirement / outcome fit | 5 - required strategy brief, manual workflow, trigger constraints, artifact policy, quality docs, verification, state, WBS, and memory updates are present. |
+| Domain / safety correctness | 5 - no lottery/product claims changed; no member-data access, secret access, production deployment, PR/push trigger, branch-protection change, external skill, external tool, or automation occurred. |
+| Agent execution boundary | 5 - workflow is manual-only, uses read-only permissions, has no secrets, and keeps PR/push/default gates deferred. |
+| Tests / verification | 5 - `git diff --check`, explicit Playwright E2E, default `codex-check`, and opt-in `codex-check -IncludeE2E` passed; workflow static constraints were reviewed. Existing npm advisory remains documented residual risk. |
+| Critical failures | No. |
+| Decision | Pass. |
+
+Residual risks:
+
+- Workflow has not yet been run in GitHub Actions.
+- Browser provisioning may still fail on `ubuntu-latest` and needs first-run
+  evidence.
+- Artifact upload behavior needs first real CI validation.
+- PR/push/default CI E2E remains deferred.
+- Existing moderate Next/PostCSS npm advisory remains a pre-production
+  dependency review item.
+- Full WCAG audit remains deferred.
+- Automated plan-compliance scoring remains deferred.
+
+Scope confirmation: this Slice 7 update adds a manual advisory CI workflow but
+does not change runtime behavior, product UI, backend routes, API schema,
+migrations, dependencies, default or opt-in `codex-check` behavior, Playwright
+config, external tools, external skills, automation, production workflow,
+production writes, branch protection, production deployment, or member-data
+behavior.
+
 ## Coverage Summary
 
 Recent full Codex checks reported:
