@@ -1,0 +1,51 @@
+name: Playwright E2E Manual Dry Run
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: playwright-e2e-manual-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  playwright-e2e:
+    name: Playwright E2E Manual Dry Run
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CI: "true"
+      E2E_PORT: "13001"
+      NEXT_PUBLIC_API_BASE_URL: "http://127.0.0.1:18080"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Install Google Chrome for Playwright
+        run: npm exec -w @taiwan-jackpot-genius/web -- playwright install --with-deps chrome
+
+      - name: Run Playwright E2E
+        run: npm run test:e2e -w @taiwan-jackpot-genius/web
+
+      - name: Upload Playwright failure artifacts
+        if: ${{ failure() && !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-e2e-manual-artifacts
+          path: |
+            apps/web/test-results/
+            apps/web/playwright-report/
+          retention-days: 14
+          if-no-files-found: ignore
