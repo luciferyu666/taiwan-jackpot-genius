@@ -45,17 +45,17 @@ Canonical split:
 | WBS-03 | 彩券歷史資料蒐集、匯入與處理任務 | Partial | fixture-backed importer, official source registry, format-v1 cleaning/standardization, local CSV dry-run/persist importer, import job persistence, row-level audit, checksum capture, and tests exist；remote download/scheduled sync planned |
 | WBS-04 | 後端系統開發任務 | Partial | FastAPI skeleton, games, draws, stats, recommendations done |
 | WBS-05 | API 設計與串接任務 | Partial | API contract and first endpoints done；recommendation result-checking `POST /check` and `GET /result` local/test APIs implemented；auth/admin/backtest/frontend consumption APIs planned |
-| WBS-06 | 前端系統開發任務 | Partial | `apps/web` Next.js scaffold, API-backed public read-only home stats dashboard/app shell, read-only API helper, read-only game detail / recent draw history route, draw-history display controls, lightweight historical trend visualization, dedicated `/history` draw-history explorer, dedicated `/trends` trend/statistics explorer, frontend Playwright route smoke harness, and first member recommendation records page done；draw-number/date backend lookup, date-range trend filtering, and chart-data pages planned |
+| WBS-06 | 前端系統開發任務 | Partial | `apps/web` Next.js scaffold, API-backed public read-only home stats dashboard/app shell, read-only API helper, read-only game detail / recent draw history route, draw-history display controls, lightweight historical trend visualization, dedicated `/history` draw-history explorer, dedicated `/trends` trend/statistics explorer, public MVP demo packaging routes `/recommendations/today` and `/pricing`, frontend Playwright route smoke harness, and first member recommendation records page done；draw-number/date backend lookup, date-range trend filtering, and chart-data pages planned |
 | WBS-07 | 會員系統開發任務 | Partial | MVP register/login/me and member recommendation record save/list implemented |
 | WBS-08 | 安全、權限與隱私保護任務 | Partial | security checklist, scans, MVP auth/RBAC boundary done；production hardening planned |
 | WBS-09 | AI／機器學習模型開發任務 | Partial | deterministic rule-based recommendation and walk-forward backtesting baseline with uniform-random comparison exist；full ML runtime/model registry planned |
 | WBS-10 | 數據分析與圖表功能任務 | Partial | hot/cold/frequency/missing-period stats API done；advanced charts planned |
 | WBS-11 | 推薦紀錄、對獎與通知任務 | Partial | authenticated recommendation save/list, result-checking domain service, local/test result persistence, local/test check-and-persist orchestration, and local/test owner-scoped `POST /check` plus `GET /result` APIs exist；batch/notify/member UI planned |
 | WBS-12 | 管理後台任務 | Planned | admin roles documented；implementation not started |
-| WBS-13 | 理性投注、合規文案與內容頁任務 | Partial | compliance docs and disclaimers exist；pages/components planned |
+| WBS-13 | 理性投注、合規文案與內容頁任務 | Partial | compliance docs, disclaimers, public demo recommendation/pricing boundary copy, and AI wording controls exist；full legal pages planned |
 | WBS-14 | 測試與品質保證任務 | Partial | API unit tests, codex checks, explicit frontend Playwright smoke/E2E route tests, local opt-in E2E gate, manual `workflow_dispatch` Playwright dry-run workflow, Agent plan-compliance/deviation governance, minimal-diff / over-engineering gate, Plan Compliance Evidence Template, Plan Compliance Evidence Adoption Pilot, CI evidence / Playwright artifact policies, GitHub Actions proposal, and non-blocking CI dry-run plan exist；frontend unit tests, first manual CI run evidence, PR/push/default E2E promotion, broader E2E, and ML tests planned |
 | WBS-15 | 部署、維運與 DevOps 任務 | Partial | local Docker Compose and CI exist；staging/production planned |
-| WBS-16 | 文件、開發管理與交付任務 | Partial | docs, epic overlay, Goal Contracts, verification evidence, project presentation brief, detailed implementation blueprint, plan-compliance gate, and bad-plan escalation docs exist；additional templates/runbooks/acceptance docs planned |
+| WBS-16 | 文件、開發管理與交付任務 | Partial | docs, epic overlay, Goal Contracts, verification evidence, project presentation brief, detailed implementation blueprint, web app MVP demo scope, plan-compliance gate, and bad-plan escalation docs exist；additional templates/runbooks/acceptance docs planned |
 
 ## 4. WBS-00：專案初始化與工程工作區建置
 
@@ -134,11 +134,11 @@ Repo extension:
 | ID | Scope | Current Status |
 | --- | --- | --- |
 | WBS-06.01 | 建立 Next.js / React frontend skeleton、TypeScript、Tailwind、lint/format、routing、API client、env、error/loading/responsive layout。 | Done |
-| WBS-06.02 | 建立 design system：tokens、inputs、modal、tabs、table、chart container、number ball、ticket、alert/disclaimer。 | Partial - number balls, badges, state panels, disclaimer banner, draw-history controls, and lightweight trend stat components exist |
-| WBS-06.03 | 首頁開發。 | Partial - Games/Stats/Latest Draw API-backed read-only dashboard app shell and UI states done |
+| WBS-06.02 | 建立 design system：tokens、inputs、modal、tabs、table、chart container、number ball、ticket、alert/disclaimer。 | Partial - number balls, badges, state panels, disclaimer banner, draw-history controls, lightweight trend stat components, and MVP demo cards exist |
+| WBS-06.03 | 首頁開發。 | Partial - Games/Stats/Latest Draw API-backed read-only dashboard app shell, UI states, MVP demo narrative, and demo navigation done |
 | WBS-06.04 | 遊戲詳情頁開發。 | Partial - public read-only `/games/{code}` route with game rules, latest draw, recent draw history, draw-history controls, and lightweight aggregate stats visualization done |
 | WBS-06.05 | 歷史查詢頁開發。 | Partial - game detail draw-history count/display controls and dedicated `/history` explorer with safe query state done; draw-number/date backend lookup, pagination, and full historical search planned |
-| WBS-06.06 | AI 推薦頁開發。 | Partial |
+| WBS-06.06 | AI 推薦頁開發。 | Partial - public static `/recommendations/today` demo page shows deterministic sample recommendations and disclaimer; real recommendation generation UI, member result UI, and ML Ranker remain planned |
 | WBS-06.07 | 趨勢分析頁開發。 | Partial - game detail aggregate trend section and dedicated `/trends` trend/statistics explorer with safe query state done; date-range filtering, chart-data API, and heavier charting evaluation planned |
 | WBS-06.08 | 會員儀表板開發。 | Partial |
 | WBS-06.09 | 回測中心頁開發。 | Planned |
@@ -216,11 +216,11 @@ Repo extension:
 
 | ID | Scope | Current Status |
 | --- | --- | --- |
-| WBS-13.01 | 免責聲明元件。 | Partial |
+| WBS-13.01 | 免責聲明元件。 | Partial - homepage, game/detail explorers, member recommendation page, `/recommendations/today`, and `/pricing` include non-guarantee / non-ticket-sale boundary copy |
 | WBS-13.02 | 理性投注頁。 | Planned |
 | WBS-13.03 | 服務條款。 | Planned |
 | WBS-13.04 | 隱私權政策。 | Planned |
-| WBS-13.05 | AI 推薦文案控管。 | Partial |
+| WBS-13.05 | AI 推薦文案控管。 | Partial - demo recommendation copy is constrained to historical/statistical/rule-based reference and avoids winning-guarantee / ROI wording |
 
 ## 18. WBS-14：測試與品質保證任務
 
@@ -228,8 +228,8 @@ Repo extension:
 | --- | --- | --- |
 | WBS-14.01 | 單元測試。 | Partial |
 | WBS-14.02 | 整合測試。 | Planned |
-| WBS-14.03 | 前端測試。 | Partial - public read-only dashboard route smoke tests now cover homepage, game detail, draw-history controls, history explorer, trend explorer, invalid query fallback, lightweight trend visualization labels, and mobile usability; frontend unit/component tests planned |
-| WBS-14.04 | E2E 測試。 | Partial - explicit local Playwright route smoke command exists and passes with 22 tests covering the public history explorer, dedicated trend explorer, lightweight trend visualization, public metadata, sitemap, robots, accessibility smoke, and mobile usability; `codex-check -IncludeE2E` local opt-in blocking gate exists; `.github/workflows/playwright-e2e-manual.yml` provides Stage 1 manual `workflow_dispatch` Playwright dry-run with Chrome provisioning and failure-only 14-day artifacts; first manual run checklist and pending evidence doc exist, but the real GitHub Actions run is blocked / not run because the local repo has no Git remote; PR/push/default E2E promotion, real first-run evidence, and broader E2E planned |
+| WBS-14.03 | 前端測試。 | Partial - public read-only dashboard route smoke tests now cover homepage, game detail, draw-history controls, history explorer, trend explorer, static recommendation demo, pricing demo, invalid query fallback, lightweight trend visualization labels, and mobile usability; frontend unit/component tests planned |
+| WBS-14.04 | E2E 測試。 | Partial - explicit local Playwright route smoke command passes with 26 tests after Goal-005 Slice 1, covering the public history explorer, dedicated trend explorer, static recommendation demo, pricing demo, lightweight trend visualization, public metadata, sitemap, robots, accessibility smoke, and mobile usability; `codex-check -IncludeE2E` local opt-in blocking gate exists; `.github/workflows/playwright-e2e-manual.yml` provides Stage 1 manual `workflow_dispatch` Playwright dry-run with Chrome provisioning and failure-only 14-day artifacts; first manual run checklist and pending evidence doc exist, but the real GitHub Actions run is blocked / not run because the local repo has no Git remote; PR/push/default E2E promotion, real first-run evidence, and broader E2E planned |
 | WBS-14.05 | ML 測試。 | Planned |
 | WBS-14.06 | 資料品質測試。 | Partial |
 | WBS-14.07 | 非功能測試。 | Partial - Agent plan-compliance/deviation gate, minimal-diff / over-engineering gate, Plan Compliance Evidence Template, Plan Compliance Evidence Adoption Pilot, CI evidence capture policy, Playwright artifact policy, and non-blocking CI dry-run plan exist as docs-only governance; automated scoring and broader non-functional tests planned |
@@ -250,10 +250,10 @@ Repo extension:
 
 | ID | Scope | Current Status |
 | --- | --- | --- |
-| WBS-16.01 | 技術文件：README、architecture、system design specification、database schema、api spec、data import、ML pipeline、security、deployment、testing、runbook。 | Partial; `docs/architecture/tjg-system-design-spec.md` is proposed baseline, `docs/presentation/tjg-project-brief.md` is the docs-only project presentation brief, and `docs/roadmap/tjg-detailed-engineering-implementation-blueprint.md` is the detailed implementation blueprint |
+| WBS-16.01 | 技術文件：README、architecture、system design specification、database schema、api spec、data import、ML pipeline、security、deployment、testing、runbook。 | Partial; `docs/architecture/tjg-system-design-spec.md` is proposed baseline, `docs/presentation/tjg-project-brief.md` is the docs-only project presentation brief, `docs/product/web-app-mvp-demo-scope.md` records MVP demo scope, and `docs/roadmap/tjg-detailed-engineering-implementation-blueprint.md` is the detailed implementation blueprint |
 | WBS-16.02 | 開發流程文件：branch strategy、commit convention、PR/issue templates、review checklists、release checklist、verification evidence、incident response。 | Partial - verification evidence, Goal/Rubric governance, Goal-004 Slice 2, Slice 3, Slice 4, Slice 5, and Slice 6 strategy briefs, Plan Compliance Gate, Plan Compliance Evidence Template, adoption pilot, CI evidence / Playwright artifact policies, Playwright GitHub Actions proposal, non-blocking CI dry-run plan, Bad Plan Escalation Policy, and Karpathy-style Minimal AI Coding Rules exist |
 | WBS-16.03 | 專案管理任務拆票：Epic、Issue、priority、dependency、milestone、owner、estimate、acceptance criteria。 | Partial - detailed implementation blueprint now includes recommended Goal Contracts and GitHub issue packs |
-| WBS-16.04 | 驗收標準文件：MVP、v1.0、data correctness、security、UX、API、ML、deployment。 | Planned |
+| WBS-16.04 | 驗收標準文件：MVP、v1.0、data correctness、security、UX、API、ML、deployment。 | Partial - Goal-005 MVP demo scope and verification evidence define the first presentation-readiness acceptance slice |
 
 ## 20.1 Engineering Roadmap / WBS Schedule Baseline
 
@@ -309,10 +309,10 @@ Given the current repo state, the next narrow implementation slices should follo
 
 The first four slices are now captured as executable Goal Contracts under `docs/goals/`.
 
-1. Latest completed mainline: WBS-11.03 / WBS-04.05 / WBS-02.01 / WBS-05.04 - Goal-002 Recommendation Result Checking Domain Service is complete through Slice 8; WBS-06 / WBS-05 / WBS-10 / WBS-14 - Goal-003 Slice 9 SEO / metadata / sitemap / accessibility readiness is complete; WBS-14 / WBS-16 - Goal-004 Slice 1 frontend E2E gate readiness is complete as local opt-in only; WBS-14 / WBS-16 - Goal-004 Slice 2 Agent plan compliance / execution deviation gate is complete as docs-only governance; WBS-14 / WBS-16 - Goal-004 Slice 3 Plan Compliance Evidence Template / Rubric Judge integration is complete as docs-only governance; WBS-14 / WBS-16 - Goal-004 Slice 4 Plan Compliance Evidence Adoption Pilot is complete as docs-only governance; WBS-14 / WBS-16 - Goal-004 Slice 5 CI evidence capture / Playwright artifact policy is complete as docs-only governance; WBS-14 / WBS-16 - Goal-004 Slice 6 CI Playwright workflow proposal / non-blocking dry-run plan is complete as docs-only governance; WBS-14 / WBS-16 - Goal-004 Slice 7 manual `workflow_dispatch` Playwright CI dry-run is complete as Stage 1 advisory CI; WBS-14 / WBS-16 - Goal-004 Slice 8 first manual GitHub Actions run evidence is prepared but blocked pending human run. Do not treat this as full Goal-003 completion, full Goal-004 completion, PR/push/default E2E implementation, completed first GitHub Actions run evidence, branch-protection readiness, automated plan scoring, or external automation.
+1. Latest completed mainline: WBS-11.03 / WBS-04.05 / WBS-02.01 / WBS-05.04 - Goal-002 Recommendation Result Checking Domain Service is complete through Slice 8; WBS-06 / WBS-05 / WBS-10 / WBS-14 - Goal-003 Slice 9 SEO / metadata / sitemap / accessibility readiness is complete; WBS-14 / WBS-16 - Goal-004 Slice 1 frontend E2E gate readiness is complete as local opt-in only; WBS-14 / WBS-16 - Goal-004 Slice 2 Agent plan compliance / execution deviation gate is complete as docs-only governance; WBS-14 / WBS-16 - Goal-004 Slice 3 Plan Compliance Evidence Template / Rubric Judge integration is complete as docs-only governance; WBS-14 / WBS-16 - Goal-004 Slice 4 Plan Compliance Evidence Adoption Pilot is complete as docs-only governance; WBS-14 / WBS-16 - Goal-004 Slice 5 CI evidence capture / Playwright artifact policy is complete as docs-only governance; WBS-14 / WBS-16 - Goal-004 Slice 6 CI Playwright workflow proposal / non-blocking dry-run plan is complete as docs-only governance; WBS-14 / WBS-16 - Goal-004 Slice 7 manual `workflow_dispatch` Playwright CI dry-run is complete as Stage 1 advisory CI; WBS-14 / WBS-16 - Goal-004 Slice 8 first manual GitHub Actions run evidence is prepared but blocked pending human run; WBS-06 / WBS-13 / WBS-14 / WBS-16 - Goal-005 Slice 1 Web App MVP Demo Packaging is complete as public demo readiness. Do not treat this as full Goal-003 completion, full Goal-004 completion, PR/push/default E2E implementation, completed first GitHub Actions run evidence, branch-protection readiness, automated plan scoring, external automation, real billing, production auth, member result UI, ML Ranker, or production deployment.
 2. Parallel hardening: WBS-03.05 / WBS-03.06 / WBS-12.02 - Goal-001 data-quality, parser, admin-review, and import hardening backlog.
 3. Parallel hardening: WBS-02.01 / WBS-02.03 / WBS-14 - import-job schema review, repository tests, migration policy, and quality-gate preparation.
-4. Next explicit implementation choice: WBS-06.05 draw-number/date backend lookup hardening, WBS-06.07 date-range trend filtering / chart-data contract planning, WBS-13 / WBS-14 production SEO/a11y hardening, or WBS-14 / WBS-16 - Goal-004 CI Playwright browser provisioning / artifact upload implementation.
+4. Next explicit implementation choice: WBS-06.05 draw-number/date backend lookup hardening, WBS-06.07 date-range trend filtering / chart-data contract planning, WBS-13 / WBS-14 production SEO/a11y hardening, WBS-07 / WBS-08 auth hardening, WBS-11 member result UI, or WBS-14 / WBS-16 - Goal-004 CI Playwright browser provisioning / artifact upload implementation.
 5. Later start: release evidence expansion, issue/milestone templates, dependency advisory review, default/CI E2E promotion, automated plan-compliance scoring, and frontend unit/component tests.
 6. Deferred until separate approval: remote official download, scheduled import, member result-checking UI, notifications, ML ranker, unattended automation, and production deployment.
 
@@ -322,6 +322,7 @@ The first four slices are now captured as executable Goal Contracts under `docs/
 | Goal-002 Recommendation Result Checking Domain Service | WBS-11.03 / WBS-04.05 / WBS-02.01 / WBS-05.04 | `docs/goals/goal-002-recommendation-result-checking-domain-service.md` |
 | Goal-003 Frontend Read-only Dashboard | WBS-06.04 / WBS-06.05 / WBS-06.07 / WBS-10.03 / WBS-14.03 | `docs/goals/goal-003-frontend-read-only-dashboard.md`；Slice 1 app shell complete; Slice 2 homepage data states complete; Slice 3 game detail / recent draw history route complete; Slice 4 frontend smoke/E2E route regression complete; Slice 5 draw-history controls / trend refinement complete; Slice 6 lightweight trend visualization complete; Slice 7 dedicated draw-history explorer complete; Slice 8 dedicated trend/statistics explorer complete; Slice 9 SEO / metadata / sitemap / accessibility readiness complete |
 | Goal-004 Quality Gate Expansion | WBS-14.03 / WBS-14.04 / WBS-14.07 / WBS-16.02 / WBS-16.04 | `docs/goals/goal-004-quality-gate-expansion.md`; Slice 1 frontend E2E gate readiness complete as local opt-in only; Slice 2 Agent plan compliance / execution deviation gate complete as docs-only governance with strategy brief; Slice 3 Plan Compliance Evidence Template / Rubric Judge integration complete as docs-only governance; Slice 4 Plan Compliance Evidence Adoption Pilot complete as docs-only governance; Slice 5 CI evidence capture / Playwright artifact policy complete as docs-only governance; Slice 6 CI Playwright workflow proposal / non-blocking dry-run plan complete as docs-only governance; Slice 7 manual `workflow_dispatch` Playwright CI dry-run complete as Stage 1 advisory CI; Slice 8 first manual GitHub Actions run evidence prepared but blocked pending human run |
+| Goal-005 Web App MVP Demo Packaging | WBS-06.03 / WBS-06.06 / WBS-13.01 / WBS-13.05 / WBS-14.03 / WBS-14.04 / WBS-16.01 / WBS-16.04 | `docs/goals/goal-005-web-app-mvp-demo/slice-1-demo-packaging-strategy-brief.md`; Slice 1 adds presentation-ready homepage narrative, public `/recommendations/today`, public `/pricing`, metadata/sitemap/robots coverage, demo scope doc, and Playwright route smoke coverage |
 
 ## 23. Source
 

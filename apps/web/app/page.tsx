@@ -49,6 +49,16 @@ const dashboardPlanItems = [
     anchor: "/trends",
     detail: "進入公開歷史統計探索頁，比較頻率、遺漏期數與高低頻排行。",
   },
+  {
+    label: "今日推薦",
+    anchor: "/recommendations/today",
+    detail: "查看標記為展示資料的 Demo Rules v0.1 推薦概念，不登入也不寫入紀錄。",
+  },
+  {
+    label: "方案展示",
+    anchor: "/pricing",
+    detail: "比較 Free、Premium 與未來 VIP 規劃；目前不提供付款或訂閱建立。",
+  },
 ] as const;
 
 const readOnlyScopeItems = [
@@ -72,6 +82,52 @@ const readOnlyScopeItems = [
     label: "遊戲詳情專頁",
     detail: "從遊戲卡片進入近期開獎與統計摘要頁面。",
   },
+  {
+    label: "今日推薦展示",
+    detail: "以清楚標示的展示資料說明統計推薦概念，不呼叫會員或對獎 API。",
+  },
+  {
+    label: "方案展示",
+    detail: "呈現商業規劃方向，不包含付款、結帳或訂閱流程。",
+  },
+] as const;
+
+const demoNavigationItems = [
+  {
+    label: "大樂透詳情",
+    href: "/games/lotto649",
+    detail: "規則、近期開獎與歷史統計摘要。",
+  },
+  {
+    label: "威力彩詳情",
+    href: "/games/super-lotto638",
+    detail: "第一區、第二區與近期歷史資料。",
+  },
+  {
+    label: "今彩 539 詳情",
+    href: "/games/daily-cash",
+    detail: "主號規則、近期開獎與統計摘要。",
+  },
+  {
+    label: "歷史開獎查詢",
+    href: "/history",
+    detail: "依遊戲、期數與顯示模式檢視已載入資料。",
+  },
+  {
+    label: "趨勢分析",
+    href: "/trends",
+    detail: "檢視熱門號、冷門號、頻率與遺漏期數。",
+  },
+  {
+    label: "今日推薦",
+    href: "/recommendations/today",
+    detail: "展示 AI 輔助號碼推薦概念與免責提醒。",
+  },
+  {
+    label: "方案展示",
+    href: "/pricing",
+    detail: "查看 Free / Premium / Future 規劃。",
+  },
 ] as const;
 
 export default async function Home() {
@@ -83,19 +139,48 @@ export default async function Home() {
 
       <section className="hero-band data-hero" aria-labelledby="home-title">
         <div className="hero-copy">
-          <p className="eyebrow">讀取型儀表板</p>
+          <p className="eyebrow">Web App MVP Demo</p>
           <h1 id="home-title">
-            <span>三款遊戲</span>
-            <span>歷史資料</span>
-            <span>讀取總覽</span>
+            <span>台灣彩券</span>
+            <span>歷史資料分析</span>
+            <span>與統計推薦平台</span>
           </h1>
           <p>
-            以本機資料服務與遊戲設定建立公開讀取型入口，呈現支援遊戲、最新開獎、
-            熱門號、冷門號、頻率與遺漏期數。所有統計只代表歷史資料特徵，
-            不代表未來開獎預測。
+            Taiwan Jackpot Genius 將歷史開獎查詢、熱門 / 冷門號碼分析、趨勢統計、
+            AI 輔助號碼推薦概念與對獎結果追蹤概念整理成可展示的資料產品入口。
+            所有統計只代表歷史資料特徵，不代表未來開獎預測。
           </p>
+          <div className="hero-action-row" aria-label="MVP Demo 快速入口">
+            <Link className="primary-action solid-action" href="/recommendations/today">
+              查看今日推薦展示
+            </Link>
+            <Link className="secondary-action" href="/pricing">
+              查看方案展示
+            </Link>
+          </div>
         </div>
         <ApiStatusPanel data={dashboardData} />
+      </section>
+
+      <section className="demo-navigation-section" aria-labelledby="demo-nav-title">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Demo Navigation</p>
+            <h2 id="demo-nav-title">MVP 展示路徑</h2>
+          </div>
+          <p>
+            這組入口串起公開首頁、三款遊戲詳情、歷史開獎查詢、趨勢分析、今日推薦展示
+            與方案展示。所有新增 demo route 都是公開讀取或靜態展示，不連接付款或會員專屬 API。
+          </p>
+        </div>
+        <div className="demo-route-grid" aria-label="MVP Demo 導覽">
+          {demoNavigationItems.map((item) => (
+            <Link className="demo-route-card" href={item.href} key={item.href}>
+              <span>{item.label}</span>
+              <p>{item.detail}</p>
+            </Link>
+          ))}
+        </div>
       </section>
 
       <DashboardOverview data={dashboardData} />
@@ -152,14 +237,25 @@ export default async function Home() {
           <p className="eyebrow">資料範圍</p>
           <h2>目前只讀取公開資料端點</h2>
           <p>
-            本頁僅消費遊戲規則、歷史開獎與統計資料。會員推薦紀錄、對獎結果、通知、
-            匯入管理與任何寫入或會員專屬操作均不屬於本階段。
+            本頁僅消費遊戲規則、歷史開獎與統計資料。今日推薦與方案展示為 demo-only
+            公開頁面；會員推薦紀錄、對獎結果、通知、匯入管理、付款與任何寫入或會員專屬
+            操作均不屬於本階段。
           </p>
           <Link className="detail-link" href="/history" aria-label="開啟歷史開獎查詢">
             開啟歷史開獎查詢
           </Link>
           <Link className="detail-link" href="/trends" aria-label="開啟歷史統計趨勢探索">
             開啟歷史統計趨勢
+          </Link>
+          <Link
+            className="detail-link"
+            href="/recommendations/today"
+            aria-label="開啟今日推薦展示"
+          >
+            開啟今日推薦展示
+          </Link>
+          <Link className="detail-link" href="/pricing" aria-label="開啟方案展示">
+            開啟方案展示
           </Link>
         </div>
         <ul>

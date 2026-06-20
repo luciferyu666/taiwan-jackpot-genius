@@ -1006,6 +1006,104 @@ a {
   overflow-wrap: anywhere;
 }
 
+.hero-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.demo-navigation-section,
+.demo-page {
+  display: grid;
+  gap: 18px;
+}
+
+.demo-navigation-section {
+  padding: 12px 0 18px;
+}
+
+.demo-route-grid,
+.recommendation-demo-grid,
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.demo-route-card {
+  display: grid;
+  min-height: 122px;
+  gap: 8px;
+  border: 1px solid #d9e2dc;
+  border-radius: 8px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 28px rgba(20, 33, 29, 0.045);
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.demo-route-card:hover {
+  border-color: #25745c;
+  background: #eef6f1;
+}
+
+.demo-route-card:focus-visible {
+  outline: 3px solid rgba(39, 107, 149, 0.28);
+  outline-offset: 2px;
+}
+
+.demo-route-card span {
+  color: #14211d;
+  font-weight: 900;
+}
+
+.demo-route-card p {
+  margin: 0;
+  color: #5c6b65;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.demo-hero {
+  align-items: stretch;
+}
+
+.demo-status-panel code {
+  font-size: 0.86rem;
+}
+
+.recommendation-demo-card,
+.plan-card {
+  min-height: 0;
+}
+
+.recommendation-demo-card .stat-strip {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.demo-rationale-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo-rationale-list li {
+  border: 1px solid #e0e8e4;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fbfdfc;
+  color: #43534d;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
 .game-detail-page {
   padding-bottom: 54px;
 }
@@ -2237,6 +2335,9 @@ a {
 
   .game-grid,
   .latest-draw-grid,
+  .demo-route-grid,
+  .recommendation-demo-grid,
+  .plan-grid,
   .overview-stat-grid,
   .history-compact-grid,
   .history-card-grid,

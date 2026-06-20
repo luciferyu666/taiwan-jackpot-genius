@@ -5,13 +5,14 @@ const siteUrl = new URL("https://taiwan-jackpot-genius.local");
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
-      allow: ["/", "/games/", "/history", "/trends"],
+      allow: ["/", "/games/", "/history", "/trends", "/recommendations/today", "/pricing"],
       disallow: [
         "/dashboard/",
         "/api/",
         "/admin/",
         "/member/",
-        "/recommendations/",
+        "/recommendations/me",
+        "/recommendations/result",
       ],
       userAgent: "*",
     },

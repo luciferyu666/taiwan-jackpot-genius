@@ -116,9 +116,10 @@ Current repository state at blueprint creation:
 | Goal-001 | Official Data Import Pipeline is accepted as a local auditable vertical slice only. Remote official download, scheduled sync, XLSX production parser, missing-period checks, and admin import review UI remain deferred. |
 | Goal-002 | Recommendation Result Checking Domain Service is complete through Slice 8, including local/test persistence, check-and-persist orchestration, owner-scoped `POST /check`, owner-scoped `GET /result`, and API polish. Production auth hardening, batch checks, member result UI, and notifications remain deferred. |
 | Goal-003 | Frontend Read-only Dashboard is complete through Slice 9, including public homepage, game detail, `/history`, `/trends`, metadata, sitemap, robots, accessibility smoke, and Playwright route smoke coverage. Draw-number/date backend lookup, trend date-range filtering, chart-data API, full WCAG audit, and production SEO remain deferred. |
-| Goal-004 | Quality Gate Expansion is complete through Slice 5. Local opt-in Playwright gate, plan compliance governance, evidence template, pilot adoption, CI evidence policy, and artifact policy exist. CI E2E, artifact upload implementation, default gate promotion, and automated scoring remain deferred. |
+| Goal-004 | Quality Gate Expansion is complete through Slice 8. Local opt-in Playwright gate, plan compliance governance, evidence template, pilot adoption, CI evidence policy, artifact policy, manual-only Playwright workflow, and first-run evidence checklist exist. First real GitHub Actions run evidence, default E2E promotion, branch protection, and automated scoring remain deferred. |
+| Goal-005 | Web App MVP Demo Packaging is complete through Slice 1 as public presentation readiness: homepage demo narrative, static `/recommendations/today`, static `/pricing`, sitemap/robots coverage, demo scope documentation, and expanded Playwright route smoke coverage. Real billing, production auth, member result UI, ML Ranker, notifications, automation, and production deployment remain deferred. |
 | Backend tests | 120 Python tests pass in the current baseline. |
-| Frontend E2E | 22 Playwright route smoke tests pass locally through explicit command and `-IncludeE2E`. |
+| Frontend E2E | 26 Playwright route smoke tests pass after Goal-005 Slice 1 through the explicit command; CI first-run evidence remains blocked pending a human GitHub Actions run. |
 | Security/dependency | Bandit and Python dependency scan pass; existing moderate Next/PostCSS npm advisory remains a pre-production dependency review item. |
 
 ## 6. Milestone Structure
@@ -285,8 +286,9 @@ Engineering Roadmap.
 | Goal-001 Official Data Import Pipeline | WBS-03 / WBS-02 / WBS-12 | Local auditable vertical slice complete | local CSV import, checksum, import job audit, row audit, dry-run/persist CLI | remote download, scheduled sync, XLSX parser, data-quality hardening, admin review UI |
 | Goal-002 Recommendation Result Checking Domain Service | WBS-11 / WBS-04 / WBS-05 / WBS-02 | Complete through Slice 8 | result checking domain, schema assessment, local persistence, check-and-persist service, owner-scoped APIs | production auth hardening, batch checks, notifications, member result UI |
 | Goal-003 Frontend Read-only Dashboard | WBS-06 / WBS-10 / WBS-14 | Complete through Slice 9 | public dashboard, game detail, `/history`, `/trends`, SEO/a11y smoke, Playwright route coverage | draw-number/date lookup, pagination, chart-data API, full WCAG audit |
-| Goal-004 Quality Gate Expansion | WBS-14 / WBS-16 / WBS-15 | Complete through Slice 5 | opt-in E2E gate, plan compliance, evidence template, pilot, CI evidence/artifact policy | CI browser provisioning, artifact upload implementation, default E2E decision, automated scoring |
-| Goal-005 Frontend Data Query Hardening | WBS-05 / WBS-06 / WBS-10 / WBS-14 | Recommended | draw-number/date lookup contract, backend tests, frontend controlled search semantics | full historical search, charting dependency |
+| Goal-004 Quality Gate Expansion | WBS-14 / WBS-16 / WBS-15 | Complete through Slice 8 | opt-in E2E gate, plan compliance, evidence template, pilot, CI evidence/artifact policy, manual-only Playwright workflow, first-run checklist | first real GitHub Actions run evidence, default E2E decision, automated scoring |
+| Goal-005 Web App MVP Demo Packaging | WBS-06 / WBS-13 / WBS-14 / WBS-16 | Complete through Slice 1 | homepage demo narrative, public static `/recommendations/today`, public static `/pricing`, sitemap/robots coverage, demo scope and verification docs, Playwright route coverage | real billing, production auth, member result UI, ML Ranker, notifications, automation, production deployment |
+| Future Frontend Data Query Hardening | WBS-05 / WBS-06 / WBS-10 / WBS-14 | Recommended | draw-number/date lookup contract, backend tests, frontend controlled search semantics | full historical search, charting dependency |
 | Goal-006 Auth Production Hardening | WBS-07 / WBS-08 / WBS-14 | Recommended | JWT secret gate, refresh/revocation, rate limiting, password reset, audit logging | OAuth/SSO, account export/deletion |
 | Goal-007 Member Result UI | WBS-06 / WBS-07 / WBS-11 / WBS-14 | Recommended after Goal-006 | member result history page, owner-scoped API consumption, E2E smoke | notifications, subscriptions |
 | Goal-008 Backtesting And ML Governance | WBS-09 / WBS-10 / WBS-14 | Recommended after data hardening | feature snapshots, walk-forward validation, metrics, model registry plan | ML ranker production serving |
@@ -296,9 +298,9 @@ Engineering Roadmap.
 
 Recommended order from the current repo state:
 
-1. Goal-004 Slice 6: CI Playwright Browser Provisioning And Artifact Upload Dry Run.
+1. Goal-004 follow-up: First manual GitHub Actions run evidence, then CI Playwright browser provisioning / artifact validation decision.
 2. Goal-001 Hardening: Official Data Quality And Remote Download Dry-run PoC.
-3. Goal-005: Draw History Query API Hardening And Chart-data Contract Planning.
+3. Future Frontend Data Query Hardening: Draw History Query API Hardening And Chart-data Contract Planning.
 4. Goal-006: Auth Production Hardening.
 5. Goal-007: Member Recommendation Result UI.
 6. Goal-008: Backtesting / ML Governance Foundation.
@@ -338,7 +340,7 @@ Acceptance:
 - failures are reported without auto-correction
 - no scheduled sync
 
-### Goal-005: Draw History Query API Hardening And Chart-data Contract Planning
+### Future Frontend Data Query Hardening: Draw History Query API Hardening And Chart-data Contract Planning
 
 Scope:
 
@@ -433,10 +435,10 @@ validation commands, forbidden scope, and residual-risk fields.
 
 | Issue ID | Title | WBS | Goal | Priority | Acceptance |
 | --- | --- | --- | --- | --- | --- |
-| TJG-API-001 | Draft draw-number/date lookup API contract | WBS-05 | Goal-005 | High | Contract includes safe invalid-query behavior and tests-first plan. |
-| TJG-API-002 | Add backend tests for draw lookup and pagination | WBS-04 / WBS-14 | Goal-005 | High | Tests fail before implementation and pass after route behavior is added. |
-| TJG-FE-001 | Update history explorer after backend lookup exists | WBS-06 | Goal-005 | Medium | UI does not overclaim loaded-row filtering; E2E passes. |
-| TJG-CHART-001 | Draft chart-data API contract | WBS-05 / WBS-10 | Goal-005 | Medium | Chart payloads are typed and historical-only. |
+| TJG-API-001 | Draft draw-number/date lookup API contract | WBS-05 | Future query hardening | High | Contract includes safe invalid-query behavior and tests-first plan. |
+| TJG-API-002 | Add backend tests for draw lookup and pagination | WBS-04 / WBS-14 | Future query hardening | High | Tests fail before implementation and pass after route behavior is added. |
+| TJG-FE-001 | Update history explorer after backend lookup exists | WBS-06 | Future query hardening | Medium | UI does not overclaim loaded-row filtering; E2E passes. |
+| TJG-CHART-001 | Draft chart-data API contract | WBS-05 / WBS-10 | Future query hardening | Medium | Chart payloads are typed and historical-only. |
 
 ### Pack D: Auth And Member Result UX
 

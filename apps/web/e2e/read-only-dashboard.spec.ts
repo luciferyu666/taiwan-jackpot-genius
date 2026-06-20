@@ -27,6 +27,16 @@ const publicRouteMetadata = [
     path: "/trends",
     title: /統計趨勢.*Taiwan Jackpot Genius/,
   },
+  {
+    description: /今日推薦展示.*Demo Rules v0\.1.*不保證中獎/,
+    path: "/recommendations/today",
+    title: /今日推薦展示.*Taiwan Jackpot Genius/,
+  },
+  {
+    description: /方案展示.*Free.*Premium.*不提供彩券購買/,
+    path: "/pricing",
+    title: /方案展示.*Taiwan Jackpot Genius/,
+  },
 ] as const;
 
 const responsiveRoutes = [
@@ -41,6 +51,8 @@ const responsiveRoutes = [
     needsComplianceCopy: true,
     path: "/trends?game=not-a-game&limit=999&top=999&view=grid",
   },
+  { needsComplianceCopy: true, path: "/recommendations/today" },
+  { needsComplianceCopy: true, path: "/pricing" },
   ...gameRoutes.map((game) => ({ needsComplianceCopy: true, path: game.path })),
   { needsComplianceCopy: false, path: "/games/not-a-game" },
 ] as const;
@@ -52,26 +64,43 @@ const stackTracePattern =
 test("homepage renders the read-only dashboard route safely", async ({ page }) => {
   await page.goto("/");
 
-  await expect(page.getByRole("heading", { level: 1, name: /三款遊戲/ })).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: /台灣彩券\s*歷史資料分析\s*與統計推薦平台/,
+    }),
+  ).toBeVisible();
   await expect(page.locator("main").last()).toBeVisible();
   await expect(page.getByText("Taiwan Jackpot Genius").first()).toBeVisible();
-  await expect(page.getByText("讀取型儀表板").first()).toBeVisible();
+  await expect(page.getByText("Web App MVP Demo").first()).toBeVisible();
+  await expect(page.getByText("AI 輔助號碼推薦概念").first()).toBeVisible();
+  await expect(page.getByText("不販售彩券").last()).toBeVisible();
 
   for (const game of gameRoutes) {
     await expect(page.getByRole("heading", { name: game.name }).first()).toBeVisible();
 
-    const link = page.locator(`a[href="${game.path}"]`).first();
+    const link = page
+      .locator(`a[href="${game.path}"]`)
+      .filter({ hasText: "查看遊戲詳情" })
+      .first();
     await expect(link).toBeVisible();
     await expect(link).toHaveAccessibleName(/查看遊戲詳情/);
   }
 
-  const historyLink = page.locator('a[href="/history"]').first();
+  const historyLink = page.locator('a[aria-label="開啟歷史開獎查詢"]').first();
   await expect(historyLink).toBeVisible();
   await expect(historyLink).toHaveAccessibleName("開啟歷史開獎查詢");
 
   const trendsLink = page.locator('a[aria-label="開啟歷史統計趨勢探索"]').first();
   await expect(trendsLink).toBeVisible();
   await expect(trendsLink).toHaveAccessibleName("開啟歷史統計趨勢探索");
+
+  await expect(
+    page.getByRole("link", { name: "查看今日推薦展示" }).first(),
+  ).toBeVisible();
+  await expect(page.locator('a[href="/recommendations/today"]').first()).toBeVisible();
+  await expect(page.locator('a[href="/pricing"]').first()).toBeVisible();
+  await expect(page.getByLabel("MVP Demo 導覽")).toBeVisible();
 
   await assertComplianceCopy(page);
   await assertStatusTextVisible(page);
@@ -114,6 +143,8 @@ test("sitemap exposes only public read-only routes", async ({ request }) => {
     "/games/daily-cash",
     "/history",
     "/trends",
+    "/recommendations/today",
+    "/pricing",
   ];
 
   for (const path of expectedPaths) {
@@ -125,7 +156,7 @@ test("sitemap exposes only public read-only routes", async ({ request }) => {
     "/api",
     "/admin",
     "/member",
-    "/recommendations/",
+    "/recommendations/me",
     "/check",
     "/result",
   ]) {
@@ -143,7 +174,14 @@ test("robots keeps non-public and owner-scoped paths out of crawl scope", async 
 
   const robots = await response.text();
 
-  for (const allowedPath of ["/", "/games/", "/history", "/trends"]) {
+  for (const allowedPath of [
+    "/",
+    "/games/",
+    "/history",
+    "/trends",
+    "/recommendations/today",
+    "/pricing",
+  ]) {
     expect(robots).toContain(`Allow: ${allowedPath}`);
   }
 
@@ -152,7 +190,8 @@ test("robots keeps non-public and owner-scoped paths out of crawl scope", async 
     "/api/",
     "/admin/",
     "/member/",
-    "/recommendations/",
+    "/recommendations/me",
+    "/recommendations/result",
   ]) {
     expect(robots).toContain(`Disallow: ${disallowedPath}`);
   }
@@ -274,6 +313,36 @@ test("unknown game route renders a safe not-found page", async ({ page }) => {
   await expect(page.getByRole("link", { name: "回到首頁" })).toBeVisible();
 
   await assertStackTraceAbsent(page);
+});
+
+test("today recommendation demo route renders safe demo samples", async ({
+  page,
+}) => {
+  await page.goto("/recommendations/today");
+
+  await assertTodayRecommendationDemo(page);
+});
+
+test("today recommendation demo route is usable on mobile", async ({ page }) => {
+  await page.setViewportSize({ height: 1200, width: 390 });
+  await page.goto("/recommendations/today");
+
+  await assertTodayRecommendationDemo(page);
+  await assertNoHorizontalOverflow(page);
+});
+
+test("pricing route renders plan showcase without checkout", async ({ page }) => {
+  await page.goto("/pricing");
+
+  await assertPricingDemo(page);
+});
+
+test("pricing route is usable on mobile", async ({ page }) => {
+  await page.setViewportSize({ height: 1200, width: 390 });
+  await page.goto("/pricing");
+
+  await assertPricingDemo(page);
+  await assertNoHorizontalOverflow(page);
 });
 
 test("history explorer route renders read-only controls and defaults safely", async ({
@@ -559,6 +628,43 @@ async function assertComplianceCopy(page: Page) {
   await expect(page.getByText(/量力而為/).last()).toBeVisible();
 }
 
+async function assertTodayRecommendationDemo(page: Page) {
+  await expect(page.getByRole("heading", { level: 1, name: /今日推薦/ })).toBeVisible();
+  await expect(page.locator("main").last()).toBeVisible();
+  await expect(page.getByText("Demo sample").first()).toBeVisible();
+  await expect(page.getByText("展示資料").first()).toBeVisible();
+  await expect(page.getByText("Demo Rules v0.1").first()).toBeVisible();
+  await expect(page.getByLabel("今日推薦展示卡")).toBeVisible();
+
+  for (const game of ["大樂透", "威力彩", "今彩 539"]) {
+    await expect(page.getByRole("heading", { name: game })).toBeVisible();
+  }
+
+  expect(await page.locator(".recommendation-demo-card .number-ball").count()).toBeGreaterThan(
+    15,
+  );
+  await expect(page.getByText(/不呼叫 POST \/api\/recommendations/)).toBeVisible();
+  await assertComplianceCopy(page);
+  await assertForbiddenWordingAbsent(page);
+  await assertStackTraceAbsent(page);
+}
+
+async function assertPricingDemo(page: Page) {
+  await expect(page.getByRole("heading", { level: 1, name: /Free \/ Premium/ })).toBeVisible();
+  await expect(page.locator("main").last()).toBeVisible();
+  await expect(page.getByText("MVP Demo").first()).toBeVisible();
+  await expect(page.getByText("商業功能規劃中").first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Free", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Premium", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "VIP / Future", exact: true })).toBeVisible();
+  await expect(page.getByText("目前不提供彩券購買或投注服務")).toBeVisible();
+  await expect(page.locator("form")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /付款|結帳|訂閱|checkout/i })).toHaveCount(0);
+  await assertComplianceCopy(page);
+  await assertForbiddenWordingAbsent(page);
+  await assertStackTraceAbsent(page);
+}
+
 async function assertSiteNavigationAccessible(page: Page) {
   await expect(page.locator('header[aria-label="主導覽"]')).toBeVisible();
   await expect(
@@ -567,7 +673,7 @@ async function assertSiteNavigationAccessible(page: Page) {
   const primaryNav = page.getByRole("navigation", { name: "主要功能" });
   await expect(primaryNav).toBeVisible();
 
-  for (const linkName of ["總覽", "遊戲", "資料", "提醒"]) {
+  for (const linkName of ["總覽", "遊戲", "歷史", "趨勢", "推薦", "方案", "提醒"]) {
     await expect(
       primaryNav.getByRole("link", { exact: true, name: linkName }),
     ).toBeVisible();
@@ -584,7 +690,12 @@ async function assertSafeMetadata(page: Page) {
 
 async function assertRouteReady(page: Page, path: string) {
   if (path === "/") {
-    await expect(page.getByRole("heading", { level: 1, name: /三款遊戲/ })).toBeVisible();
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: /台灣彩券\s*歷史資料分析\s*與統計推薦平台/,
+      }),
+    ).toBeVisible();
     return;
   }
 
@@ -595,6 +706,16 @@ async function assertRouteReady(page: Page, path: string) {
 
   if (path.startsWith("/trends")) {
     await expect(page.getByRole("heading", { level: 1, name: "歷史統計趨勢" })).toBeVisible();
+    return;
+  }
+
+  if (path === "/recommendations/today") {
+    await expect(page.getByRole("heading", { level: 1, name: /今日推薦/ })).toBeVisible();
+    return;
+  }
+
+  if (path === "/pricing") {
+    await expect(page.getByRole("heading", { level: 1, name: /Free \/ Premium/ })).toBeVisible();
     return;
   }
 

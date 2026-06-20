@@ -10,6 +10,8 @@ const publicReadOnlyRoutes = [
   ...GAME_DETAIL_ROUTE_CODES.map((code) => `/games/${code}`),
   "/history",
   "/trends",
+  "/recommendations/today",
+  "/pricing",
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -138,6 +138,42 @@ metadata and crawler files:
 - no new API calls, backend routes, shared schemas, member UI, admin UI,
   result UI, analytics/telemetry, automation, or external tools.
 
+## Web App MVP Demo Routes
+
+Goal-005 Slice 1 packages the current public web app into an MVP demo without
+changing backend APIs or production workflows.
+
+Demo route matrix:
+
+| Route | Data source | API boundary | Status |
+| --- | --- | --- | --- |
+| `/` | Existing public Games / Draws / Stats adapters plus demo navigation copy | Continues to use public read-only endpoints only | Demo landing narrative added |
+| `/games/lotto649` | `GET /api/games/{code}`, draws, stats | Public read-only only | Existing route |
+| `/games/super-lotto638` | `GET /api/games/{code}`, draws, stats | Public read-only only | Existing route |
+| `/games/daily-cash` | `GET /api/games/{code}`, draws, stats | Public read-only only | Existing route |
+| `/history` | `GET /api/games/{code}/draws?limit=...` | Public read-only only | Existing route |
+| `/trends` | `GET /api/games/{code}/stats?limit=...&top=...` | Public read-only only | Existing route |
+| `/recommendations/today` | Static deterministic demo samples | No member API, no owner-scoped result API, no mutation | Added in Goal-005 Slice 1 |
+| `/pricing` | Static plan showcase | No payment provider, checkout, subscription persistence, or billing API | Added in Goal-005 Slice 1 |
+
+`/recommendations/today` is a demo concept page. It labels content as
+`Demo sample` / `展示資料`, uses `Demo Rules v0.1`, and preserves the required
+non-guarantee disclaimer. It must not consume:
+
+- `POST /api/recommendations`
+- `GET /api/recommendations/me`
+- `POST /api/recommendations/{id}/check`
+- `GET /api/recommendations/{id}/result`
+
+`/pricing` is a plan showcase only. It has no checkout, payment form, card
+collection, subscription state, or billing backend.
+
+Sitemap / robots status:
+
+- `/recommendations/today` and `/pricing` are public demo routes.
+- dashboard, API, admin, member, and owner-scoped recommendation paths remain
+  out of public crawler scope.
+
 Route-code mapping:
 
 | Route | Game | Shared/API code |
