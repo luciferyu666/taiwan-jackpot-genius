@@ -77,6 +77,17 @@ Playwright CI E2E is implemented only as a manual Stage 1 dry-run workflow at
 `pull_request`, `push`, schedule, deployment, or production events, and it is
 not a required PR gate.
 
+First real GitHub Actions run evidence is not complete. Goal-004 Slice 8
+prepared the run checklist and evidence placeholder, but the workflow was not
+run because the local repository has no configured Git remote. Until a human
+operator runs the workflow and records the run URL/result, CI browser
+provisioning and CI artifact behavior remain unvalidated.
+
+Evidence files:
+
+- `docs/quality/playwright-manual-github-actions-run-checklist.md`
+- `docs/quality/playwright-manual-ci-run-evidence.md`
+
 ## Slice 6 Workflow Proposal Alignment
 
 Goal-004 Slice 6 kept the project at Stage 0 and proposed Stage 1. Goal-004

@@ -14,6 +14,8 @@ This memory covers Goal-004 quality gates:
 - Slice 5: CI evidence capture and Playwright artifact policy.
 - Slice 6: CI Playwright workflow proposal and non-blocking dry-run plan.
 - Slice 7: manual `workflow_dispatch` Playwright CI dry-run.
+- Slice 8: first manual GitHub Actions run evidence preparation and blocked
+  status.
 
 ## Accepted Behavior
 
@@ -31,6 +33,7 @@ This memory covers Goal-004 quality gates:
 | `frontend-quality-gate-010` | Goal-004 Slice 5 defines CI evidence capture and Playwright artifact policy before CI E2E promotion. Current `.gitignore` already ignores `apps/web/blob-report/`, `apps/web/playwright-report/`, and `apps/web/test-results/`; CI E2E and artifact upload remain deferred. | `docs/goals/goal-004-quality-gate-expansion/slice-5-ci-evidence-artifact-policy-strategy-brief.md`, `docs/quality/ci-evidence-capture-policy.md`, `docs/quality/playwright-artifact-policy.md`, `docs/quality/playwright-current-config-assessment.md`, `docs/quality/playwright-ci-readiness-proposal.md`, `docs/verification/goal-004-quality-gate-expansion.md` |
 | `frontend-quality-gate-011` | Goal-004 Slice 6 defines a concrete GitHub Actions Playwright proposal and staged non-blocking CI dry-run plan. Recommended status remains Stage 0 local explicit command only, with Stage 1 manual `workflow_dispatch` advisory proposed as a future implementation slice. No `.github/workflows` file is added or modified. | `docs/goals/goal-004-quality-gate-expansion/slice-6-ci-playwright-workflow-proposal-strategy-brief.md`, `docs/quality/playwright-github-actions-proposal.md`, `docs/quality/playwright-nonblocking-ci-dry-run-plan.md`, `docs/verification/goal-004-quality-gate-expansion.md` |
 | `frontend-quality-gate-012` | Goal-004 Slice 7 implements Stage 1 manual `workflow_dispatch` Playwright CI dry-run at `.github/workflows/playwright-e2e-manual.yml`. The workflow provisions Google Chrome for `channel: "chrome"`, runs `npm run test:e2e -w @taiwan-jackpot-genius/web`, and uploads failure-only artifacts with 14-day retention. First real GitHub Actions run evidence remains required. | `docs/goals/goal-004-quality-gate-expansion/slice-7-manual-playwright-ci-dry-run-strategy-brief.md`, `.github/workflows/playwright-e2e-manual.yml`, `docs/quality/playwright-github-actions-proposal.md`, `docs/quality/playwright-nonblocking-ci-dry-run-plan.md`, `docs/verification/goal-004-quality-gate-expansion.md` |
+| `frontend-quality-gate-013` | Goal-004 Slice 8 prepares first manual GitHub Actions run evidence but is blocked / not run. The local repo has no configured Git remote, so Codex cannot safely infer the GitHub repository target or trigger `gh workflow run`. Run URL, browser provisioning evidence, and artifact validation remain pending human workflow execution. | `docs/goals/goal-004-quality-gate-expansion/slice-8-first-manual-ci-run-evidence-strategy-brief.md`, `docs/quality/playwright-manual-github-actions-run-checklist.md`, `docs/quality/playwright-manual-ci-run-evidence.md`, `docs/verification/goal-004-quality-gate-expansion.md` |
 
 ## Known Pitfalls
 
@@ -48,6 +51,7 @@ This memory covers Goal-004 quality gates:
 | `frontend-quality-gate-pitfall-010` | Playwright traces, screenshots, and reports can expose DOM text, URLs, storage, cookies, or member data if uploaded without policy. | Keep artifacts local and ignored until CI E2E and artifact upload are explicitly approved; upload failure-only artifacts after privacy review. |
 | `frontend-quality-gate-pitfall-011` | A GitHub Actions workflow proposal can be mistaken for an enabled CI job. | Record the active stage explicitly: Stage 0 current, Stage 1 proposed only, and no `.github/workflows` change unless separately approved. |
 | `frontend-quality-gate-pitfall-012` | A manual workflow can be mistaken for PR/push/default E2E coverage. | Say "Stage 1 manual advisory only" until PR/push triggers, branch protection, and first-run evidence are explicitly added. |
+| `frontend-quality-gate-pitfall-013` | A prepared evidence template can be mistaken for a completed GitHub Actions run. | Require a real run URL, result, browser provisioning status, artifact behavior, and privacy review before marking Slice 8 passed. |
 
 ## Exit State
 
@@ -64,10 +68,13 @@ This memory covers Goal-004 quality gates:
 - Goal-004 Slice 5 adds docs-only CI evidence capture and Playwright artifact policy, current-config assessment, and CI readiness proposal. It does not add CI E2E, artifact upload implementation, default gate changes, tools, dependencies, automation, production workflow, or runtime enforcement.
 - Goal-004 Slice 6 adds docs-only Playwright GitHub Actions proposal and non-blocking CI dry-run plan. It keeps the project at Stage 0 and proposes Stage 1 manual advisory only; it does not add `.github/workflows`, CI E2E, artifact upload implementation, default gate changes, tools, dependencies, automation, production workflow, or runtime enforcement.
 - Goal-004 Slice 7 adds Stage 1 manual-only Playwright CI dry-run. It does not add PR/push/default E2E, branch protection, deployment, secrets, production workflow, dependencies, runtime changes, or member-data access.
+- Goal-004 Slice 8 prepares first manual GitHub Actions run evidence, but the
+  workflow was not run. It remains blocked pending human execution because this
+  local repository has no configured Git remote.
 
 ## Deferred Work
 
-- First manual GitHub Actions run evidence for `.github/workflows/playwright-e2e-manual.yml`.
+- Actual first manual GitHub Actions run evidence for `.github/workflows/playwright-e2e-manual.yml`.
 - Artifact upload validation in real CI.
 - PR/push/default Playwright CI promotion.
 - Default local E2E gate decision.

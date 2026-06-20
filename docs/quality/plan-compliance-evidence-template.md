@@ -43,13 +43,16 @@ Do not turn this template into a generated script or automated scorer.
 - Full codex-check status:
 - Frontend lint/typecheck/build status, if relevant:
 - Playwright E2E status, if relevant:
+- GitHub Actions run URL, if relevant:
 - CI workflow name, if relevant:
 - Workflow trigger type, if relevant:
 - CI workflow stage, if relevant:
+- CI browser provisioning status, if relevant:
 - CI E2E blocking status, if relevant:
 - PR blocking status, if relevant:
 - Push trigger status, if relevant:
 - CI evidence artifacts, if relevant:
+- CI artifact validation status, if relevant:
 - Playwright report status, if relevant:
 - Playwright trace status, if relevant:
 - Screenshot/video status, if relevant:
@@ -71,6 +74,7 @@ Do not turn this template into a generated script or automated scorer.
 - Dependency impact:
 - Automation impact:
 - Production workflow impact:
+- Branch protection impact:
 - External tool impact:
 - External skill impact:
 - Member data / PII impact:

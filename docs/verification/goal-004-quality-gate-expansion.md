@@ -895,6 +895,126 @@ config, external tools, external skills, automation, production workflow,
 production writes, branch protection, production deployment, or member-data
 behavior.
 
+### Slice 8 Verification: First Manual GitHub Actions Run Evidence
+
+Slice 8 date: 2026-06-20
+Slice 8 commit: recorded in the final Codex handoff for the commit that adds
+this verification record.
+
+Goal-004 Slice 8 prepares the first manual GitHub Actions run evidence process
+for the Slice 7 manual Playwright workflow.
+
+Files created:
+
+- `docs/goals/goal-004-quality-gate-expansion/slice-8-first-manual-ci-run-evidence-strategy-brief.md`
+- `docs/quality/playwright-manual-github-actions-run-checklist.md`
+- `docs/quality/playwright-manual-ci-run-evidence.md`
+
+Docs synchronized:
+
+- `docs/goals/goal-004-quality-gate-expansion.md`
+- `docs/quality/playwright-github-actions-proposal.md`
+- `docs/quality/playwright-nonblocking-ci-dry-run-plan.md`
+- `docs/quality/ci-evidence-capture-policy.md`
+- `docs/quality/playwright-artifact-policy.md`
+- `docs/quality/plan-compliance-evidence-template.md`
+- `docs/verification/goal-004-quality-gate-expansion.md`
+- `docs/99-project-state.md`
+- `docs/wbs-master-backlog.md`
+- `.agents/memory/project.md`
+- `.agents/memory/tasks/phase-2-frontend-quality-gates.md`
+
+Workflow run status:
+
+| Field | Result |
+| --- | --- |
+| Workflow path | `.github/workflows/playwright-e2e-manual.yml` |
+| Workflow name | `Playwright E2E Manual Dry Run` |
+| Trigger policy | Manual `workflow_dispatch` only. |
+| GitHub Actions run URL | Not available. |
+| GitHub Actions result | Not run. |
+| Blocker | Local repository has no configured Git remote, so Codex cannot safely infer the GitHub repository target. |
+| Browser provisioning in GitHub Actions | Not run / not validated. |
+| CI artifact upload behavior | Not run / not validated. |
+| Artifact privacy review | Not performed because no CI artifacts exist. |
+| Branch protection impact | None. |
+| Production workflow impact | None. |
+| Final Slice 8 status | Blocked - pending human manual GitHub Actions run. |
+
+Validation:
+
+| Command | Result |
+| --- | --- |
+| `git diff --check` | Pass. New files were included through intent-to-add before running the check. |
+| `npm run test:e2e -w @taiwan-jackpot-genius/web` | First attempt timed out at the Codex tool timeout before returning a result; rerun with a longer timeout passed with 22 Playwright tests in 3.0m. |
+| `.\scripts\codex-check.ps1 -SkipInstall` | Pass. Ruff, frontend lint, mypy, TypeScript typecheck, pytest coverage, Alembic dry-run, Bandit, Python dependency scan, and npm audit completed. |
+| `.\scripts\codex-check.ps1 -SkipInstall -IncludeE2E` | Pass. Opt-in gate ran 22 Playwright tests, then backend coverage, migration dry-run, security scan, and dependency scans. |
+
+Validation details:
+
+- Explicit Playwright command: `22 passed`.
+- IncludeE2E Playwright run: `22 passed`.
+- Python tests: `120 passed`.
+- Warnings: 2 known warnings.
+  - Starlette/FastAPI `TestClient` deprecation warning.
+  - Alembic `path_separator` deprecation warning.
+- Coverage: `TOTAL 1816 statements, 148 missed, 352 branches, 84 partial, 89%`.
+- Alembic migration dry-run passed through
+  `20260618_0004_recommendation_results`.
+- Bandit passed.
+- Python dependency scan reported no known vulnerabilities.
+- npm audit completed with the existing moderate Next/PostCSS advisory.
+
+Plan Compliance Evidence:
+
+| Field | Result |
+| --- | --- |
+| Goal ID | Goal-004 Quality Gate Expansion |
+| Slice ID | Slice 8 |
+| Task title | First Manual GitHub Actions Run Evidence + CI Artifact Validation |
+| Goal Contract referenced | Yes: `docs/goals/goal-004-quality-gate-expansion.md` |
+| Strategy Brief exists | Yes: `docs/goals/goal-004-quality-gate-expansion/slice-8-first-manual-ci-run-evidence-strategy-brief.md` |
+| GitHub Actions run URL | Not available; workflow not run. |
+| Workflow trigger type | Manual `workflow_dispatch`. |
+| CI browser provisioning status | Not validated; workflow not run. |
+| CI artifact validation status | Not validated; workflow not run. |
+| Branch protection impact | None. |
+| Non-goals respected | Yes. No workflow trigger change, production workflow, branch protection, runtime, frontend UI, backend API, migration, dependency, external tool, external skill, or automation change was added. |
+| Deferred work not started | Actual first manual GitHub Actions run, repeated-pass evidence, PR/push/default E2E promotion, branch-protection required gate, dependency advisory remediation, full WCAG audit, and automated plan-compliance scoring remain deferred. |
+| Bad Plan Escalation triggered | No. The evidence blocker is external to the local docs-only preparation task and is recorded explicitly. |
+
+Rubric Judge:
+
+| Field | Result |
+| --- | --- |
+| Rubric used | Documentation Quality Rubric, Security Review Rubric, Goal-004 completion criteria |
+| Requirement / outcome fit | 3 - checklist and evidence documents are present, but the core first-run evidence requirement is blocked because no GitHub Actions run occurred. |
+| Domain / safety correctness | 5 - no lottery/product claims changed; no member-data access, secret access, production deployment, PR/push trigger, branch protection, external skill, external tool, or automation occurred. |
+| Agent execution boundary | 5 - Codex did not guess a repository target and did not fabricate a run URL or result. |
+| Tests / verification | 5 - local required commands passed after rerun; existing npm advisory remains documented residual risk. |
+| Critical failures | No local quality-gate failure. Required external GitHub Actions run evidence is missing. |
+| Decision | Blocked pending human manual GitHub Actions run. |
+
+Residual risks:
+
+- Workflow has not yet been run in GitHub Actions.
+- Browser provisioning is unvalidated in GitHub Actions.
+- Artifact upload behavior is unvalidated in GitHub Actions.
+- No run URL, actor, branch, commit SHA, duration, artifact list, or artifact
+  privacy review exists yet.
+- PR/push/default CI E2E remains deferred.
+- Existing moderate Next/PostCSS npm advisory remains a pre-production
+  dependency review item.
+- Full WCAG audit remains deferred.
+- Automated plan-compliance scoring remains deferred.
+
+Scope confirmation: this Slice 8 update is documentation, evidence capture, and
+state/memory synchronization only. It does not change runtime behavior, product
+UI, backend routes, API schema, migrations, dependencies, the manual workflow,
+default or opt-in `codex-check` behavior, Playwright config, external tools,
+external skills, automation, production workflow, production writes, branch
+protection, production deployment, or member-data behavior.
+
 ## Coverage Summary
 
 Recent full Codex checks reported:

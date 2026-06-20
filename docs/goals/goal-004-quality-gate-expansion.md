@@ -135,6 +135,7 @@ Judge decision:
 | Slice 5 - CI evidence capture and Playwright artifact policy | Complete | Documentation-only quality-governance slice defining CI evidence capture, Playwright artifact handling, current-config assessment, and CI readiness proposal; CI E2E, artifact upload implementation, default gate changes, automation, and production workflow changes remain deferred. |
 | Slice 6 - CI Playwright workflow proposal and non-blocking dry-run plan | Complete | Documentation-only CI-readiness planning slice defining a concrete GitHub Actions proposal and staged non-blocking rollout plan; recommended status remains Stage 0 with Stage 1 manual `workflow_dispatch` advisory proposed only. |
 | Slice 7 - Manual workflow_dispatch Playwright CI dry-run | Complete | Stage 1 manual GitHub Actions workflow at `.github/workflows/playwright-e2e-manual.yml`; no PR, push, deployment, branch-protection, production, or default local gate changes. |
+| Slice 8 - First manual GitHub Actions run evidence | Blocked - pending human run | Strategy brief, manual run checklist, and pending evidence template prepared. First real GitHub Actions run was not executed because the local repository has no Git remote, so Codex cannot safely infer a workflow target. No run URL, CI artifact validation, or CI browser provisioning evidence exists yet. |
 
 Slice 2, Slice 3, Slice 4, Slice 5, and Slice 6 did not change product runtime,
 frontend/backend behavior, migrations, CI behavior, dependencies, external
@@ -144,3 +145,7 @@ Slice 7 adds only a manual advisory CI workflow. It does not change product
 runtime, frontend/backend behavior, migrations, dependencies, production
 workflow, branch protection, default `codex-check`, external tools, automation,
 or member-data access.
+
+Slice 8 is prepared but not complete. It does not change the workflow or product
+behavior. It records that first-run GitHub Actions evidence remains blocked
+pending a human-run `workflow_dispatch` execution in the correct repository.

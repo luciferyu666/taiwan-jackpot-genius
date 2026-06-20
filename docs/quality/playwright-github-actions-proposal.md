@@ -27,6 +27,24 @@ Recommended next status:
 
 Current status is `Stage 1 - manual workflow_dispatch advisory`.
 
+## First Manual Run Evidence Status
+
+Goal-004 Slice 8 prepared the first-run evidence process, but the first real
+GitHub Actions manual run is not complete.
+
+Current evidence:
+
+- run URL: not available
+- workflow result: not run
+- CI browser provisioning validation: not run
+- CI artifact validation: not run
+- blocker: local repository has no configured Git remote, so Codex cannot
+  safely infer a GitHub repository target for `gh workflow run`
+
+Use `docs/quality/playwright-manual-github-actions-run-checklist.md` for the
+human-run procedure and record the result in
+`docs/quality/playwright-manual-ci-run-evidence.md`.
+
 ## Trigger Options
 
 | Trigger | Recommendation | Notes |

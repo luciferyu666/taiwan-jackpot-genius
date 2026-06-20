@@ -96,6 +96,10 @@ Policy:
 CI artifact upload is implemented only for the manual Stage 1 workflow at
 `.github/workflows/playwright-e2e-manual.yml`.
 
+Goal-004 Slice 8 status: artifact behavior has not been validated in a real
+GitHub Actions run. The workflow is configured for failure-only upload with
+14-day retention, but no run URL or artifact list exists yet.
+
 For Stage 1:
 
 - upload failure artifacts only by default
@@ -108,6 +112,24 @@ For Stage 1:
 
 PR, push, deployment, schedule, passing-run, video, authenticated/member, and
 production artifact upload remain deferred.
+
+## First CI Artifact Validation Status
+
+Current status: `Not run`.
+
+Reason:
+
+- the local repository has no configured Git remote
+- Codex cannot safely infer the target GitHub repository
+- no GitHub Actions run was triggered from this workspace
+
+Required before promotion:
+
+- real GitHub Actions run URL
+- artifact upload status
+- artifact retention confirmation
+- privacy review confirming no secrets, storage state, cookies, member data,
+  raw official lottery dumps, or production payloads were uploaded
 
 ## Failure Triage Workflow
 

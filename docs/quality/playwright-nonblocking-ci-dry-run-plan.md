@@ -13,6 +13,12 @@ Current status: Stage 1 manual `workflow_dispatch` advisory implemented.
 Recommended next status: keep Stage 1 until first GitHub Actions dry-run
 evidence, repeated-pass evidence, artifact review, and flake policy exist.
 
+Goal-004 Slice 8 status: first-run evidence is prepared but blocked / not run.
+The local repository has no configured Git remote, so Codex cannot safely infer
+the GitHub repository target. Stage 2 must remain deferred until a human
+operator runs the workflow and records the run URL, result, browser provisioning
+status, artifact behavior, and privacy review.
+
 ## Stage Summary
 
 | Stage | Mode | Blocking behavior | Status |
@@ -99,6 +105,15 @@ Required evidence:
 - Artifact upload status.
 - Privacy review status.
 - Confirmation that no secrets or production payloads were uploaded.
+
+Current evidence status:
+
+- Run URL: not available.
+- Result: not run.
+- Artifact validation: not run.
+- Browser provisioning validation: not run.
+- Evidence document:
+  `docs/quality/playwright-manual-ci-run-evidence.md`.
 
 Owner approval:
 
