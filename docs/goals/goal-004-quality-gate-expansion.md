@@ -134,7 +134,13 @@ Judge decision:
 | Slice 4 - Plan Compliance Evidence Adoption Pilot | Complete | Documentation-only governance pilot applying the evidence template to Goal-003 Slice 9, Goal-004 Slice 1, and Goal-004 Slice 3; automated scoring, CI/default gate integration, and automation remain deferred. |
 | Slice 5 - CI evidence capture and Playwright artifact policy | Complete | Documentation-only quality-governance slice defining CI evidence capture, Playwright artifact handling, current-config assessment, and CI readiness proposal; CI E2E, artifact upload implementation, default gate changes, automation, and production workflow changes remain deferred. |
 | Slice 6 - CI Playwright workflow proposal and non-blocking dry-run plan | Complete | Documentation-only CI-readiness planning slice defining a concrete GitHub Actions proposal and staged non-blocking rollout plan; recommended status remains Stage 0 with Stage 1 manual `workflow_dispatch` advisory proposed only. |
+| Slice 7 - Manual workflow_dispatch Playwright CI dry-run | Complete | Stage 1 manual GitHub Actions workflow at `.github/workflows/playwright-e2e-manual.yml`; no PR, push, deployment, branch-protection, production, or default local gate changes. |
 
 Slice 2, Slice 3, Slice 4, Slice 5, and Slice 6 did not change product runtime,
 frontend/backend behavior, migrations, CI behavior, dependencies, external
 tools, automation, production workflow, or member-data access.
+
+Slice 7 adds only a manual advisory CI workflow. It does not change product
+runtime, frontend/backend behavior, migrations, dependencies, production
+workflow, branch protection, default `codex-check`, external tools, automation,
+or member-data access.
